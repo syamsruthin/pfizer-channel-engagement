@@ -1,0 +1,24 @@
+body { font-family: system-ui, sans-serif; background: #f6f7fb; color: #1b2033; margin: 0; }
+main { max-width: 900px; margin: 0 auto; padding: 24px 16px 60px; }
+h1 { font-size: 22px; margin: 0 0 4px; } h2 { font-size: 15px; margin: 22px 0 6px; }
+.hint { color: #5a6078; font-size: 13px; }
+nav { display: flex; gap: 6px; margin: 16px 0 10px; flex-wrap: wrap; }
+nav button { background: #e4e6f0; color: #1b2033; } nav button.on { background: #020B21; color: #fff; }
+button { padding: 9px 14px; border: 0; border-radius: 6px; background: #020B21; color: #fff; font-size: 14px; cursor: pointer; }
+.panel { background: #fff; border: 1px solid #e1e3ee; border-radius: 8px; padding: 14px; display: grid; gap: 10px; }
+.panel[hidden] { display: none; }
+label { font-size: 13px; color: #5a6078; display: grid; gap: 4px; }
+select, input { padding: 9px 10px; border: 1px solid #cfd3e2; border-radius: 6px; font-size: 14px; width: 100%; box-sizing: border-box; }
+.mail { background: #fafbfe; border: 1px dashed #cfd3e2; border-radius: 6px; padding: 10px; white-space: pre-wrap; font-size: 13px; margin: 0; max-height: 180px; overflow: auto; }
+.card { background: #fff; border: 1px solid #e1e3ee; border-left: 6px solid #5a6078; border-radius: 8px; padding: 14px; margin-top: 14px; }
+.card.APPROVE, .card.NO { border-left-color: #1a7f4b; } .card.REJECT, .card.LEAVE { border-left-color: #b3261e; }
+.card.NEEDS, .card.NOT, .card.PICK, .card.REQUEST { border-left-color: #b26a00; }
+.rec { font-size: 18px; font-weight: 700; } .owner { font-size: 13px; color: #5a6078; margin-top: 2px; }
+.wrap { overflow-x: auto; } table { border-collapse: collapse; width: 100%; font-size: 13px; background: #fff; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #eceef5; vertical-align: top; }
+th { color: #5a6078; font-weight: 600; white-space: nowrap; }
+.tag { display: inline-block; padding: 1px 7px; border-radius: 10px; font-size: 12px; font-weight: 600; background: #e4e6f0; white-space: nowrap; }
+.tag.pass, .tag.NO { background: #dff3e7; color: #135c36; } .tag.fail, .tag.LEAVE, .tag.REJECT { background: #fbe1df; color: #8c1d18; }
+.tag.person, .tag.not_found, .tag.NEEDS, .tag.PICK, .tag.REQUEST { background: #fdeccd; color: #7a4a00; }
+.ev { color: #5a6078; font-size: 12px; } .err { color: #8c1d18; }
+.kpis { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 8px; } .kpis div { font-size: 13px; color: #5a6078; } .kpis b { display: block; font-size: 17px; color: #1b2033; }

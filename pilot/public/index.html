@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Sankalp pilot</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main>
+  <h1>Project Sankalp pilot</h1>
+  <p class="hint">Static extracts to 30 Sep 2026. The tool recommends; the named owner decides. Every figure shows its file and rows.</p>
+  <nav id="tabs">
+    <button data-view="email" class="on">Claim check</button>
+    <button data-view="scheme">Scheme outlook</button>
+    <button data-view="stock">Stock at risk</button>
+  </nav>
+
+  <form id="f-email" class="panel">
+    <label>Email from the claims mailbox <select id="email"></select></label>
+    <pre id="email-body" class="mail"></pre>
+    <label>or a claim number from the register <input id="claim" placeholder="CLM-2605-04488" autocomplete="off"></label>
+    <button>Check claim</button>
+  </form>
+  <form id="f-scheme" class="panel" hidden>
+    <label>C&amp;F <select id="scheme-cnf"><option value="">All six</option></select></label>
+    <button>Show scheme outlook</button>
+  </form>
+  <form id="f-stock" class="panel" hidden>
+    <label>C&amp;F <select id="stock-cnf"></select></label>
+    <button>Show stock at risk</button>
+  </form>
+
+  <p id="status" class="hint" role="status"></p>
+  <section id="out"></section>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>

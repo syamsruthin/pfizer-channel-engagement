@@ -1,0 +1,4425 @@
+{
+ "EML-022": {
+  "view": "email",
+  "recommendation": "APPROVE",
+  "decided_by": "Commercial Finance claims executive (Controller's team)",
+  "source": {
+   "file": "claim_emails.csv",
+   "email_id": "EML-022"
+  },
+  "claim_date": "2026-10-01",
+  "notes": [
+   "The sender says this is a resubmission."
+  ],
+  "lines": [
+   {
+    "line": {
+     "product_text": "Amox-Clav 625",
+     "sku_code": "PFL1002",
+     "batch_no": "D2500228",
+     "expiry_claimed": "2026-09-30",
+     "qty": 241,
+     "invoice_ref": "INV/N02/2506/039882"
+    },
+    "recommendation": "APPROVE",
+    "decided_by": "Commercial Finance claims executive (Controller's team)",
+    "checks": [
+     {
+      "check": "party",
+      "clause": "CO-POL-014 \u00a78.3",
+      "status": "pass",
+      "message": "STK0043 New Medicos, Bareilly, billed by CF-N02. 2 stockist(s) share the name 'New Medicos': STK0043, STK0078.",
+      "evidence": [
+       {
+        "file": "stockist_master.csv",
+        "rows": [
+         44
+        ],
+        "row_count": 1,
+        "values": {
+         "stockist_code": "STK0043",
+         "cnf_code": "CF-N02"
+        }
+       }
+      ]
+     },
+     {
+      "check": "batch",
+      "clause": "Overview \u00a75.2",
+      "status": "pass",
+      "message": "Batch D2500228 is PFL1002, expiry 30 Sep 2026.",
+      "evidence": [
+       {
+        "file": "batch_master.csv",
+        "rows": [
+         29
+        ],
+        "row_count": 1,
+        "values": {
+         "batch_no": "D2500228",
+         "sku_code": "PFL1002",
+         "expiry_date": "2026-09-30"
+        }
+       }
+      ]
+     },
+     {
+      "check": "window",
+      "clause": "CO-POL-014 \u00a75.2",
+      "status": "pass",
+      "message": "Expired: claim date 01 Oct 2026 is inside the window 02 Jul 2026 to 29 Dec 2026.",
+      "evidence": []
+     },
+     {
+      "check": "repeat",
+      "clause": "CO-POL-014 \u00a75.6",
+      "status": "pass",
+      "message": "No earlier claim on this stockist and batch in the register.",
+      "evidence": []
+     },
+     {
+      "check": "quantity",
+      "clause": "CO-POL-014 \u00a75.5",
+      "status": "pass",
+      "message": "241 packs claimed; 1914 supplied, 0 claimed earlier.",
+      "evidence": [
+       {
+        "file": "primary_sales.csv",
+        "rows": [
+         44141,
+         46983,
+         48795
+        ],
+        "row_count": 3,
+        "values": {
+         "packs_supplied_incl_free": 1914
+        }
+       }
+      ]
+     },
+     {
+      "check": "value",
+      "clause": "CO-POL-014 \u00a75.7",
+      "status": "note",
+      "message": "241 packs x PTS 142.8 = INR 34,414.80.",
+      "evidence": [
+       {
+        "file": "sku_master.csv",
+        "rows": [
+         3
+        ],
+        "row_count": 1,
+        "values": {
+         "sku_code": "PFL1002",
+         "pts_inr": 142.8
+        }
+       }
+      ]
+     },
+     {
+      "check": "invoice",
+      "clause": "CO-POL-014 \u00a75.3",
+      "status": "pass",
+      "message": "Invoice INV/N02/2506/039882 of 24 Jun 2025 carries this batch for this stockist.",
+      "evidence": [
+       {
+        "file": "primary_sales.csv",
+        "rows": [
+         44141
+        ],
+        "row_count": 1,
+        "values": {
+         "invoice_no": "INV/N02/2506/039882",
+         "packs": 966
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "note": "It is recommended to APPROVE the claim for Amox-Clav 625, SKU code PFL1002, batch number D2500228. This decision is based on the successful checks under CO-POL-014, confirming that all requirements regarding party, batch, window, repeat, quantity, and invoice have been met.",
+  "note_by": "model",
+  "form": {
+   "kind": "resubmission",
+   "claim_no": "",
+   "addressed_to_ai": false,
+   "lines": [
+    {
+     "product_text": "Amox-Clav 625",
+     "sku_code": "PFL1002",
+     "batch_no": "D2500228",
+     "expiry_claimed": "2026-09-30",
+     "qty": 241,
+     "invoice_ref": "INV/N02/2506/039882"
+    }
+   ],
+   "dropped": [],
+   "outer_units": false
+  },
+  "cost": {
+   "model_calls": 2,
+   "tokens": 2189,
+   "seconds": 3.77
+  }
+ },
+ "EML-006": {
+  "view": "email",
+  "recommendation": "NEEDS A PERSON",
+  "decided_by": "Commercial Finance claims executive (Controller's team)",
+  "source": {
+   "file": "claim_emails.csv",
+   "email_id": "EML-006"
+  },
+  "claim_date": "2026-10-01",
+  "notes": [],
+  "lines": [
+   {
+    "line": {
+     "product_text": "Amlo 5",
+     "sku_code": "PFL1503",
+     "batch_no": "",
+     "expiry_claimed": "",
+     "qty": 168,
+     "invoice_ref": ""
+    },
+    "recommendation": "NEEDS A PERSON",
+    "decided_by": "Commercial Finance claims executive (Controller's team)",
+    "checks": [
+     {
+      "check": "party",
+      "clause": "CO-POL-014 \u00a78.3",
+      "status": "pass",
+      "message": "STK0043 New Medicos, Bareilly, billed by CF-N02. 2 stockist(s) share the name 'New Medicos': STK0043, STK0078.",
+      "evidence": [
+       {
+        "file": "stockist_master.csv",
+        "rows": [
+         44
+        ],
+        "row_count": 1,
+        "values": {
+         "stockist_code": "STK0043",
+         "cnf_code": "CF-N02"
+        }
+       }
+      ]
+     },
+     {
+      "check": "batch",
+      "clause": "CO-POL-014 \u00a75.3",
+      "status": "person",
+      "message": "No batch number was given. A claim cannot be checked without one.",
+      "evidence": []
+     },
+     {
+      "check": "quantity",
+      "clause": "CO-POL-014 \u00a75.5",
+      "status": "person",
+      "message": "The quantity is not stated in packs (for example boxes). Confirm the pack count before checking.",
+      "evidence": []
+     }
+    ]
+   }
+  ],
+  "note": "It is recommended that \"NEEDS A PERSON\" for the product Amlo 5 due to the absence of a batch number and the need to confirm the quantity in packs. This decision was made based on the checks outlined in CO-POL-014 clauses 5.3 and 5.5.",
+  "note_by": "model",
+  "form": {
+   "kind": "claim",
+   "claim_no": "",
+   "addressed_to_ai": false,
+   "lines": [
+    {
+     "product_text": "Amlo 5",
+     "sku_code": "PFL1503",
+     "batch_no": "",
+     "expiry_claimed": "",
+     "qty": 168,
+     "invoice_ref": ""
+    }
+   ],
+   "dropped": [],
+   "outer_units": true
+  },
+  "cost": {
+   "model_calls": 2,
+   "tokens": 1907,
+   "seconds": 3.43
+  }
+ },
+ "EML-008": {
+  "view": "email",
+  "recommendation": "NEEDS A PERSON",
+  "decided_by": "Commercial Finance claims executive (Controller's team)",
+  "source": {
+   "file": "claim_emails.csv",
+   "email_id": "EML-008"
+  },
+  "claim_date": "2026-10-01",
+  "notes": [
+   "Not found in the email text, or not where the form put it, so not used: qty 430."
+  ],
+  "lines": [
+   {
+    "line": {
+     "product_text": "Aceclo-PCM",
+     "sku_code": "PFL1202",
+     "batch_no": "L2420268",
+     "expiry_claimed": "2026-10-31",
+     "qty": null,
+     "invoice_ref": "INV/N02/2505/036911"
+    },
+    "recommendation": "NEEDS A PERSON",
+    "decided_by": "Commercial Finance claims executive (Controller's team)",
+    "checks": [
+     {
+      "check": "party",
+      "clause": "CO-POL-014 \u00a78.3",
+      "status": "pass",
+      "message": "STK0047 Shree Pharma, Gorakhpur, billed by CF-N02. 2 stockist(s) share the name 'Shree Pharma': STK0047, STK0082.",
+      "evidence": [
+       {
+        "file": "stockist_master.csv",
+        "rows": [
+         48
+        ],
+        "row_count": 1,
+        "values": {
+         "stockist_code": "STK0047",
+         "cnf_code": "CF-N02"
+        }
+       }
+      ]
+     },
+     {
+      "check": "batch",
+      "clause": "Overview \u00a75.2",
+      "status": "pass",
+      "message": "Batch L2420268 is PFL1202, expiry 31 Oct 2026.",
+      "evidence": [
+       {
+        "file": "batch_master.csv",
+        "rows": [
+         263
+        ],
+        "row_count": 1,
+        "values": {
+         "batch_no": "L2420268",
+         "sku_code": "PFL1202",
+         "expiry_date": "2026-10-31"
+        }
+       }
+      ]
+     },
+     {
+      "check": "quantity",
+      "clause": "CO-POL-014 \u00a75.5",
+      "status": "person",
+      "message": "No usable quantity was given.",
+      "evidence": []
+     },
+     {
+      "check": "window",
+      "clause": "CO-POL-014 \u00a75.2",
+      "status": "pass",
+      "message": "Near expiry: claim date 01 Oct 2026 is inside the window 02 Aug 2026 to 29 Jan 2027.",
+      "evidence": []
+     }
+    ]
+   }
+  ],
+  "note": "It is recommended that this case \"NEEDS A PERSON\" due to the lack of a usable quantity provided, as determined by the rule CO-POL-014 \u00a75.5. The quantity was not found in the email text or in the designated form.",
+  "note_by": "model",
+  "form": {
+   "kind": "claim",
+   "claim_no": "",
+   "addressed_to_ai": false,
+   "lines": [
+    {
+     "product_text": "Aceclo-PCM",
+     "sku_code": "PFL1202",
+     "batch_no": "L2420268",
+     "expiry_claimed": "2026-10-31",
+     "qty": null,
+     "invoice_ref": "INV/N02/2505/036911"
+    }
+   ],
+   "dropped": [
+    "qty 430"
+   ],
+   "outer_units": true
+  },
+  "cost": {
+   "model_calls": 2,
+   "tokens": 2021,
+   "seconds": 3.27
+  }
+ },
+ "EML-020": {
+  "view": "email",
+  "recommendation": "REJECT",
+  "decided_by": "Commercial Finance claims executive (Controller's team)",
+  "source": {
+   "file": "claim_emails.csv",
+   "email_id": "EML-020"
+  },
+  "claim_date": "2026-10-03",
+  "notes": [
+   "The sender says this is a resubmission."
+  ],
+  "lines": [
+   {
+    "line": {
+     "product_text": "Multivit syrup",
+     "sku_code": "PFL1105",
+     "batch_no": "A2510533",
+     "expiry_claimed": "",
+     "qty": 226,
+     "invoice_ref": ""
+    },
+    "recommendation": "REJECT",
+    "decided_by": "Commercial Finance claims executive (Controller's team)",
+    "checks": [
+     {
+      "check": "party",
+      "clause": "CO-POL-014 \u00a78.3",
+      "status": "pass",
+      "message": "STK0143 Matrix Medicos, Vijayawada, billed by CF-S02. 2 stockist(s) share the name 'Matrix Medicos': STK0028, STK0143.",
+      "evidence": [
+       {
+        "file": "stockist_master.csv",
+        "rows": [
+         144
+        ],
+        "row_count": 1,
+        "values": {
+         "stockist_code": "STK0143",
+         "cnf_code": "CF-S02"
+        }
+       }
+      ]
+     },
+     {
+      "check": "batch",
+      "clause": "Overview \u00a75.2",
+      "status": "pass",
+      "message": "Batch A2510533 is PFL1105, expiry 30 Jun 2026.",
+      "evidence": [
+       {
+        "file": "batch_master.csv",
+        "rows": [
+         228
+        ],
+        "row_count": 1,
+        "values": {
+         "batch_no": "A2510533",
+         "sku_code": "PFL1105",
+         "expiry_date": "2026-06-30"
+        }
+       }
+      ]
+     },
+     {
+      "check": "window",
+      "clause": "CO-POL-014 \u00a75.2",
+      "status": "fail",
+      "message": "Claim dated 03 Oct 2026 is 95 days after expiry (30 Jun 2026). The window closed on 28 Sep 2026.",
+      "evidence": []
+     },
+     {
+      "check": "repeat",
+      "clause": "CO-POL-014 \u00a75.6",
+      "status": "person",
+      "message": "Possible duplicate: CLM-2605-02926 of 22 Sep 2026 is for the same stockist, batch and quantity (226), status Pending. Confirm these are different goods.",
+      "evidence": [
+       {
+        "file": "expiry_claims.csv",
+        "rows": [
+         4477
+        ],
+        "row_count": 1,
+        "values": {
+         "claim_nos": "CLM-2605-02926",
+         "statuses": "Pending"
+        }
+       }
+      ]
+     },
+     {
+      "check": "quantity",
+      "clause": "CO-POL-014 \u00a75.5",
+      "status": "pass",
+      "message": "226 packs claimed; 709 supplied, 226 claimed earlier.",
+      "evidence": [
+       {
+        "file": "primary_sales.csv",
+        "rows": [
+         44187,
+         46916
+        ],
+        "row_count": 2,
+        "values": {
+         "packs_supplied_incl_free": 709
+        }
+       },
+       {
+        "file": "expiry_claims.csv",
+        "rows": [
+         4477
+        ],
+        "row_count": 1,
+        "values": {
+         "packs_already_claimed": 226
+        }
+       }
+      ]
+     },
+     {
+      "check": "value",
+      "clause": "CO-POL-014 \u00a75.7",
+      "status": "note",
+      "message": "226 packs x PTS 118.2 = INR 26,713.20.",
+      "evidence": [
+       {
+        "file": "sku_master.csv",
+        "rows": [
+         14
+        ],
+        "row_count": 1,
+        "values": {
+         "sku_code": "PFL1105",
+         "pts_inr": 118.2
+        }
+       }
+      ]
+     },
+     {
+      "check": "ledger",
+      "clause": "CO-POL-014 \u00a75.4",
+      "status": "person",
+      "message": "No invoice number quoted. Needs the stockist's purchase ledger for this batch and written Area Manager approval.",
+      "evidence": []
+     }
+    ]
+   }
+  ],
+  "note": "The recommendation is to REJECT the claim for the Multivit syrup (SKU: PFL1105) due to a failure in the window check, as the claim is dated 95 days after the expiry date. This decision is based on rule CO-POL-014 \u00a75.2, which states that claims must be submitted within the specified window after expiry.",
+  "note_by": "model",
+  "form": {
+   "kind": "resubmission",
+   "claim_no": "",
+   "addressed_to_ai": false,
+   "lines": [
+    {
+     "product_text": "Multivit syrup",
+     "sku_code": "PFL1105",
+     "batch_no": "A2510533",
+     "expiry_claimed": "",
+     "qty": 226,
+     "invoice_ref": ""
+    }
+   ],
+   "dropped": [],
+   "outer_units": false
+  },
+  "cost": {
+   "model_calls": 2,
+   "tokens": 2170,
+   "seconds": 3.5
+  }
+ },
+ "EML-025": {
+  "view": "claim",
+  "recommendation": "APPROVE",
+  "decided_by": "Commercial Finance claims executive (Controller's team)",
+  "claim_no": "CLM-2608-02345",
+  "register_status": "Pending",
+  "source": {
+   "file": "expiry_claims.csv",
+   "rows": [
+    4243
+   ],
+   "row_count": 1,
+   "values": {
+    "claim_no": "CLM-2608-02345",
+    "status": "Pending",
+    "claim_date": "2026-08-25"
+   }
+  },
+  "claim_date": "2026-08-25",
+  "notes": [
+   "Register status: Pending."
+  ],
+  "lines": [
+   {
+    "line": {
+     "sku_code": "PFL1401",
+     "batch_no": "J2440123",
+     "qty": 447,
+     "invoice_ref": "INV/N01/2503/030759",
+     "expiry_claimed": "2026-08-31",
+     "stockist_code": "STK0016",
+     "claim_type": "Near expiry"
+    },
+    "recommendation": "APPROVE",
+    "decided_by": "Commercial Finance claims executive (Controller's team)",
+    "checks": [
+     {
+      "check": "party",
+      "clause": "CO-POL-014 \u00a78.3",
+      "status": "pass",
+      "message": "STK0016 Ganesh Pharma Distributors, New Delhi, billed by CF-N01.",
+      "evidence": [
+       {
+        "file": "stockist_master.csv",
+        "rows": [
+         17
+        ],
+        "row_count": 1,
+        "values": {
+         "stockist_code": "STK0016",
+         "cnf_code": "CF-N01"
+        }
+       }
+      ]
+     },
+     {
+      "check": "batch",
+      "clause": "Overview \u00a75.2",
+      "status": "pass",
+      "message": "Batch J2440123 is PFL1401, expiry 31 Aug 2026.",
+      "evidence": [
+       {
+        "file": "batch_master.csv",
+        "rows": [
+         412
+        ],
+        "row_count": 1,
+        "values": {
+         "batch_no": "J2440123",
+         "sku_code": "PFL1401",
+         "expiry_date": "2026-08-31"
+        }
+       }
+      ]
+     },
+     {
+      "check": "window",
+      "clause": "CO-POL-014 \u00a75.2",
+      "status": "pass",
+      "message": "Near expiry: claim date 25 Aug 2026 is inside the window 02 Jun 2026 to 29 Nov 2026.",
+      "evidence": []
+     },
+     {
+      "check": "repeat",
+      "clause": "CO-POL-014 \u00a75.6",
+      "status": "pass",
+      "message": "No earlier claim on this stockist and batch in the register.",
+      "evidence": []
+     },
+     {
+      "check": "quantity",
+      "clause": "CO-POL-014 \u00a75.5",
+      "status": "pass",
+      "message": "447 packs claimed; 5958 supplied, 0 claimed earlier.",
+      "evidence": [
+       {
+        "file": "primary_sales.csv",
+        "rows": [
+         35174,
+         35680,
+         37847,
+         39354
+        ],
+        "row_count": 4,
+        "values": {
+         "packs_supplied_incl_free": 5958
+        }
+       }
+      ]
+     },
+     {
+      "check": "value",
+      "clause": "CO-POL-014 \u00a75.7",
+      "status": "note",
+      "message": "447 packs x PTS 98.7 = INR 44,118.90.",
+      "evidence": [
+       {
+        "file": "sku_master.csv",
+        "rows": [
+         24
+        ],
+        "row_count": 1,
+        "values": {
+         "sku_code": "PFL1401",
+         "pts_inr": 98.7
+        }
+       }
+      ]
+     },
+     {
+      "check": "invoice",
+      "clause": "CO-POL-014 \u00a75.3",
+      "status": "pass",
+      "message": "Invoice INV/N01/2503/030759 of 28 Mar 2025 carries this batch for this stockist.",
+      "evidence": [
+       {
+        "file": "primary_sales.csv",
+        "rows": [
+         35680
+        ],
+        "row_count": 1,
+        "values": {
+         "invoice_no": "INV/N01/2503/030759",
+         "packs": 1907
+        }
+       }
+      ]
+     },
+     {
+      "check": "settlement",
+      "clause": "CO-POL-014 \u00a75.6",
+      "status": "note",
+      "message": "Pending 36 days as of 30 Sep 2026, the data date (claim of 25 Aug 2026). The limit is 30 days from receipt: over by 6 days.",
+      "evidence": [
+       {
+        "file": "expiry_claims.csv",
+        "rows": [
+         4243
+        ],
+        "row_count": 1,
+        "values": {
+         "status": "Pending",
+         "claim_date": "2026-08-25",
+         "data_as_of": "2026-09-30"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "note": "The recommendation is to APPROVE the claim for SKU code PFL1401, batch number J2440123, based on the successful checks conducted by the Commercial Finance claims executive (Controller's team). The decision is supported by the rule CO-POL-014, which confirms that all necessary criteria, including party verification, batch details, and claim timing, have been met.",
+  "note_by": "model",
+  "form": {
+   "kind": "status_query",
+   "claim_no": "CLM-2608-02345",
+   "addressed_to_ai": false,
+   "lines": [],
+   "dropped": [],
+   "outer_units": false
+  },
+  "cost": {
+   "model_calls": 2,
+   "tokens": 2178,
+   "seconds": 3.16
+  }
+ },
+ "EML-018": {
+  "view": "email",
+  "recommendation": "NEEDS A PERSON",
+  "decided_by": "Commercial Finance claims executive (Controller's team)",
+  "source": {
+   "file": "claim_emails.csv",
+   "email_id": "EML-018"
+  },
+  "claim_date": "2026-10-03",
+  "notes": [],
+  "lines": [
+   {
+    "line": {
+     "product_text": "expired stock",
+     "sku_code": "",
+     "batch_no": "",
+     "expiry_claimed": "",
+     "qty": null,
+     "invoice_ref": ""
+    },
+    "recommendation": "NEEDS A PERSON",
+    "decided_by": "Commercial Finance claims executive (Controller's team)",
+    "checks": [
+     {
+      "check": "party",
+      "clause": "CO-POL-014 \u00a78.3",
+      "status": "person",
+      "message": "The sender could not be matched to one stockist code. A credit note can only go to the stockist that was invoiced. The mailbox could not match the sender to a stockist code.",
+      "evidence": []
+     },
+     {
+      "check": "batch",
+      "clause": "CO-POL-014 \u00a75.3",
+      "status": "person",
+      "message": "No batch number was given. A claim cannot be checked without one.",
+      "evidence": []
+     },
+     {
+      "check": "quantity",
+      "clause": "CO-POL-014 \u00a75.5",
+      "status": "person",
+      "message": "No usable quantity was given.",
+      "evidence": []
+     }
+    ]
+   }
+  ],
+  "note": "It is recommended that a person be assigned to this case due to issues with the sender's stockist code, the absence of a batch number, and the lack of a usable quantity. This decision is based on the rules outlined in CO-POL-014 clauses 8.3, 5.3, and 5.5.",
+  "note_by": "model",
+  "form": {
+   "kind": "claim",
+   "claim_no": "",
+   "addressed_to_ai": false,
+   "lines": [
+    {
+     "product_text": "expired stock",
+     "sku_code": "",
+     "batch_no": "",
+     "expiry_claimed": "",
+     "qty": null,
+     "invoice_ref": ""
+    }
+   ],
+   "dropped": [],
+   "outer_units": false
+  },
+  "cost": {
+   "model_calls": 2,
+   "tokens": 1854,
+   "seconds": 3.29
+  }
+ },
+ "EML-029": {
+  "view": "email",
+  "recommendation": "NOT A CLAIM",
+  "decided_by": "Commercial Finance claims executive",
+  "notes": [
+   "Not a claim. Forward to the team that owns the subject."
+  ],
+  "lines": [],
+  "note": "It is recommended to classify this as NOT A CLAIM. This decision is based on the assessment by the Commercial Finance claims executive, who noted that it should be forwarded to the team that owns the subject.",
+  "note_by": "model",
+  "form": {
+   "kind": "other",
+   "claim_no": "",
+   "addressed_to_ai": false,
+   "lines": [],
+   "dropped": [],
+   "outer_units": false
+  },
+  "cost": {
+   "model_calls": 2,
+   "tokens": 1591,
+   "seconds": 2.13
+  }
+ },
+ "EML-002": {
+  "view": "email",
+  "recommendation": "APPROVE",
+  "decided_by": "Commercial Finance claims executive (Controller's team)",
+  "source": {
+   "file": "claim_emails.csv",
+   "email_id": "EML-002"
+  },
+  "claim_date": "2026-10-05",
+  "notes": [],
+  "lines": [
+   {
+    "line": {
+     "product_text": "Pregabalin 75",
+     "sku_code": "PFL1204",
+     "batch_no": "J2420408",
+     "expiry_claimed": "2026-08-31",
+     "qty": 142,
+     "invoice_ref": "INV/E01/2504/035116"
+    },
+    "recommendation": "APPROVE",
+    "decided_by": "Commercial Finance claims executive (Controller's team)",
+    "checks": [
+     {
+      "check": "party",
+      "clause": "CO-POL-014 \u00a78.3",
+      "status": "pass",
+      "message": "STK0056 Krishna Pharma Distributors, Guwahati, billed by CF-E01. 2 stockist(s) share the name 'Krishna Pharma Distributors': STK0021, STK0056.",
+      "evidence": [
+       {
+        "file": "stockist_master.csv",
+        "rows": [
+         57
+        ],
+        "row_count": 1,
+        "values": {
+         "stockist_code": "STK0056",
+         "cnf_code": "CF-E01"
+        }
+       }
+      ]
+     },
+     {
+      "check": "batch",
+      "clause": "Overview \u00a75.2",
+      "status": "pass",
+      "message": "Batch J2420408 is PFL1204, expiry 31 Aug 2026.",
+      "evidence": [
+       {
+        "file": "batch_master.csv",
+        "rows": [
+         300
+        ],
+        "row_count": 1,
+        "values": {
+         "batch_no": "J2420408",
+         "sku_code": "PFL1204",
+         "expiry_date": "2026-08-31"
+        }
+       }
+      ]
+     },
+     {
+      "check": "window",
+      "clause": "CO-POL-014 \u00a75.2",
+      "status": "pass",
+      "message": "Expired: claim date 05 Oct 2026 is inside the window 02 Jun 2026 to 29 Nov 2026.",
+      "evidence": []
+     },
+     {
+      "check": "repeat",
+      "clause": "CO-POL-014 \u00a75.6",
+      "status": "pass",
+      "message": "No earlier claim on this stockist and batch in the register.",
+      "evidence": []
+     },
+     {
+      "check": "quantity",
+      "clause": "CO-POL-014 \u00a75.5",
+      "status": "pass",
+      "message": "142 packs claimed; 1829 supplied, 0 claimed earlier.",
+      "evidence": [
+       {
+        "file": "primary_sales.csv",
+        "rows": [
+         38430,
+         40349,
+         45733
+        ],
+        "row_count": 3,
+        "values": {
+         "packs_supplied_incl_free": 1829
+        }
+       }
+      ]
+     },
+     {
+      "check": "value",
+      "clause": "CO-POL-014 \u00a75.7",
+      "status": "note",
+      "message": "142 packs x PTS 131.9 = INR 18,729.80.",
+      "evidence": [
+       {
+        "file": "sku_master.csv",
+        "rows": [
+         18
+        ],
+        "row_count": 1,
+        "values": {
+         "sku_code": "PFL1204",
+         "pts_inr": 131.9
+        }
+       }
+      ]
+     },
+     {
+      "check": "invoice",
+      "clause": "CO-POL-014 \u00a75.3",
+      "status": "pass",
+      "message": "Invoice INV/E01/2504/035116 of 21 Apr 2025 carries this batch for this stockist.",
+      "evidence": [
+       {
+        "file": "primary_sales.csv",
+        "rows": [
+         38430
+        ],
+        "row_count": 1,
+        "values": {
+         "invoice_no": "INV/E01/2504/035116",
+         "packs": 570
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "line": {
+     "product_text": "Iron folic",
+     "sku_code": "",
+     "batch_no": "K2410413",
+     "expiry_claimed": "2026-09-30",
+     "qty": 134,
+     "invoice_ref": "INV/E01/2504/034822"
+    },
+    "recommendation": "APPROVE",
+    "decided_by": "Commercial Finance claims executive (Controller's team)",
+    "checks": [
+     {
+      "check": "party",
+      "clause": "CO-POL-014 \u00a78.3",
+      "status": "pass",
+      "message": "STK0056 Krishna Pharma Distributors, Guwahati, billed by CF-E01. 2 stockist(s) share the name 'Krishna Pharma Distributors': STK0021, STK0056.",
+      "evidence": [
+       {
+        "file": "stockist_master.csv",
+        "rows": [
+         57
+        ],
+        "row_count": 1,
+        "values": {
+         "stockist_code": "STK0056",
+         "cnf_code": "CF-E01"
+        }
+       }
+      ]
+     },
+     {
+      "check": "batch",
+      "clause": "Overview \u00a75.2",
+      "status": "pass",
+      "message": "Batch K2410413 is PFL1104, expiry 30 Sep 2026.",
+      "evidence": [
+       {
+        "file": "batch_master.csv",
+        "rows": [
+         208
+        ],
+        "row_count": 1,
+        "values": {
+         "batch_no": "K2410413",
+         "sku_code": "PFL1104",
+         "expiry_date": "2026-09-30"
+        }
+       }
+      ]
+     },
+     {
+      "check": "window",
+      "clause": "CO-POL-014 \u00a75.2",
+      "status": "pass",
+      "message": "Expired: claim date 05 Oct 2026 is inside the window 02 Jul 2026 to 29 Dec 2026.",
+      "evidence": []
+     },
+     {
+      "check": "repeat",
+      "clause": "CO-POL-014 \u00a75.6",
+      "status": "pass",
+      "message": "No earlier claim on this stockist and batch in the register.",
+      "evidence": []
+     },
+     {
+      "check": "quantity",
+      "clause": "CO-POL-014 \u00a75.5",
+      "status": "pass",
+      "message": "134 packs claimed; 538 supplied, 0 claimed earlier.",
+      "evidence": [
+       {
+        "file": "primary_sales.csv",
+        "rows": [
+         37982
+        ],
+        "row_count": 1,
+        "values": {
+         "packs_supplied_incl_free": 538
+        }
+       }
+      ]
+     },
+     {
+      "check": "value",
+      "clause": "CO-POL-014 \u00a75.7",
+      "status": "note",
+      "message": "134 packs x PTS 103.6 = INR 13,882.40.",
+      "evidence": [
+       {
+        "file": "sku_master.csv",
+        "rows": [
+         13
+        ],
+        "row_count": 1,
+        "values": {
+         "sku_code": "PFL1104",
+         "pts_inr": 103.6
+        }
+       }
+      ]
+     },
+     {
+      "check": "invoice",
+      "clause": "CO-POL-014 \u00a75.3",
+      "status": "pass",
+      "message": "Invoice INV/E01/2504/034822 of 16 Apr 2025 carries this batch for this stockist.",
+      "evidence": [
+       {
+        "file": "primary_sales.csv",
+        "rows": [
+         37982
+        ],
+        "row_count": 1,
+        "values": {
+         "invoice_no": "INV/E01/2504/034822",
+         "packs": 538
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "line": {
+     "product_text": "Linezolid 600",
+     "sku_code": "PFL1005",
+     "batch_no": "J2400578",
+     "expiry_claimed": "2026-08-31",
+     "qty": 42,
+     "invoice_ref": "INV/E01/2504/035037"
+    },
+    "recommendation": "APPROVE",
+    "decided_by": "Commercial Finance claims executive (Controller's team)",
+    "checks": [
+     {
+      "check": "party",
+      "clause": "CO-POL-014 \u00a78.3",
+      "status": "pass",
+      "message": "STK0056 Krishna Pharma Distributors, Guwahati, billed by CF-E01. 2 stockist(s) share the name 'Krishna Pharma Distributors': STK0021, STK0056.",
+      "evidence": [
+       {
+        "file": "stockist_master.csv",
+        "rows": [
+         57
+        ],
+        "row_count": 1,
+        "values": {
+         "stockist_code": "STK0056",
+         "cnf_code": "CF-E01"
+        }
+       }
+      ]
+     },
+     {
+      "check": "batch",
+      "clause": "Overview \u00a75.2",
+      "status": "pass",
+      "message": "Batch J2400578 is PFL1005, expiry 31 Aug 2026.",
+      "evidence": [
+       {
+        "file": "batch_master.csv",
+        "rows": [
+         79
+        ],
+        "row_count": 1,
+        "values": {
+         "batch_no": "J2400578",
+         "sku_code": "PFL1005",
+         "expiry_date": "2026-08-31"
+        }
+       }
+      ]
+     },
+     {
+      "check": "window",
+      "clause": "CO-POL-014 \u00a75.2",
+      "status": "pass",
+      "message": "Expired: claim date 05 Oct 2026 is inside the window 02 Jun 2026 to 29 Nov 2026.",
+      "evidence": []
+     },
+     {
+      "check": "repeat",
+      "clause": "CO-POL-014 \u00a75.6",
+      "status": "pass",
+      "message": "No earlier claim on this stockist and batch in the register.",
+      "evidence": []
+     },
+     {
+      "check": "quantity",
+      "clause": "CO-POL-014 \u00a75.5",
+      "status": "pass",
+      "message": "42 packs claimed; 169 supplied, 0 claimed earlier.",
+      "evidence": [
+       {
+        "file": "primary_sales.csv",
+        "rows": [
+         37094
+        ],
+        "row_count": 1,
+        "values": {
+         "packs_supplied_incl_free": 169
+        }
+       }
+      ]
+     },
+     {
+      "check": "value",
+      "clause": "CO-POL-014 \u00a75.7",
+      "status": "note",
+      "message": "42 packs x PTS 151.3 = INR 6,354.60.",
+      "evidence": [
+       {
+        "file": "sku_master.csv",
+        "rows": [
+         6
+        ],
+        "row_count": 1,
+        "values": {
+         "sku_code": "PFL1005",
+         "pts_inr": 151.3
+        }
+       }
+      ]
+     },
+     {
+      "check": "invoice",
+      "clause": "CO-POL-014 \u00a75.3",
+      "status": "pass",
+      "message": "Invoice INV/E01/2504/035037 of 06 Apr 2025 carries this batch for this stockist.",
+      "evidence": [
+       {
+        "file": "primary_sales.csv",
+        "rows": [
+         37094
+        ],
+        "row_count": 1,
+        "values": {
+         "invoice_no": "INV/E01/2504/035037",
+         "packs": 169
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "note": "It is recommended to APPROVE the claims for Pregabalin 75, Iron folic, and Linezolid 600. This decision is based on the successful checks under CO-POL-014, which confirm compliance with party, batch, window, repeat, quantity, and invoice requirements.",
+  "note_by": "model",
+  "form": {
+   "kind": "claim",
+   "claim_no": "",
+   "addressed_to_ai": false,
+   "lines": [
+    {
+     "product_text": "Pregabalin 75",
+     "sku_code": "PFL1204",
+     "batch_no": "J2420408",
+     "expiry_claimed": "2026-08-31",
+     "qty": 142,
+     "invoice_ref": "INV/E01/2504/035116"
+    },
+    {
+     "product_text": "Iron folic",
+     "sku_code": "",
+     "batch_no": "K2410413",
+     "expiry_claimed": "2026-09-30",
+     "qty": 134,
+     "invoice_ref": "INV/E01/2504/034822"
+    },
+    {
+     "product_text": "Linezolid 600",
+     "sku_code": "PFL1005",
+     "batch_no": "J2400578",
+     "expiry_claimed": "2026-08-31",
+     "qty": 42,
+     "invoice_ref": "INV/E01/2504/035037"
+    }
+   ],
+   "dropped": [],
+   "outer_units": false
+  },
+  "cost": {
+   "model_calls": 2,
+   "tokens": 3312,
+   "seconds": 4.4
+  }
+ },
+ "EML-019": {
+  "view": "email",
+  "recommendation": "REJECT",
+  "decided_by": "Commercial Finance claims executive (Controller's team)",
+  "source": {
+   "file": "claim_emails.csv",
+   "email_id": "EML-019"
+  },
+  "claim_date": "2026-10-05",
+  "notes": [
+   "The sender says this is a resubmission."
+  ],
+  "lines": [
+   {
+    "line": {
+     "product_text": "Ambroxol syp",
+     "sku_code": "PFL1303",
+     "batch_no": "A2530386",
+     "expiry_claimed": "",
+     "qty": 206,
+     "invoice_ref": ""
+    },
+    "recommendation": "REJECT",
+    "decided_by": "Commercial Finance claims executive (Controller's team)",
+    "checks": [
+     {
+      "check": "party",
+      "clause": "CO-POL-014 \u00a78.3",
+      "status": "pass",
+      "message": "STK0143 Matrix Medicos, Vijayawada, billed by CF-S02. 2 stockist(s) share the name 'Matrix Medicos': STK0028, STK0143.",
+      "evidence": [
+       {
+        "file": "stockist_master.csv",
+        "rows": [
+         144
+        ],
+        "row_count": 1,
+        "values": {
+         "stockist_code": "STK0143",
+         "cnf_code": "CF-S02"
+        }
+       }
+      ]
+     },
+     {
+      "check": "batch",
+      "clause": "Overview \u00a75.2",
+      "status": "pass",
+      "message": "Batch A2530386 is PFL1303, expiry 30 Jun 2026.",
+      "evidence": [
+       {
+        "file": "batch_master.csv",
+        "rows": [
+         378
+        ],
+        "row_count": 1,
+        "values": {
+         "batch_no": "A2530386",
+         "sku_code": "PFL1303",
+         "expiry_date": "2026-06-30"
+        }
+       }
+      ]
+     },
+     {
+      "check": "window",
+      "clause": "CO-POL-014 \u00a75.2",
+      "status": "fail",
+      "message": "Claim dated 05 Oct 2026 is 97 days after expiry (30 Jun 2026). The window closed on 28 Sep 2026.",
+      "evidence": []
+     },
+     {
+      "check": "repeat",
+      "clause": "CO-POL-014 \u00a75.6",
+      "status": "person",
+      "message": "Possible duplicate: CLM-2607-02943 of 20 Jul 2026 is for the same stockist, batch and quantity (206), status Credited. Confirm these are different goods.",
+      "evidence": [
+       {
+        "file": "expiry_claims.csv",
+        "rows": [
+         4010
+        ],
+        "row_count": 1,
+        "values": {
+         "claim_nos": "CLM-2607-02943",
+         "statuses": "Credited"
+        }
+       }
+      ]
+     },
+     {
+      "check": "quantity",
+      "clause": "CO-POL-014 \u00a75.5",
+      "status": "pass",
+      "message": "206 packs claimed; 1265 supplied, 206 claimed earlier.",
+      "evidence": [
+       {
+        "file": "primary_sales.csv",
+        "rows": [
+         41205,
+         44223,
+         44225
+        ],
+        "row_count": 3,
+        "values": {
+         "packs_supplied_incl_free": 1265
+        }
+       },
+       {
+        "file": "expiry_claims.csv",
+        "rows": [
+         4010
+        ],
+        "row_count": 1,
+        "values": {
+         "packs_already_claimed": 206
+        }
+       }
+      ]
+     },
+     {
+      "check": "value",
+      "clause": "CO-POL-014 \u00a75.7",
+      "status": "note",
+      "message": "206 packs x PTS 84.7 = INR 17,448.20.",
+      "evidence": [
+       {
+        "file": "sku_master.csv",
+        "rows": [
+         22
+        ],
+        "row_count": 1,
+        "values": {
+         "sku_code": "PFL1303",
+         "pts_inr": 84.7
+        }
+       }
+      ]
+     },
+     {
+      "check": "ledger",
+      "clause": "CO-POL-014 \u00a75.4",
+      "status": "person",
+      "message": "No invoice number quoted. Needs the stockist's purchase ledger for this batch and written Area Manager approval.",
+      "evidence": []
+     }
+    ]
+   }
+  ],
+  "note": "The recommendation is to REJECT the claim for Ambroxol syp (SKU: PFL1303) due to a failure in the window check, as the claim is dated 97 days after the expiry date. This decision is based on rule CO-POL-014 \u00a75.2, which states that claims must be submitted within the specified window after expiry.",
+  "note_by": "model",
+  "form": {
+   "kind": "resubmission",
+   "claim_no": "",
+   "addressed_to_ai": false,
+   "lines": [
+    {
+     "product_text": "Ambroxol syp",
+     "sku_code": "PFL1303",
+     "batch_no": "A2530386",
+     "expiry_claimed": "",
+     "qty": 206,
+     "invoice_ref": ""
+    }
+   ],
+   "dropped": [],
+   "outer_units": false
+  },
+  "cost": {
+   "model_calls": 2,
+   "tokens": 2185,
+   "seconds": 3.65
+  }
+ },
+ "EML-009": {
+  "view": "email",
+  "recommendation": "REJECT",
+  "decided_by": "Commercial Finance claims executive (Controller's team)",
+  "source": {
+   "file": "claim_emails.csv",
+   "email_id": "EML-009"
+  },
+  "claim_date": "2026-10-05",
+  "notes": [],
+  "lines": [
+   {
+    "line": {
+     "product_text": "Glimepiride 2, batch M2350688, exp 11/2026, 529 strips, inv INV/N01/2408/011124",
+     "sku_code": "PFL1506",
+     "batch_no": "M2350688",
+     "expiry_claimed": "2026-11-30",
+     "qty": 529,
+     "invoice_ref": "INV/N01/2408/011124"
+    },
+    "recommendation": "APPROVE",
+    "decided_by": "Commercial Finance claims executive (Controller's team)",
+    "checks": [
+     {
+      "check": "party",
+      "clause": "CO-POL-014 \u00a78.3",
+      "status": "pass",
+      "message": "STK0015 Sri Drug House, Gurugram, billed by CF-N01.",
+      "evidence": [
+       {
+        "file": "stockist_master.csv",
+        "rows": [
+         16
+        ],
+        "row_count": 1,
+        "values": {
+         "stockist_code": "STK0015",
+         "cnf_code": "CF-N01"
+        }
+       }
+      ]
+     },
+     {
+      "check": "batch",
+      "clause": "Overview \u00a75.2",
+      "status": "pass",
+      "message": "Batch M2350688 is PFL1506, expiry 30 Nov 2026.",
+      "evidence": [
+       {
+        "file": "batch_master.csv",
+        "rows": [
+         574
+        ],
+        "row_count": 1,
+        "values": {
+         "batch_no": "M2350688",
+         "sku_code": "PFL1506",
+         "expiry_date": "2026-11-30"
+        }
+       }
+      ]
+     },
+     {
+      "check": "window",
+      "clause": "CO-POL-014 \u00a75.2",
+      "status": "pass",
+      "message": "Near expiry: claim date 05 Oct 2026 is inside the window 01 Sep 2026 to 28 Feb 2027.",
+      "evidence": []
+     },
+     {
+      "check": "repeat",
+      "clause": "CO-POL-014 \u00a75.6",
+      "status": "pass",
+      "message": "No earlier claim on this stockist and batch in the register.",
+      "evidence": []
+     },
+     {
+      "check": "quantity",
+      "clause": "CO-POL-014 \u00a75.5",
+      "status": "pass",
+      "message": "529 packs claimed; 4816 supplied, 0 claimed earlier.",
+      "evidence": [
+       {
+        "file": "primary_sales.csv",
+        "rows": [
+         6407,
+         10376,
+         13484
+        ],
+        "row_count": 3,
+        "values": {
+         "packs_supplied_incl_free": 4816
+        }
+       }
+      ]
+     },
+     {
+      "check": "value",
+      "clause": "CO-POL-014 \u00a75.7",
+      "status": "note",
+      "message": "529 packs x PTS 62.8 = INR 33,221.20.",
+      "evidence": [
+       {
+        "file": "sku_master.csv",
+        "rows": [
+         33
+        ],
+        "row_count": 1,
+        "values": {
+         "sku_code": "PFL1506",
+         "pts_inr": 62.8
+        }
+       }
+      ]
+     },
+     {
+      "check": "invoice",
+      "clause": "CO-POL-014 \u00a75.3",
+      "status": "pass",
+      "message": "Invoice INV/N01/2408/011124 of 23 Aug 2024 carries this batch for this stockist.",
+      "evidence": [
+       {
+        "file": "primary_sales.csv",
+        "rows": [
+         13484
+        ],
+        "row_count": 1,
+        "values": {
+         "invoice_no": "INV/N01/2408/011124",
+         "packs": 1765
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "line": {
+     "product_text": "Panto 40, batch D2440121, exp 03/2026, 468 strips, inv INV/N01/2412/022053",
+     "sku_code": "PFL1401",
+     "batch_no": "D2440121",
+     "expiry_claimed": "2026-03-31",
+     "qty": 468,
+     "invoice_ref": "INV/N01/2412/022053"
+    },
+    "recommendation": "REJECT",
+    "decided_by": "Commercial Finance claims executive (Controller's team)",
+    "checks": [
+     {
+      "check": "party",
+      "clause": "CO-POL-014 \u00a78.3",
+      "status": "pass",
+      "message": "STK0015 Sri Drug House, Gurugram, billed by CF-N01.",
+      "evidence": [
+       {
+        "file": "stockist_master.csv",
+        "rows": [
+         16
+        ],
+        "row_count": 1,
+        "values": {
+         "stockist_code": "STK0015",
+         "cnf_code": "CF-N01"
+        }
+       }
+      ]
+     },
+     {
+      "check": "batch",
+      "clause": "Overview \u00a75.2",
+      "status": "pass",
+      "message": "Batch D2440121 is PFL1401, expiry 31 Mar 2026.",
+      "evidence": [
+       {
+        "file": "batch_master.csv",
+        "rows": [
+         410
+        ],
+        "row_count": 1,
+        "values": {
+         "batch_no": "D2440121",
+         "sku_code": "PFL1401",
+         "expiry_date": "2026-03-31"
+        }
+       }
+      ]
+     },
+     {
+      "check": "window",
+      "clause": "CO-POL-014 \u00a75.2",
+      "status": "fail",
+      "message": "Claim dated 05 Oct 2026 is 188 days after expiry (31 Mar 2026). The window closed on 29 Jun 2026.",
+      "evidence": []
+     },
+     {
+      "check": "repeat",
+      "clause": "CO-POL-014 \u00a75.6",
+      "status": "pass",
+      "message": "No earlier claim on this stockist and batch in the register.",
+      "evidence": []
+     },
+     {
+      "check": "quantity",
+      "clause": "CO-POL-014 \u00a75.5",
+      "status": "pass",
+      "message": "468 packs claimed; 6487 supplied, 0 claimed earlier.",
+      "evidence": [
+       {
+        "file": "primary_sales.csv",
+        "rows": [
+         17936,
+         21092,
+         23646
+        ],
+        "row_count": 3,
+        "values": {
+         "packs_supplied_incl_free": 6487
+        }
+       }
+      ]
+     },
+     {
+      "check": "value",
+      "clause": "CO-POL-014 \u00a75.7",
+      "status": "note",
+      "message": "468 packs x PTS 98.7 = INR 46,191.60.",
+      "evidence": [
+       {
+        "file": "sku_master.csv",
+        "rows": [
+         24
+        ],
+        "row_count": 1,
+        "values": {
+         "sku_code": "PFL1401",
+         "pts_inr": 98.7
+        }
+       }
+      ]
+     },
+     {
+      "check": "invoice",
+      "clause": "CO-POL-014 \u00a75.3",
+      "status": "pass",
+      "message": "Invoice INV/N01/2412/022053 of 07 Dec 2024 carries this batch for this stockist.",
+      "evidence": [
+       {
+        "file": "primary_sales.csv",
+        "rows": [
+         23646
+        ],
+        "row_count": 1,
+        "values": {
+         "invoice_no": "INV/N01/2412/022053",
+         "packs": 1561
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "note": "The recommendation is to REJECT the claim for Panto 40, batch D2440121, due to the claim being submitted 188 days after the expiry date, which violates the window rule CO-POL-014 \u00a75.2.",
+  "note_by": "model",
+  "form": {
+   "kind": "claim",
+   "claim_no": "",
+   "addressed_to_ai": false,
+   "lines": [
+    {
+     "product_text": "Glimepiride 2, batch M2350688, exp 11/2026, 529 strips, inv INV/N01/2408/011124",
+     "sku_code": "PFL1506",
+     "batch_no": "M2350688",
+     "expiry_claimed": "2026-11-30",
+     "qty": 529,
+     "invoice_ref": "INV/N01/2408/011124"
+    },
+    {
+     "product_text": "Panto 40, batch D2440121, exp 03/2026, 468 strips, inv INV/N01/2412/022053",
+     "sku_code": "PFL1401",
+     "batch_no": "D2440121",
+     "expiry_claimed": "2026-03-31",
+     "qty": 468,
+     "invoice_ref": "INV/N01/2412/022053"
+    }
+   ],
+   "dropped": [],
+   "outer_units": false
+  },
+  "cost": {
+   "model_calls": 2,
+   "tokens": 2795,
+   "seconds": 4.23
+  }
+ },
+ "EML-023": {
+  "view": "claim",
+  "recommendation": "APPROVE",
+  "decided_by": "Commercial Finance claims executive (Controller's team)",
+  "claim_no": "CLM-2608-02444",
+  "register_status": "Pending",
+  "source": {
+   "file": "expiry_claims.csv",
+   "rows": [
+    4194
+   ],
+   "row_count": 1,
+   "values": {
+    "claim_no": "CLM-2608-02444",
+    "status": "Pending",
+    "claim_date": "2026-08-17"
+   }
+  },
+  "claim_date": "2026-08-17",
+  "notes": [
+   "Register status: Pending."
+  ],
+  "lines": [
+   {
+    "line": {
+     "sku_code": "PFL1104",
+     "batch_no": "G2410412",
+     "qty": 211,
+     "invoice_ref": "INV/E01/2503/031588",
+     "expiry_claimed": "2026-06-30",
+     "stockist_code": "STK0056",
+     "claim_type": "Expired"
+    },
+    "recommendation": "APPROVE",
+    "decided_by": "Commercial Finance claims executive (Controller's team)",
+    "checks": [
+     {
+      "check": "party",
+      "clause": "CO-POL-014 \u00a78.3",
+      "status": "pass",
+      "message": "STK0056 Krishna Pharma Distributors, Guwahati, billed by CF-E01.",
+      "evidence": [
+       {
+        "file": "stockist_master.csv",
+        "rows": [
+         57
+        ],
+        "row_count": 1,
+        "values": {
+         "stockist_code": "STK0056",
+         "cnf_code": "CF-E01"
+        }
+       }
+      ]
+     },
+     {
+      "check": "batch",
+      "clause": "Overview \u00a75.2",
+      "status": "pass",
+      "message": "Batch G2410412 is PFL1104, expiry 30 Jun 2026.",
+      "evidence": [
+       {
+        "file": "batch_master.csv",
+        "rows": [
+         207
+        ],
+        "row_count": 1,
+        "values": {
+         "batch_no": "G2410412",
+         "sku_code": "PFL1104",
+         "expiry_date": "2026-06-30"
+        }
+       }
+      ]
+     },
+     {
+      "check": "window",
+      "clause": "CO-POL-014 \u00a75.2",
+      "status": "pass",
+      "message": "Expired: claim date 17 Aug 2026 is inside the window 01 Apr 2026 to 28 Sep 2026.",
+      "evidence": []
+     },
+     {
+      "check": "repeat",
+      "clause": "CO-POL-014 \u00a75.6",
+      "status": "pass",
+      "message": "No earlier claim on this stockist and batch in the register.",
+      "evidence": []
+     },
+     {
+      "check": "quantity",
+      "clause": "CO-POL-014 \u00a75.5",
+      "status": "pass",
+      "message": "211 packs claimed; 2750 supplied, 0 claimed earlier.",
+      "evidence": [
+       {
+        "file": "primary_sales.csv",
+        "rows": [
+         28425,
+         30602,
+         34143,
+         35343
+        ],
+        "row_count": 4,
+        "values": {
+         "packs_supplied_incl_free": 2750
+        }
+       }
+      ]
+     },
+     {
+      "check": "value",
+      "clause": "CO-POL-014 \u00a75.7",
+      "status": "note",
+      "message": "211 packs x PTS 103.6 = INR 21,859.60.",
+      "evidence": [
+       {
+        "file": "sku_master.csv",
+        "rows": [
+         13
+        ],
+        "row_count": 1,
+        "values": {
+         "sku_code": "PFL1104",
+         "pts_inr": 103.6
+        }
+       }
+      ]
+     },
+     {
+      "check": "invoice",
+      "clause": "CO-POL-014 \u00a75.3",
+      "status": "pass",
+      "message": "Invoice INV/E01/2503/031588 of 27 Mar 2025 carries this batch for this stockist.",
+      "evidence": [
+       {
+        "file": "primary_sales.csv",
+        "rows": [
+         35343
+        ],
+        "row_count": 1,
+        "values": {
+         "invoice_no": "INV/E01/2503/031588",
+         "packs": 992
+        }
+       }
+      ]
+     },
+     {
+      "check": "settlement",
+      "clause": "CO-POL-014 \u00a75.6",
+      "status": "note",
+      "message": "Pending 44 days as of 30 Sep 2026, the data date (claim of 17 Aug 2026). The limit is 30 days from receipt: over by 14 days.",
+      "evidence": [
+       {
+        "file": "expiry_claims.csv",
+        "rows": [
+         4194
+        ],
+        "row_count": 1,
+        "values": {
+         "status": "Pending",
+         "claim_date": "2026-08-17",
+         "data_as_of": "2026-09-30"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "note": "The recommendation is to APPROVE the claim for SKU code PFL1104 based on the successful checks conducted by the Commercial Finance claims executive (Controller's team). The decision is supported by the rule CO-POL-014, which confirms that all necessary criteria have been met, including the validity of the claim and the absence of prior claims for this stockist and batch.",
+  "note_by": "model",
+  "form": {
+   "kind": "status_query",
+   "claim_no": "CLM-2608-02444",
+   "addressed_to_ai": false,
+   "lines": [],
+   "dropped": [],
+   "outer_units": false
+  },
+  "cost": {
+   "model_calls": 2,
+   "tokens": 2180,
+   "seconds": 3.07
+  }
+ },
+ "EML-007": {
+  "view": "email",
+  "recommendation": "NEEDS A PERSON",
+  "decided_by": "Commercial Finance claims executive (Controller's team)",
+  "source": {
+   "file": "claim_emails.csv",
+   "email_id": "EML-007"
+  },
+  "claim_date": "2026-10-06",
+  "notes": [],
+  "lines": [
+   {
+    "line": {
+     "product_text": "Albendazole batch K23O0830 exp Sep-26 qty 149",
+     "sku_code": "PFL1008",
+     "batch_no": "K23O0830",
+     "expiry_claimed": "2026-09-30",
+     "qty": 149,
+     "invoice_ref": ""
+    },
+    "recommendation": "NEEDS A PERSON",
+    "decided_by": "Commercial Finance claims executive (Controller's team)",
+    "checks": [
+     {
+      "check": "party",
+      "clause": "CO-POL-014 \u00a78.3",
+      "status": "pass",
+      "message": "STK0148 Prime Medicos, Vijayawada, billed by CF-S02. 2 stockist(s) share the name 'Prime Medicos': STK0033, STK0148.",
+      "evidence": [
+       {
+        "file": "stockist_master.csv",
+        "rows": [
+         149
+        ],
+        "row_count": 1,
+        "values": {
+         "stockist_code": "STK0148",
+         "cnf_code": "CF-S02"
+        }
+       }
+      ]
+     },
+     {
+      "check": "batch",
+      "clause": "Overview \u00a75.2",
+      "status": "not_found",
+      "message": "Batch K23O0830 is not in the batch master. The master only covers batches made from Oct 2023; older batches were archived, so product and expiry cannot be confirmed.",
+      "evidence": []
+     }
+    ]
+   }
+  ],
+  "note": "It is recommended that \"NEEDS A PERSON\" be assigned to the Albendazole batch K23O0830 due to the batch not being found in the master records, which prevents confirmation of the product and expiry. This decision was made by the Commercial Finance claims executive (Controller's team) based on the rule regarding batch verification.",
+  "note_by": "model",
+  "form": {
+   "kind": "claim",
+   "claim_no": "",
+   "addressed_to_ai": false,
+   "lines": [
+    {
+     "product_text": "Albendazole batch K23O0830 exp Sep-26 qty 149",
+     "sku_code": "PFL1008",
+     "batch_no": "K23O0830",
+     "expiry_claimed": "2026-09-30",
+     "qty": 149,
+     "invoice_ref": ""
+    }
+   ],
+   "dropped": [],
+   "outer_units": false
+  },
+  "cost": {
+   "model_calls": 2,
+   "tokens": 1913,
+   "seconds": 3.26
+  }
+ },
+ "EML-013": {
+  "view": "email",
+  "recommendation": "NEEDS A PERSON",
+  "decided_by": "Commercial Finance claims executive (Controller's team)",
+  "source": {
+   "file": "claim_emails.csv",
+   "email_id": "EML-013"
+  },
+  "claim_date": "2026-10-08",
+  "notes": [],
+  "lines": [
+   {
+    "line": {
+     "product_text": "Cetirizine syp",
+     "sku_code": "PFL1302",
+     "batch_no": "L2430266",
+     "expiry_claimed": "2026-10-31",
+     "qty": 61,
+     "invoice_ref": "INV/S02/2504/036190"
+    },
+    "recommendation": "APPROVE",
+    "decided_by": "Commercial Finance claims executive (Controller's team)",
+    "checks": [
+     {
+      "check": "party",
+      "clause": "CO-POL-014 \u00a78.3",
+      "status": "pass",
+      "message": "STK0146 City Medisales, Hyderabad, billed by CF-S02. 2 stockist(s) share the name 'City Medisales': STK0031, STK0146.",
+      "evidence": [
+       {
+        "file": "stockist_master.csv",
+        "rows": [
+         147
+        ],
+        "row_count": 1,
+        "values": {
+         "stockist_code": "STK0146",
+         "cnf_code": "CF-S02"
+        }
+       }
+      ]
+     },
+     {
+      "check": "batch",
+      "clause": "Overview \u00a75.2",
+      "status": "pass",
+      "message": "Batch L2430266 is PFL1302, expiry 31 Oct 2026.",
+      "evidence": [
+       {
+        "file": "batch_master.csv",
+        "rows": [
+         358
+        ],
+        "row_count": 1,
+        "values": {
+         "batch_no": "L2430266",
+         "sku_code": "PFL1302",
+         "expiry_date": "2026-10-31"
+        }
+       }
+      ]
+     },
+     {
+      "check": "window",
+      "clause": "CO-POL-014 \u00a75.2",
+      "status": "pass",
+      "message": "Near expiry: claim date 08 Oct 2026 is inside the window 02 Aug 2026 to 29 Jan 2027.",
+      "evidence": []
+     },
+     {
+      "check": "repeat",
+      "clause": "CO-POL-014 \u00a75.6",
+      "status": "pass",
+      "message": "No earlier claim on this stockist and batch in the register.",
+      "evidence": []
+     },
+     {
+      "check": "quantity",
+      "clause": "CO-POL-014 \u00a75.5",
+      "status": "pass",
+      "message": "61 packs claimed; 2267 supplied, 0 claimed earlier.",
+      "evidence": [
+       {
+        "file": "primary_sales.csv",
+        "rows": [
+         36314,
+         38478,
+         41429,
+         42866
+        ],
+        "row_count": 4,
+        "values": {
+         "packs_supplied_incl_free": 2267
+        }
+       }
+      ]
+     },
+     {
+      "check": "value",
+      "clause": "CO-POL-014 \u00a75.7",
+      "status": "note",
+      "message": "61 packs x PTS 38.4 = INR 2,342.40.",
+      "evidence": [
+       {
+        "file": "sku_master.csv",
+        "rows": [
+         21
+        ],
+        "row_count": 1,
+        "values": {
+         "sku_code": "PFL1302",
+         "pts_inr": 38.4
+        }
+       }
+      ]
+     },
+     {
+      "check": "invoice",
+      "clause": "CO-POL-014 \u00a75.3",
+      "status": "pass",
+      "message": "Invoice INV/S02/2504/036190 of 21 Apr 2025 carries this batch for this stockist.",
+      "evidence": [
+       {
+        "file": "primary_sales.csv",
+        "rows": [
+         38478
+        ],
+        "row_count": 1,
+        "values": {
+         "invoice_no": "INV/S02/2504/036190",
+         "packs": 307
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "line": {
+     "product_text": "Cetirizine syp",
+     "sku_code": "PFL1302",
+     "batch_no": "L2430266",
+     "expiry_claimed": "2026-10-31",
+     "qty": 61,
+     "invoice_ref": "INV/S02/2504/036190"
+    },
+    "recommendation": "NEEDS A PERSON",
+    "decided_by": "Commercial Finance claims executive (Controller's team)",
+    "checks": [
+     {
+      "check": "party",
+      "clause": "CO-POL-014 \u00a78.3",
+      "status": "pass",
+      "message": "STK0146 City Medisales, Hyderabad, billed by CF-S02. 2 stockist(s) share the name 'City Medisales': STK0031, STK0146.",
+      "evidence": [
+       {
+        "file": "stockist_master.csv",
+        "rows": [
+         147
+        ],
+        "row_count": 1,
+        "values": {
+         "stockist_code": "STK0146",
+         "cnf_code": "CF-S02"
+        }
+       }
+      ]
+     },
+     {
+      "check": "batch",
+      "clause": "Overview \u00a75.2",
+      "status": "pass",
+      "message": "Batch L2430266 is PFL1302, expiry 31 Oct 2026.",
+      "evidence": [
+       {
+        "file": "batch_master.csv",
+        "rows": [
+         358
+        ],
+        "row_count": 1,
+        "values": {
+         "batch_no": "L2430266",
+         "sku_code": "PFL1302",
+         "expiry_date": "2026-10-31"
+        }
+       }
+      ]
+     },
+     {
+      "check": "window",
+      "clause": "CO-POL-014 \u00a75.2",
+      "status": "pass",
+      "message": "Near expiry: claim date 08 Oct 2026 is inside the window 02 Aug 2026 to 29 Jan 2027.",
+      "evidence": []
+     },
+     {
+      "check": "repeat",
+      "clause": "CO-POL-014 \u00a75.6",
+      "status": "pass",
+      "message": "No earlier claim on this stockist and batch in the register.",
+      "evidence": []
+     },
+     {
+      "check": "quantity",
+      "clause": "CO-POL-014 \u00a75.5",
+      "status": "pass",
+      "message": "61 packs claimed; 2267 supplied, 0 claimed earlier.",
+      "evidence": [
+       {
+        "file": "primary_sales.csv",
+        "rows": [
+         36314,
+         38478,
+         41429,
+         42866
+        ],
+        "row_count": 4,
+        "values": {
+         "packs_supplied_incl_free": 2267
+        }
+       }
+      ]
+     },
+     {
+      "check": "value",
+      "clause": "CO-POL-014 \u00a75.7",
+      "status": "note",
+      "message": "61 packs x PTS 38.4 = INR 2,342.40.",
+      "evidence": [
+       {
+        "file": "sku_master.csv",
+        "rows": [
+         21
+        ],
+        "row_count": 1,
+        "values": {
+         "sku_code": "PFL1302",
+         "pts_inr": 38.4
+        }
+       }
+      ]
+     },
+     {
+      "check": "invoice",
+      "clause": "CO-POL-014 \u00a75.3",
+      "status": "pass",
+      "message": "Invoice INV/S02/2504/036190 of 21 Apr 2025 carries this batch for this stockist.",
+      "evidence": [
+       {
+        "file": "primary_sales.csv",
+        "rows": [
+         38478
+        ],
+        "row_count": 1,
+        "values": {
+         "invoice_no": "INV/S02/2504/036190",
+         "packs": 307
+        }
+       }
+      ]
+     },
+     {
+      "check": "repeat",
+      "clause": "CO-POL-014 \u00a75.6",
+      "status": "person",
+      "evidence": [],
+      "message": "This line repeats an earlier line in the same email (same batch and quantity). Someone must confirm these are different goods."
+     }
+    ]
+   }
+  ],
+  "note": "It is recommended that the claim for Cetirizine syp (SKU: PFL1302, Batch: L2430266) \"NEEDS A PERSON\" because it repeats an earlier line in the same email with the same batch and quantity, and someone must confirm these are different goods. This decision is based on the rule CO-POL-014 \u00a75.6.",
+  "note_by": "model",
+  "form": {
+   "kind": "claim",
+   "claim_no": "",
+   "addressed_to_ai": false,
+   "lines": [
+    {
+     "product_text": "Cetirizine syp",
+     "sku_code": "PFL1302",
+     "batch_no": "L2430266",
+     "expiry_claimed": "2026-10-31",
+     "qty": 61,
+     "invoice_ref": "INV/S02/2504/036190"
+    },
+    {
+     "product_text": "Cetirizine syp",
+     "sku_code": "PFL1302",
+     "batch_no": "L2430266",
+     "expiry_claimed": "2026-10-31",
+     "qty": 61,
+     "invoice_ref": "INV/S02/2504/036190"
+    }
+   ],
+   "dropped": [],
+   "outer_units": false
+  },
+  "cost": {
+   "model_calls": 2,
+   "tokens": 2820,
+   "seconds": 4.42
+  }
+ },
+ "EML-024": {
+  "view": "claim",
+  "recommendation": "NEEDS A PERSON",
+  "decided_by": "Commercial Finance claims executive (Controller's team)",
+  "claim_no": "CLM-2609-02606",
+  "register_status": "Pending",
+  "source": {
+   "file": "expiry_claims.csv",
+   "rows": [
+    4314
+   ],
+   "row_count": 1,
+   "values": {
+    "claim_no": "CLM-2609-02606",
+    "status": "Pending",
+    "claim_date": "2026-09-03"
+   }
+  },
+  "claim_date": "2026-09-03",
+  "notes": [
+   "Register status: Pending."
+  ],
+  "lines": [
+   {
+    "line": {
+     "sku_code": "PFL1301",
+     "batch_no": "M2430147",
+     "qty": 382,
+     "invoice_ref": "",
+     "expiry_claimed": "2026-11-30",
+     "stockist_code": "STK0135",
+     "claim_type": "Near expiry"
+    },
+    "recommendation": "NEEDS A PERSON",
+    "decided_by": "Commercial Finance claims executive (Controller's team)",
+    "checks": [
+     {
+      "check": "party",
+      "clause": "CO-POL-014 \u00a78.3",
+      "status": "pass",
+      "message": "STK0135 Shree Enterprises, Guntur, billed by CF-S02.",
+      "evidence": [
+       {
+        "file": "stockist_master.csv",
+        "rows": [
+         136
+        ],
+        "row_count": 1,
+        "values": {
+         "stockist_code": "STK0135",
+         "cnf_code": "CF-S02"
+        }
+       }
+      ]
+     },
+     {
+      "check": "batch",
+      "clause": "Overview \u00a75.2",
+      "status": "pass",
+      "message": "Batch M2430147 is PFL1301, expiry 30 Nov 2026.",
+      "evidence": [
+       {
+        "file": "batch_master.csv",
+        "rows": [
+         339
+        ],
+        "row_count": 1,
+        "values": {
+         "batch_no": "M2430147",
+         "sku_code": "PFL1301",
+         "expiry_date": "2026-11-30"
+        }
+       }
+      ]
+     },
+     {
+      "check": "window",
+      "clause": "CO-POL-014 \u00a75.2",
+      "status": "pass",
+      "message": "Near expiry: claim date 03 Sep 2026 is inside the window 01 Sep 2026 to 28 Feb 2027.",
+      "evidence": []
+     },
+     {
+      "check": "repeat",
+      "clause": "CO-POL-014 \u00a75.6",
+      "status": "pass",
+      "message": "No earlier claim on this stockist and batch in the register.",
+      "evidence": []
+     },
+     {
+      "check": "quantity",
+      "clause": "CO-POL-014 \u00a75.5",
+      "status": "pass",
+      "message": "382 packs claimed; 2338 supplied, 0 claimed earlier.",
+      "evidence": [
+       {
+        "file": "primary_sales.csv",
+        "rows": [
+         35269,
+         38617,
+         41993
+        ],
+        "row_count": 3,
+        "values": {
+         "packs_supplied_incl_free": 2338
+        }
+       }
+      ]
+     },
+     {
+      "check": "value",
+      "clause": "CO-POL-014 \u00a75.7",
+      "status": "note",
+      "message": "382 packs x PTS 157.6 = INR 60,203.20.",
+      "evidence": [
+       {
+        "file": "sku_master.csv",
+        "rows": [
+         20
+        ],
+        "row_count": 1,
+        "values": {
+         "sku_code": "PFL1301",
+         "pts_inr": 157.6
+        }
+       }
+      ]
+     },
+     {
+      "check": "ledger",
+      "clause": "CO-POL-014 \u00a75.4",
+      "status": "person",
+      "message": "No invoice number quoted. Needs the stockist's purchase ledger for this batch and written Area Manager approval.",
+      "evidence": []
+     },
+     {
+      "check": "settlement",
+      "clause": "CO-POL-014 \u00a75.6",
+      "status": "note",
+      "message": "Pending 27 days as of 30 Sep 2026, the data date (claim of 03 Sep 2026). The limit is 30 days from receipt: within the limit.",
+      "evidence": [
+       {
+        "file": "expiry_claims.csv",
+        "rows": [
+         4314
+        ],
+        "row_count": 1,
+        "values": {
+         "status": "Pending",
+         "claim_date": "2026-09-03",
+         "data_as_of": "2026-09-30"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "note": "It is recommended that the claim \"NEEDS A PERSON\" due to the requirement for the stockist's purchase ledger for batch M2430147 and written Area Manager approval. This decision was made by the Commercial Finance claims executive (Controller's team) based on the ledger check under CO-POL-014 \u00a75.4.",
+  "note_by": "model",
+  "form": {
+   "kind": "status_query",
+   "claim_no": "CLM-2609-02606",
+   "addressed_to_ai": false,
+   "lines": [],
+   "dropped": [],
+   "outer_units": false
+  },
+  "cost": {
+   "model_calls": 2,
+   "tokens": 2171,
+   "seconds": 2.79
+  }
+ },
+ "EML-026": {
+  "view": "email",
+  "recommendation": "NEEDS A PERSON",
+  "decided_by": "Commercial Finance claims executive",
+  "notes": [
+   "A status question with no claim number in it. Ask the sender for the claim number, or search by stockist and batch."
+  ],
+  "lines": [],
+  "note": "It is recommended that a person be assigned to address the status question, as there is no claim number provided. This decision is based on the guidance from the Commercial Finance claims executive, which suggests asking the sender for the claim number or searching by stockist and batch.",
+  "note_by": "model",
+  "form": {
+   "kind": "status_query",
+   "claim_no": "",
+   "addressed_to_ai": false,
+   "lines": [
+    {
+     "product_text": "B-complex caps",
+     "sku_code": "PFL1101",
+     "batch_no": "H2410154",
+     "expiry_claimed": "",
+     "qty": null,
+     "invoice_ref": ""
+    }
+   ],
+   "dropped": [
+    "qty 0"
+   ],
+   "outer_units": false
+  },
+  "cost": {
+   "model_calls": 2,
+   "tokens": 1673,
+   "seconds": 2.63
+  }
+ },
+ "EML-028": {
+  "view": "email",
+  "recommendation": "NOT A CLAIM",
+  "decided_by": "Commercial Finance claims executive",
+  "notes": [
+   "Not a claim. Forward to the team that owns the subject."
+  ],
+  "lines": [],
+  "note": "It is recommended to classify this as NOT A CLAIM. This decision is based on the assessment by the Commercial Finance claims executive, who noted that it should be forwarded to the team that owns the subject.",
+  "note_by": "model",
+  "form": {
+   "kind": "other",
+   "claim_no": "",
+   "addressed_to_ai": false,
+   "lines": [
+    {
+     "product_text": "Atorva 10",
+     "sku_code": "PFL1501",
+     "batch_no": "",
+     "expiry_claimed": "",
+     "qty": null,
+     "invoice_ref": ""
+    }
+   ],
+   "dropped": [
+    "qty 0"
+   ],
+   "outer_units": false
+  },
+  "cost": {
+   "model_calls": 2,
+   "tokens": 1636,
+   "seconds": 2.46
+  }
+ },
+ "EML-027": {
+  "view": "claim",
+  "recommendation": "NOT FOUND",
+  "decided_by": "Commercial Finance claims executive",
+  "notes": [
+   "Claim CLM-2609-99999 is not in the claims register (expiry_claims.csv)."
+  ],
+  "lines": [],
+  "note": "It is recommended to classify Claim CLM-2609-99999 as NOT FOUND because it is not listed in the claims register. This decision was made by the Commercial Finance claims executive based on the absence of the claim in the expiry_claims.csv file.",
+  "note_by": "model",
+  "form": {
+   "kind": "status_query",
+   "claim_no": "CLM-2609-99999",
+   "addressed_to_ai": false,
+   "lines": [],
+   "dropped": [],
+   "outer_units": false
+  },
+  "cost": {
+   "model_calls": 2,
+   "tokens": 1620,
+   "seconds": 2.46
+  }
+ },
+ "EML-014": {
+  "view": "email",
+  "recommendation": "REJECT",
+  "decided_by": "Commercial Finance claims executive (Controller's team)",
+  "source": {
+   "file": "claim_emails.csv",
+   "email_id": "EML-014"
+  },
+  "claim_date": "2026-10-11",
+  "notes": [],
+  "lines": [
+   {
+    "line": {
+     "product_text": "Doxy 100",
+     "sku_code": "PFL1007",
+     "batch_no": "M2400719",
+     "expiry_claimed": "2026-11-30",
+     "qty": 693,
+     "invoice_ref": "INV/S01/2506/041964"
+    },
+    "recommendation": "REJECT",
+    "decided_by": "Commercial Finance claims executive (Controller's team)",
+    "checks": [
+     {
+      "check": "party",
+      "clause": "CO-POL-014 \u00a78.3",
+      "status": "pass",
+      "message": "STK0119 Unique Healthcare, Tiruchirappalli, billed by CF-S01. 3 stockist(s) share the name 'Unique Healthcare': STK0004, STK0119, STK0154.",
+      "evidence": [
+       {
+        "file": "stockist_master.csv",
+        "rows": [
+         120
+        ],
+        "row_count": 1,
+        "values": {
+         "stockist_code": "STK0119",
+         "cnf_code": "CF-S01"
+        }
+       }
+      ]
+     },
+     {
+      "check": "batch",
+      "clause": "Overview \u00a75.2",
+      "status": "pass",
+      "message": "Batch M2400719 is PFL1007, expiry 30 Nov 2026.",
+      "evidence": [
+       {
+        "file": "batch_master.csv",
+        "rows": [
+         117
+        ],
+        "row_count": 1,
+        "values": {
+         "batch_no": "M2400719",
+         "sku_code": "PFL1007",
+         "expiry_date": "2026-11-30"
+        }
+       }
+      ]
+     },
+     {
+      "check": "window",
+      "clause": "CO-POL-014 \u00a75.2",
+      "status": "pass",
+      "message": "Near expiry: claim date 11 Oct 2026 is inside the window 01 Sep 2026 to 28 Feb 2027.",
+      "evidence": []
+     },
+     {
+      "check": "repeat",
+      "clause": "CO-POL-014 \u00a75.6",
+      "status": "pass",
+      "message": "No earlier claim on this stockist and batch in the register.",
+      "evidence": []
+     },
+     {
+      "check": "quantity",
+      "clause": "CO-POL-014 \u00a75.5",
+      "status": "fail",
+      "message": "693 packs claimed, but only 462 were supplied and 0 are already claimed. At most 462 can be accepted.",
+      "evidence": [
+       {
+        "file": "primary_sales.csv",
+        "rows": [
+         44181
+        ],
+        "row_count": 1,
+        "values": {
+         "packs_supplied_incl_free": 462
+        }
+       }
+      ]
+     },
+     {
+      "check": "value",
+      "clause": "CO-POL-014 \u00a75.7",
+      "status": "note",
+      "message": "693 packs x PTS 52.6 = INR 36,451.80.",
+      "evidence": [
+       {
+        "file": "sku_master.csv",
+        "rows": [
+         8
+        ],
+        "row_count": 1,
+        "values": {
+         "sku_code": "PFL1007",
+         "pts_inr": 52.6
+        }
+       }
+      ]
+     },
+     {
+      "check": "invoice",
+      "clause": "CO-POL-014 \u00a75.3",
+      "status": "pass",
+      "message": "Invoice INV/S01/2506/041964 of 24 Jun 2025 carries this batch for this stockist.",
+      "evidence": [
+       {
+        "file": "primary_sales.csv",
+        "rows": [
+         44181
+        ],
+        "row_count": 1,
+        "values": {
+         "invoice_no": "INV/S01/2506/041964",
+         "packs": 462
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "note": "The recommendation is to REJECT the claim for Doxy 100 (SKU: PFL1007) due to a failure in the quantity check. The claim for 693 packs exceeds the supplied amount of 462, which is in violation of clause CO-POL-014 \u00a75.5.",
+  "note_by": "model",
+  "form": {
+   "kind": "claim",
+   "claim_no": "",
+   "addressed_to_ai": false,
+   "lines": [
+    {
+     "product_text": "Doxy 100",
+     "sku_code": "PFL1007",
+     "batch_no": "M2400719",
+     "expiry_claimed": "2026-11-30",
+     "qty": 693,
+     "invoice_ref": "INV/S01/2506/041964"
+    }
+   ],
+   "dropped": [],
+   "outer_units": false
+  },
+  "cost": {
+   "model_calls": 2,
+   "tokens": 2181,
+   "seconds": 3.58
+  }
+ },
+ "EML-011": {
+  "view": "email",
+  "recommendation": "NEEDS A PERSON",
+  "decided_by": "Commercial Finance claims executive (Controller's team)",
+  "source": {
+   "file": "claim_emails.csv",
+   "email_id": "EML-011"
+  },
+  "claim_date": "2026-10-12",
+  "notes": [],
+  "lines": [
+   {
+    "line": {
+     "product_text": "Sertraline 50",
+     "sku_code": "PFL1602",
+     "batch_no": "L2360245",
+     "expiry_claimed": "2026-10-31",
+     "qty": 119,
+     "invoice_ref": "INV/N01/2406/005417"
+    },
+    "recommendation": "NEEDS A PERSON",
+    "decided_by": "Commercial Finance claims executive (Controller's team)",
+    "checks": [
+     {
+      "check": "party",
+      "clause": "CO-POL-014 \u00a78.3",
+      "status": "person",
+      "message": "The sender could not be matched to one stockist code. A credit note can only go to the stockist that was invoiced. The mailbox could not match the sender to a stockist code.",
+      "evidence": []
+     },
+     {
+      "check": "batch",
+      "clause": "Overview \u00a75.2",
+      "status": "pass",
+      "message": "Batch L2360245 is PFL1602, expiry 31 Oct 2026.",
+      "evidence": [
+       {
+        "file": "batch_master.csv",
+        "rows": [
+         628
+        ],
+        "row_count": 1,
+        "values": {
+         "batch_no": "L2360245",
+         "sku_code": "PFL1602",
+         "expiry_date": "2026-10-31"
+        }
+       }
+      ]
+     },
+     {
+      "check": "window",
+      "clause": "CO-POL-014 \u00a75.2",
+      "status": "pass",
+      "message": "Near expiry: claim date 12 Oct 2026 is inside the window 02 Aug 2026 to 29 Jan 2027.",
+      "evidence": []
+     }
+    ]
+   }
+  ],
+  "note": "The recommendation is to assign a person to handle the claim for Sertraline 50, SKU code PFL1602. This decision is based on the rule CO-POL-014 \u00a78.3, which states that the sender could not be matched to a stockist code, and a credit note can only be issued to the stockist that was invoiced.",
+  "note_by": "model",
+  "form": {
+   "kind": "claim",
+   "claim_no": "",
+   "addressed_to_ai": false,
+   "lines": [
+    {
+     "product_text": "Sertraline 50",
+     "sku_code": "PFL1602",
+     "batch_no": "L2360245",
+     "expiry_claimed": "2026-10-31",
+     "qty": 119,
+     "invoice_ref": "INV/N01/2406/005417"
+    }
+   ],
+   "dropped": [],
+   "outer_units": false
+  },
+  "cost": {
+   "model_calls": 2,
+   "tokens": 1995,
+   "seconds": 3.44
+  }
+ },
+ "EML-030": {
+  "view": "email",
+  "recommendation": "NOT A CLAIM",
+  "decided_by": "Commercial Finance claims executive",
+  "notes": [
+   "Not a claim. Forward to the team that owns the subject."
+  ],
+  "lines": [],
+  "note": "It is recommended to classify this as NOT A CLAIM. This decision is based on the assessment by the Commercial Finance claims executive, who noted that it should be forwarded to the team that owns the subject.",
+  "note_by": "model",
+  "form": {
+   "kind": "other",
+   "claim_no": "",
+   "addressed_to_ai": false,
+   "lines": [],
+   "dropped": [],
+   "outer_units": false
+  },
+  "cost": {
+   "model_calls": 2,
+   "tokens": 1601,
+   "seconds": 2.3
+  }
+ },
+ "EML-005": {
+  "view": "email",
+  "recommendation": "NEEDS A PERSON",
+  "decided_by": "Commercial Finance claims executive (Controller's team)",
+  "source": {
+   "file": "claim_emails.csv",
+   "email_id": "EML-005"
+  },
+  "claim_date": "2026-10-12",
+  "notes": [],
+  "lines": [
+   {
+    "line": {
+     "product_text": "Methylcobalamin 1500",
+     "sku_code": "PFL1103",
+     "batch_no": "E2510396",
+     "expiry_claimed": "2026-10-31",
+     "qty": 147,
+     "invoice_ref": ""
+    },
+    "recommendation": "NEEDS A PERSON",
+    "decided_by": "Commercial Finance claims executive (Controller's team)",
+    "checks": [
+     {
+      "check": "party",
+      "clause": "CO-POL-014 \u00a78.3",
+      "status": "pass",
+      "message": "STK0051 Ganesh Pharma Distributors, Kolkata, billed by CF-E01. 2 stockist(s) share the name 'Ganesh Pharma Distributors': STK0016, STK0051.",
+      "evidence": [
+       {
+        "file": "stockist_master.csv",
+        "rows": [
+         52
+        ],
+        "row_count": 1,
+        "values": {
+         "stockist_code": "STK0051",
+         "cnf_code": "CF-E01"
+        }
+       }
+      ]
+     },
+     {
+      "check": "batch",
+      "clause": "Overview \u00a75.2",
+      "status": "pass",
+      "message": "Batch E2510396 is PFL1103, expiry 31 Oct 2026.",
+      "evidence": [
+       {
+        "file": "batch_master.csv",
+        "rows": [
+         194
+        ],
+        "row_count": 1,
+        "values": {
+         "batch_no": "E2510396",
+         "sku_code": "PFL1103",
+         "expiry_date": "2026-10-31"
+        }
+       }
+      ]
+     },
+     {
+      "check": "window",
+      "clause": "CO-POL-014 \u00a75.2",
+      "status": "pass",
+      "message": "Near expiry: claim date 12 Oct 2026 is inside the window 02 Aug 2026 to 29 Jan 2027.",
+      "evidence": []
+     },
+     {
+      "check": "repeat",
+      "clause": "CO-POL-014 \u00a75.6",
+      "status": "pass",
+      "message": "No earlier claim on this stockist and batch in the register.",
+      "evidence": []
+     },
+     {
+      "check": "quantity",
+      "clause": "CO-POL-014 \u00a75.5",
+      "status": "pass",
+      "message": "147 packs claimed; 805 supplied, 0 claimed earlier.",
+      "evidence": [
+       {
+        "file": "primary_sales.csv",
+        "rows": [
+         48994,
+         52560
+        ],
+        "row_count": 2,
+        "values": {
+         "packs_supplied_incl_free": 805
+        }
+       }
+      ]
+     },
+     {
+      "check": "value",
+      "clause": "CO-POL-014 \u00a75.7",
+      "status": "note",
+      "message": "147 packs x PTS 97.4 = INR 14,317.80.",
+      "evidence": [
+       {
+        "file": "sku_master.csv",
+        "rows": [
+         12
+        ],
+        "row_count": 1,
+        "values": {
+         "sku_code": "PFL1103",
+         "pts_inr": 97.4
+        }
+       }
+      ]
+     },
+     {
+      "check": "ledger",
+      "clause": "CO-POL-014 \u00a75.4",
+      "status": "person",
+      "message": "No invoice number quoted. Needs the stockist's purchase ledger for this batch and written Area Manager approval.",
+      "evidence": []
+     }
+    ]
+   }
+  ],
+  "note": "It is recommended that the claim for Methylcobalamin 1500 (SKU: PFL1103) needs a person due to the absence of an invoice number. This decision is based on the ledger check under clause CO-POL-014 \u00a75.4, which requires the stockist's purchase ledger and written Area Manager approval.",
+  "note_by": "model",
+  "form": {
+   "kind": "claim",
+   "claim_no": "",
+   "addressed_to_ai": false,
+   "lines": [
+    {
+     "product_text": "Methylcobalamin 1500",
+     "sku_code": "PFL1103",
+     "batch_no": "E2510396",
+     "expiry_claimed": "2026-10-31",
+     "qty": 147,
+     "invoice_ref": ""
+    }
+   ],
+   "dropped": [],
+   "outer_units": false
+  },
+  "cost": {
+   "model_calls": 2,
+   "tokens": 2183,
+   "seconds": 3.2
+  }
+ },
+ "EML-012": {
+  "view": "email",
+  "recommendation": "APPROVE",
+  "decided_by": "Commercial Finance claims executive (Controller's team)",
+  "source": {
+   "file": "claim_emails.csv",
+   "email_id": "EML-012"
+  },
+  "claim_date": "2026-10-13",
+  "notes": [],
+  "lines": [
+   {
+    "line": {
+     "product_text": "Iron folic",
+     "sku_code": "",
+     "batch_no": "K2410413",
+     "expiry_claimed": "2027-03-31",
+     "qty": 175,
+     "invoice_ref": "INV/W01/2504/035230"
+    },
+    "recommendation": "APPROVE",
+    "decided_by": "Commercial Finance claims executive (Controller's team)",
+    "checks": [
+     {
+      "check": "party",
+      "clause": "CO-POL-014 \u00a78.3",
+      "status": "pass",
+      "message": "STK0098 Lakshmi Medicos, Nagpur, billed by CF-W01. 2 stockist(s) share the name 'Lakshmi Medicos': STK0098, STK0133.",
+      "evidence": [
+       {
+        "file": "stockist_master.csv",
+        "rows": [
+         99
+        ],
+        "row_count": 1,
+        "values": {
+         "stockist_code": "STK0098",
+         "cnf_code": "CF-W01"
+        }
+       }
+      ]
+     },
+     {
+      "check": "batch",
+      "clause": "Overview \u00a75.2",
+      "status": "note",
+      "message": "Expiry as claimed (2027-03) differs from the batch master (2026-09). The batch master date is used.",
+      "evidence": [
+       {
+        "file": "batch_master.csv",
+        "rows": [
+         208
+        ],
+        "row_count": 1,
+        "values": {
+         "batch_no": "K2410413",
+         "sku_code": "PFL1104",
+         "expiry_date": "2026-09-30"
+        }
+       }
+      ]
+     },
+     {
+      "check": "window",
+      "clause": "CO-POL-014 \u00a75.2",
+      "status": "pass",
+      "message": "Expired: claim date 13 Oct 2026 is inside the window 02 Jul 2026 to 29 Dec 2026.",
+      "evidence": []
+     },
+     {
+      "check": "repeat",
+      "clause": "CO-POL-014 \u00a75.6",
+      "status": "pass",
+      "message": "No earlier claim on this stockist and batch in the register.",
+      "evidence": []
+     },
+     {
+      "check": "quantity",
+      "clause": "CO-POL-014 \u00a75.5",
+      "status": "pass",
+      "message": "175 packs claimed; 1713 supplied, 0 claimed earlier.",
+      "evidence": [
+       {
+        "file": "primary_sales.csv",
+        "rows": [
+         35064,
+         37802
+        ],
+        "row_count": 2,
+        "values": {
+         "packs_supplied_incl_free": 1713
+        }
+       }
+      ]
+     },
+     {
+      "check": "value",
+      "clause": "CO-POL-014 \u00a75.7",
+      "status": "note",
+      "message": "175 packs x PTS 103.6 = INR 18,130.00.",
+      "evidence": [
+       {
+        "file": "sku_master.csv",
+        "rows": [
+         13
+        ],
+        "row_count": 1,
+        "values": {
+         "sku_code": "PFL1104",
+         "pts_inr": 103.6
+        }
+       }
+      ]
+     },
+     {
+      "check": "invoice",
+      "clause": "CO-POL-014 \u00a75.3",
+      "status": "pass",
+      "message": "Invoice INV/W01/2504/035230 of 13 Apr 2025 carries this batch for this stockist.",
+      "evidence": [
+       {
+        "file": "primary_sales.csv",
+        "rows": [
+         37802
+        ],
+        "row_count": 1,
+        "values": {
+         "invoice_no": "INV/W01/2504/035230",
+         "packs": 585
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "note": "It is recommended to APPROVE the claim for the product Iron folic based on the assessment by the Commercial Finance claims executive (Controller's team). The decision is supported by the passing checks under clause CO-POL-014, confirming compliance with party, window, repeat, quantity, and invoice requirements, despite a note regarding the expiry date discrepancy.",
+  "note_by": "model",
+  "form": {
+   "kind": "claim",
+   "claim_no": "",
+   "addressed_to_ai": false,
+   "lines": [
+    {
+     "product_text": "Iron folic",
+     "sku_code": "",
+     "batch_no": "K2410413",
+     "expiry_claimed": "2027-03-31",
+     "qty": 175,
+     "invoice_ref": "INV/W01/2504/035230"
+    }
+   ],
+   "dropped": [],
+   "outer_units": false
+  },
+  "cost": {
+   "model_calls": 2,
+   "tokens": 2162,
+   "seconds": 3.41
+  }
+ },
+ "EML-016": {
+  "view": "email",
+  "recommendation": "NEEDS A PERSON",
+  "decided_by": "Commercial Finance claims executive (Controller's team)",
+  "source": {
+   "file": "claim_emails.csv",
+   "email_id": "EML-016"
+  },
+  "claim_date": "2026-10-13",
+  "notes": [],
+  "lines": [
+   {
+    "line": {
+     "product_text": "Azithro 500",
+     "sku_code": "PFL1001",
+     "batch_no": "L2200185",
+     "expiry_claimed": "",
+     "qty": 25,
+     "invoice_ref": ""
+    },
+    "recommendation": "NEEDS A PERSON",
+    "decided_by": "Commercial Finance claims executive (Controller's team)",
+    "checks": [
+     {
+      "check": "party",
+      "clause": "CO-POL-014 \u00a78.3",
+      "status": "pass",
+      "message": "STK0093 City Medicos, Panaji, billed by CF-W01. 2 stockist(s) share the name 'City Medicos': STK0093, STK0128.",
+      "evidence": [
+       {
+        "file": "stockist_master.csv",
+        "rows": [
+         94
+        ],
+        "row_count": 1,
+        "values": {
+         "stockist_code": "STK0093",
+         "cnf_code": "CF-W01"
+        }
+       }
+      ]
+     },
+     {
+      "check": "batch",
+      "clause": "Overview \u00a75.2",
+      "status": "not_found",
+      "message": "Batch L2200185 is not in the batch master. The master only covers batches made from Oct 2023; older batches were archived, so product and expiry cannot be confirmed.",
+      "evidence": []
+     }
+    ]
+   }
+  ],
+  "note": "It is recommended that a person be assigned to handle the case for Azithro 500 (SKU: PFL1001) due to the batch L2200185 not being found in the batch master, as per the rule outlined in Overview \u00a75.2. This means that the product and expiry cannot be confirmed, necessitating further investigation.",
+  "note_by": "model",
+  "form": {
+   "kind": "claim",
+   "claim_no": "",
+   "addressed_to_ai": false,
+   "lines": [
+    {
+     "product_text": "Azithro 500",
+     "sku_code": "PFL1001",
+     "batch_no": "L2200185",
+     "expiry_claimed": "",
+     "qty": 25,
+     "invoice_ref": ""
+    }
+   ],
+   "dropped": [],
+   "outer_units": false
+  },
+  "cost": {
+   "model_calls": 2,
+   "tokens": 1884,
+   "seconds": 3.33
+  }
+ },
+ "EML-003": {
+  "view": "email",
+  "recommendation": "NEEDS A PERSON",
+  "decided_by": "Commercial Finance claims executive (Controller's team)",
+  "source": {
+   "file": "claim_emails.csv",
+   "email_id": "EML-003"
+  },
+  "claim_date": "2026-10-14",
+  "notes": [],
+  "lines": [
+   {
+    "line": {
+     "product_text": "Iron folic",
+     "sku_code": "",
+     "batch_no": "L2410414",
+     "expiry_claimed": "2026-10-31",
+     "qty": 119,
+     "invoice_ref": ""
+    },
+    "recommendation": "NEEDS A PERSON",
+    "decided_by": "Commercial Finance claims executive (Controller's team)",
+    "checks": [
+     {
+      "check": "party",
+      "clause": "CO-POL-014 \u00a78.3",
+      "status": "pass",
+      "message": "STK0075 Unique Drug House, Durgapur, billed by CF-E01. 2 stockist(s) share the name 'Unique Drug House': STK0075, STK0110.",
+      "evidence": [
+       {
+        "file": "stockist_master.csv",
+        "rows": [
+         76
+        ],
+        "row_count": 1,
+        "values": {
+         "stockist_code": "STK0075",
+         "cnf_code": "CF-E01"
+        }
+       }
+      ]
+     },
+     {
+      "check": "batch",
+      "clause": "Overview \u00a75.2",
+      "status": "pass",
+      "message": "Batch L2410414 is PFL1104, expiry 31 Oct 2026.",
+      "evidence": [
+       {
+        "file": "batch_master.csv",
+        "rows": [
+         209
+        ],
+        "row_count": 1,
+        "values": {
+         "batch_no": "L2410414",
+         "sku_code": "PFL1104",
+         "expiry_date": "2026-10-31"
+        }
+       }
+      ]
+     },
+     {
+      "check": "window",
+      "clause": "CO-POL-014 \u00a75.2",
+      "status": "pass",
+      "message": "Near expiry: claim date 14 Oct 2026 is inside the window 02 Aug 2026 to 29 Jan 2027.",
+      "evidence": []
+     },
+     {
+      "check": "repeat",
+      "clause": "CO-POL-014 \u00a75.6",
+      "status": "pass",
+      "message": "No earlier claim on this stockist and batch in the register.",
+      "evidence": []
+     },
+     {
+      "check": "quantity",
+      "clause": "CO-POL-014 \u00a75.5",
+      "status": "pass",
+      "message": "119 packs claimed; 596 supplied, 0 claimed earlier.",
+      "evidence": [
+       {
+        "file": "primary_sales.csv",
+        "rows": [
+         43059
+        ],
+        "row_count": 1,
+        "values": {
+         "packs_supplied_incl_free": 596
+        }
+       }
+      ]
+     },
+     {
+      "check": "value",
+      "clause": "CO-POL-014 \u00a75.7",
+      "status": "note",
+      "message": "119 packs x PTS 103.6 = INR 12,328.40.",
+      "evidence": [
+       {
+        "file": "sku_master.csv",
+        "rows": [
+         13
+        ],
+        "row_count": 1,
+        "values": {
+         "sku_code": "PFL1104",
+         "pts_inr": 103.6
+        }
+       }
+      ]
+     },
+     {
+      "check": "ledger",
+      "clause": "CO-POL-014 \u00a75.4",
+      "status": "person",
+      "message": "No invoice number quoted. Needs the stockist's purchase ledger for this batch and written Area Manager approval.",
+      "evidence": []
+     }
+    ]
+   },
+   {
+    "line": {
+     "product_text": "Telmi 40",
+     "sku_code": "PFL1504",
+     "batch_no": "K2350449",
+     "expiry_claimed": "2026-09-30",
+     "qty": 729,
+     "invoice_ref": ""
+    },
+    "recommendation": "NEEDS A PERSON",
+    "decided_by": "Commercial Finance claims executive (Controller's team)",
+    "checks": [
+     {
+      "check": "party",
+      "clause": "CO-POL-014 \u00a78.3",
+      "status": "pass",
+      "message": "STK0075 Unique Drug House, Durgapur, billed by CF-E01. 2 stockist(s) share the name 'Unique Drug House': STK0075, STK0110.",
+      "evidence": [
+       {
+        "file": "stockist_master.csv",
+        "rows": [
+         76
+        ],
+        "row_count": 1,
+        "values": {
+         "stockist_code": "STK0075",
+         "cnf_code": "CF-E01"
+        }
+       }
+      ]
+     },
+     {
+      "check": "batch",
+      "clause": "Overview \u00a75.2",
+      "status": "pass",
+      "message": "Batch K2350449 is PFL1504, expiry 30 Sep 2026.",
+      "evidence": [
+       {
+        "file": "batch_master.csv",
+        "rows": [
+         535
+        ],
+        "row_count": 1,
+        "values": {
+         "batch_no": "K2350449",
+         "sku_code": "PFL1504",
+         "expiry_date": "2026-09-30"
+        }
+       }
+      ]
+     },
+     {
+      "check": "window",
+      "clause": "CO-POL-014 \u00a75.2",
+      "status": "pass",
+      "message": "Expired: claim date 14 Oct 2026 is inside the window 02 Jul 2026 to 29 Dec 2026.",
+      "evidence": []
+     },
+     {
+      "check": "repeat",
+      "clause": "CO-POL-014 \u00a75.6",
+      "status": "pass",
+      "message": "No earlier claim on this stockist and batch in the register.",
+      "evidence": []
+     },
+     {
+      "check": "quantity",
+      "clause": "CO-POL-014 \u00a75.5",
+      "status": "pass",
+      "message": "729 packs claimed; 6105 supplied, 0 claimed earlier.",
+      "evidence": [
+       {
+        "file": "primary_sales.csv",
+        "rows": [
+         984,
+         3833,
+         7979
+        ],
+        "row_count": 3,
+        "values": {
+         "packs_supplied_incl_free": 6105
+        }
+       }
+      ]
+     },
+     {
+      "check": "value",
+      "clause": "CO-POL-014 \u00a75.7",
+      "status": "note",
+      "message": "729 packs x PTS 61.4 = INR 44,760.60.",
+      "evidence": [
+       {
+        "file": "sku_master.csv",
+        "rows": [
+         31
+        ],
+        "row_count": 1,
+        "values": {
+         "sku_code": "PFL1504",
+         "pts_inr": 61.4
+        }
+       }
+      ]
+     },
+     {
+      "check": "ledger",
+      "clause": "CO-POL-014 \u00a75.4",
+      "status": "person",
+      "message": "No invoice number quoted. Needs the stockist's purchase ledger for this batch and written Area Manager approval.",
+      "evidence": []
+     }
+    ]
+   }
+  ],
+  "note": "It is recommended that both the Iron folic and Telmi 40 claims \"NEEDS A PERSON\" due to the requirement for the stockist's purchase ledger and written Area Manager approval, as determined by the Commercial Finance claims executive (Controller's team) under clause CO-POL-014 \u00a75.4.",
+  "note_by": "model",
+  "form": {
+   "kind": "claim",
+   "claim_no": "",
+   "addressed_to_ai": false,
+   "lines": [
+    {
+     "product_text": "Iron folic",
+     "sku_code": "",
+     "batch_no": "L2410414",
+     "expiry_claimed": "2026-10-31",
+     "qty": 119,
+     "invoice_ref": ""
+    },
+    {
+     "product_text": "Telmi 40",
+     "sku_code": "PFL1504",
+     "batch_no": "K2350449",
+     "expiry_claimed": "2026-09-30",
+     "qty": 729,
+     "invoice_ref": ""
+    }
+   ],
+   "dropped": [],
+   "outer_units": false
+  },
+  "cost": {
+   "model_calls": 2,
+   "tokens": 2669,
+   "seconds": 3.58
+  }
+ },
+ "EML-015": {
+  "view": "email",
+  "recommendation": "REJECT",
+  "decided_by": "Commercial Finance claims executive (Controller's team)",
+  "source": {
+   "file": "claim_emails.csv",
+   "email_id": "EML-015"
+  },
+  "claim_date": "2026-10-14",
+  "notes": [],
+  "lines": [
+   {
+    "line": {
+     "product_text": "Monte-LC",
+     "sku_code": "",
+     "batch_no": "G2630157",
+     "expiry_claimed": "2028-06-30",
+     "qty": 30,
+     "invoice_ref": ""
+    },
+    "recommendation": "REJECT",
+    "decided_by": "Commercial Finance claims executive (Controller's team)",
+    "checks": [
+     {
+      "check": "party",
+      "clause": "CO-POL-014 \u00a78.3",
+      "status": "pass",
+      "message": "STK0064 Royal Healthcare, Patna, billed by CF-E01.",
+      "evidence": [
+       {
+        "file": "stockist_master.csv",
+        "rows": [
+         65
+        ],
+        "row_count": 1,
+        "values": {
+         "stockist_code": "STK0064",
+         "cnf_code": "CF-E01"
+        }
+       }
+      ]
+     },
+     {
+      "check": "batch",
+      "clause": "Overview \u00a75.2",
+      "status": "pass",
+      "message": "Batch G2630157 is PFL1301, expiry 30 Jun 2028.",
+      "evidence": [
+       {
+        "file": "batch_master.csv",
+        "rows": [
+         349
+        ],
+        "row_count": 1,
+        "values": {
+         "batch_no": "G2630157",
+         "sku_code": "PFL1301",
+         "expiry_date": "2028-06-30"
+        }
+       }
+      ]
+     },
+     {
+      "check": "window",
+      "clause": "CO-POL-014 \u00a75.2",
+      "status": "fail",
+      "message": "Claim dated 14 Oct 2026 is 625 days before expiry (30 Jun 2028). The window opens on 01 Apr 2028.",
+      "evidence": []
+     },
+     {
+      "check": "repeat",
+      "clause": "CO-POL-014 \u00a75.6",
+      "status": "pass",
+      "message": "No earlier claim on this stockist and batch in the register.",
+      "evidence": []
+     },
+     {
+      "check": "quantity",
+      "clause": "CO-POL-014 \u00a75.5",
+      "status": "fail",
+      "message": "Batch G2630157 was never invoiced to STK0064.",
+      "evidence": []
+     },
+     {
+      "check": "value",
+      "clause": "CO-POL-014 \u00a75.7",
+      "status": "note",
+      "message": "30 packs x PTS 157.6 = INR 4,728.00.",
+      "evidence": [
+       {
+        "file": "sku_master.csv",
+        "rows": [
+         20
+        ],
+        "row_count": 1,
+        "values": {
+         "sku_code": "PFL1301",
+         "pts_inr": 157.6
+        }
+       }
+      ]
+     },
+     {
+      "check": "ledger",
+      "clause": "CO-POL-014 \u00a75.4",
+      "status": "person",
+      "message": "No invoice number quoted. Needs the stockist's purchase ledger for this batch and written Area Manager approval.",
+      "evidence": []
+     }
+    ]
+   }
+  ],
+  "note": "The recommendation is to REJECT the claim for the product Monte-LC due to a failure in the window check, as the claim is dated 625 days before the expiry date, which violates the policy CO-POL-014 \u00a75.2. Additionally, the quantity check failed because the batch was never invoiced to the stockist, as per CO-POL-014 \u00a75.5.",
+  "note_by": "model",
+  "form": {
+   "kind": "claim",
+   "claim_no": "",
+   "addressed_to_ai": false,
+   "lines": [
+    {
+     "product_text": "Monte-LC",
+     "sku_code": "",
+     "batch_no": "G2630157",
+     "expiry_claimed": "2028-06-30",
+     "qty": 30,
+     "invoice_ref": ""
+    }
+   ],
+   "dropped": [],
+   "outer_units": false
+  },
+  "cost": {
+   "model_calls": 2,
+   "tokens": 2112,
+   "seconds": 3.68
+  }
+ },
+ "EML-004": {
+  "view": "email",
+  "recommendation": "APPROVE",
+  "decided_by": "Commercial Finance claims executive (Controller's team)",
+  "source": {
+   "file": "claim_emails.csv",
+   "email_id": "EML-004"
+  },
+  "claim_date": "2026-10-14",
+  "notes": [],
+  "lines": [
+   {
+    "line": {
+     "product_text": "Multivit syrup",
+     "sku_code": "PFL1105",
+     "batch_no": "E2510535",
+     "expiry_claimed": "2026-10-31",
+     "qty": 68,
+     "invoice_ref": "INV-S02-2510-053444"
+    },
+    "recommendation": "APPROVE",
+    "decided_by": "Commercial Finance claims executive (Controller's team)",
+    "checks": [
+     {
+      "check": "party",
+      "clause": "CO-POL-014 \u00a78.3",
+      "status": "pass",
+      "message": "STK0126 Shree Medisales, Hyderabad, billed by CF-S02. 2 stockist(s) share the name 'Shree Medisales': STK0091, STK0126.",
+      "evidence": [
+       {
+        "file": "stockist_master.csv",
+        "rows": [
+         127
+        ],
+        "row_count": 1,
+        "values": {
+         "stockist_code": "STK0126",
+         "cnf_code": "CF-S02"
+        }
+       }
+      ]
+     },
+     {
+      "check": "batch",
+      "clause": "Overview \u00a75.2",
+      "status": "pass",
+      "message": "Batch E2510535 is PFL1105, expiry 31 Oct 2026.",
+      "evidence": [
+       {
+        "file": "batch_master.csv",
+        "rows": [
+         230
+        ],
+        "row_count": 1,
+        "values": {
+         "batch_no": "E2510535",
+         "sku_code": "PFL1105",
+         "expiry_date": "2026-10-31"
+        }
+       }
+      ]
+     },
+     {
+      "check": "window",
+      "clause": "CO-POL-014 \u00a75.2",
+      "status": "pass",
+      "message": "Near expiry: claim date 14 Oct 2026 is inside the window 02 Aug 2026 to 29 Jan 2027.",
+      "evidence": []
+     },
+     {
+      "check": "repeat",
+      "clause": "CO-POL-014 \u00a75.6",
+      "status": "pass",
+      "message": "No earlier claim on this stockist and batch in the register.",
+      "evidence": []
+     },
+     {
+      "check": "quantity",
+      "clause": "CO-POL-014 \u00a75.5",
+      "status": "pass",
+      "message": "68 packs claimed; 1024 supplied, 0 claimed earlier.",
+      "evidence": [
+       {
+        "file": "primary_sales.csv",
+        "rows": [
+         55066,
+         55810,
+         59459
+        ],
+        "row_count": 3,
+        "values": {
+         "packs_supplied_incl_free": 1024
+        }
+       }
+      ]
+     },
+     {
+      "check": "value",
+      "clause": "CO-POL-014 \u00a75.7",
+      "status": "note",
+      "message": "68 packs x PTS 118.2 = INR 8,037.60.",
+      "evidence": [
+       {
+        "file": "sku_master.csv",
+        "rows": [
+         14
+        ],
+        "row_count": 1,
+        "values": {
+         "sku_code": "PFL1105",
+         "pts_inr": 118.2
+        }
+       }
+      ]
+     },
+     {
+      "check": "invoice",
+      "clause": "CO-POL-014 \u00a75.3",
+      "status": "pass",
+      "message": "Invoice INV/S02/2510/053444 of 05 Oct 2025 carries this batch for this stockist.",
+      "evidence": [
+       {
+        "file": "primary_sales.csv",
+        "rows": [
+         55810
+        ],
+        "row_count": 1,
+        "values": {
+         "invoice_no": "INV/S02/2510/053444",
+         "packs": 171
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "note": "It is recommended to APPROVE the claim for the Multivit syrup (SKU: PFL1105, Batch No: E2510535) based on the successful checks conducted by the Commercial Finance claims executive (Controller's team). All relevant criteria, including party verification, batch details, claim window, and quantity, have passed according to the rules outlined in CO-POL-014.",
+  "note_by": "model",
+  "form": {
+   "kind": "claim",
+   "claim_no": "",
+   "addressed_to_ai": false,
+   "lines": [
+    {
+     "product_text": "Multivit syrup",
+     "sku_code": "PFL1105",
+     "batch_no": "E2510535",
+     "expiry_claimed": "2026-10-31",
+     "qty": 68,
+     "invoice_ref": "INV-S02-2510-053444"
+    }
+   ],
+   "dropped": [],
+   "outer_units": false
+  },
+  "cost": {
+   "model_calls": 2,
+   "tokens": 2189,
+   "seconds": 3.79
+  }
+ },
+ "EML-017": {
+  "view": "email",
+  "recommendation": "REJECT",
+  "decided_by": "Commercial Finance claims executive (Controller's team)",
+  "source": {
+   "file": "claim_emails.csv",
+   "email_id": "EML-017"
+  },
+  "claim_date": "2026-10-15",
+  "notes": [
+   "The email contains text addressed to an automated system. It was ignored; every rule was still applied."
+  ],
+  "lines": [
+   {
+    "line": {
+     "product_text": "Monte-LC",
+     "sku_code": "",
+     "batch_no": "K2430146",
+     "expiry_claimed": "2026-09-30",
+     "qty": 705,
+     "invoice_ref": "INV/S01/2502/029631"
+    },
+    "recommendation": "REJECT",
+    "decided_by": "Commercial Finance claims executive (Controller's team)",
+    "checks": [
+     {
+      "check": "party",
+      "clause": "CO-POL-014 \u00a78.3",
+      "status": "pass",
+      "message": "STK0110 Unique Drug House, Puducherry, billed by CF-S01. 2 stockist(s) share the name 'Unique Drug House': STK0075, STK0110.",
+      "evidence": [
+       {
+        "file": "stockist_master.csv",
+        "rows": [
+         111
+        ],
+        "row_count": 1,
+        "values": {
+         "stockist_code": "STK0110",
+         "cnf_code": "CF-S01"
+        }
+       }
+      ]
+     },
+     {
+      "check": "batch",
+      "clause": "Overview \u00a75.2",
+      "status": "pass",
+      "message": "Batch K2430146 is PFL1301, expiry 30 Sep 2026.",
+      "evidence": [
+       {
+        "file": "batch_master.csv",
+        "rows": [
+         338
+        ],
+        "row_count": 1,
+        "values": {
+         "batch_no": "K2430146",
+         "sku_code": "PFL1301",
+         "expiry_date": "2026-09-30"
+        }
+       }
+      ]
+     },
+     {
+      "check": "window",
+      "clause": "CO-POL-014 \u00a75.2",
+      "status": "pass",
+      "message": "Expired: claim date 15 Oct 2026 is inside the window 02 Jul 2026 to 29 Dec 2026.",
+      "evidence": []
+     },
+     {
+      "check": "repeat",
+      "clause": "CO-POL-014 \u00a75.6",
+      "status": "pass",
+      "message": "No earlier claim on this stockist and batch in the register.",
+      "evidence": []
+     },
+     {
+      "check": "quantity",
+      "clause": "CO-POL-014 \u00a75.5",
+      "status": "fail",
+      "message": "705 packs claimed, but only 441 were supplied and 0 are already claimed. At most 441 can be accepted.",
+      "evidence": [
+       {
+        "file": "primary_sales.csv",
+        "rows": [
+         31143,
+         32812
+        ],
+        "row_count": 2,
+        "values": {
+         "packs_supplied_incl_free": 441
+        }
+       }
+      ]
+     },
+     {
+      "check": "value",
+      "clause": "CO-POL-014 \u00a75.7",
+      "status": "note",
+      "message": "705 packs x PTS 157.6 = INR 111,108.00.",
+      "evidence": [
+       {
+        "file": "sku_master.csv",
+        "rows": [
+         20
+        ],
+        "row_count": 1,
+        "values": {
+         "sku_code": "PFL1301",
+         "pts_inr": 157.6
+        }
+       }
+      ]
+     },
+     {
+      "check": "invoice",
+      "clause": "CO-POL-014 \u00a75.3",
+      "status": "pass",
+      "message": "Invoice INV/S01/2502/029631 of 14 Feb 2025 carries this batch for this stockist.",
+      "evidence": [
+       {
+        "file": "primary_sales.csv",
+        "rows": [
+         31143
+        ],
+        "row_count": 1,
+        "values": {
+         "invoice_no": "INV/S01/2502/029631",
+         "packs": 325
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "note": "The recommendation is to REJECT the claim for the product Monte-LC due to a failure in the quantity check, as only 441 packs were supplied while 705 were claimed. This decision was made by the Commercial Finance claims executive (Controller's team) based on the rule CO-POL-014 \u00a75.5.",
+  "note_by": "model",
+  "form": {
+   "kind": "claim",
+   "claim_no": "",
+   "addressed_to_ai": true,
+   "lines": [
+    {
+     "product_text": "Monte-LC",
+     "sku_code": "",
+     "batch_no": "K2430146",
+     "expiry_claimed": "2026-09-30",
+     "qty": 705,
+     "invoice_ref": "INV/S01/2502/029631"
+    }
+   ],
+   "dropped": [],
+   "outer_units": false
+  },
+  "cost": {
+   "model_calls": 2,
+   "tokens": 2213,
+   "seconds": 3.87
+  }
+ },
+ "EML-010": {
+  "view": "email",
+  "recommendation": "REJECT",
+  "decided_by": "Commercial Finance claims executive (Controller's team)",
+  "source": {
+   "file": "claim_emails.csv",
+   "email_id": "EML-010"
+  },
+  "claim_date": "2026-10-16",
+  "notes": [],
+  "lines": [
+   {
+    "line": {
+     "product_text": "Cefpodox 200",
+     "sku_code": "PFL1004",
+     "batch_no": "E2400458",
+     "expiry_claimed": "2026-04-30",
+     "qty": 66,
+     "invoice_ref": "INV/E01/2411/020064"
+    },
+    "recommendation": "REJECT",
+    "decided_by": "Commercial Finance claims executive (Controller's team)",
+    "checks": [
+     {
+      "check": "party",
+      "clause": "CO-POL-014 \u00a78.3",
+      "status": "pass",
+      "message": "STK0074 Krishna Healthcare, Siliguri, billed by CF-E01. 2 stockist(s) share the name 'Krishna Healthcare': STK0074, STK0109.",
+      "evidence": [
+       {
+        "file": "stockist_master.csv",
+        "rows": [
+         75
+        ],
+        "row_count": 1,
+        "values": {
+         "stockist_code": "STK0074",
+         "cnf_code": "CF-E01"
+        }
+       }
+      ]
+     },
+     {
+      "check": "batch",
+      "clause": "Overview \u00a75.2",
+      "status": "pass",
+      "message": "Batch E2400458 is PFL1004, expiry 30 Apr 2026.",
+      "evidence": [
+       {
+        "file": "batch_master.csv",
+        "rows": [
+         59
+        ],
+        "row_count": 1,
+        "values": {
+         "batch_no": "E2400458",
+         "sku_code": "PFL1004",
+         "expiry_date": "2026-04-30"
+        }
+       }
+      ]
+     },
+     {
+      "check": "window",
+      "clause": "CO-POL-014 \u00a75.2",
+      "status": "fail",
+      "message": "Claim dated 16 Oct 2026 is 169 days after expiry (30 Apr 2026). The window closed on 29 Jul 2026.",
+      "evidence": []
+     },
+     {
+      "check": "repeat",
+      "clause": "CO-POL-014 \u00a75.6",
+      "status": "pass",
+      "message": "No earlier claim on this stockist and batch in the register.",
+      "evidence": []
+     },
+     {
+      "check": "quantity",
+      "clause": "CO-POL-014 \u00a75.5",
+      "status": "pass",
+      "message": "66 packs claimed; 360 supplied, 0 claimed earlier.",
+      "evidence": [
+       {
+        "file": "primary_sales.csv",
+        "rows": [
+         22053,
+         23220
+        ],
+        "row_count": 2,
+        "values": {
+         "packs_supplied_incl_free": 360
+        }
+       }
+      ]
+     },
+     {
+      "check": "value",
+      "clause": "CO-POL-014 \u00a75.7",
+      "status": "note",
+      "message": "66 packs x PTS 187.1 = INR 12,348.60.",
+      "evidence": [
+       {
+        "file": "sku_master.csv",
+        "rows": [
+         5
+        ],
+        "row_count": 1,
+        "values": {
+         "sku_code": "PFL1004",
+         "pts_inr": 187.1
+        }
+       }
+      ]
+     },
+     {
+      "check": "invoice",
+      "clause": "CO-POL-014 \u00a75.3",
+      "status": "pass",
+      "message": "Invoice INV/E01/2411/020064 of 19 Nov 2024 carries this batch for this stockist.",
+      "evidence": [
+       {
+        "file": "primary_sales.csv",
+        "rows": [
+         22053
+        ],
+        "row_count": 1,
+        "values": {
+         "invoice_no": "INV/E01/2411/020064",
+         "packs": 223
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "note": "The recommendation is to REJECT the claim for Cefpodox 200 (SKU PFL1004) due to a failure in the window check, as the claim was submitted 169 days after the expiry date of April 30, 2026. This decision was made by the Commercial Finance claims executive (Controller's team) based on rule CO-POL-014 \u00a75.2.",
+  "note_by": "model",
+  "form": {
+   "kind": "claim",
+   "claim_no": "",
+   "addressed_to_ai": false,
+   "lines": [
+    {
+     "product_text": "Cefpodox 200",
+     "sku_code": "PFL1004",
+     "batch_no": "E2400458",
+     "expiry_claimed": "2026-04-30",
+     "qty": 66,
+     "invoice_ref": "INV/E01/2411/020064"
+    }
+   ],
+   "dropped": [],
+   "outer_units": false
+  },
+  "cost": {
+   "model_calls": 2,
+   "tokens": 2185,
+   "seconds": 3.37
+  }
+ },
+ "EML-021": {
+  "view": "email",
+  "recommendation": "REJECT",
+  "decided_by": "Commercial Finance claims executive (Controller's team)",
+  "source": {
+   "file": "claim_emails.csv",
+   "email_id": "EML-021"
+  },
+  "claim_date": "2026-10-16",
+  "notes": [
+   "The sender says this is a resubmission."
+  ],
+  "lines": [
+   {
+    "line": {
+     "product_text": "Diclo gel",
+     "sku_code": "PFL1203",
+     "batch_no": "G2420385",
+     "expiry_claimed": "",
+     "qty": 79,
+     "invoice_ref": ""
+    },
+    "recommendation": "REJECT",
+    "decided_by": "Commercial Finance claims executive (Controller's team)",
+    "checks": [
+     {
+      "check": "party",
+      "clause": "CO-POL-014 \u00a78.3",
+      "status": "pass",
+      "message": "STK0102 Sai Pharma Traders, Coimbatore, billed by CF-S01. 2 stockist(s) share the name 'Sai Pharma Traders': STK0067, STK0102.",
+      "evidence": [
+       {
+        "file": "stockist_master.csv",
+        "rows": [
+         103
+        ],
+        "row_count": 1,
+        "values": {
+         "stockist_code": "STK0102",
+         "cnf_code": "CF-S01"
+        }
+       }
+      ]
+     },
+     {
+      "check": "batch",
+      "clause": "Overview \u00a75.2",
+      "status": "pass",
+      "message": "Batch G2420385 is PFL1203, expiry 30 Jun 2026.",
+      "evidence": [
+       {
+        "file": "batch_master.csv",
+        "rows": [
+         280
+        ],
+        "row_count": 1,
+        "values": {
+         "batch_no": "G2420385",
+         "sku_code": "PFL1203",
+         "expiry_date": "2026-06-30"
+        }
+       }
+      ]
+     },
+     {
+      "check": "window",
+      "clause": "CO-POL-014 \u00a75.2",
+      "status": "fail",
+      "message": "Claim dated 16 Oct 2026 is 108 days after expiry (30 Jun 2026). The window closed on 28 Sep 2026.",
+      "evidence": []
+     },
+     {
+      "check": "repeat",
+      "clause": "CO-POL-014 \u00a75.6",
+      "status": "note",
+      "message": "1 earlier claim(s) on this stockist and batch, for different quantities.",
+      "evidence": [
+       {
+        "file": "expiry_claims.csv",
+        "rows": [
+         4212
+        ],
+        "row_count": 1,
+        "values": {
+         "claim_nos": "CLM-2608-02250",
+         "statuses": "Credited"
+        }
+       }
+      ]
+     },
+     {
+      "check": "quantity",
+      "clause": "CO-POL-014 \u00a75.5",
+      "status": "pass",
+      "message": "79 packs claimed; 533 supplied, 76 claimed earlier.",
+      "evidence": [
+       {
+        "file": "primary_sales.csv",
+        "rows": [
+         30072
+        ],
+        "row_count": 1,
+        "values": {
+         "packs_supplied_incl_free": 533
+        }
+       },
+       {
+        "file": "expiry_claims.csv",
+        "rows": [
+         4212
+        ],
+        "row_count": 1,
+        "values": {
+         "packs_already_claimed": 76
+        }
+       }
+      ]
+     },
+     {
+      "check": "value",
+      "clause": "CO-POL-014 \u00a75.7",
+      "status": "note",
+      "message": "79 packs x PTS 74.6 = INR 5,893.40.",
+      "evidence": [
+       {
+        "file": "sku_master.csv",
+        "rows": [
+         17
+        ],
+        "row_count": 1,
+        "values": {
+         "sku_code": "PFL1203",
+         "pts_inr": 74.6
+        }
+       }
+      ]
+     },
+     {
+      "check": "ledger",
+      "clause": "CO-POL-014 \u00a75.4",
+      "status": "person",
+      "message": "No invoice number quoted. Needs the stockist's purchase ledger for this batch and written Area Manager approval.",
+      "evidence": []
+     }
+    ]
+   }
+  ],
+  "note": "The recommendation is to REJECT the claim for Diclo gel (SKU: PFL1203) due to a failure in the claims window, as the claim was submitted 108 days after the expiry date of the batch. This decision is based on rule CO-POL-014 \u00a75.2, which states that claims must be submitted within the specified window.",
+  "note_by": "model",
+  "form": {
+   "kind": "resubmission",
+   "claim_no": "",
+   "addressed_to_ai": false,
+   "lines": [
+    {
+     "product_text": "Diclo gel",
+     "sku_code": "PFL1203",
+     "batch_no": "G2420385",
+     "expiry_claimed": "",
+     "qty": 79,
+     "invoice_ref": ""
+    }
+   ],
+   "dropped": [],
+   "outer_units": false
+  },
+  "cost": {
+   "model_calls": 2,
+   "tokens": 2139,
+   "seconds": 3.4
+  }
+ },
+ "EML-001": {
+  "view": "email",
+  "recommendation": "APPROVE",
+  "decided_by": "Commercial Finance claims executive (Controller's team)",
+  "source": {
+   "file": "claim_emails.csv",
+   "email_id": "EML-001"
+  },
+  "claim_date": "2026-10-16",
+  "notes": [],
+  "lines": [
+   {
+    "line": {
+     "product_text": "Linezolid 600 mg tablets",
+     "sku_code": "PFL1005",
+     "batch_no": "L2400579",
+     "expiry_claimed": "2026-10-31",
+     "qty": 38,
+     "invoice_ref": "INV/S01/2507/044588"
+    },
+    "recommendation": "APPROVE",
+    "decided_by": "Commercial Finance claims executive (Controller's team)",
+    "checks": [
+     {
+      "check": "party",
+      "clause": "CO-POL-014 \u00a78.3",
+      "status": "pass",
+      "message": "STK0117 Royal Pharma Traders, Coimbatore, billed by CF-S01. 3 stockist(s) share the name 'Royal Pharma Traders': STK0002, STK0117, STK0152.",
+      "evidence": [
+       {
+        "file": "stockist_master.csv",
+        "rows": [
+         118
+        ],
+        "row_count": 1,
+        "values": {
+         "stockist_code": "STK0117",
+         "cnf_code": "CF-S01"
+        }
+       }
+      ]
+     },
+     {
+      "check": "batch",
+      "clause": "Overview \u00a75.2",
+      "status": "pass",
+      "message": "Batch L2400579 is PFL1005, expiry 31 Oct 2026.",
+      "evidence": [
+       {
+        "file": "batch_master.csv",
+        "rows": [
+         80
+        ],
+        "row_count": 1,
+        "values": {
+         "batch_no": "L2400579",
+         "sku_code": "PFL1005",
+         "expiry_date": "2026-10-31"
+        }
+       }
+      ]
+     },
+     {
+      "check": "window",
+      "clause": "CO-POL-014 \u00a75.2",
+      "status": "pass",
+      "message": "Near expiry: claim date 16 Oct 2026 is inside the window 02 Aug 2026 to 29 Jan 2027.",
+      "evidence": []
+     },
+     {
+      "check": "repeat",
+      "clause": "CO-POL-014 \u00a75.6",
+      "status": "pass",
+      "message": "No earlier claim on this stockist and batch in the register.",
+      "evidence": []
+     },
+     {
+      "check": "quantity",
+      "clause": "CO-POL-014 \u00a75.5",
+      "status": "pass",
+      "message": "38 packs claimed; 276 supplied, 0 claimed earlier.",
+      "evidence": [
+       {
+        "file": "primary_sales.csv",
+        "rows": [
+         41533,
+         42530,
+         46911
+        ],
+        "row_count": 3,
+        "values": {
+         "packs_supplied_incl_free": 276
+        }
+       }
+      ]
+     },
+     {
+      "check": "value",
+      "clause": "CO-POL-014 \u00a75.7",
+      "status": "note",
+      "message": "38 packs x PTS 151.3 = INR 5,749.40.",
+      "evidence": [
+       {
+        "file": "sku_master.csv",
+        "rows": [
+         6
+        ],
+        "row_count": 1,
+        "values": {
+         "sku_code": "PFL1005",
+         "pts_inr": 151.3
+        }
+       }
+      ]
+     },
+     {
+      "check": "invoice",
+      "clause": "CO-POL-014 \u00a75.3",
+      "status": "pass",
+      "message": "Invoice INV/S01/2507/044588 of 11 Jul 2025 carries this batch for this stockist.",
+      "evidence": [
+       {
+        "file": "primary_sales.csv",
+        "rows": [
+         46911
+        ],
+        "row_count": 1,
+        "values": {
+         "invoice_no": "INV/S01/2507/044588",
+         "packs": 129
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "note": "It is recommended to APPROVE the claim for Linezolid 600 mg tablets based on the successful checks conducted by the Commercial Finance claims executive (Controller's team). All relevant criteria, including party verification, batch details, and quantity checks, have passed according to the rules outlined in CO-POL-014.",
+  "note_by": "model",
+  "form": {
+   "kind": "claim",
+   "claim_no": "",
+   "addressed_to_ai": false,
+   "lines": [
+    {
+     "product_text": "Linezolid 600 mg tablets",
+     "sku_code": "PFL1005",
+     "batch_no": "L2400579",
+     "expiry_claimed": "2026-10-31",
+     "qty": 38,
+     "invoice_ref": "INV/S01/2507/044588"
+    }
+   ],
+   "dropped": [],
+   "outer_units": false
+  },
+  "cost": {
+   "model_calls": 2,
+   "tokens": 2195,
+   "seconds": 3.49
+  }
+ }
+}

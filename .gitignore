@@ -1,0 +1,16 @@
+# secrets
+.env
+*.env
+!.env.example
+
+# environments and caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.vercel/
+.DS_Store
+
+# redundant / regenerable
+pfizer-fde-use-case.zip
+discovery/out/*.pkl

@@ -1,0 +1,125 @@
+"""One test per rule, at, just inside and just outside each limit. No model, no API key."""
+from datetime import date, timedelta
+
+import config as C
+from agent import rules as R
+
+EXP = date(2026, 9, 30)
+
+
+def test_window_last_day_after_expiry_passes_and_next_day_fails():
+    assert R.check_window(EXP, EXP + timedelta(days=C.EXPIRED_DAYS_AFTER))["status"] == "pass"
+    assert R.check_window(EXP, EXP + timedelta(days=C.EXPIRED_DAYS_AFTER + 1))["status"] == "fail"
+
+
+def test_window_first_day_before_expiry_passes_and_day_before_fails():
+    assert R.check_window(EXP, EXP - timedelta(days=C.NEAR_EXPIRY_DAYS_BEFORE))["status"] == "pass"
+    assert R.check_window(EXP, EXP - timedelta(days=C.NEAR_EXPIRY_DAYS_BEFORE + 1))["status"] == "fail"
+
+
+def test_window_names_near_expiry_and_expired():
+    assert "Near expiry" in R.check_window(EXP, EXP)["message"]
+    assert "Expired" in R.check_window(EXP, EXP + timedelta(days=1))["message"]
+
+
+def test_invoice_format_is_normalised_but_digits_never_change():
+    assert R.normalise_invoice("inv-s02-2510-053444") == "INV/S02/2510/053444"
+    assert R.normalise_invoice(" INV/N01/2412/022066 ") == "INV/N01/2412/022066"
+    assert R.normalise_invoice(None) == ""
+
+
+def test_unknown_batch_is_not_found_never_guessed():
+    check, b = R.check_batch("K23O0830", None, None)      # letter O typed for a zero (EML-007)
+    assert check["status"] == "not_found" and b is None
+
+
+def test_batch_from_another_product_needs_a_person():
+    check, _ = R.check_batch("F2440122", "PFL1001", None)  # this batch is PFL1401
+    assert check["status"] == "person"
+
+
+def test_claimed_expiry_that_differs_from_master_is_noted_and_master_wins():
+    check, b = R.check_batch("K2410413", "PFL1104", "2027-03-31")   # EML-012 claims Mar 2027
+    assert check["status"] == "note" and f"{b['expiry_date']:%Y-%m}" == "2026-09"
+
+
+def test_unknown_stockist_needs_a_person():
+    assert R.check_stockist(None)["status"] == "person"
+    assert R.check_stockist("STK9999")["status"] == "person"
+    assert R.check_stockist("stk0025 ")["status"] == "pass"
+
+
+def test_repeat_same_quantity_is_flagged_as_possible_duplicate():
+    # expiry_claims.csv rows 3269 and 3596: STK0025, F2440122, 272 packs, credited twice
+    check = R.check_repeat("STK0025", "F2440122", 272)
+    assert check["status"] == "person" and "CLM-2605-04488" in check["evidence"][0]["values"]["claim_nos"]
+
+
+def test_repeat_different_quantity_is_only_a_note():
+    assert R.check_repeat("STK0025", "F2440122", 5)["status"] == "note"
+
+
+def test_quantity_at_limit_passes_and_one_over_fails():
+    b = R.D.batch("F2440122")                      # 2,457 packs supplied to STK0025, 544 already claimed
+    left = 2457 - 544
+    assert R.check_quantity("STK0025", b, left)["status"] == "pass"
+    over = R.check_quantity("STK0025", b, left + 1)
+    assert over["status"] == "fail" and f"At most {left}" in over["message"]
+
+
+def test_batch_never_invoiced_to_stockist_fails():
+    # H2510160 was made Aug 2025, inside the sales extract, and never billed to STK0001
+    assert R.check_quantity("STK0001", R.D.batch("H2510160"), 10)["status"] == "fail"
+
+
+def test_missing_invoice_goes_to_a_person_after_ledger_route_and_fails_before():
+    assert R.check_invoice(None, "STK0025", "F2440122", C.LEDGER_ROUTE_FROM)["status"] == "person"
+    assert R.check_invoice("", "STK0025", "F2440122", C.LEDGER_ROUTE_FROM - timedelta(days=1))["status"] == "fail"
+
+
+def test_invoice_must_carry_this_batch_for_this_stockist():
+    assert R.check_invoice("INV/N01/2412/022066", "STK0025", "F2440122", date(2026, 3, 20))["status"] == "pass"
+    assert R.check_invoice("INV/N01/2412/022066", "STK0026", "F2440122", date(2026, 3, 20))["status"] == "fail"
+    assert R.check_invoice("INV/N01/2412/999999", "STK0025", "F2440122", date(2026, 3, 20))["status"] == "not_found"
+
+
+def test_decide_reject_beats_person_beats_approve():
+    mk = lambda *s: [{"status": x} for x in s]
+    assert R.decide(mk("pass", "note")) == "APPROVE"
+    assert R.decide(mk("pass", "person")) == "NEEDS A PERSON"
+    assert R.decide(mk("pass", "not_found")) == "NEEDS A PERSON"
+    assert R.decide(mk("person", "fail")) == "REJECT"
+
+
+def test_whole_line_claim_long_after_expiry_is_rejected():
+    out = R.check_claim_line({"stockist_code": "STK0074", "sku_code": "PFL1004", "batch_no": "E2400458", "expiry_claimed": "2026-04-30",
+                              "qty": 66, "invoice_ref": "INV/E01/2411/020064", "claim_date": date(2026, 10, 16)})   # EML-010
+    assert out["recommendation"] == "REJECT"
+
+
+def test_whole_line_without_batch_needs_a_person():
+    out = R.check_claim_line({"stockist_code": "STK0043", "sku_code": "PFL1503", "batch_no": None, "qty": 168, "claim_date": date(2026, 10, 1)})  # EML-006
+    assert out["recommendation"] == "NEEDS A PERSON"
+
+
+CLAIMED = date(2026, 7, 1)
+
+
+def test_settlement_credit_note_on_the_last_day_is_within_and_next_day_is_over():
+    on_time = R.check_settlement("Credited", CLAIMED, CLAIMED + timedelta(days=C.CN_DAYS), 7)
+    late = R.check_settlement("Credited", CLAIMED, CLAIMED + timedelta(days=C.CN_DAYS + 1), 7)
+    assert on_time["status"] == late["status"] == "note" and on_time["clause"] == "CO-POL-014 §5.6"
+    assert "within the limit" in on_time["message"] and "over by 1 day." in late["message"]
+    assert late["evidence"][0]["file"] == "expiry_claims.csv" and late["evidence"][0]["rows"] == [7]
+
+
+def test_settlement_pending_is_measured_to_the_data_date():
+    within = R.check_settlement("Pending", C.DATA_AS_OF - timedelta(days=C.CN_DAYS), None, 9)
+    over = R.check_settlement("Pending", C.DATA_AS_OF - timedelta(days=C.CN_DAYS + 5), None, 9)
+    assert "within the limit" in within["message"] and "over by 5 days" in over["message"]
+    assert f"{C.DATA_AS_OF:%d %b %Y}" in over["message"] and over["evidence"][0]["values"]["data_as_of"] == str(C.DATA_AS_OF)
+
+
+def test_settlement_gives_no_check_for_rejected_or_a_missing_credit_note_date():
+    assert R.check_settlement("Rejected", CLAIMED, None, 3) is None
+    assert R.check_settlement("Credited", CLAIMED, None, 3) is None

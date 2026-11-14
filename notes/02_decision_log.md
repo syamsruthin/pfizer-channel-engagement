@@ -1,0 +1,372 @@
+# Decision log
+
+Every decision that shaped the project, so each can be explained and defended. Newest entries go at the end of
+their section. Never delete an entry: if a decision changes, add a new one and mark the old one "replaced by".
+
+**How to read "Basis":**
+- **Recorded** — the reason is written in a note, a code comment or a document, cited in "Where".
+- **Inferred** — the decision is visible in the files but its reason was not written down when it was made. The
+  reason given is my reading of the code and notes on 14 Nov 2026. **Confirm or correct these before the panel.**
+- **Not recorded** — the decision is visible, and I could not find a reason. These need an answer from you.
+
+Entries D1–D75 were back-filled on 14 Nov 2026 from `notes/00`, `notes/01`, `discovery/` and `pilot/`. The
+conversations in which the discovery scripts and the pilot were written were not available for the back-fill, so
+anything discussed there and not written into a file is missing here. See section L.
+
+---
+
+## A. Framing and scope
+
+| # | Decision | Why | Where | Basis |
+|---|---|---|---|---|
+| D1 | Do not build the demand-forecasting tool the CFO asked for. | It would recover little of the money: ₹32.7 cr of ₹38.3 cr unsupplied sits on ten Tier A scheme SKUs inside nine-day scheme windows; the rest is allocation between C&Fs; national stock is adequate; 91% of last year's expiry claims are on scheme-bought stock; forecast error stayed about 14% while both measures got worse. | `notes/01` §3; `notes/00` §13 items 1–2, §15 | Recorded |
+| D2 | "Reduce cost" means money recovered for the client first, running cost of the pilot second. | The brief judges rupees a year saved with the method shown; the architecture note must also state cost per run. Both point to code for facts and rules, the model only for reading and explaining. | `notes/00` §1 | Recorded |
+| D3 | Rank problems by rupees a year, each with evidence rows and a named owner. | Required by the discovery deliverable; a number with no source does not count. | `notes/00` §2, §21.1; `notes/01` §2 | Recorded |
+| D4 | Breakage and transport are not pursued. | ₹8 lakh over 30 months (182 claims): too small. This contradicts the Controller's view that breakage is a transporter problem. | `notes/01` Problem 7; `notes/00` §13 item 6 | Recorded |
+| D5 | H9 (unclaimed C&F contract remedies) is logged but not sized. | The handling-fee rate is not in the pack; it is a client question (Q16). | `notes/01` §4; `notes/00` §19.1 item 3 | Recorded |
+| D6 | Slow credit notes (45 days) are reported as a problem but have no view of their own in the pilot. | Not recorded. Likely because the claim check shortens the cycle indirectly and there is no decision to automate. | `notes/01` Problem 6 | Not recorded |
+| D7 | Short-dated dispatch (Problem 3) has no view of its own; it appears inside the scheme outlook as the 60% shelf-life test. | Its money overlaps with schemes (Problem 1), and shelf life left at invoice is one of the two things that predict a return. | `notes/01` Problem 3, §6; `pilot/agent/views.py` | Inferred |
+| D8 | Screens, notes and deck use generic product descriptions and SKU codes, not brand names. | The overview says "generic descriptions and internal SKU codes only". The model maps trade shorthand to an SKU and code confirms it against the masters. | `notes/00` §19.2 | Recorded |
+
+## B. Data and cleaning
+
+| # | Decision | Why | Where | Basis |
+|---|---|---|---|---|
+| D9 | Raw extracts in `data-pack/data/` are never edited. Cleaned copies are written elsewhere. | So every figure can be traced to the client's own file. | `pilot/scripts/prepare_data.py` | Recorded |
+| D10 | Every cleaned row keeps `src_row`, its line number in the raw CSV (header = line 1). | The accuracy bar: every number needs its file and row. | `discovery/load.py`, `prepare_data.py` | Recorded |
+| D11 | Codes are trimmed and upper-cased; `PFL-1303` becomes `PFL1303`; `CFE01` becomes `CF-E01`. | Mixed formats broke joins. Before this fix, 109 claims looked as if they cited a batch from another SKU; after it, none do. | `load.py`; `notes/01` §1 | Recorded |
+| D12 | Three date formats are parsed explicitly; the script stops if any date cannot be parsed. | A silent wrong date would corrupt every window rule. | `load.py` `_date` | Recorded |
+| D13 | Exact repeated rows are removed, keeping the first: 746 of 93,809 sales rows, 23 of 4,526 claim rows. | They are export repeats, not business duplicates. Counting them would double sales and invent duplicate claims. Business duplicates are looked for afterwards. | `notes/01` §1; `notes/00` §18 | Recorded |
+| D14 | `scheme_code` values of blank, `NA` and `-` mean "not on a scheme". | Three spellings of the same thing in the extract. | `load.py` | Recorded |
+| D15 | Unsupplied quantity = ordered − invoiced − free. | `ordered_qty` includes the free packs on scheme lines. Only this definition matches the QBR fill rate (90.85% vs 90.9%); without it fill rate looks 3 to 4 points worse. | `notes/01` §1; `02_fillrate.py` | Recorded |
+| D16 | C&F stock is summed across rows for totals, but stuck stock is judged row by row. | One batch at one C&F can sit in several lots; the sum matches the QBR inventory but hides lots that do not move. | `notes/01` §1 | Recorded |
+| D17 | All rupee values are at the master PTS. | The overview requires it, and PTS is constant per SKU across all 30 months of sales. | `notes/01` header, §4 | Recorded |
+| D18 | The data was accepted as trustworthy only after it reconciled to the client's QBR on seven measures, across all five quarters. | So the panel cannot dismiss the findings as a data error. | `notes/01` §1; `01_reconcile.py` | Recorded |
+| D19 | A blank batch on a sales line is read as "line not supplied". | Stated in the pack. It cannot distinguish no stock from a credit block; that is an open client question (Q17). | `notes/00` §19.1 item 5 | Recorded |
+| D20 | Voice-note evidence is quoted only from the translated speech, not from any analysis text in the transcripts. | The analysis sections are not the client's words. | `notes/00` §18 | Recorded |
+| D21 | A fresh Python 3.12 virtual environment (`.venv`) is used, not the system Anaconda Python. | Anaconda has a NumPy 1/2 conflict that breaks pandas. | Project memory | Recorded |
+
+## C. How each problem was sized
+
+| # | Decision | Why | Where | Basis |
+|---|---|---|---|---|
+| D22 | "Last 12 months" is 01 Oct 2025 to 30 Sep 2026. | The extracts end on 30 Sep 2026. | `notes/01` header | Recorded |
+| D23 | Return rates are measured only on batches expiring by 30 Jun 2026. | Claims are allowed up to 90 days after expiry, so only these batches have a claim window that closed inside the data. Later batches would understate returns. | `notes/01` Problem 1; `views.py` `MATURED` | Recorded |
+| D24 | Scheme excess = claims on scheme-bought stock × (scheme rate − non-scheme rate) ÷ scheme rate, by tier. Result ₹3.79 cr a year. | Only the part of returns above the normal rate is blamed on schemes. | `notes/01` Problem 1; `09_final_sizing.py` | Recorded |
+| D25 | The ₹8.5 cr still to come back on scheme stock is called an extrapolation, not a forecast. | It applies historical rates to stock already supplied; it answers the CFO's "how much of June will come back?". | `notes/01` Problem 1 | Recorded |
+| D26 | Lost supply is sized as ₹5.15 cr unsupplied outside scheme windows, not the ₹33.3 cr total. | ₹28.2 cr of the total falls in scheme windows where stockists order 1.5 times or more of a normal month, so it overstates real lost sales. | `notes/01` Problem 2 | Recorded |
+| D27 | The ₹5.15 cr is stated as sales value at PTS, not profit, and partly re-ordered later. | How much is lost for good is a judgement and is said openly. | `notes/01` Problem 2 | Recorded |
+| D28 | Short-dated dispatch (₹0.6 cr a year) is marked approximate and overlapping with schemes. | It is the extra returns on stock dispatched under 60% shelf life; much of that stock was also on scheme. | `notes/01` Problem 3 | Recorded |
+| D29 | A "frozen lot" is one whose quantity is unchanged across at least three month-end snapshots. | It shows the lot is not being picked while other batches of the same product ship. Only Kolkata has any (41 lots, ₹59.9 lakh at 31 Aug). | `notes/01` Problem 4; `views.py` `stock_risk` | Recorded |
+| D30 | Claim leakage is counted with "first match wins" across the rules. | So one claim breaking two rules is not counted twice. | `notes/01` Problem 5 | Recorded |
+| D31 | Claims made before the window opens are separated from clear-cut leakage. | The stock would come back in-window anyway, so rejecting them delays the credit and saves little. | `notes/01` Problem 5 | Recorded |
+| D32 | Claims with no invoice reference since April 2025 (₹66 lakh a year) are "needs a person", not leakage. | Policy §5.4 allows them through a ledger check and Area Manager approval; the data cannot show whether that happened. | `notes/01` Problem 5 | Recorded |
+| D33 | 971 claims on batches made before October 2023 are "cannot be checked", not fraud. | Those batches were archived out of the batch master. | `notes/01` Problem 5; `notes/00` §18 | Recorded |
+| D34 | The 327 claims where credit differs from claim value are treated as partial credits. | All are under-credits, none an overpayment. | `notes/01` §1 | Recorded |
+
+## D. Pilot scope and users
+
+| # | Decision | Why | Where | Basis |
+|---|---|---|---|---|
+| D35 | One system, three views on a shared data layer: claim check, scheme outlook, stock at risk. | The money ranks schemes first and allocation second; claims is fifth but is the best fit for a LangGraph workflow and the accuracy bar and has the clearest regular user. The brief rewards one graph serving several users and counts coverage. | `notes/01` §5; `notes/00` §16 | Recorded |
+| D36 | Each view has a named owner who decides; the tool only recommends or drafts. | The charter: credit notes, write-offs, returns to the CDC and scheme approvals stay with their owners. | `notes/00` §3, §19.2; `pilot/AGENTS.md` | Recorded |
+| D37 | Owners: claims executive in Commercial Finance (claims); National Sales Manager, with the CFO for cap exceptions (schemes); Regional Distribution Manager and Head of Supply Chain (stock). | Each asked for this in their interview, in their own words. | `notes/00` §16; `pilot/README.md` | Recorded |
+| D38 | The scheme view works at SKU and C&F level, not stockist level. | A back-test of 1,736 past scheme purchases showed that stockist stock estimated from primary sales does not predict returns (flat 12% to 17%). Without secondary sales it cannot be done honestly. This replaces the earlier idea in `notes/00` §13 item 7. | `notes/01` §6; `10_scheme_backtest.py` | Recorded |
+| D39 | The NSM does not get the stockist list he asked for, and the deck must say why. | Follows from D38. | `notes/01` §6 | Recorded |
+| D40 | No design depends on stockists uploading data. | The 2023 DMS pilot stopped because stockists did not upload. | `notes/00` §19.1 item 6 | Recorded |
+| D41 | The pilot runs on static extracts to 30 Sep 2026 and writes to no client system. | Charter: read-only on extracts. | `notes/00` §3; `config.py` `DATA_AS_OF` | Recorded |
+
+## E. Architecture and the code/model split
+
+| # | Decision | Why | Where | Basis |
+|---|---|---|---|---|
+| D42 | One LangGraph graph with conditional edges choosing the view and, after an email is read, claim / status query / not a claim. | LangGraph is the one fixed rule of the brief; cases that need different handling call for conditional edges. | `pilot/agent/graph.py`; `notes/00` §3 | Recorded |
+| D43 | The model has two jobs only: read one email into a form, and write a short explanation of a claim decision. | Brief's split: the model reads messy text and explains; code does every exact fact, rule and routing. Also keeps cost per run low. | `graph.py`, `llm.py`, `AGENTS.md` | Recorded |
+| D44 | The model never decides. `decide()` in code turns checks into a recommendation. | A step that moves money needs a rule and a named person, not a model. | `rules.py` `decide`; `AGENTS.md` | Recorded |
+| D45 | Reading the email uses structured output with a fixed schema (`EmailRead`). | The brief's pattern for "the model fills a form that code acts on". | `llm.py` | Recorded |
+| D46 | `verify_form` drops any batch, quantity, invoice or claim number the model wrote that is not found in the email text; an SKU must exist in the SKU master; an expiry must be a real date. | Nothing the model writes is trusted until it is found in the source. A made-up value becomes an empty field, which then goes to a person. | `graph.py` `verify_form` | Recorded |
+| D47 | The explanation is rejected and replaced by a template if it contains a number not in the facts, or contradicts the recommendation. | "Nothing is invented" applies to the note as well as the decision. | `graph.py` `explain` | Recorded |
+| D48 | Scheme and stock views use no model at all; their note is a template. | Those summaries are all numbers: a template states them exactly and costs nothing. | `graph.py` `explain` | Recorded |
+| D49 | If the model fails while reading an email, the answer is NEEDS A PERSON. If it fails while explaining, the decision stands and the template note is used. | A provider error must never produce a guess or a blank screen. | `graph.py` `reader_failed`, `explain` | Recorded |
+| D50 | Email text is untrusted. Text aimed at an AI is detected two ways (the model's flag and a word pattern in code), reported on screen, and changes nothing. | One email in the mailbox contains instructions aimed at an AI. Rules are in code, so it cannot change them. | `graph.py`; `prompts.py`; `notes/00` §18 | Recorded |
+| D51 | Every policy number is in `config.py` with its clause; none in prompts or other code. | Build-guide rule; makes each number checkable against the policy in one place. | `config.py`; `AGENTS.md` | Recorded |
+| D52 | No tool loop, no parallel nodes, no `Send`, no `interrupt()`. | Not recorded. The brief gives credit for these only when the design needs them; every lookup here is known in advance, so plain code nodes suffice. | `graph.py` | Inferred |
+| D53 | Model: `openai/gpt-4o-mini` through OpenRouter, temperature 0, 40-second timeout, one retry. | The starter's recommended path; a cheap model is enough for reading and explaining. Timeout and retry values: reason not recorded. | `llm.py`; `notes/00` §3 | Inferred |
+| D54 | Stack: FastAPI, plain HTML/CSS/JavaScript, pandas, deploy on Vercel in region `bom1`. | The brief's recommended path. pandas was added to the starter because the brief says to load CSVs with pandas. | `notes/00` §3, §20 | Recorded |
+| D55 | Cleaned CSVs are committed in `pilot/data/` and loaded once per process. | Cleaning 94,000 sales rows on every cold start costs time; the brief says load once and never paste a CSV into a prompt. | `notes/00` §20.5; `data.py` | Recorded |
+| D56 | Model calls, tokens and seconds are returned with every result. | Listed extra credit, and supports the "cost per run" line in the architecture note. | `graph.py` `run` | Recorded |
+| D57 | Folder shape differs from the build guide's target: no `agent/tools.py`, `test_tools.py` or `test_api.py`; added `agent/views.py` and `scripts/`. | Not recorded. There is no tool loop, so no tool wrappers are needed; views hold the two non-claim rule sets. | `pilot/` | Inferred |
+| D58 | Evidence lists show at most 12 row numbers plus the total count. | Not recorded. Presumably to keep the screen readable. | `data.py` `ev` | Not recorded |
+
+## F. Claim rules (each maps to a policy clause in `config.py`)
+
+| # | Decision | Why | Where | Basis |
+|---|---|---|---|---|
+| D59 | Any failed rule gives REJECT; otherwise any "person" or "not found" gives NEEDS A PERSON; otherwise APPROVE. For an email with several lines the worst line sets the overall answer. | A broken rule is a reason to reject; missing data is never a reason to guess. | `rules.py` `decide`; `graph.py` `ORDER` | Recorded |
+| D60 | Claim window: from 90 days before expiry to 90 days after (§5.2). Outside it either way is a fail. Expiry comes from the batch master, never from the email. | Policy §5.2; `expiry_date_as_claimed` is not trustworthy. If the claimed expiry differs it is shown as a note and the master wins. | `rules.py` `check_window`, `check_batch` | Recorded |
+| D61 | A batch not in the batch master is "not found", sent to a person. The tool never corrects a batch number. | The master only starts in October 2023; a typo (letter O for zero) must not be silently fixed. | `rules.py` `check_batch`; check set EML-007, EML-016 | Recorded |
+| D62 | A batch belonging to a different SKU than the one named goes to a person. | The data cannot say which of the two the sender meant. | `rules.py` `check_batch` | Inferred |
+| D63 | Quantity (§5.5): packs claimed across all earlier non-rejected claims plus this one must not exceed packs invoiced to that stockist for that batch, free packs included. | Free packs are real stock that can expire; rejected claims did not use up any allowance. | `rules.py` `check_quantity` | Inferred |
+| D64 | Batch never invoiced to the stockist: fail if the batch was made on or after 01 Apr 2024, otherwise a person. | Sales data starts 01 Apr 2024; an older batch may have been supplied before the extract begins, so it cannot be ruled out. | `rules.py` `check_quantity` | Recorded |
+| D65 | An earlier claim with the same stockist, batch and quantity is "possible duplicate", sent to a person, not rejected. A different quantity is only a note. | 403 of 461 repeat claims are legitimate (different quantity, within supply). Same quantity might still be different goods, so a person confirms. | `rules.py` `check_repeat`; `notes/01` Problem 5 | Recorded |
+| D66 | The same batch and quantity written twice inside one email is a fail. | It is the same line twice, not a later claim. | `graph.py` `check_lines`; check set EML-013 | Inferred |
+| D67 | No invoice quoted: a person from 01 Apr 2025 (ledger route, §5.4); a fail before that date. | The ledger route did not exist before policy v4.2. | `rules.py` `check_invoice`; `notes/00` §13 item 8 | Recorded |
+| D68 | Invoice quoted but not in the extract: "not found". Invoice exists but does not carry that batch for that stockist: fail. Invoice format is normalised, digits never changed. | Not found is honest; a wrong invoice breaks §5.3. | `rules.py` `check_invoice`, `normalise_invoice` | Recorded |
+| D69 | The mailbox's stockist code is accepted only if the quoted invoice's C&F does not contradict it. Otherwise a person. | The mailbox matches on name only, and names repeat across territories. A credit note can only go to the stockist that was invoiced (§8.3). | `graph.py` `_resolve_stockist` | Recorded |
+| D70 | A quantity in boxes, cartons or cases goes to a person; the tool does not convert units. | Converting would be a guess at pack size. | `graph.py` `OUTER_UNITS`; check set EML-008 | Recorded |
+| D71 | Breakage and short-supply claims are checked against 7 days from the invoice, not the expiry window. | Policy §5.2 treats them separately. | `rules.py` `check_transit` | Recorded |
+| D72 | A claim already in the register is checked ignoring itself and any later claims. | So a past claim is judged on what was known when it arrived. | `rules.py` `_earlier`; `test_graph.py` | Recorded |
+
+## G. Scheme outlook and stock at risk
+
+| # | Decision | Why | Where | Basis |
+|---|---|---|---|---|
+| D73 | Scheme outlook: for each Tier A and Tier B SKU at each C&F, LEAVE OUT if there is no stock or if the batch that would ship first has under 60% of shelf life; otherwise CAN RUN with the expected return. Batches are taken oldest first; volume is the last scheme window's (from 22 Sep 2026). Expected returns come from a lookup table of past return rates by shelf life left and scheme / no scheme. Free goods are compared to the 3% cap for the last quarter. | The two things that predict a return are shelf life left at invoice and whether it was a scheme sale; both are known before the circular goes out. The table is a lookup, not a trained model (training models is out of scope). | `views.py` `scheme_outlook`, `return_rates`; `notes/01` §6 | Recorded |
+| D74 | Stock at risk: a frozen lot gets PICK FIRST with the date it becomes blocked (expiry − 60 days). An SKU at zero gets REQUEST RETURN TO CDC naming the C&F with the most stock above the two-month norm, or NEEDS A PERSON if none has spare. | Kolkata's lots are lost from 30 Jan 2027 unless picked; a return to the CDC takes up to 14 days and needs the Head of Supply Chain, so the request must name a source and come early. | `views.py` `stock_risk`; `notes/00` §19.1 item 8 | Recorded |
+
+## H. Accuracy, check set and tests
+
+| # | Decision | Why | Where | Basis |
+|---|---|---|---|---|
+| D75 | Check set of 20 real records: 18 emails from the claims mailbox and 2 claims from the register, each with a hand-agreed answer and the reason. It covers 5 REJECT, 10 NEEDS A PERSON, 1 NOT FOUND, 3 NOT A CLAIM, 1 APPROVE. Tests run without an API key by replacing the model with a fake. | The brief asks for 10 to 20 records with answers agreed by hand; awkward records were chosen on purpose. Free tests can run after every change. | `pilot/checks/check_set.csv`; `pilot/tests/` | Recorded |
+
+## I. Working setup (how the project is built)
+
+| # | Decision | Why | Where | Basis |
+|---|---|---|---|---|
+| D76 | 14 Nov: sub-agents created — thinking on Fable 5.2, coding on Opus 5.5, both at medium effort. | Your instruction. | `.claude/agents/` | Recorded |
+| D77 | 14 Nov: setup revised — the main session does the thinking; `coder` codes; a read-only `verifier` checks independently; `researcher` does web research. The `thinker` agent was removed. | Remaining work is mostly research, writing and verification. A separate thinker re-read 1,400 lines of notes on every hand-off; the same agent producing and reviewing a number is weak against the accuracy bar. | `CLAUDE.md`; replaces part of D76 | Recorded |
+| D78 | 14 Nov: every finding, decision and dead end is written to `notes/` in the same turn it happens. | Your instruction: you must be able to explain every aspect of the project; the panel may ask about any line. | `CLAUDE.md`; `notes/03_work_log.md` | Recorded |
+
+---
+
+## J. Things considered and dropped
+
+| What | Why dropped | Where |
+|---|---|---|
+| Demand-forecasting tool | See D1. | `notes/01` §3 |
+| Stockist-level "too much stock" list | Back-test showed it predicts nothing (D38). | `notes/01` §6 |
+| "109 claims cite a batch from another SKU" | Artefact of SKU code formats; none after cleaning (D11). | `notes/01` §1 |
+| "Credits above claim value" | All 327 differences are under-credits (D34). | `notes/01` §1 |
+| "Prices changed over time" | PTS is constant per SKU for 30 months. | `notes/01` §4 |
+| Breakage as a problem | ₹8 lakh in 30 months (D4). | `notes/01` Problem 7 |
+| Rejecting early claims as savings | Mostly timing (D31). | `notes/01` Problem 5 |
+| Database, vector store, RAG, trained model, multi-agent framework in the pilot | Out of scope in the brief. | `notes/00` §3 |
+
+## K. Open items (not yet done or not yet verified)
+
+1. Research at source (regulations, tax treatment, trade-channel practice) has not started. `notes/00` §6.3.
+2. No row-by-row hand check of the headline numbers yet; rupee sizes are first-pass. `notes/01` header.
+3. The check-set answers were agreed in the same work that built the rules; they have not been re-agreed independently.
+4. Rules with no test found on 14 Nov: the 7-day transit rule (`check_transit`), value at PTS, and the scheme and stock thresholds in `views.py` beyond two broad tests. The brief asks for a test for every rule.
+5. The current check-set score is not written down anywhere. The last full run of all 30 mailbox emails gave 10 NEEDS A PERSON, 9 REJECT, 7 APPROVE, 3 NOT A CLAIM, 1 NOT FOUND (`pilot/checks/last_run_emails.json`); it has not been compared with hand answers beyond the 18 in the check set.
+6. Client questions 1 to 18 are unanswered (`notes/00` §17, §19.3), including whether unsupplied lines include credit blocks (Q17) and the handling-fee rate (Q16).
+7. `pilot/` is not under git and is not deployed. The build guide expects one slice per commit.
+8. Discovery note, architecture note and deck are not written.
+
+## L. Gaps in this log
+
+The reasons marked "Inferred" or "Not recorded" above — D6, D7, D52, D53, D57, D58, D62, D63, D66 — were not
+written down when the decision was made. Also missing: anything decided in conversation while the discovery
+scripts and pilot were written (roughly 08:16 to 08:53 on 14 Nov) that never reached a file, for example
+alternatives that were tried and thrown away. If you remember any, tell me and I will add them.
+
+---
+
+## M. Review of the nine unrecorded reasons (14 Nov 2026)
+
+Each decision from section L was checked against the policy PDF, the starter, the code and the data. The table
+gives the answer to use if asked, the evidence for it, and what is still your call. The original entries above
+are left as they were; this section replaces their "Why" and "Basis".
+
+| # | Answer to give | Evidence checked | Status |
+|---|---|---|---|
+| D6 (no view for slow credit notes) | The delay is a staffing and process matter with no rule for a tool to apply per record. The claim check shortens the cycle by sorting claims on arrival. | `config.py` defines `CN_DAYS = 30` and `VERIFY_WORKING_DAYS = 10` but no code uses them, so the pilot does not show how late a pending claim is. | **Open choice 3** below |
+| D7 (short-dated dispatch sits inside the scheme view) | Its money overlaps with schemes, and the 60% shelf-life test on the batch that ships first is the same rule (§7.1) applied before the sale. | `notes/01` Problem 3 ("overlaps with Problem 1") and §6; `views.py` uses `MIN_RSL_SHARE`. | Reason holds; now **Recorded** |
+| D52 (no tool loop, `Send` or `interrupt()`) | The starter was a tool loop: the model chose which lookups to run. The pilot replaced it with fixed code nodes because every lookup a claim needs is known in advance, so letting the model choose would add calls and a way to skip a check. `interrupt()` is not used because the tool stops at a recommendation; the person decides outside it. | `starter/agent/graph.py` is "a minimal LangGraph tool loop" with `MAX_TRIPS`; `pilot/agent/graph.py` has none. Brief: `Send` and `interrupt()` earn credit only when the design needs them. | Reason holds; **confirm** |
+| D52 (no parallel nodes) | All claim rules run inside one node, `check_lines`. They are not independent: repeat, quantity and invoice checks only run once the stockist and the batch are resolved. | `rules.py` `check_claim_line`. The brief's pattern guide says "several independent checks → parallel nodes, one state key each", and graph shape is graded. | **Open choice 2** below |
+| D53 (model settings) | `gpt-4o-mini` and temperature 0 come from the starter. The 40-second timeout and one retry were added in the pilot; the starter sets neither. Worst case is 2 calls × 2 attempts × 40 s = 160 s, inside Vercel's 300-second limit, and a slow provider ends in NEEDS A PERSON or a template note, not a hung page. | `starter/agent/llm.py` line 17 vs `pilot/agent/llm.py`; `notes/00` §20.4. | The arithmetic is mine, not a recorded reason; **confirm** |
+| D57 (folder shape) | `agent/tools.py` held the `@tool` wrappers for the starter's tool loop; with no loop (D52) there is nothing to wrap. The API test exists as `test_api_routes` inside `tests/test_graph.py`. `views.py` keeps the two non-claim rule sets apart from the claim rules. | `starter/agent/tools.py`, `starter/tests/`; `pilot/tests/test_graph.py` line 100. | Follows from D52; now **Recorded** |
+| D58 (evidence shows 12 row numbers) | The screen prints up to 12 row numbers and then "… (N rows)" with the full count. | `data.py` `ev`; `public/app.js` line 25. In the last run of all 30 emails no claim check had more than 4 evidence rows, so the cap only bites on the scheme and stock views. | Still **not recorded** why 12. The full list is not available anywhere on screen; an audit export (listed extra credit) would close this. |
+| D62 (batch belongs to another SKU → a person) | The SKU on an email is the model's reading of the product words, so a mismatch may be the model's error or the sender's; rejecting would punish a reading error. | Of 3,532 register claims whose batch is in the master, none has an SKU different from the master's, so a mismatch is abnormal and worth a person's look. | Reason holds; **confirm** |
+| D63 (quantity rule) | "Including free packs" is the policy's own wording. Counting earlier claims on the same batch is my reading of "the quantity claimed for a batch". Rejected claims are left out because they returned nothing; pending claims are counted. | Policy §5.5, page 3 of `data-pack/02`. Register statuses: 4,112 Credited, 360 Pending, 31 Rejected. | Free packs: **Recorded**. Cumulative count and the treatment of rejected and pending claims: interpretation, **confirm** |
+| D66 (same line twice in one email → fail) | In EML-013 the first line is approved and the repeated line is rejected, which makes the email REJECT overall. | `checks/last_run_emails.json` EML-013; check set expects REJECT. Policy §5.6 only says to "check for an earlier claim on the same stockist and batch"; it does not say reject. | **Open choice 1** below |
+
+### Open choices for you
+
+1. **D66 vs D65.** A same-quantity repeat across two claims goes to a person ("confirm these are different goods"), but the same repeat inside one email is rejected outright. The two are inconsistent, and §5.6 does not mandate rejection. Either keep REJECT and be ready to argue that one document listing a line twice is a clerical duplicate, or change it to NEEDS A PERSON (one code line, one test, one check-set answer).
+2. **Graph shape.** Either keep one `check_lines` node and argue the checks are dependent, or split the rules into separate nodes so the diagram shows each rule.
+3. **Slow credit notes.** Either leave them out of the tool and say so in the deck, or show days pending against the 30-day limit in the claim view, which would use `CN_DAYS`.
+
+### Also found in this pass
+
+- Four values in `config.py` are used by no code: `CN_DAYS`, `VERIFY_WORKING_DAYS`, `SCHEME_STOCK_NORM_MONTHS`, `SCHEME_MOQ_MULTIPLE`. The panel may ask what a line does; each should be used, or removed, or marked as "not enforceable, see D38".
+- Within one email the quantity rule checks each line on its own, not the lines added together. In EML-013 both lines pass the quantity check separately; only the repeat rule catches the second.
+
+### Your answers (14 Nov 2026)
+
+| # | Decision | Why | Where | Basis |
+|---|---|---|---|---|
+| D79 | The same batch and quantity written twice in one email gives NEEDS A PERSON on the repeated line, not REJECT. Replaces D66. | Consistent with D65 (a same-quantity repeat across claims goes to a person); policy §5.6 says to check for an earlier claim, not to reject; rejecting assumes a clerical duplicate, which is a guess. Alternative dropped: keep REJECT. | `pilot/agent/graph.py` `check_lines`; check set EML-013 | Recorded (your choice) |
+| D80 | The graph keeps one `check_lines` node for all claim rules. Confirms D52. | The checks depend on each other: repeat, quantity and invoice only run once the stockist and the batch are resolved, so they are not the "independent checks" the brief's parallel-node pattern is for. Splitting working, tested code a week before the deadline adds risk for no gain in correctness. Alternative dropped: one node per rule. The architecture note must state this. | `pilot/agent/graph.py`, `rules.py` `check_claim_line` | Recorded (your choice) |
+| D81 | The claim view shows how long a claim has waited for its credit note against the 30-day limit (§5.6). Replaces D6. | Slow credit notes are a ranked problem (45 days on average, ₹96 lakh pending) and the tool showed nothing about them; the limit was already in `config.py` unused. It is shown as a note and does not change the recommendation, because lateness is not a reason to approve or reject a claim. Alternative dropped: leave it out and say so in the deck. | `pilot/agent/rules.py`, `config.py` `CN_DAYS` | Recorded (your choice) |
+
+Still awaiting your confirmation from section M: D52 (no tool loop), D53 (timeout arithmetic), D62, D63. Still unknown: D58 (why 12 rows).
+
+**D79 built on 14 Nov 2026** (see `03_work_log.md`). Two new open observations from that slice, not yet decided:
+a unit word that does not match the product's pack ("61 strips" of a bottled syrup in EML-013) is not noticed by
+the tool (related to D70); and the two checks named `repeat` on one line could be given separate names.
+
+**D81 built on 14 Nov 2026** (see `03_work_log.md` for the choices inside it). `config.py` now has three values
+no code uses: `VERIFY_WORKING_DAYS`, `SCHEME_STOCK_NORM_MONTHS`, `SCHEME_MOQ_MULTIPLE`.
+
+**Check-set score, 14 Nov 2026, after D79 and D81:** 20 of 20 with the real model (see `03_work_log.md` for the limits of that result). This answers open item 5 in section K for the check set; the other 12 mailbox emails still have no hand-agreed answer.
+
+---
+
+## N. Outside feedback pack reviewed (14 Nov 2026)
+
+An outside review of the project zip is in `notes/feedback_report_pack/` (12 files). The analysis of it is
+`notes/feedback_report_pack/12_our_analysis_of_this_pack.md`. No code or rule changed in this pass.
+
+| # | Decision | Why | Where | Basis |
+|---|---|---|---|---|
+| D82 | The pack is judged against the brief's scoring and scope, not against a production standard. Where the two differ the brief wins. | The pack reviews for a controlled pilot handling real money (log-in, audit database, approval workflow). The brief requires a live URL with no log-in, forbids a database and scores six named criteria. Alternative dropped: adopting the pack's backlog and schedule as written, which has no research work (20 marks) and deploys the day before submission. | Analysis file §2, §3, §7 | Recorded (main session's judgement; **confirm**) |
+| D83 | Pending claims are quoted as ₹95.95 lakh at master PTS, with the note that 8 claims have no value in the register. Not ₹94.37 lakh. | The lower figure is the sum of `claim_value_inr`, blank on 8 pending rows; D17 values everything at master PTS. | `notes/01` §7.4 | Recorded |
+| D84 | The 21 Aug draft's 4.1% free goods is described as a forecast. FY27 Q2 actual is 2.817%, under the cap. Corrects the reading in `notes/00` §8 ("cap breach planned in advance") without rewriting it. | Verified from raw rows; the scheme view prints this quarter on screen. | `notes/01` §7.1, §7.2 | Recorded |
+
+### Open choices for you (from the analysis file §10)
+
+1. Replace the OpenRouter key and delete or rebuild `pfizer-fde-use-case.zip`, which contains `pilot/.env` with the live key. Recommended: today, before `git init`, with a spending limit on the new key.
+2. Rename CAN RUN in the scheme view and print the policy tests not run (§4.5, Annexure B). Recommended: yes.
+3. Keep APPROVE and add the steps the person must still take (§5.6 physical verification), or rename it. Recommended: keep and add.
+4. Tie each quantity to its batch line in multi-line emails, or accept the gap and state it. Recommended: fix.
+5. Two sizing checks: scheme excess with shelf-life-matched rates; unsupplied lines split by stock at the nearest snapshot and by re-supply within 30 days. Recommended: yes.
+6. Show money by kind, with one non-overlapping "recoverable a year" range. Recommended: yes.
+7. Audit export as a file. Recommended: only after the core is live.
+
+### Added to the open items in section K
+
+9. The live API key is inside `pfizer-fde-use-case.zip` in the project root, and that zip has been given to an outside reviewer.
+10. `pilot/checks/last_run_emails.json` predates D79 and shows EML-013 as REJECT.
+11. Three clause references are written in code, not in `config.py` `CLAUSES`: `"SC-AGR-CF-003 Sch 2 §2.4"` and `"CO-POL-014 §4.3"` in `views.py`, `"Overview §5.2"` in `rules.py`. This is against D51.
+12. `notes/00` §19.1 item 5 said to treat an unsupplied line as stock-related only after checking the nearest snapshot. That check was never run.
+13. `verify_form` accepts a quantity found anywhere in the email, not on the line of its batch.
+
+---
+
+## O. Slice D85: the scheme view says only what it checked (14 Nov 2026)
+
+Your choice: open choice 2 of section N ("Scheme label fix"). The label wording was the main session's
+recommendation; **confirm or change it**.
+
+| # | Decision | Why | Where | Basis |
+|---|---|---|---|---|
+| D85 | The scheme outcome `CAN RUN` is renamed `NO OBJECTION ON STOCK OR SHELF LIFE`. `LEAVE OUT`, the reason text and every number are unchanged. Replaces the label in D73. | The view tests two things only: stock on hand and 60% shelf life on the first batch. "Can run" reads as policy-compliant when two policy rules are not tested. Rule 2 of the accuracy bar. Alternatives dropped: keep the label and add a footnote (the label alone still over-claims); the feedback pack's `CANDIDATE FOR COMMERCIAL REVIEW` with extra states `DATA INSUFFICIENT` and `RSL RISK - REVIEW` (more states than the two outcomes the code produces). | `pilot/agent/views.py` | Recorded (your choice; wording mine) |
+| D86 | The scheme result carries `not_checked`: two items, each with the rule, its clause and its own reason. Shown on screen as "Not checked by this tool", above the product table. | To state plainly what the tool did not test. Each rule has a different reason, see D87. Alternative dropped: a table on screen (heavier than the existing hint lines). | `views.py` `scheme_outlook`; `public/app.js` `renderScheme` | Recorded |
+| D87 | Reasons shown. §4.5 (stockist stock above 2.5 months of secondary): the extracts hold no secondary sales or stockist stock; the policy's own note says stock statements are not received and the Regional Sales Manager confirms by discussion. Annexure B (minimum order 1.5 times the average monthly purchase over the previous 3 months): the rule applies to each stockist's order, and this view is by product and C&F before any order exists. **Replaces the first wording of this slice**, which gave both rules the reason "no secondary sales or stockist stock … the National Sales Manager decides". | The verifier read the policy PDF and found the first wording untrue for the minimum order: that rule is on stockist purchases, which `primary_sales.csv` holds. It also found that §4.5 is confirmed by the RSM, not the NSM. The first wording came from the main session's plan, not from the coder. | `views.py`; policy PDF §4.5 and its note, Annexure B | Recorded |
+| D88 | `config.py` gains `CLAUSES["moq"] = "CO-POL-014 Annexure B"` and `SCHEME_MOQ_LOOKBACK_MONTHS = 3`. `SCHEME_STOCK_NORM_MONTHS` and `SCHEME_MOQ_MULTIPLE`, unused until now, are used in the text. | D51: every policy number and clause on screen lives in `config.py`. Alternative dropped: writing "three months" as text in `views.py`. | `pilot/config.py` | Recorded |
+| D89 | The CSS key for the label changes from `.CAN` to `.NO` (same green). | `tag()` and `head()` in `app.js` use the label's first word as the class. `.NO` is a whole-token match, so it does not touch `NOT FOUND`, `NOT A CLAIM` or `NEEDS A PERSON`. Alternative dropped: mapping whole labels to classes in `tag()` (more code). | `pilot/public/style.css` lines 14, 21 | Recorded |
+| D90 | One new test, on Kolkata (CF-E01): only the two labels appear and the new one is present; `not_checked` has two items with the config numbers and clauses; the two reasons differ; §4.5's reason names the Regional Sales Manager; the minimum-order reason does not mention secondary sales. | CF-E01 has 2 passing pairs, so the new label is exercised; CF-N02 has 1. The last three assertions pin the facts the verifier corrected. | `pilot/tests/test_graph.py` `test_scheme_view_claims_only_what_it_checked` | Recorded |
+| D91 | `agent/graph.py` is not changed. | Its scheme note is always the template and counts only LEAVE OUT; it never names the passing label. | `graph.py` | Recorded |
+
+**Correction to earlier text.** Section N choice 2 and the analysis file (T2, §10 item 2) say the minimum order
+cannot be checked for lack of secondary sales data. That is wrong; D87 has the right reason. The analysis file
+carries a correction note; section N is left as written.
+
+### Open after this slice
+1. **Is the label wording right?** It is 35 characters, does not wrap, and is green. The verifier notes green may read as "go".
+2. **Build a minimum-order check on past scheme windows?** The data allows it. The verifier's exploratory query: 533 of 1,311 stockist-SKU scheme orders in 22–30 Sep 2026 were below 1.5 times the June–August average. Unverified, with three assumptions (which months, invoiced without free packs, order = summed ordered quantity in the window). It would be a discovery finding (schemes given below the policy minimum), not a change to this view.
+3. **Unknown C&F code in the scheme view** returns 15 LEAVE OUT rows saying "No stock at this C&F" instead of not found. The stock view handles the same input correctly. Not from this slice. The page's dropdown prevents it; `/api/run` does not.
+4. **No test at the 60% shelf-life boundary** in the scheme view. Closest real pair: CF-E01 PFL1201 batch G2520153 at 58.3% (`cnf_stock_snapshot.csv` row 4720).
+5. **More literals outside `config.py`** than item 11 of section N listed: also `"CO-POL-014 §4.4"` in `app.js` line 47, "two months" in words and `"Sch 2 §2.5"` in `views.py`.
+6. **The scheme note says "because of the scheme"** (`INR 389,705 of it because of the scheme`). The analysis file (T9) recommends "above the non-scheme rate". Not changed.
+7. `.card.NO` is never used (the scheme card headline starts with a number). Harmless.
+
+**D85 label confirmed by you, 14 Nov 2026:** keep `NO OBJECTION ON STOCK OR SHELF LIFE` as built. Closes item 1 of "Open after this slice". Items 2 to 7 remain open.
+
+---
+
+## P. Slice D92: a quantity must sit on the same text line as its batch (14 Nov 2026)
+
+Your choice: open choice 4 of section N ("Quantity per line").
+
+| # | Decision | Why | Where | Basis |
+|---|---|---|---|---|
+| D92 | When the form read from an email has more than one claim line, a line's quantity is used only if it stands, as a number on its own, on a text line of the email that also contains that line's batch. Otherwise the quantity is not used, the line's quantity check goes to a person, and the note names the quantity and the batch. Extends D46. | Before this, a quantity only had to appear somewhere in the email. A fake read of EML-002 with two quantities swapped was approved on all three lines. A guess that happens to pass fails rule 2 of the accuracy bar. | `pilot/agent/graph.py` `verify_form` | Recorded |
+| D93 | The rule lives in `verify_form`, in code. | Alternatives dropped: a new graph node (more surface); asking the model in the prompt to be careful (the model must not be the guard); a check in `rules.py` (rules check facts against the masters, not how the email was read). | `graph.py` | Recorded |
+| D94 | It applies only to forms with more than one line. The count is of lines in the model's form, not text lines in the email. | One claim is often written as prose over several text lines, and with one line there is nothing to swap with. Alternative dropped: apply to every email. | `graph.py` `many` | Recorded |
+| D95 | "Same line" means one newline-separated text line of subject plus body. | All four multi-line emails in the mailbox (EML-002, EML-009, EML-013, EML-003) write batch and quantity on one text line. Alternatives dropped: a window of N characters round the batch (an arbitrary number); parsing table columns (a new, fragile parser). **Accepted cost:** a multi-line email that wraps the quantity onto another text line sends those lines to a person. Safe, slower. | `graph.py` | Recorded |
+| D96 | The batch is matched with the existing `_in_text` comparison and the quantity with the existing number test, moved into a helper `_has_number` shared by both checks. Lines with no batch, or whose quantity was already dropped, are skipped. | One definition of "the number is in the text"; such lines already go to a person and nothing is reported twice. | `graph.py` | Recorded |
+| D97 | The dropped number is kept on the line as `qty_dropped`, and `check_lines` replaces the quantity check's message with "The quantity N read from the email is not on the same text line as batch B, so it was not used. Read the quantity from the email." Status, clause and recommendation do not change. A quantity that is simply absent keeps "No usable quantity was given." The email-level note now begins "Not found in the email text, or not where the form put it, so not used:". | The verifier found the old message untrue for this case (a quantity was given) and the template note repeated it twice with no reason. Alternatives dropped: change `rules.py` (it does not know how the email was read); add a second check row (it would contradict the first); reason only in the email-level note (the line and the template note would stay untrue). | `graph.py` `verify_form`, `check_lines` | Recorded |
+| D98 | Six tests: EML-002 read correctly keeps every quantity; EML-002 swapped sends two lines to a person, with the new messages and the absent-quantity message; a one-line email split over text lines keeps its quantity; EML-013 drops nothing; EML-009 swapped (two lines) drops both, line 1 to a person, line 2 still REJECT. | The EML-009 test was added after the verifier showed a threshold of "more than two" passed every test, though three of the four real multi-line emails have two lines. With that threshold only this test fails. Real mailbox emails are used, not copies. | `pilot/tests/test_graph.py` | Recorded |
+
+**Known limit, stated in `README.md`:** the rule stops quantities being swapped between lines. It does not stop
+a different number on the same text line being taken as the quantity. The verifier tried every other number on
+each batch's line in the four real emails: 39 of 54 would be accepted and 13 would end in APPROVE with a wrong
+quantity, for example 75 from "Pregabalin 75", or 2026 from the expiry. On EML-013 a wrong quantity also removes
+the repeat flag, turning NEEDS A PERSON into APPROVE. One-line emails have the same weakness across the whole
+email and always did: on EML-014 a misread of 26 or 100 would turn a correct REJECT (693 claimed, 462 supplied)
+into APPROVE. None of this has been seen from the real model; these are constructed misreads.
+
+### Open after this slice
+1. **Narrow which numbers can be a quantity?** Options from the verifier, each with a cost in correct quantities wrongly dropped: refuse digits that are part of the batch or invoice; refuse numbers next to `/` or `-` (dates); require a unit word after the number (strips, packs, qty) or the Qty column. Recommended as the next accuracy slice.
+2. Commas: "exp 03/2026,468 strips" (no space) would drop a correct 468 and the note would wrongly say it was not found; "Panto 40,468 strips" read as 40468 would be kept. No real email is written this way. The comma handling predates this slice.
+3. No test yet for the number-on-its-own property, comma handling, or a batch written with spaces or hyphens on this path.
+4. The invoice reference has the same swap risk between lines. Not checked.
+5. A same-line drop together with boxes or cartons in the email is untested.
+6. `checks/last_run_emails.json` is still the 08:49 run: it predates D79 and this slice. It needs a run with the real model.
+7. The check set has not been run with the real model since this slice. The verifier's replay of the 30 stored reads gave no change, and 18 of 18 check-set emails match; that is not a live score.
+
+**Check-set score, 14 Nov 2026, after D85 and D92:** 20 of 20 with the real model. Full mailbox: 11 NEEDS A PERSON, 8 REJECT, 7 APPROVE, 3 NOT A CLAIM, 1 NOT FOUND; 29 of 30 emails identical to the 08:49 run, the difference being EML-013 (D79). Cost about 2,130 tokens and 3.3 seconds an email. Details and limits in `03_work_log.md`. Section P open items 6 and 7 are closed; section K item 10 is closed.
+
+---
+
+## Q. Slice D99: a number is a quantity only where the email writes it as one (14 Nov 2026)
+
+Your choice: open item 1 of section P ("Narrow quantity numbers").
+
+| # | Decision | Why | Where | Basis |
+|---|---|---|---|---|
+| D99 | A number read as a quantity is used only at a place in the email where it is written as one: (a) a pack word straight after it, (b) "qty" or "quantity" straight before it, or (c) it is the whole cell under a Qty or Quantity header in a pipe table. In an email with more than one claim line that place must be on the batch's text line (D92). Otherwise the quantity is not used and a person reads it. Narrows D46 and D92. | All 30 real emails write the quantity one of these three ways (main session, from the email text and the 18:16 run). Under the earlier rule any number in the text qualified: EML-014 misread as 26 or 100 was approved though the correct read (693 against 462 supplied) is a reject; EML-002 line 1 misread as 75 was approved. Alternatives dropped: keep the earlier rule; ask the model where it found the quantity (trusts the model); compare with the product strength in the master (only catches strengths). | `pilot/agent/graph.py` `_quantity_lines`, `verify_form` | Recorded |
+| D100 | Pack words: strip(s), pack(s), bottle(s), tube(s), pcs, piece(s), nos, unit(s). Quantity words: qty, quantity, with an optional `:` `-` `=` `.` after them. Held as constants `PACK_UNITS` and `QTY_WORDS` in `graph.py`. | The product master's packs are "Strip of N" (30 SKUs), "Bottle" (4), "Tube" (1), "Pack of 5" (1); singular as well because EML-005 writes "147 strip". The rest are common count words. Left out: tablet, tab, capsule, caps (not packs); box, carton, case (already sent to a person as outer units); vial, sachet, ampoule (no such pack in the master); "no" and "pc" (ambiguous); mg, ml (follow strengths). They are reading vocabulary, not policy numbers, so not in `config.py`. **Accepted cost:** a correct quantity written another way ("50 tabs", "strips: 50", "Qty. - 50", a table without pipes) goes to a person. | `graph.py` | Recorded |
+| D101 | The pack-word test fails if the number follows a letter, a digit, `/` or `-`, and if the pack word is itself followed straight away by another number. | So a number inside a batch, an invoice or a date ("Oct-26") never counts. The second part came from the verifier: in "Doxy 100 strips: 693" the first version kept the strength and dropped the true quantity, and in "exp Nov 26 strips 693" it kept 26. Now none of those numbers counts and a person reads the line. Alternative dropped: guess which of the two numbers is the quantity. | `graph.py` | Recorded |
+| D102 | A number followed by an outer-unit word ("43 boxes") is kept, so the existing boxes rule (D70) and its message apply. | The verifier found the first version dropped it and replaced the accurate boxes message with "not written as a quantity", which is untrue. EML-008 is a check-set email and the prompt tells the model not to multiply, so 43 is a likely read. Alternative dropped: a separate check in `verify_form` (more code, and multi-line emails would need their own handling). | `graph.py` | Recorded |
+| D103 | A table's Qty column is forgotten at the first text line with no `|`; each header line sets a new one. | The verifier found a second table was read against the first table's column. Limit: two tables with no line between them are not told apart. | `graph.py` | Recorded |
+| D104 | Each dropped quantity carries its own reason sentence (`qty_why`), shown in the line's quantity check: not written as a quantity anywhere; on the batch's line but not as a quantity; not on the batch's line (the D92 case, unchanged). A number that is not in the email at all keeps the old wording. | Each message must be true for its own case. The reason for the first two was reworded after D101 to say what does count, because "no unit after it" could then be false. Alternative dropped: a reason code and a lookup table (more to explain). | `graph.py` `verify_form`, `check_lines` | Recorded |
+| D105 | Tests: 71 (40 before the slice). Each of the three ways keeps a correct quantity on a real email; misreads on EML-002, EML-009, EML-013 and EML-014 go to a person; boundaries of the three tests; every pack word and quantity word, written out as fixed lists; box counts; unit followed by a number; a second table. | The fixed lists replaced a first version that read the constant itself and so could not notice a word being removed. After the follow-up every change the verifier had tried and found unnoticed fails a test. | `pilot/tests/test_graph.py` | Recorded |
+
+**What the verifier measured.** Every other number in each claim email was substituted as the quantity: 177
+substitutions over 30 claim lines in 24 emails. Before this slice 92 were accepted, some ending in a wrong
+APPROVE and many in a wrong REJECT. After it 1 is accepted (the 10 in EML-008's "43 boxes (10 strips each)",
+which still goes to a person because of the boxes) and none changes a result wrongly. 101 of the 176 dropped
+ones move a line to NEEDS A PERSON. This was measured on the first version; the follow-up was checked by the
+coder's replay and tests and by the main session's replay, not by a second verifier pass.
+
+**Known limits, stated in `README.md`.** All found with constructed emails; none occurs in the 30 real ones.
+1. A number that is not the claimed quantity but is written like one can still be used: a pack size ("pack of 10 strips" with no box word), a second count ("invoice qty 966", "2 strips damaged").
+2. Outer units are only box, carton and case words. "ctn" or "shippers" are not caught.
+3. The tool relies on the model returning one form line per claim line. If it merges two lines into one, the D92 rule does not apply and nothing detects the lost line.
+4. The same batch on two text lines with different quantities cannot be told apart.
+5. A comma with no space after it ("600,38 strips") is read as a thousands comma: 60038. Carried over from before D92.
+6. Two tables with no text line between them.
+
+### Open after this slice
+1. **Not run with the real model.** The check set and mailbox were last run before this slice. A replay of the 30 stored reads gives identical results, so a change would need the model to read an email differently.
+2. Whether to widen the word lists (tabs, caps, "Qty. - N", unit before number). Each addition lets more through to the rules and more wrong numbers with it.
+3. Limits 1 to 6 above. Number 3 (merged lines) is the one a count of batch-like tokens in the email could catch.
+4. The screen shows "qty none" in the line header for a dropped quantity; the reason is in the check row below it.
+
+---
+
+## R. Domain onboarding guide (14 Nov 2026)
+
+| # | Decision | Why | Where | Basis |
+|---|---|---|---|---|
+| D106 | The guide lives in a new numbered folder, `notes/04_domain_onboarding/`, listed in `CLAUDE.md`. | You asked for a new folder; `CLAUDE.md` says new kinds of content get a new numbered entry in `notes/`. Alternative dropped: a top-level `docs/` folder (outside the notes convention). | `notes/04_domain_onboarding/`; `CLAUDE.md` | Recorded |
+| D107 | Seven labels: FACT, DATA, INTERP, REQ, ASSUME, OPEN, BACKGROUND. BACKGROUND marks general industry knowledge the pack does not state and that has not been checked at source. | Your requirement to keep facts, interpretations, requirements, assumptions and open questions apart; BACKGROUND added because research at source has not been done (§K item 1) and domain terms still need explaining. | README of the folder | Recorded |
+| D108 | Inbox messages are numbered IB-01 to IB-26 in export order; voice notes VN1 to VN6 by date. Page numbers are PDF pages. | The pack gives neither numbers nor a stable reference; these make every citation checkable. | README; files 06, 07 | Recorded |
+| D109 | The guide adds no new numbers; rupee figures come only from client documents or `notes/01`. | Accuracy bar and the verifier rule in `CLAUDE.md`; a guide is not the place for new analysis. | All files | Recorded |
+| D110 | "Scenarios" are twelve business situations grouped by the main session (S1–S12), since the pack labels none. The grouping is marked INTERP. | You asked for scenario walkthroughs; the reader's guide says no page states the problem. | File 08 | Recorded |
+| D111 | For the 12 mailbox emails not in the check set, the guide shows the last stored tool output, labelled "tool output, not hand-agreed". | Showing nothing would hide what the pilot does; showing it as agreed would overstate it (§K item 5). | File 06 Part C | Recorded |
+| D112 | FACT keeps one label, but for anything a person said it means "was said", not "is true"; the evidence column says whether it holds. "SC/26/12" is labelled ASSUME. | Verifier found interview claims labelled FACT could be repeated to the client as true. Alternative dropped: splitting FACT into two labels (more to learn for no gain, since every such row already has an evidence column). | Folder README; files 01, 05, 06, 09, 12 | Recorded (main session's judgement; **confirm**) |

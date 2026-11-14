@@ -1,0 +1,376 @@
+# Discovery findings: hypothesis log and ranking (14 Nov 2026)
+
+Every number below is produced by a script in `discovery/` reading the raw CSVs in `data-pack/data/`.
+"Row" means the line number in the raw CSV (header is line 1). Re-run any script with
+`.venv/bin/python discovery/<script>.py`. Values are at the master PTS, as the overview requires.
+"Last 12 months" means 01 Oct 2025 to 30 Sep 2026.
+
+**Not done yet:** regulatory research at source, client answers, and a hand check of individual rows behind
+each headline number. Treat the rupee sizes as first-pass until those are done.
+
+---
+
+## 1. Can the data be trusted? Reconciliation to the client's scorecard
+
+Cleaning (`load.py`): codes normalised, three date formats parsed, exact repeated rows removed
+(746 of 93,809 sales rows; 23 of 4,526 claim rows).
+
+| Measure (QBR, Doc 6 §1) | QBR Q1 FY27 | From the data | Script |
+|---|---|---|---|
+| Primary sales | ₹51.36 cr | ₹51.36 cr | `01_reconcile.py` |
+| Free goods % of primary | 3.69% | 3.69% | `01_reconcile.py` |
+| Expiry claims logged | ₹1.41 cr, 2.75% | ₹1.41 cr, 2.75% | `01_reconcile.py` |
+| C&F inventory | ₹14.05 cr | ₹14.05 cr | `01_reconcile.py` |
+| Fill rate | 90.9% | 90.85% | `02_fillrate.py` |
+| Claim-to-credit days | 46 | 45.5 | `01_reconcile.py` |
+| FY26 share from the 22nd of month 3 | 30% | 29.6% | `01_reconcile.py` |
+
+All five quarters in the QBR match, not just this one.
+
+**Two traps found while reconciling:**
+
+- **`ordered_qty` includes the free packs on scheme lines.** Fill rate only matches the QBR when unsupplied
+  quantity is ordered − invoiced − free. Without that, fill rate looks 3 to 4 points worse.
+- **The C&F snapshot can hold several rows for one batch at one C&F** (separate lots). Summing them matches
+  the QBR inventory, but stuck stock is only visible at row level.
+
+**One correction to the earlier notes:** the "109 claims citing a batch from a different SKU" was an artefact
+of SKU codes written as `PFL-1303`. After cleaning there are none. The 327 credited claims where credit differs
+from claim value are all *under*-credits (partial credits), not overpayments.
+
+---
+
+## 2. Ranked problems
+
+| Rank | Problem | Size | Owner |
+|---|---|---|---|
+| 1 | Quarter-end schemes load stock that comes back as expiry | ₹3.8 cr a year of excess returns, on top of ₹6.6 cr a year of free goods | Arjun Sethi (NSM) |
+| 2 | Stock is in the wrong C&F: Lucknow empty, Kolkata full | ₹5.2 cr a year of orders unsupplied outside scheme windows | Kavita Rao, Vaishali Kapoor |
+| 3 | Short-dated stock dispatched to stockists | About ₹0.6 cr a year of extra returns (approximate) | Kavita Rao, C&F agents |
+| 4 | Kolkata picks the wrong batch; old lots are stranded | ₹60 lakh frozen now, first write-offs from Jan 2027 | Kavita Rao, Subhajit Banerjee |
+| 5 | Claims credited against policy | ₹21 lakh a year clear-cut, ₹66 lakh a year needing a person | Neha Bansal (Controller) |
+| 6 | Credit notes take 45 days | ₹96 lakh pending; cash withheld by stockists | Neha Bansal |
+| 7 | Breakage and transport | ₹8 lakh in 30 months | Not worth pursuing |
+
+The CFO's own measure, expiry claims as a share of sales, was 3.34% in Q2 FY27 (₹1.68 cr), the worst quarter yet.
+
+### Problem 1. Schemes: stock bought on a quarter-end scheme comes back four times as often
+
+**Evidence** (`06_schemes.py`, `09_final_sizing.py`):
+
+- **Return rate on batches whose claim window has closed** (expiry up to 30 Jun 2026):
+
+  | SKU group | Bought on a scheme line | Not on a scheme |
+  |---|---|---|
+  | Tier A (10+2) | 7.0% of ₹65.4 cr supplied | 1.8% of ₹24.5 cr |
+  | Tier B (10+1) | 4.9% of ₹7.3 cr | 0.5% of ₹19.8 cr |
+  | SKUs never on a scheme | n/a | 0.6% of ₹31.9 cr |
+
+- **₹4.94 cr of the last 12 months' ₹5.41 cr expiry claims** sit on stock that the stockist bought on a scheme line.
+- **Excess over the non-scheme rate: ₹3.79 cr a year.** Method: claims on scheme-bought stock × (scheme rate −
+  non-scheme rate) ÷ scheme rate, by tier.
+- **The 18-month SKUs are worst:** 8.6% returned when bought on scheme, 3.0% otherwise.
+- **Free goods:** ₹6.63 cr in the last four quarters at PTS. Above the 3% cap in 7 of the last 8 quarters;
+  the amount above the cap was ₹1.60 cr in FY26.
+- **Sales did not grow:** primary was ₹205.0 cr in FY25 and ₹204.1 cr in FY26, while free goods rose from
+  ₹6.45 cr to ₹7.72 cr.
+- **Tier A sales are bunched:** 33% to 50% of each quarter's Tier A primary is invoiced from the 22nd of the last month.
+
+**Cases confirmed in the data:**
+
+| Source | Claim | Data |
+|---|---|---|
+| Gurpreet, voice note | ~1,000 strips of Monte-LC at 10+2 at end of September, normal 500–600 a month | `primary_sales.csv` row 92742: 27 Sep 2026, 739 + 148 free, `QS-FY27Q2-A`. His other months run 226 to 686 packs. |
+| Om Distributors, 12 Oct email | B-complex taken on the December offer | Row 63907: 28 Dec 2025, 3,222 + 644 free, batch H2510160 |
+| Kiran, voice note | New Enterprises, Guntur took "almost ₹8 lakh" in the last week | STK0140, 22–30 Sep 2026: ₹11.28 lakh net over 20 lines (rows 91720–93735) |
+
+**Money still to come back.** Stock already supplied on batches expiring after 30 Jun 2026 totals ₹156 cr
+bought on scheme lines. At the historical return rates above, roughly ₹8.5 cr of claims on that stock are still
+to arrive over about the next two years (about ₹10 cr including stock not bought on scheme), against a returns provision of ₹2.45 cr at 30 Jun 2026 (QBR §3.2). This is an
+extrapolation, not a forecast; it is the answer to the CFO's question "how much of June will come back?".
+
+### Problem 2. Stock is in the wrong place: Lucknow starved, Kolkata overfull
+
+**Evidence** (`03_supply.py`, `07_stock_fefo_rsl.py`):
+
+| | Lucknow (CF-N02) | Kolkata (CF-E01) |
+|---|---|---|
+| Share of national primary, Apr–Jun 2024 → Jul–Sep 2026 | 15.5% → 18.8% | 18.7% → 14.9% |
+| Share of C&F stock value, 31 Mar 2025 → 30 Sep 2026 | 15.5% → 3.4% | 18.7% → 30.2% |
+| Months of stock cover, 30 Sep 2026 | 0.3 | 3.3 (6.2 at 31 Jul) |
+| SKUs at zero stock, 31 Jul 2026 | 20 of 36 | 0 |
+| Fill rate, Q2 FY27 | 76.4% | 93.8% |
+
+- **Tiwari's "zero stock on 20 of 36 SKUs at July month-end" is exactly right.** It was 23 at 30 Sep.
+- **Lucknow's orders nearly doubled:** ₹7.3 cr in Apr–Jun 2024 to ₹13.6 cr in Jul–Sep 2026, with stockists up
+  from 25 to 31. Its stock fell from ₹2.8 cr to ₹0.44 cr.
+- **The six new UP stockists** ordered ₹5.8 cr and had ₹1.41 cr unsupplied (82% fill).
+- **Short and long at the same time:** in the six monthly snapshots from April to September 2026, there are
+  93 SKU-months where one C&F had zero stock while another held more than two months of cover. Kolkata is the
+  long side in nearly all of them.
+- **The 2,000-pack top-ups were too small to matter:** Lucknow invoiced 20,910 packs of Amox-Clav in September
+  alone and still ended every month at zero.
+
+**Sizing.** Orders unsupplied in the last 12 months total ₹33.3 cr. That overstates lost sales, because
+₹28.2 cr of it falls in the nine-day scheme windows, where stockists order at least 1.5 times their normal
+month. The cleaner figure is the **₹5.15 cr unsupplied outside scheme windows**:
+
+| C&F | ₹ cr |
+|---|---|
+| Lucknow | 2.39 |
+| Gurugram | 1.35 |
+| Chennai | 0.54 |
+| Bhiwandi | 0.42 |
+| Hyderabad | 0.33 |
+| Kolkata | 0.14 |
+
+This is sales value at PTS, not profit, and some of it is re-ordered later. How much is lost for good is a
+judgement to state openly.
+
+### Problem 3. Short-dated dispatch
+
+**Evidence** (`07_stock_fefo_rsl.py`, `08_cases.py`):
+
+- **4,866 of 90,435 dispatch lines (₹23.9 cr) left the C&F with less than 60% of shelf life remaining**
+  (policy §7.1). No line was dispatched with under 60 days to expiry.
+- **Short-dated stock comes back more:**
+
+  | Shelf life left at dispatch | Not on scheme | On scheme |
+  |---|---|---|
+  | Under 60% | 4.2% returned | 9.9% returned |
+  | 60% to 75% | 0.4% | 5.3% |
+
+- **Annapurna's complaint is confirmed:** rows 81944–81945, invoice INV/E01/2606/076199. Batch E2540483 had
+  43% of shelf life left, and the "fresh" batch J2540485 had 59.7%, also under the rule.
+
+**Sizing (approximate).** The extra four or so points of returns on ₹33.7 cr of short-dated supply is about
+₹1.5 cr over the matured batches, or roughly ₹0.6 cr a year. This overlaps with Problem 1.
+
+### Problem 4. Kolkata is not picking oldest-first
+
+**Evidence** (`07_stock_fefo_rsl.py`, `09_final_sizing.py`):
+
+- **Wrong-batch picks:** from April to September 2026, 51% to 67% of Kolkata's invoice lines shipped a
+  later-expiry batch while an older, unblocked batch of the same SKU did not move all month. **Every other C&F
+  is at 0%.**
+- **Frozen lots:** at 31 Aug 2026 Kolkata held 41 lots worth ₹59.9 lakh whose quantity had not changed for at
+  least two earlier month-ends. No other C&F has any.
+
+  | Therapy area | ₹ lakh |
+  |---|---|
+  | Gastro | 18.0 |
+  | Cardio-metabolic | 17.4 |
+  | Pain | 16.9 |
+  | Other | 7.6 |
+
+  This matches Tapasi's "cardio and pain". The list is in `discovery/out/kolkata_frozen_lots.csv`.
+- **When they are lost:** the first lots reach the 60-day block on 30 Jan 2027, as Tapasi said. ₹42.9 lakh
+  reaches it by September 2027.
+- **Batches held:** Kolkata went from 46 batches at Dec 2025 to 129 at Sep 2026. Other C&Fs hold 13 to 45.
+- **It is avoidable:** with correct oldest-first picking from today, no stock at any C&F is projected to
+  become unsaleable at current sales rates.
+
+**Sizing.** ₹60 lakh at risk now and growing each month the rule stays off, plus the storage cost of the extra
+pallet positions. ₹50 lakh of the August lots were still there at 30 Sep.
+
+### Problem 5. Claims credited against policy
+
+**Evidence** (`04_claims.py`, `05_claims_size.py`). The register holds 4,503 claims worth ₹8.24 cr, of which
+₹7.16 cr was credited. Only 31 were ever rejected, all as duplicates.
+
+| Rule broken (first match wins) | Claims | Credited, 30 months | Credited, last 12 months | Pending now |
+|---|---|---|---|---|
+| Repeat claim: same stockist, batch and quantity (§5.6) | 58 | ₹9.6 lakh | ₹8.7 lakh | 11 |
+| Claimed more than supplied (§5.5): excess part only | 44 | ₹1.8 lakh | under ₹1.8 lakh | 4 |
+| Expiry claim more than 90 days after expiry (§5.2) | 71 | ₹9.9 lakh | ₹9.2 lakh | 12 |
+| Breakage or short supply more than 7 days after invoice (§5.2) | 219 | ₹8.8 lakh | ₹3.3 lakh | 14 |
+| **Clear-cut total** | **392** | **₹30.1 lakh** | **about ₹21–23 lakh** | **41** |
+| Claimed more than 90 days *before* expiry (§5.2) | 160 | ₹23.1 lakh | ₹11.2 lakh | 13 |
+| No invoice reference before §5.4 existed (pre 01 Apr 2025) | 211 | ₹16.6 lakh | 0 | 0 |
+
+- **The documented duplicate is in the data:** rows 3269 and 3596 of `expiry_claims.csv`, STK0025, batch
+  F2440122, 272 packs, each credited ₹26,846.40.
+- **Early claims are mostly timing.** The stock would return in-window anyway, so rejecting them delays the
+  credit and saves little.
+- **Needs a person, not a rule:** 509 claims with no invoice reference since April 2025 were credited ₹88 lakh
+  (₹65.9 lakh in the last 12 months). 20.2% of FY27 H1 expiry claims have no reference, matching Finance's "19%".
+- **Cannot be checked at all:** 971 expiry claims (₹85.4 lakh credited) are on batches made before October 2023
+  that are missing from the batch master.
+- **Repeat claims in general are normal:** 403 of 461 repeat claims are for a different quantity and stay
+  within what was supplied.
+- **Spread, not concentrated:** 151 of 156 stockists have at least one failing claim, across all six verifiers.
+
+**Sizing.** The clear-cut leakage is modest, about ₹21–23 lakh a year. The larger value of a claims check is
+control: ₹66 lakh a year goes out on an unrecorded "approved", and the 45-day delay (Problem 6) drives the resubmissions.
+
+### Problem 6. Slow credit notes
+
+Mean 45.2 days, median 42; 76% take longer than the 30-day policy. 360 claims worth ₹95.9 lakh are pending, the
+oldest from 11 Jun 2026. Matrix Medicos' claim is row 4060, still pending. (`05_claims_size.py`)
+
+### Problem 7. Breakage
+
+Breakage claims total ₹8 lakh over 30 months (182 claims). Not pursued.
+
+---
+
+## 3. View on the CFO's ask
+
+A demand-forecasting tool would recover very little of this money.
+
+- **The fill-rate fall is mostly a scheme effect.** ₹32.7 cr of the ₹38.3 cr unsupplied over the whole period
+  is on the ten Tier A scheme SKUs inside the nine-day scheme windows. Fill rate was 100% until June 2025,
+  and since then it has fallen mainly in the quarter-end months (Tier A fill was 54% in September 2026 and 97%
+  in August).
+- **The rest is allocation.** Lucknow's share of sales rose while its share of stock fell to 3.4%. A national
+  forecast does not change the split.
+- **National stock is adequate.** With correct picking, nothing at any C&F is projected to expire unsold.
+- **Returns follow scheme purchases, not forecast error.** 91% of the last year's expiry claims are on
+  scheme-bought stock.
+- **Forecast accuracy did not change** (about 14%, per the planner) while both measures got worse.
+
+"Short and long at the same time" is true, but the cause is where stock is sent and how it is sold.
+
+---
+
+## 4. Hypothesis log
+
+| # | Hypothesis | Result | Evidence |
+|---|---|---|---|
+| H1 | Claims are credited that break policy | Confirmed, smaller than expected | Problem 5 |
+| H2 | Scheme stock returns as expiry | Confirmed, the largest driver | Problem 1 |
+| H3 | Allocation shares are stale | Confirmed | Problem 2 |
+| H4 | Kolkata's picking is broken | Confirmed, Kolkata only | Problem 4 |
+| H5 | Short-dated stock is dispatched | Confirmed, all C&Fs | Problem 3 |
+| H6 | Slow credit notes | Confirmed | Problem 6 |
+| H7 | Breakage matters | Rejected, ₹8 lakh in 30 months | Problem 7 |
+| H8 | Forecasting is the cause | Not supported | Section 3 |
+| H9 | Contract remedies unclaimed | Not sized; needs the handling-fee rate from the client | |
+| — | Claims cite the wrong batch for the SKU | Rejected; artefact of code formats | Section 1 |
+| — | Prices changed over time | No; PTS is constant per SKU in all 30 months | `primary_sales.csv` |
+
+**Voice-note and email claims checked against data:** Tiwari's 20 of 36 (exact), Gurpreet's Monte-LC load and
+three cancelled Amox-Clav orders (rows 85559, 91669, 93564), Om Distributors' December invoice, the STK0025
+duplicate, Matrix Medicos' pending claim, Annapurna's short-dated batch. Kiran's "₹8 lakh" is ₹11.3 lakh over
+nine days. Royal Pharma (Gorakhpur) had eight unsupplied lines in September, though on other SKUs than the two
+named in the call.
+
+---
+
+## 5. What this means for the pilot (to decide next)
+
+The money ranks schemes first, allocation second and claims a distant fifth. The claims checker is still the
+best fit for a LangGraph workflow and the accuracy bar, and it has the clearest weekly user. A sensible shape is
+one system with a shared data layer and three views:
+
+1. **Scheme check before each quarter-end circular** (RSMs, NSM, CFO): which stockist and SKU pairs to exclude,
+   and the expected returns from the scheme. Largest money.
+2. **Stock at risk each month** (Head of Supply Chain, RDM): Kolkata's frozen lots with their block dates, and
+   where to rebalance toward Lucknow.
+3. **Claim check on arrival** (Commercial Finance): approve, reject or needs a person, with the rule and rows.
+
+Which of these to build, and in what order, is the next decision.
+
+---
+
+## 6. Back-test before building the scheme view (added 14 Nov)
+
+Before building "which stockists are sitting on too much stock" I tested whether it can be estimated from
+primary sales and whether it predicts returns (`10_scheme_backtest.py`, `11_return_drivers.py`).
+
+**It does not.** For 1,736 past scheme purchases (₹22.0 cr), I estimated each stockist's stock from its purchase
+history and compared what later came back. The return rate is flat, between 12% and 17%, whatever the estimated
+stock before or after the purchase. A stockist-level overstock flag built on primary sales would look precise
+and predict nothing. Without secondary sales data it cannot be done honestly.
+
+**What does predict a return** (batches whose claim window has closed):
+
+| Shelf life left on the invoice date | Not on scheme | On scheme |
+|---|---|---|
+| 6 to 9 months | 13.4% returned | 15.6% |
+| 9 to 12 months | 6.6% | 10.5% |
+| 12 to 15 months | 3.4% | 6.8% |
+| 15 to 18 months | 1.5% | 5.8% |
+| Over 18 months | 0.7% | 5.6% |
+
+Two things drive returns: how much life the batch has left when it is sold, and whether it was sold on a scheme
+(which adds four to five points at every level). Both are known to Pfizer at the moment of invoicing.
+
+**Consequence for the design.** The scheme view should work at SKU and C&F level, not stockist level:
+for the next circular, show for each scheme SKU at each C&F the stock on hand, the shelf life left on the
+batches that would be shipped, the expected return rate from the table above, and the free-goods cost against
+the 3% cap. That answers the CFO's "show me the expiry impact before December" and tells the NSM which SKU and
+C&F pairs to leave out. It does not give Arjun the stockist list he asked for, and the deck should say why.
+
+---
+
+## 7. Additions and corrections from the feedback-pack review (14 Nov 2026)
+
+Found while checking an outside review (`notes/feedback_report_pack/`). Each figure was re-derived from the raw
+CSVs by the verifier with its own script (plain `csv` module, not `discovery/load.py`, not `pilot/data/`).
+Earlier sections are left as written.
+
+### 7.1 Free goods by quarter: under the cap in the latest quarter only
+
+| Quarter | Primary ₹ cr | Free goods ₹ cr | % of primary | Against the 3% cap |
+|---|---|---|---|---|
+| FY25 Q1 | 46.2681 | 0.5464 | 1.181 | under |
+| FY25 Q2 | 49.0342 | 0.6106 | 1.245 | under |
+| FY25 Q3 | 56.5187 | 2.7983 | 4.951 | over |
+| FY25 Q4 | 53.2039 | 2.4930 | 4.686 | over |
+| FY26 Q1 | 52.5222 | 2.4603 | 4.684 | over |
+| FY26 Q2 | 51.8390 | 1.9423 | 3.747 | over |
+| FY26 Q3 | 50.4178 | 1.7473 | 3.466 | over |
+| FY26 Q4 | 49.3658 | 1.5746 | 3.190 | over |
+| FY27 Q1 | 51.3572 | 1.8950 | 3.690 | over |
+| FY27 Q2 | 50.2791 | 1.4164 | 2.817 | under |
+
+- **Method:** sum of `free_qty × pts_inr` ÷ sum of `net_value_inr`, by April-start quarter, after removing 746
+  exact repeated rows (93,809 → 93,063). Source: `data-pack/data/primary_sales.csv`. Row PTS equals master PTS on
+  every row.
+- **"Above the cap in 7 of the last 8 quarters" (Problem 1) holds.** The one quarter under is the latest.
+- **Correction to `notes/00` §8 (21 Aug email):** the draft circular expected about 4.1% and the note reads it as
+  "cap breach planned in advance". The plan was to breach; the actual FY27 Q2 figure is 2.817%.
+- **Not verified:** the 3% cap was taken from `pilot/config.py`; the clause was not re-read in the PDF this run.
+
+### 7.2 The September 2026 scheme window: free goods and unsupplied orders together
+
+Invoice dates 22 to 30 Sep 2026, Tier A and Tier B SKUs (`pilot/config.py`; not re-checked against Annexure B).
+
+| Tier | Order lines | Lines short | Unsupplied at PTS | Free goods at PTS |
+|---|---|---|---|---|
+| A | 1,115 | 525 | ₹9,43,50,918 | ₹1,08,94,767 |
+| B | 589 | 47 | ₹34,13,547 | ₹32,69,535 |
+| A+B | 1,704 | 572 | ₹9,77,64,464 | ₹1,41,64,303 |
+
+- **All of FY27 Q2's free goods were given in this window.** Free quantity is zero in July, August and 1 to 21 Sep.
+- **Unsupplied in the window is about 6.9 times the free goods given.**
+- **Cap headroom was about ₹0.09 cr:** 3% of ₹50.2791 cr is ₹1.508 cr, against ₹1.416 cr given.
+- **Reading:** being under the cap coincides with large unsupplied scheme orders. Cause is not shown; the free
+  goods that full supply would have triggered were not computed.
+- **Method:** group by `invoice_no` + `sku_code`, maximum ordered, sum of invoiced and free; unsupplied =
+  ordered − invoiced − free. Source: `primary_sales.csv`.
+
+### 7.3 Tier A fill rate: the basis behind "54% and 97%" (section 3)
+
+| Tier A | Ordered | Invoiced | Free | Fill, (invoiced + free) ÷ ordered | Invoiced ÷ ordered | By PTS value |
+|---|---|---|---|---|---|---|
+| Aug 2026 | 856,820 | 831,972 | 0 | 97.1% | 97.1% | 96.6% |
+| Sep 2026 | 2,233,143 | 1,072,978 | 131,544 | 53.9% | 48.0% | 50.0% |
+
+- **The 54% is by quantity with free packs counted as supplied.** Say so when quoting it.
+- **September splits at the window:** 80.7% on 1 to 21 Sep, 48.7% on 22 to 30 Sep.
+- **July 2026 was 72.9%,** so August is the good month of the quarter, not the norm.
+- **Tier A unsupplied at PTS:** ₹10.19 cr in September, ₹0.27 cr in August.
+- **Method check:** 87,186 order lines, none negative, none across two dates. Of 5,787 multi-row lines, 2,959
+  carry the ordered quantity on the first row only, 2,783 repeat it on every row, 45 have another pattern (not
+  inspected one by one).
+
+### 7.4 Pending claims: ₹95.95 lakh, of which 8 claims carry no value
+
+- **360 pending claims** (366 raw rows, 6 exact repeats).
+- **Sum of `claim_value_inr` as written: ₹94,36,769.30. At quantity × master PTS: ₹95,94,792.40.**
+- **The gap of ₹1,58,023.10 is 8 pending claims with a blank `claim_value_inr`** (raw lines 4243, 4329, 4371,
+  4482, 4484, 4488, 4493, 4524 of `expiry_claims.csv`). The other 352 equal quantity × PTS exactly.
+- **Use ₹95.95 lakh** (Problem 6 says ₹95.9 lakh; the decision log's "₹96 lakh" is the same figure rounded) and
+  say that 8 claims are unvalued in the register. The outside review's ₹94.37 lakh undercounts.
