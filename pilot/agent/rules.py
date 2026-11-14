@@ -163,6 +163,9 @@ def value_at_pts(sku_code: str, qty: int) -> dict:
               [D.ev("sku_master", s["src_row"], sku_code=sku_code, pts_inr=s["pts_inr"])])
 
 
+DECIDED_BY = "Commercial Finance claims executive (Controller's team)"
+
+
 def decide(checks: list[dict]) -> str:
     """Routing is code, never the model. A person always makes the final decision on money."""
     statuses = {c["status"] for c in checks}
@@ -198,7 +201,88 @@ def check_claim_line(line: dict) -> dict:
             checks.append(check_quantity(stk, b, qty, cn))
             checks.append(value_at_pts(b["sku_code"], qty))
         checks.append(check_invoice(line.get("invoice_ref"), stk, b["batch_no"], line["claim_date"]))
-    return {"recommendation": decide(checks), "decided_by": "Commercial Finance claims executive (Controller's team)", "checks": checks}
+    return {"recommendation": decide(checks), "decided_by": DECIDED_BY, "checks": checks}
+
+
+def match_original(stockist_code: str, batch_no: str, qty: int) -> tuple[str, pd.DataFrame]:
+    """D113: a line the sender calls a resubmission is matched to its original: non-rejected register claims with the same
+    stockist AND batch (D118: the sender's word alone never counts). Returns (case, originals), case being one of
+        none     no such claim
+        credited one original, same quantity, Credited
+        pending  one original, same quantity, Pending
+        larger   one original, this line claims more packs than it
+        person   more than one original, a smaller quantity, or a status this rule does not know"""
+    o = _earlier(stockist_code, batch_no, None)
+    if o.empty:
+        return "none", o
+    if len(o) > 1:
+        return "person", o
+    c = o.iloc[0]
+    if qty > c.qty_claimed:
+        return "larger", o
+    if qty == c.qty_claimed and c.status in ("Credited", "Pending"):
+        return c.status.lower(), o
+    return "person", o
+
+
+def check_original(case: str, originals: pd.DataFrame, qty: int) -> dict:
+    """D114-D117: what the original says about this line, as one check named `original` under §5.6.
+    case is one from match_original, or no_qty: originals exist but this line has no quantity in packs to compare."""
+    clause = C.CLAUSES["repeat"]
+    if case == "none":
+        return _r("original", "note", f"No earlier claim for this stockist and batch in the register (which ends {C.DATA_AS_OF:%d %b %Y}).", clause=clause)
+    e = [D.ev("expiry_claims", originals.src_row, claim_nos=", ".join(originals.claim_no), qty_claimed=", ".join(str(int(q)) for q in originals.qty_claimed),
+              statuses=", ".join(originals.status))]
+    if case in ("person", "no_qty"):
+        found = "; ".join(f"{c.claim_no} of {c.claim_date:%d %b %Y}, {int(c.qty_claimed)} packs, {c.status}" for c in originals.itertuples())
+        if case == "no_qty":
+            return _r("original", "person", f"The sender calls this a resubmission, and the register holds: {found}. The quantity in this email "
+                      "could not be compared (not given, not usable, or not in packs). A person must match this email to its original.", e, clause)
+        return _r("original", "person", f"The sender calls this a resubmission of {qty} packs, but the register holds: {found}. "
+                  "A person must match this email to its original.", e, clause)
+    c = originals.iloc[0]
+    if case == "credited":
+        cn_date = "no date recorded" if pd.isna(c.credit_note_date) else f"dated {c.credit_note_date:%d %b %Y}"
+        e = [D.ev("expiry_claims", c.src_row, claim_no=c.claim_no, qty_claimed=int(c.qty_claimed), status=c.status,
+                  credit_note_no=c.credit_note_no, credit_note_date="" if pd.isna(c.credit_note_date) else str(c.credit_note_date.date()))]
+        return _r("original", "fail", f"Already credited under {c.claim_no}, credit note {c.credit_note_no} {cn_date}. Do not raise a second credit note.", e, clause)
+    if case == "pending":
+        return _r("original", "note", f"This email chases {c.claim_no} of {c.claim_date:%d %b %Y}, still Pending in the register. "
+                  "Do not log a new claim; the checks here are that claim's own.", e, clause)
+    return _r("original", "note", f"The sender calls this a resubmission. The register holds {c.claim_no} of {c.claim_date:%d %b %Y} for "
+              f"{int(c.qty_claimed)} packs ({c.status}); it is treated as the same goods, so only the {qty - int(c.qty_claimed)} extra packs "
+              "are checked here, as a new claim dated on this email.", e, clause)
+
+
+def check_resubmitted_line(line: dict) -> dict:
+    """D113-D118: one claim line from an email the sender calls a resubmission. `line` is as for check_claim_line, dated on the email.
+    The original's own date is used only when a real register claim matches stockist and batch; otherwise this is a new claim."""
+    qty = line.get("qty")
+    if not qty or qty <= 0 or not line.get("unit_is_pack", True):  # packs cannot be compared with the original
+        originals = _earlier(line["stockist_code"], line["batch_no"], None)
+        res = check_claim_line(line)
+        if originals.empty:                                     # nothing to match: exactly as a new claim
+            return res
+        checks = [c for c in res["checks"] if c["check"] in ("party", "batch", "quantity")] + [check_original("no_qty", originals, qty)]
+        return {"recommendation": decide(checks), "decided_by": DECIDED_BY, "checks": checks}   # no window on the email date
+    case, originals = match_original(line["stockist_code"], line["batch_no"], qty)
+    found = check_original(case, originals, qty)
+    if case in ("credited", "person"):                          # nothing new to check: the original settles it, or a person must
+        checks = [check_stockist(line["stockist_code"]), found]
+        return {"recommendation": decide(checks), "decided_by": DECIDED_BY, "checks": checks}
+    if case == "pending":                                       # the original's own check, as a register lookup shows it
+        c = originals.iloc[0]
+        res = check_claim_line(register_claim_line(c.claim_no))
+        settlement = check_settlement(c.status, c.claim_date.date(), None, c.src_row)
+        res["checks"] += [found] + ([settlement] if settlement else [])   # notes, added after decide
+        return res
+    if case == "larger":                                        # only the extra packs are new; check_quantity counts the original itself
+        line = {**line, "qty": qty - int(originals.iloc[0].qty_claimed)}
+    res = check_claim_line(line)
+    res["checks"].append(found)
+    if case == "larger":                                        # for the closing note: say that only the extra packs were checked
+        res["extra_only"] = {"claim_no": originals.iloc[0].claim_no, "already": int(originals.iloc[0].qty_claimed), "extra": line["qty"]}
+    return res
 
 
 def register_claim_line(claim_no: str) -> dict | None:

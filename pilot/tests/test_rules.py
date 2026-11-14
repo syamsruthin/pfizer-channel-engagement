@@ -123,3 +123,47 @@ def test_settlement_pending_is_measured_to_the_data_date():
 def test_settlement_gives_no_check_for_rejected_or_a_missing_credit_note_date():
     assert R.check_settlement("Rejected", CLAIMED, None, 3) is None
     assert R.check_settlement("Credited", CLAIMED, None, 3) is None
+
+
+# D113-D118: a line the sender calls a resubmission is matched to its original in the register (stockist AND batch).
+def test_match_original_credited_same_quantity():
+    case, o = R.match_original("STK0143", "A2530386", 206)            # EML-019: CLM-2607-02943, raw line 4010
+    assert case == "credited" and list(o.src_row) == [4010]
+    c = R.check_original(case, o, 206)
+    assert c["status"] == "fail" and c["clause"] == C.CLAUSES["repeat"] and c["evidence"][0]["rows"] == [4010]
+    assert c["message"] == "Already credited under CLM-2607-02943, credit note CN/S02/2609/84578 dated 05 Sep 2026. Do not raise a second credit note."
+
+
+def test_match_original_pending_same_quantity():
+    case, o = R.match_original("STK0143", "A2510533", 226)            # EML-020: CLM-2605-02926, raw line 4477
+    assert case == "pending" and list(o.claim_no) == ["CLM-2605-02926"]
+    assert R.check_original(case, o, 226)["status"] == "note"
+
+
+def test_match_original_larger_smaller_and_one_pack_either_side():
+    assert R.match_original("STK0102", "G2420385", 79)[0] == "larger"     # EML-021: original CLM-2608-02250 is 76 packs
+    assert R.match_original("STK0102", "G2420385", 77)[0] == "larger"     # one pack more
+    assert R.match_original("STK0102", "G2420385", 76)[0] == "credited"   # exactly the original
+    assert R.match_original("STK0102", "G2420385", 75)[0] == "person"     # one pack fewer
+    case, o = R.match_original("STK0102", "G2420385", 79)
+    assert "it is treated as the same goods, so only the 3 extra packs are checked here" in R.check_original(case, o, 79)["message"]
+
+
+def test_match_original_two_originals_need_a_person_naming_both():
+    case, o = R.match_original("STK0025", "K2310149", 45)             # CLM-2404-04183 (45) and CLM-2502-00218 (153)
+    assert case == "person" and len(o) == 2
+    c = R.check_original(case, o, 45)
+    assert c["status"] == "person" and "CLM-2404-04183" in c["message"] and "CLM-2502-00218" in c["message"]
+
+
+def test_match_original_ignores_a_rejected_claim():
+    # STK0045 / M2310526: CLM-2508-00255 Credited and CLM-2508-04431 Rejected, both 179 packs. Only the credited one counts.
+    case, o = R.match_original("STK0045", "M2310526", 179)
+    assert case == "credited" and list(o.claim_no) == ["CLM-2508-00255"]
+
+
+def test_match_original_none_and_needs_stockist_and_batch_both():
+    case, o = R.match_original("STK0043", "D2500228", 241)            # EML-022: no earlier claim
+    assert case == "none" and o.empty
+    assert R.check_original(case, o, 241)["message"] == f"No earlier claim for this stockist and batch in the register (which ends {C.DATA_AS_OF:%d %b %Y})."
+    assert R.match_original("STK0028", "A2530386", 206)[0] == "none"   # same batch and quantity, the other Matrix Medicos: not an original

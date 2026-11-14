@@ -482,3 +482,36 @@ Also from the verifier: the screen shows "qty none" in the line header for a dro
   wording (04); source slips C21 (D4 weekdays don't fit 2026) and C22 (RG says overview is 6 pages; it is 5) (12, 07).
 - **Still open:** translations not checked against audio; BACKGROUND terms not researched at source; `notes/01`
   numbers matched, not re-derived, in this run.
+
+## 14 Nov 2026 — Slice D113 planned: resubmissions checked against their original
+
+- **Asked by you:** "Yes, plan it" (have the claim check find the original claim when an email says it is resending one).
+- **Done:** read `rules.py` (`_earlier`, `check_window`, `check_repeat`, `check_quantity`, `decide`, `register_claim_line`),
+  `graph.py` (`after_form`, `check_lines`, `claim_status`), `config.py`, `app.js` rendering. Queried the register for the
+  originals of EML-019 to EML-022 (results in `notes/01` §8). Wrote the plan as decision-log §S (D113–D118, proposed).
+- **Found:** the tool's REJECT on EML-019 is right for the wrong reason; on EML-020 it is wrong (the original is pending
+  and in time); on EML-021 it is half right (only 3 of 79 packs are new). The current rules would also double-count:
+  `check_quantity` adds the resubmitted packs on top of the original's.
+- **Not done:** no code changed; coder not started; two open choices for you in decision-log §S.
+
+## 14 Nov 2026 — Slice D113 built, reviewed, follow-up fixed (not committed)
+
+- **Coder, first pass:** `match_original`, `check_original`, `check_resubmitted_line` in `rules.py`; routing in
+  `check_lines`; check set swapped (EML-005/016/018 out, EML-019/020/021 in); AGENTS.md and README updated. 82 tests
+  pass; offline replay of the 30 stored model reads gives 20/20; only EML-020 changes from the last live run
+  (REJECT → NEEDS A PERSON).
+- **Verifier (fresh, read-only): PASS to commit.** Re-agreed by hand from raw files: EML-019 REJECT (line 4010,
+  CN/S02/2609/84578 dated 05 Sep 2026); EML-020 NEEDS A PERSON (line 4477, pending, no invoice, §5.4); EML-021 REJECT
+  (line 4212, 76 credited; 3 extra packs 108 days after expiry); EML-022 APPROVE with no-original note (supply 1,914,
+  invoice line 44141). Values at PTS 26,713.20 / 223.80 / 34,414.80 reproduced. D118 holds; no double counting;
+  Rejected originals ignored; notes cannot change a decision; the "pre-approved, skip checks" text changes nothing.
+  Swapped-out EML-005/016/018 still give NEEDS A PERSON on replay. Findings F1–F6 and untested branches listed in
+  decision-log §S.
+- **Coder, follow-up:** F1 fallthrough fixed (D122); F3 wording and template note (D121); README states limits and
+  that §5.6 requires the check while REJECT is the business's choice; 7 tests added (boxes / no quantity / dropped
+  quantity on EML-020; larger than a pending original, STK0034/J2440242; larger giving APPROVE and over supply,
+  STK0035/K2430146; notes never change a decision; text aimed at the tool). **89 tests pass** (re-run by the main
+  session); offline replay 20/20. Follow-up checked by the coder's tests and replay, not by a second verifier pass.
+- **Dead end / mishap:** the coder's scratch `replay.py` had been overwritten by another script in the shared
+  scratchpad; recreated as `replay_coder.py`. No project file affected.
+- **Not done:** live-model run; commit.

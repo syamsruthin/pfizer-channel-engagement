@@ -16,6 +16,8 @@ One LangGraph graph in `agent/graph.py` (diagram in its docstring).
 - Model nodes (2): `read_email` fills a form from one email; `explain` writes the closing note for a claim.
 - Code nodes: `verify_form`, `check_lines`, `claim_status`, `not_a_claim`, `reader_failed`, `scheme`, `stock`.
 - `claim_status` also shows a register claim's wait for its credit note against §5.6, as a note that never changes the recommendation.
+- `check_lines` matches a line the model labels a resubmission to its original in the register (`rules.check_resubmitted_line`, stockist and batch);
+  the label alone changes no rule.
 - Conditional edges choose the view, and choose claim / status query / not a claim after the email is read.
 - `verify_form` drops any batch, quantity, invoice or claim number the model wrote that is not in the email text, and a quantity
   not written as one there (pack word after, "qty" before, or Qty column); with more than one line, also one not on its batch's text line.
@@ -40,13 +42,13 @@ python checks/run_checks.py        # needs OPENROUTER_API_KEY
 uvicorn app:app --reload
 
 ## Current task
-D99: `verify_form` keeps a quantity only where the email writes it as one: followed by a pack word (`PACK_UNITS`, e.g. "61 strips")
-with no number straight after the word, or by a box word (kept for the outer-units rule), after "qty"/"quantity" (`QTY_WORDS`), or as
-a whole cell in the Qty column of a `|` table (a plain text line ends the table). With more than one line, that marked
-occurrence must also be on the batch's text line (D92). A number in the email but never written as a quantity is dropped and the
-line goes to a person with its own message. No policy number, prompt or rule changes.
-Done: `pytest -q` passes with tests for the three ways of writing a quantity (EML-014, EML-020, EML-002), misreads dropped
-(EML-002 as 75, EML-009 as 2026 and 2408, EML-013 as 26 and 1, EML-014 as 26 and 100: NEEDS A PERSON, not APPROVE), the D92
-tests unchanged, a number on the batch's line but not written as a quantity (its own message), marker boundaries and every
-vocabulary word, "43 boxes" keeping the boxes message, "100 strips: 693" going to a person, a second table without Qty, and
-EML-008 "10 strips each" as a known residual. Replaying the 30 stored forms gives identical results.
+D113-D118: a claim line in an email the model labels `resubmission` is checked against its original in the register
+(`rules.match_original`: non-rejected claims, same stockist and batch). Code decides; the label alone never changes the window.
+No original: checked as new plus a note. One original, same qty, Credited: REJECT (check `original`, §5.6). Same qty,
+Pending: the original's own check, its wait note and "do not log a new claim". Larger qty: only the extra packs are checked
+as a new claim dated on the email. Smaller qty or more than one original: NEEDS A PERSON naming them.
+Done: `pytest -q` passes with `match_original` tests for each case and graph tests giving EML-019 REJECT (CLM-2607-02943),
+EML-020 NEEDS A PERSON (CLM-2605-02926), EML-021 REJECT (3 extra packs late), EML-022 APPROVE with the no-original note, and a
+late resubmission with no original still rejected on the window. Follow-up (verifier F1, F3): an original but no quantity in packs
+(missing, dropped, boxes) gives NEEDS A PERSON naming it, no window; the larger-case wording and template note say only the extra packs were checked. Check set swaps EML-005, EML-016, EML-018 for EML-019 to
+EML-021 (20 records) and replays 20/20 from stored forms.

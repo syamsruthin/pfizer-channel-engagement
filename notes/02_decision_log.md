@@ -370,3 +370,66 @@ coder's replay and tests and by the main session's replay, not by a second verif
 | D110 | "Scenarios" are twelve business situations grouped by the main session (S1–S12), since the pack labels none. The grouping is marked INTERP. | You asked for scenario walkthroughs; the reader's guide says no page states the problem. | File 08 | Recorded |
 | D111 | For the 12 mailbox emails not in the check set, the guide shows the last stored tool output, labelled "tool output, not hand-agreed". | Showing nothing would hide what the pilot does; showing it as agreed would overstate it (§K item 5). | File 06 Part C | Recorded |
 | D112 | FACT keeps one label, but for anything a person said it means "was said", not "is true"; the evidence column says whether it holds. "SC/26/12" is labelled ASSUME. | Verifier found interview claims labelled FACT could be repeated to the client as true. Alternative dropped: splitting FACT into two labels (more to learn for no gain, since every such row already has an evidence column). | Folder README; files 01, 05, 06, 09, 12 | Recorded (main session's judgement; **confirm**) |
+
+---
+
+## S. Slice D113 (planned, not built): a resubmission is checked against its original claim (14 Nov 2026)
+
+Your go-ahead to plan it: 14 Nov 2026 ("Yes, plan it"). Not handed to the coder yet. Entries are **proposed**.
+
+**Why.** EML-019, EML-020 and EML-021 say they resend an earlier claim. Today `check_lines` treats each line as a new
+claim dated on the email (only a note says "The sender says this is a resubmission"), so the window rule rejects all
+three. The register shows (throwaway query on `data-pack/data/expiry_claims.csv`, raw line numbers):
+
+| Email | Line | Original in the register | Right answer, hand reasoning | Tool today |
+|---|---|---|---|---|
+| EML-019 | STK0143, A2530386, 206 | Line 4010, CLM-2607-02943, 20 Jul 2026, 206 packs, **Credited 05 Sep 2026** | Already credited; do not raise a second CN; tell the stockist the CN date | REJECT, for the wrong reason (window) |
+| EML-020 | STK0143, A2510533, 226 | Line 4477, CLM-2605-02926, 22 Sep 2026, 226 packs, **Pending**, no invoice ref | A chase of a pending claim: show that claim's own check (no invoice → needs a person) and its wait | REJECT (wrong) |
+| EML-021 | STK0102, G2420385, 79 ("3 more found") | Line 4212, CLM-2608-02250, 20 Aug 2026, 76 packs, **Credited 23 Sep 2026** | 76 already credited; the 3 extra are a new claim dated 16 Oct, 108 days after the 30 Jun 2026 expiry → reject the 3 | REJECT whole line (partly right) |
+| EML-022 | STK0043, D2500228, 241 | None (extract ends 30 Sep 2026) | Check as a new claim, with a note that no original was found | APPROVE |
+
+| # | Decision (proposed) | Why | Where | Basis |
+|---|---|---|---|---|
+| D113 | For each claim line of an email the model labels `resubmission`, code looks for an **original**: a non-rejected register claim with the same stockist and batch. The model only labels the email; code finds the original and decides. | The sender's own words say the goods were claimed before; §5.6 asks for the earlier claim to be found. Alternative dropped: ignore the label (keeps today's wrong rejections). | `agent/rules.py` new `match_original`; `agent/graph.py` `check_lines` | Proposed |
+| D114 | Original found, **same quantity, Credited** → line REJECT with a check `original` (§5.6): "Already credited under CLM-…, CN … dated …. Do not raise a second credit note." | Paying twice is the leakage the tool exists to stop; the sender says it is the same goods. Alternative: NEEDS A PERSON as in D65 (D65 covers a repeat the sender did *not* call a resubmission). **Your choice, see below.** | `rules.py` | Proposed |
+| D115 | Original found, **same quantity, Pending** → the line takes the original's own check (as `claim_status` does today, with the D81 wait note) plus a note "This email chases CLM-…; do not log a new claim." | The claim exists and is waiting; the email adds nothing to check. | `graph.py`, reusing `register_claim_line` and `check_settlement` | Proposed |
+| D116 | Original found, **larger quantity** → the original's packs are shown as already claimed; only the extra packs are checked as a new claim dated on the email (window, quantity, invoice). **Smaller quantity** or **more than one original** → NEEDS A PERSON. | EML-021's "3 more found" is a new claim for 3; a smaller or ambiguous match cannot be settled by a rule. | `rules.py` | Proposed |
+| D117 | **No original** → checked as a new claim as today, plus a note "No earlier claim for this stockist and batch in the register (which ends 30 Sep 2026)." | EML-022: the original may be after the extract or lost; the honest answer is to check it as new and say so. | `graph.py` | Proposed |
+| D118 | A label of `resubmission` never widens the window by itself: the original's date is used only when a real register claim matches stockist **and** batch. | Email text is untrusted (D50); writing "resending" must not revive an expired claim without a real original. | `rules.py` | Proposed |
+
+**No change** to `config.py` numbers, prompts, the frontend (`app.js` renders any check row), or other rules.
+
+**Tests to add (coder):** `match_original` for each case (credited same qty, pending same qty, larger, smaller, two
+originals, rejected original ignored, no original); graph tests with a fake reader for EML-019, 020, 021, 022 giving the
+answers in the table; a test that an email labelled `resubmission` with no matching original gets no window credit;
+existing 71 tests still pass; check set still 20/20 offline.
+
+**Done when:** the four emails give the table's answers with register line numbers on screen; `pytest -q` passes;
+`checks/run_checks.py` passes; the verifier reviews the diff and re-agrees EML-019 to EML-022 by hand.
+
+**Open choices for you:**
+1. EML-019 outcome: REJECT ("already credited") as proposed, or NEEDS A PERSON to stay consistent with D65?
+2. Check set: the brief caps it at 20 records. Add EML-019 to EML-021 by swapping out three that test the same rule
+   twice (proposed: EML-005 duplicates EML-003's no-invoice case; EML-018 duplicates EML-006's "no details"; EML-016
+   duplicates EML-007's "batch not in master"), or keep the check set as it is and test these in pytest only?
+
+### Slice D113 built (14 Nov 2026)
+
+Your choices: same quantity + Credited original → REJECT (D114 as proposed); check set swaps EML-005, EML-016, EML-018
+out and EML-019, EML-020, EML-021 in (still 20). D113–D118 move from **Proposed** to **Recorded (built)**.
+
+| # | Decision | Why | Where | Basis |
+|---|---|---|---|---|
+| D119 | The resubmission logic lives in `rules.py` (`match_original`, `check_original`, `check_resubmitted_line`); `check_lines` only routes. `match_original` reuses `_earlier`. | AGENTS.md: rules in `rules.py`; one definition of "earlier claim" (Rejected dropped, stockist and batch together). Alternative dropped: logic inside `graph.py`. | `pilot/agent/rules.py` | Recorded (coder) |
+| D120 | Credited or ambiguous match: only the party and `original` checks show. | A window fail on the email date would turn "needs a person" into REJECT with the wrong reason. Cost (verifier F2): "resending" can turn a late claim's REJECT into NEEDS A PERSON, and the screen loses the days-late fact. **Open for you.** | `rules.py` | Recorded (coder); F2 open |
+| D121 | Larger quantity: checked as a new claim for the extra packs only; wording "The sender calls this a resubmission… it is treated as the same goods"; the template note says only the extra packs were checked. | `check_quantity` already counts the original, so passing the full quantity would double count. Wording fixed after verifier F3 (it had asserted the packs were the same goods). | `rules.py`; `graph.py` `template_note` | Recorded |
+| D122 | Resubmission with a known stockist and batch but no comparable quantity (missing, dropped, boxes) and an original exists → NEEDS A PERSON naming the originals; the window on the email date is not applied. No original → unchanged. | Verifier F1: EML-020 written as "226 boxes" was REJECTED on the window though its original is pending and in time. | `rules.py`; `graph.py` gate | Recorded |
+| D123 | `DECIDED_BY` constant in `rules.py`. | The owner string was needed in two places. | `rules.py` | Recorded (coder) |
+
+### Open after this slice
+1. **F2** (D120): show the email-date window as a note on credited/ambiguous resubmissions, or leave as is?
+2. **Blank stockist code:** EML-020 with no mailbox code still gives REJECT on the window, since no original is looked for without a code. Stated in README.
+3. **F6:** register line 4477 (EML-020's original) has a May claim number and "Near expiry" type but a 22 Sep 2026 date; the "8 days pending" rests on that date. Register-wide: 85 of 4,526 rows have a claim-number month that differs from the date; 81 of 1,956 "Near expiry" rows are dated after expiry (verifier count, not re-checked).
+4. **F4:** the three answers depend on the model labelling the email `resubmission`; with `claim`, EML-020 is REJECT. `checks/last_run_emails.json` is stale for EML-020 until a live run.
+5. Not run: the check set and mailbox with the real model (needs the key; costs tokens).
+6. Older items seen in review, not from this slice: `graph.py` in-email repeat clause literal outside `config.py`; three "decided by" strings in `graph.py` differ from `rules.DECIDED_BY`.

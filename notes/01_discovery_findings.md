@@ -374,3 +374,19 @@ Invoice dates 22 to 30 Sep 2026, Tier A and Tier B SKUs (`pilot/config.py`; not 
   4482, 4484, 4488, 4493, 4524 of `expiry_claims.csv`). The other 352 equal quantity × PTS exactly.
 - **Use ₹95.95 lakh** (Problem 6 says ₹95.9 lakh; the decision log's "₹96 lakh" is the same figure rounded) and
   say that 8 claims are unvalued in the register. The outside review's ₹94.37 lakh undercounts.
+
+---
+
+## 8. Resubmitted claims and their originals (added 14 Nov 2026)
+
+Throwaway read-only query on raw `expiry_claims.csv` (line numbers include the header), while planning slice D113.
+
+- **EML-019** (STK0143, A2530386, 206) resends CLM-2607-02943 (line 4010), already **credited 05 Sep 2026**.
+- **EML-020** (STK0143, A2510533, 226) resends CLM-2605-02926 (line 4477), **pending** since 22 Sep 2026.
+- **EML-021** (STK0102, G2420385, 79, "3 more found") resends CLM-2608-02250 (line 4212), 76 packs **credited 23 Sep 2026**.
+- **EML-022** (STK0043, D2500228, 241): no earlier claim in the register.
+- **Data quirks on line 4477:** the claim number says May 2026 (`2605`) but the claim date is 22 Sep 2026; and it is
+  typed "Near expiry" although 22 Sep is 84 days *after* the 30 Jun 2026 expiry. Not checked across the whole
+  register; worth a count before quoting.
+- **Reading:** of three resubmissions with an original, two resend a claim that was already credited, which is the
+  duplicate path in IB-06/IB-07 and VN4. Not verified by the verifier yet.

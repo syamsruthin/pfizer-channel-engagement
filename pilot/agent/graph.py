@@ -154,9 +154,14 @@ def check_lines(state: State) -> dict:
     code, id_note = _resolve_stockist(e, form["lines"])
     out = []
     for ln in form["lines"]:
-        res = R.check_claim_line({"stockist_code": code, "sku_code": ln.get("sku_code") or None, "batch_no": ln.get("batch_no") or None,
-                                  "expiry_claimed": ln.get("expiry_claimed") or None, "qty": ln.get("qty"), "invoice_ref": ln.get("invoice_ref") or None,
-                                  "claim_date": claim_date, "unit_is_pack": not form.get("outer_units")})
+        line = {"stockist_code": code, "sku_code": ln.get("sku_code") or None, "batch_no": ln.get("batch_no") or None,
+                "expiry_claimed": ln.get("expiry_claimed") or None, "qty": ln.get("qty"), "invoice_ref": ln.get("invoice_ref") or None,
+                "claim_date": claim_date, "unit_is_pack": not form.get("outer_units")}
+        # D113: a resubmission is matched to its original when stockist and batch are known (packs are compared in rules.py)
+        if form["kind"] == "resubmission" and code and line["batch_no"]:
+            res = R.check_resubmitted_line(line)
+        else:
+            res = R.check_claim_line(line)
         if id_note:
             res["checks"][0]["message"] += " " + id_note
         if ln.get("qty_dropped") is not None:                  # a quantity was read but not used: say which and why
@@ -244,7 +249,9 @@ def template_note(result: dict) -> str:
         return (f"{result['cnf_code']} holds {s['months_of_cover']} months of cover. {s['frozen_lots']} lot(s) worth INR {s['frozen_value_inr']:,} are not moving, and "
                 f"{s['skus_at_zero']} of {s['skus_total']} products are at zero stock.")
     why = [c["message"] for i in result.get("lines", []) for c in i["checks"] if c["status"] in ("fail", "person", "not_found")]
-    return f"{result['recommendation']}. " + " ".join(why or result.get("notes") or ["Every rule checked was met."])
+    extra = [f"For batch {i['line'].get('batch_no')}, only the {x['extra']} extra packs were checked; {x['already']} were already claimed under {x['claim_no']}."
+             for i in result.get("lines", []) if (x := i.get("extra_only"))]
+    return f"{result['recommendation']}. " + " ".join(extra + (why or result.get("notes") or ["Every rule checked was met."]))
 
 
 def _numbers(text: str) -> set[str]:
