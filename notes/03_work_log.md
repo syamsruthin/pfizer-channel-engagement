@@ -725,3 +725,23 @@ back with `langsmith.Client` (`read_run`, `list_runs`).
 4. This one claim cost $0.00039, inside D132's upper bound of $0.0013. One email only; not a per-claim figure for a
    slide until the check set is run and compared with OpenRouter.
 5. Not checked: thread grouping in the LangSmith UI; public share link; the feedback call for decisions; Vercel.
+
+## 15 Nov 2026 — LangSmith deprecated-endpoint check (phases 1–3), nothing to migrate
+
+User pasted a LangSmith notice: `GET /runs/{run_id}` and `POST /runs/query` called from `langsmith-py/0.14.x` in the last
+7 days; both stop working 31 Jan 2027. Worked in the user's four phases; no edits before phase 2 approval.
+1. **Guides read** (as Markdown): smithdb-sdk-migration-runs, -query-runs, and the overview smithdb-sdk-migration.
+   Why LangSmith changed: a new database (SmithDB), queries "up to 12x faster", higher Cloud rate limits (300 per 10 s).
+   Minimum Python SDK 0.10.15. Ingest (tracing) is not in the deprecated lists.
+2. **Inventory:** searched all tracked files (39 .py, TS/TSX, built JS, JSON, HTML, Markdown) for every deprecated
+   method in Python, TypeScript, Java, Go and every deprecated REST path, with and without `/api/v1`, and for bare
+   method names. **No call sites.** No CI, Docker, Vercel config, notebook or shell script exists; no LangSmith JS
+   package. The recorded calls were the main session's unsaved read-back scripts earlier the same day. Inside the SDK,
+   only `LangChainTracer.get_run_url()` reaches a deprecated call; our code never calls it.
+3. **Versions:** `langsmith` 0.14.17 installed and pinned = latest on PyPI; `langchain-core` 1.7.6 requires
+   `>=0.14.9,<1.0.0`; no lockfile.
+4. **User approved all five decisions** → D183–D185: no code change; AGENTS.md rule; plan 07 §6 note; source checks
+   before T0-03 and T1-06. Committed locally, not pushed.
+5. **Not covered by the guides (for LangChain):** the overview's built-in prompt says `create_feedback` now needs the
+   project ID, but the guide's own sections and tables do not say so; the runs and query-runs pages give no removal
+   date or minimum version and defer to the overview.

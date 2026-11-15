@@ -158,6 +158,18 @@ can be shared by public link (documented). Free Developer plan (pricing page, 15
 Production: LangSmith self-hosting is Enterprise only, so the production line is "self-host
 (Enterprise) or mask email bodies before sending". Analysis: `notes/03_work_log.md`, 15 Nov 2026.
 
+**Reading traces back (D183, 15 Nov 2026).** LangSmith's old run lookup and run search
+(`read_run`, `list_runs`, `get_run_url`) stop working on 31 Jan 2027. T0-03 (cost check), T1-06
+(decisions as feedback) and T1-07 ("View trace" link) use the SmithDB-backed methods from the
+start: `client.runs.query` / `runs.retrieve` / `runs.get_url`, and `client.traces.query` for
+trace totals (`trace_aggregates`: total tokens and cost, no prompt/completion split). Watch:
+only the ID is returned unless fields are listed in `selects` (uppercase); `min_start_time`
+defaults to one day ago; a run's tokens and cost exclude its children; the project is passed by
+ID, not name; `runs.get_url` needs the project ID and trace ID. Before planning T0-03 and T1-06,
+read at source whether the Python methods have a non-async form and whether `create_feedback`
+needs the project ID. Guides: docs.langchain.com/langsmith/smithdb-sdk-migration (and its
+`-runs`, `-query-runs` pages).
+
 
 ### What is traced
 
