@@ -9,8 +9,10 @@
 
 Code decides everything. The model reads one email into a form and writes the closing note; both are checked in code.
 """
+import contextlib
 import re
 import time
+import uuid
 from datetime import datetime
 from typing import TypedDict
 
@@ -307,23 +309,25 @@ graph = b.compile()
 
 
 def run(*, user_id: str | None = None, session_id: str | None = None, **request) -> dict:
-    """user_id and session_id go only to the Langfuse trace, never into the graph state or the result."""
-    handler, config = None, None
+    """user_id and session_id go only to the LangSmith trace metadata, never into the graph state or the result."""
+    T.drop_retired_switches()                                  # on every run, traced or not: LangChain raises on them
+    tracer, config = None, None
     if T.enabled():
         try:
-            handler = T.make_handler()
-            config = T.config_for(request, handler, user_id, session_id)
+            run_id = uuid.uuid4()                              # the trace id, chosen before the run starts
+            tracer = T.make_tracer()
+            config = T.config_for(request, tracer, run_id, user_id, session_id)
         except Exception:                                      # tracing must never stop a run
-            handler, config = None, None
+            tracer, config = None, None
     t = time.time()                                            # seconds measures the graph only, not tracing
-    final = graph.invoke({**request, "model_calls": 0, "tokens": 0}, config=config)
+    with T.off() if tracer is None else contextlib.nullcontext():   # no tracer of ours: nothing traced, whatever the env says
+        final = graph.invoke({**request, "model_calls": 0, "tokens": 0}, config=config)
     seconds = round(time.time() - t, 2)
     trace = None
-    if handler is not None:
+    if tracer is not None:
         try:
-            trace_id = getattr(handler, "last_trace_id", None)  # set by the Langfuse handler when the graph's first span starts
-            if T.flush() and trace_id:                         # no id unless the flush finished in time
-                trace = {"id": trace_id}
+            if T.flush(tracer.client):                         # no id unless the flush finished in time
+                trace = {"id": str(config["run_id"])}
         except Exception:
             trace = None
     return {**final["result"], "note": final["note"], "note_by": final["note_by"], "form": final.get("form"),

@@ -93,9 +93,9 @@ The pilot is presented as a simulated working day so the panel sees a user decid
 | Sign-in | A list of demo users from the case, one tap, no password. Each lands on their own screen. | Simulated; not access control |
 | Inbox | The model's reading of the 30 emails is stored once; the rules re-run on it in code each time, with no model call. "Read again, live" runs the full graph. | Real rules on stored readings |
 | Decisions | Approve, reject or refer, with a reason on any override. Kept in the browser and attached to the run's trace. | Simulated storage; no database |
-| Tracing | Langfuse records every run: a span per node, both model calls with tokens and cost, the user, the decision. | Real |
+| Tracing | LangSmith records every run: a run per node, both model calls with tokens, the user, the decision; cost once a price entry is set. Production would self-host it (Enterprise) or mask email bodies before sending. | Real |
 
-**Build status on 15 Nov 2026:** the graph, rules, tests and check set above are built and measured. The React interface, demo sign-in and Langfuse tracing are designed and not yet built; today's interface is one plain HTML page.
+**Build status on 15 Nov 2026:** the graph, rules, tests and check set above are built and measured. The React interface, demo sign-in and LangSmith tracing are designed and not yet built; today's interface is one plain HTML page.
 
 Choices not taken, and why:
 

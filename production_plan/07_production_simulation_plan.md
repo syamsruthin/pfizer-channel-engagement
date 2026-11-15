@@ -4,6 +4,9 @@ Revision 2, 15 Nov 2026. Changes from revision 1, on your instruction: the inter
 in **React**, **Langfuse** traces every run with model cost, and **dummy logins** replace the
 plain role picker. Section 11 lists what changed.
 
+**Update, 15 Nov 2026 (D157, D182):** the tracing tool is now **LangSmith**, not Langfuse. Section 6 is
+kept as written for the record; read it with the substitutions in its opening note.
+
 The aim is not a real production system. It is a deployed pilot that behaves like a production
 workplace in the demo. This file is the plan to build from; files 02 and 04 are reference for
 the architecture note and the "risks and asks" slide.
@@ -140,7 +143,21 @@ fallback if the React build is not ready.
   shown cheaply: an override decided by the claims executive appears in the Controller's log
   as "awaiting second approval" (Tier 3).
 
-## 6. Langfuse
+## 6. Langfuse (replaced by LangSmith, 15 Nov 2026, D157, D182)
+
+**Read this section with these changes.** The pilot traces with LangSmith (`langsmith` package,
+already a dependency of `langchain-core`). What is traced is unchanged: one trace per run named
+by view, a run per graph node, each model call with tokens, user and session in metadata.
+Differences: our code attaches a `LangChainTracer` per run only when `LANGSMITH_API_KEY` is set,
+and runs without it under `tracing_context(enabled=False)`, so LangChain's global switch traces
+nothing; the trace id is a uuid chosen before the run and passed as `run_id`; a person's decision
+becomes LangSmith **feedback** on the run, not a Langfuse score (call not yet read at source);
+cost needs a custom price entry whose match pattern covers `openai/gpt-4o-mini`; a single trace
+can be shared by public link (documented). Free Developer plan (pricing page, 15 Nov 2026):
+1 seat, 5,000 base traces a month, 14-day retention, US or EU. A claim run counts as one trace.
+Production: LangSmith self-hosting is Enterprise only, so the production line is "self-host
+(Enterprise) or mask email bodies before sending". Analysis: `notes/03_work_log.md`, 15 Nov 2026.
+
 
 ### What is traced
 

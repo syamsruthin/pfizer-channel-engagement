@@ -548,3 +548,180 @@ Also from the verifier: the screen shows "qty none" in the line header for a dro
    - Verifier (T0-01) left scratch folders in the session scratchpad, outside the project.
 7. **Not done:** commit; Vercel preview; Langfuse account, keys and price definition; Tier 1 onward; cutting the notes to
    two pages; verifier pass on the documents.
+
+## 15 Nov 2026 — Analysis: LangSmith instead of Langfuse? (no code changed)
+
+The user asked whether the pilot can use LangSmith instead of Langfuse, analysis first. Main session only; no coder,
+no verifier (nothing went on screen or into a document).
+
+1. **What uses Langfuse today.** `pilot/agent/trace.py` (all of it), `agent/graph.py` `run()` (handler, flush, trace id),
+   `tests/conftest.py`, `tests/test_trace.py` (225 lines), `requirements.txt` (`langfuse==5.2.0`), `.env.example`,
+   `README.md` §Tracing, `AGENTS.md` (lines 34, 38, 56–58), `web/src/App.tsx` lines 57 and 59 (text only, plus the
+   committed build), `production_plan/07` §6, `production_plan/README.md`, `artifacts/02_architecture_note.md`, the
+   deck demo slide. Decisions D126, D128, D144–D156. The starter and the three pack PDFs name neither tool.
+2. **Not yet done with Langfuse:** no account, no trace seen arriving, no price definition, no score call
+   (decision log, "Open after Tier 0", item 2). So switching loses code, not verified account work.
+3. **Sources read (15 Nov 2026):** langchain.com/pricing; docs.langchain.com/langsmith/serverless-environments;
+   docs.langchain.com/langsmith/share-trace; docs.langchain.com/langsmith/cost-tracking. Local: `pip show` in `.venv`.
+4. **Findings, LangSmith against Langfuse for this pilot:**
+   - Package: `langsmith` 0.14.17 is already installed as a dependency of `langchain-core`. Dropping `langfuse` removes
+     a pin and its OpenTelemetry packages. Langfuse's "never imported with no keys" (D145) has no LangSmith equivalent
+     to keep; the gate becomes "no tracer attached unless keys are set".
+   - Wiring: LangSmith traces LangChain/LangGraph natively (a `LangChainTracer` in callbacks, or env vars). The run id
+     can be chosen by us and passed as `run_id` in the config, so the id is known before the run (Langfuse: read
+     `last_trace_id` after). Serverless: background sending must be flushed (`wait_for_all_tracers()` or the
+     background variable set to false); the docs name the variable two ways (`LANGCHAIN_CALLBACKS_BACKGROUND`,
+     `LANGSMITH_TRACING_BACKGROUND`). No timeout documented, so the 3-second bounded thread (D151) stays.
+   - Free plan: LangSmith Developer = 1 seat, 5,000 base traces a month, 14-day retention (FAQ), US or EU.
+     Langfuse Hobby = 50,000 units (traces + observations + scores), 30 days, 2 users, EU/US/Japan. Per claim run:
+     LangSmith counts 1 trace; Langfuse about 10–15 units (estimate). Both cover the demo. 14 days reaches 22 Nov.
+   - Panel access: LangSmith documents a public share link per trace, viewable without an account (cloud).
+     For Langfuse this was "not verified" in `production_plan/07` §6. Not re-checked today.
+   - Decisions: LangSmith feedback on a run (key, score, comment) does the job Langfuse scores were planned for.
+     Exact call not read at source yet.
+   - Cost: both price by matching the model name. Neither documents OpenRouter's `openai/gpt-4o-mini`; both need a
+     custom price entry (LangSmith: regex match on `ls_model_name`). LangSmith also accepts cost sent in
+     `usage_metadata`. Same check against OpenRouter's activity page either way.
+   - Production story: Langfuse is open source and self-hostable at no licence cost. LangSmith self-hosting is
+     Enterprise only (custom price). Neither has an India region. This is the one point where Langfuse is clearly
+     stronger, and the architecture note currently relies on it ("production would self-host Langfuse").
+5. **Size of a switch:** one coder slice (trace.py, graph.run, conftest, test_trace.py, requirements, .env.example,
+   README, AGENTS.md, two App.tsx strings + rebuild), then verifier, then text edits in production_plan/07 §6,
+   the architecture note and the deck. D144–D156 get "replaced by" entries; none are deleted.
+6. **Main session's view:** either works. Switch if the user wants LangSmith; the gains are fewer moving parts and a
+   confirmed public trace link; the cost is the self-host answer for production. Decision with the user (D157).
+7. **Not verified:** LangSmith feedback call; whether the 14-day retention applies to the free plan exactly as the
+   FAQ states; Langfuse public sharing; flush time against LangSmith from Vercel.
+
+## 15 Nov 2026 — Slice T0-02b: tracing switched to LangSmith (not committed)
+
+1. User said "Yes, switch" (D158). Main session planned the slice; coder built it; main session updated the plan,
+   architecture note and READMEs in parallel (D169).
+2. **Coder result:** `trace.py` and `graph.run()` rewritten for `LangChainTracer`; `langfuse` uninstalled with 11 deps;
+   `test_trace.py` 18 tests. **109 pytest passed** (was 107), **17 Vitest passed**, typecheck clean, web bundle rebuilt
+   (`index-C2ZZYALV.js`), no "langfuse" left in `pilot/`. Decisions D159–D168.
+3. **Local end-to-end check (coder), nothing left the machine:** real tracer pointed at a local capture server: one
+   `GET /info`, two `POST /runs/multipart`; payload held our run id, project `sankalp-pilot`, `thread_id`, user, rules
+   version, C&F code, run name `stock`. Against a closed port: `trace None`, `seconds` 0.61, about 3.6 s in total.
+4. **Findings:** when sending fails the SDK logs a partly masked key and run ids to stderr; with a fake `/info` it warns
+   "Run compression is not enabled". Neither changes a result.
+5. **Dead ends:** `sys.modules` "not loaded" test (langchain_core imports langsmith); `Client.flush(timeout=)` (silent
+   give-up); `wait_for_all_tracers` (no limit); macOS has no `timeout` command.
+6. **Not verified (needs the user's LangSmith account):** a trace arriving; tokens and cost shown for
+   `openai/gpt-4o-mini` (App.tsx says "model cost in LangSmith" — unverified until a price entry exists); thread
+   grouping in the UI; the EU host; the feedback call for decisions (not built).
+7. Coder flagged that AGENTS.md says the user approved `langsmith` on 15 Nov: true, per D158.
+
+### T0-02b verifier result (15 Nov 2026)
+
+Read-only review, local capture server only (script in the session scratchpad, not the project). **Passed:** pytest 109,
+Vitest 17, typecheck; pins equal `pip freeze`, `pip check` clean, `import langfuse` fails; no "langfuse" in `pilot/`;
+`index.html` assets exist; RULES_VERSION recomputed `d11d055583c0` (D168 confirmed); returned id equals the root run id
+in the payload (D162 confirmed); user/session only in metadata; `cost.seconds` excludes the flush; `LangChainTracer`
+reads key and endpoint from env; `Client.flush()` drains the queue.
+
+Measured (stock view, CF-E01, no model calls): no key → 0 requests; fake key, server OK → GET /info + 2 POSTs (9,008
+and 95,727 bytes), id returned, 0.73 s wall; port closed → `None`, 3.66 s wall; server 401 → id, 0.75 s; server hangs →
+`None`, 3.7 s; `LANGSMITH_PROJECT=` empty → default project.
+
+**Findings:**
+- **F1 (serious): the gate is not enforced.** With the key empty and any of `LANGSMITH_TRACING`, `LANGSMITH_TRACING_V2`,
+  `LANGCHAIN_TRACING_V2`, `LANGCHAIN_TRACING` = true, LangChain adds its own tracer: full node inputs and outputs are
+  POSTed (no key: still sent; with `LANGCHAIN_API_KEY`: accepted, project `default`, root `LangGraph`). D160/D161,
+  README, AGENTS.md and the trace.py docstring overstate the gate.
+- **F2:** conftest misses `LANGSMITH_TRACING_V2`, `LANGCHAIN_TRACING` (both made tests send 2 POSTs while passing),
+  `LANGCHAIN_ENDPOINT`, `LANGCHAIN_PROJECT`. D165 overstated.
+- **F3:** the socket-blocked test cannot see background-thread sends; D167's "carries the guarantee" is overstated.
+- **F4:** README's example of an id without arrival is wrong for a refused connection (measured `None`); right for a
+  401 and for a failing tracer. An outage adds ~3 s per traced request; not stated.
+- **F5:** "tests included" wording; App.tsx claims token counts and model cost in LangSmith as real (unverified);
+  "Enterprise-only" has no source in the repo.
+- **11 untested behaviours**, among them: global switch with gate off; failing tracer's `trace` value; the 3 s constant;
+  empty user/session; `graph.invoke` raising with tracing on leaves the trace unflushed.
+- Observation: the LangSmith client is one per process and caches env; `flush` drains all concurrent runs' queues.
+
+Sent back to the coder (same agent) to fix F1–F5 and the main gaps. Fix result below when it lands.
+
+### T0-02b fix after verifier (15 Nov 2026)
+
+Coder fixed F1–F5 and four test gaps (D170–D177). **114 pytest passed** (test_trace.py 23), 17 Vitest, typecheck clean,
+bundle rebuilt (`index-DngoG2-u.js`), no "langfuse" in `pilot/`. RULES_VERSION `18332c3f1453`.
+Findings while fixing: `langsmith.utils.get_env_var` is lru-cached (env changes after first read are invisible);
+`LANGCHAIN_TRACING` alone traces through the v2 path; under the guard it crashes the run unless removed from the env.
+Dead ends: `tracing_context(enabled=False)` alone (crash on `LANGCHAIN_TRACING`); the socket-patch test.
+Second verifier pass started on the fix (result below).
+
+### T0-02b second verifier pass (15 Nov 2026)
+
+Loopback capture servers plus a socket/DNS guard; 0 non-loopback attempts. **Passed:** key empty + each of the four
+switches → 0 requests (unguarded control sent 3 each); `LANGCHAIN_API_KEY` + `LANGCHAIN_TRACING_V2` → 0; model call
+under the guard → 0; key set + each switch (and all four with `LANGCHAIN_PROJECT=elsewhere`) → one root in
+`sankalp-pilot` with our id; tracer build failing with a switch on → `None`, 0 requests; 24 concurrent `/api/run`
+(12 traced, 12 not) → 12 roots, unique ids, no leak, equal results; refused port `None` 3.68 s; 401 → id 0.73 s; slow
+server `None` 3.85 s; graph raising → error at 0.61 s, no flush; pytest 114 in five runs incl. with switches exported;
+17 Vitest; typecheck; RULES_VERSION `18332c3f1453` (D177 confirmed). Mutation checks: no-op `off()` → 4 failures;
+`off()` without env removal → 1; tracer without our project → 2.
+
+**Findings:** N1 — with our key set, a retired switch (`LANGCHAIN_HANDLER=langchain`, `LANGCHAIN_TRACING=1` or `True`,
+or `=true` with `LANGSMITH_TRACING=false`) makes `run()` raise ("LangChainTracerV1 is no longer supported"), a 500;
+order-dependent because `off()` pops the vars process-wide. N2 — the gate-on test covers one switch of four. N3 —
+three wording points (README on when LangChain raises; test_trace.py docstring; "tests always run with tracing off").
+Not verified: tokens and cost in a real LangSmith; App.tsx "Decision storage ... mirrored to LangSmith" is plan, not
+built; EU endpoint; Vercel behaviour. Sent N1–N3 back to the coder.
+
+### T0-02b N1–N3 fix (15 Nov 2026)
+
+Coder added `drop_retired_switches()` at the top of every `run()` (D178–D180). Main session re-ran instead of a third
+verifier pass (small change): **123 pytest passed**, 17 Vitest, typecheck clean, no "langfuse" in `pilot/`, and
+`LANGSMITH_API_KEY=x LANGCHAIN_HANDLER=langchain` with a dead endpoint: no raise, `trace None`. RULES_VERSION `80d73632030c`.
+App.tsx "Decision storage ... mirrored to LangSmith" sits in the simulated column (unchanged).
+**Open:** nothing committed; no real LangSmith account yet (trace arrival, tokens, cost price entry for
+`openai/gpt-4o-mini`, thread grouping, EU host); feedback call for decisions not built; Vercel not tried. The N1 fix
+was not checked by a verifier, only by the main session's re-run.
+
+## 15 Nov 2026 — LangSmith change reverted to Langfuse (uncommitted LangSmith work discarded)
+
+User wrote "I want you to change to Langfuse !! Don't use Langsmith". Main session ran `git restore` on `artifacts/`,
+`pilot/`, `production_plan/` and deleted the new bundle `index-DngoG2-u.js`; `langfuse==5.2.0` reinstalled from
+`requirements.txt`. Result equals the last commit: 107 pytest, 17 Vitest, `pip check` clean, RULES_VERSION
+`ebc2f2b47e1b`. The LangSmith code (D158–D181) was never committed, so it is no longer on disk; the decision log and
+the coder's reports describe it in full. Right after, the user asked "it's other way round and we have Langsmith now
+right?" — the instruction is unclear; asked the user which tool to keep. Decision-log entry waits for the answer.
+Open finding that also applies to the Langfuse code: LangChain's global tracing switch (`LANGSMITH_TRACING` etc. in
+`.env`) traces to LangSmith outside the Langfuse gate (verifier F1 on T0-02b); not fixed in the Langfuse version.
+
+## 15 Nov 2026 — LangSmith rebuilt after the revert
+
+User clarified "it's other way round", then chose "Rebuild LangSmith" (D182). Coder (same agent, full context) asked to
+rebuild the final state (D158–D181) in one pass. Main session redid the document edits of D169 in `production_plan/07`
+and README, `artifacts/02_architecture_note.md` and `artifacts/README.md`, now also saying the code guard switches
+LangChain's global tracing off without our key, and "cost once a price entry is set". Lesson: confirm before a
+`git restore` that discards uncommitted work when the instruction contradicts the one just carried out.
+Coder rebuilt T0-02b and both fix rounds in one pass. Main session re-ran: **123 pytest** (test_trace.py 32), 17 Vitest,
+typecheck clean, `pip check` clean, `import langfuse` fails, no "langfuse" in `pilot/`, RULES_VERSION `80d73632030c`
+and bundle `index-DngoG2-u.js` both equal the verified build (so `graph.py`, the other rule files and `App.tsx` are
+byte-identical to it). `trace.py` and the tests are not covered by the hash; they rest on the passing suite, which
+includes the capture-server leak tests. No new verifier pass on the rebuild. langfuse and its 11 deps uninstalled
+again (`opentelemetry-api` kept). Nothing committed.
+
+## 15 Nov 2026 — First real LangSmith traces (user's account)
+
+User put `LANGSMITH_API_KEY` and `LANGSMITH_TRACING=true` in `pilot/.env` (names checked, values not printed; no
+`LANGSMITH_PROJECT`, so the default `sankalp-pilot` applies). Main session sent two runs from `pilot/` and read them
+back with `langsmith.Client` (`read_run`, `list_runs`).
+
+1. **Stock view, CF-E01** (no model call): trace `b0420c39-fd54-4fa8-b57c-1c8a27109b81` arrived. Root `stock`, tags
+   `["stock"]`, 5 runs, 1 root; project `sankalp-pilot` created; metadata view, cnf_code, rules_version
+   `80d73632030c`, data_as_of 2026-09-30, model, `user_id` demo-check, `thread_id` check-1. Wall 1.34 s, graph 0.63 s.
+   With `LANGSMITH_TRACING=true` also set: still one root (D172 holds against the real service).
+2. **Email view, EML-022** (2 model calls): trace `1fd4bfa3-3c7e-4b7c-896d-c2689d29bf55`, root `claim-email`, 21 runs,
+   1 root. LLM runs: 676 + 55 = 731 tokens, cost $0.0001344; 1,429 + 75 = 1,504 tokens, cost $0.00025935. Root total
+   2,235 tokens (equals the app's `cost.tokens`), $0.00039375. Wall 4.83 s, graph 4.51 s.
+3. **Finding: LangSmith priced the OpenRouter name with no custom entry.** `ls_model_name` is `openai/gpt-4o-mini`;
+   the costs equal $0.15 per million input and $0.60 per million output (676×0.15 + 55×0.60 = 134.4 millionths of a
+   dollar). Its built-in table matched. Not yet checked against what OpenRouter actually charged (needs the user's
+   OpenRouter activity page). The App.tsx and README wording "cost once a price entry is set" is now too cautious;
+   change it only after the OpenRouter comparison.
+4. This one claim cost $0.00039, inside D132's upper bound of $0.0013. One email only; not a per-claim figure for a
+   slide until the check set is run and compared with OpenRouter.
+5. Not checked: thread grouping in the LangSmith UI; public share link; the feedback call for decisions; Vercel.

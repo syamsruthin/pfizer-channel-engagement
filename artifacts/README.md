@@ -15,7 +15,7 @@ Written 15 Nov 2026. Local copies of the three documents created as Claude artif
 ## To do before submitting
 
 - **Both notes are over the two-page limit** (5 and 6 pages as exported). They need cutting.
-- The architecture note and the demo slide describe the React interface, demo sign-in and Langfuse tracing as designed. They are not built yet; reconcile after the code changes.
+- The architecture note and the demo slide describe the React interface, demo sign-in and tracing as designed (tracing tool changed from Langfuse to LangSmith on 15 Nov, D157, D182). They are not built yet; reconcile after the code changes.
 - The cover has `[Your name]` and the demo slide has `[LIVE URL]`.
 - The deck's slide layouts were sized by estimate and have not been viewed rendered. Page through the online copy for overflow.
 - `deck/preview.html` is an approximation: arrows and table rules are drawn by the page's own styles, not by the slide viewer. Present and export from the online copy.

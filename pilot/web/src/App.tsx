@@ -54,9 +54,9 @@ function Home() {
 const REAL_AND_SIMULATED = [
   ['Every rule and recommendation (rules.py, views.py)', 'Sign-in: demo users, no passwords, no accounts'],
   ['File-and-row evidence', 'Mail arrival: the 30-message extract stands in for a mailbox feed'],
-  ['The LangGraph graph, run live on request', 'Decision storage: the browser, mirrored to Langfuse; no database'],
+  ['The LangGraph graph, run live on request', 'Decision storage: the browser, mirrored to LangSmith; no database'],
   ['The model reading an email, verified in code', 'Credit note handoff: a logged line, nothing is sent'],
-  ['Tracing, token counts and model cost in Langfuse', '"Today": the date of the latest email in the extract'],
+  ['Tracing and token counts in LangSmith (cost once a price entry is set)', '"Today": the date of the latest email in the extract'],
   ['The check set and tests', 'Access control: screens are chosen by role in the browser only'],
 ];
 

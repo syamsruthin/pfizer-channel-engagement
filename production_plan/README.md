@@ -35,6 +35,9 @@ The simulation adds that, with no database and no queue (file 07, revision 2):
    the rules on them live, with no model calls. Fast, and safe in a demo.
 5. **Decisions** in the browser, mirrored to Langfuse, with a downloadable decision log.
 
+**Update, 15 Nov 2026 (D157, D182):** read "Langfuse" in this file as **LangSmith**. Decisions become
+LangSmith feedback on the run; see the opening note of file 07 section 6.
+
 ## What the brief says that shaped this
 
 - No marks for a fancier stack; the marks are for the AI system, not the CSS.

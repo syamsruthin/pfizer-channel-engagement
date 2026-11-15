@@ -19,7 +19,7 @@ agent/data.py           loads the cleaned CSVs once; exact lookups with file and
 agent/rules.py          the claim rules, plain Python
 agent/views.py          scheme outlook and stock at risk, plain Python
 agent/graph.py          the LangGraph graph: state, nodes, edges
-agent/trace.py          Langfuse tracing, on only when the Langfuse keys are set
+agent/trace.py          LangSmith tracing, on only when LANGSMITH_API_KEY is set
 data/                   cleaned extracts (each row keeps `src_row`, its line in the raw CSV)
 scripts/prepare_data.py cleans the raw extracts into data/
 public/                 index.html, app.js, style.css (the current page, at /)
@@ -38,23 +38,35 @@ pytest -q
 uvicorn app:app --reload           # http://127.0.0.1:8000
 ```
 
-## Tracing (Langfuse)
-Off unless `LANGFUSE_PUBLIC_KEY` and `LANGFUSE_SECRET_KEY` are both set (`LANGFUSE_BASE_URL` picks the region).
-When on, each `run()` is one trace named `claim-email`, `claim-register`, `scheme` or `stock`: every graph node is a
-span and each model call a generation with its tokens. The trace carries the view, the email id, claim number or C&F
-code, the data date, the model name and `rules_version`, a 12-character hash of `config.py`, `agent/rules.py`,
-`agent/views.py`, `agent/prompts.py`, `agent/graph.py` and `agent/llm.py` (not `data/`). `run(user_id=..., session_id=...)`
-(keyword only) sends user and session to Langfuse only, never into the result.
+## Tracing (LangSmith)
+Off unless `LANGSMITH_API_KEY` is set. `LANGSMITH_PROJECT` names the project (default `sankalp-pilot`, also when empty)
+and `LANGSMITH_ENDPOINT` picks the region. The app attaches the tracer to each run itself. A run without that tracer
+runs with LangChain tracing switched off in code (`trace.off()`), so a tracing switch in the environment
+(`LANGSMITH_TRACING`, `LANGSMITH_TRACING_V2`, `LANGCHAIN_TRACING_V2`, `LANGCHAIN_TRACING`) traces nothing; with the key
+set it adds no second trace. There is no need to set one. Every `run()` first removes the retired switches
+`LANGCHAIN_TRACING` and `LANGCHAIN_HANDLER` from the process environment, for good (`trace.drop_retired_switches()`):
+LangChain raises on them whenever its own v2 tracing check is false, which is so with tracing off in code and also with
+the key set unless a v2 switch says "true".
+When on, each `run()` is one trace named `claim-email`, `claim-register`, `scheme` or `stock`, tagged with the view:
+every graph node is a child run and each model call an LLM run with its tokens. The trace carries the view, the email id,
+claim number or C&F code, the data date, the model name and `rules_version`, a 12-character hash of `config.py`,
+`agent/rules.py`, `agent/views.py`, `agent/prompts.py`, `agent/graph.py` and `agent/llm.py` (not `data/`).
+`run(user_id=..., session_id=...)` (keyword only) sends them to LangSmith as trace metadata only (`user_id`, and the
+session as `thread_id`, the key LangSmith groups threads on), never into the result. Empty values are not sent.
 
-What leaves for Langfuse when tracing is on is more than this metadata: every graph node's input and output (for an
+What leaves for LangSmith when tracing is on is more than this metadata: every graph node's input and output (for an
 email, that includes the email body, the sender's name, the stockist code, the form the model returned and the whole
-result) and both model prompts and replies. The pilot's data is fictional. A real deployment would self-host Langfuse
-(it is open source) or mask email text before sending.
+result) and both model prompts and replies. The pilot's data is fictional. LangSmith self-hosting is Enterprise-only
+(LangSmith pricing page, 15 Nov 2026); a real deployment would self-host or mask email bodies before sending.
 
 The result gains `trace`. It is `None` when tracing is off, when setting it up or flushing raised, or when the flush did
-not finish within 3 seconds. Otherwise it is `{"id": ...}`, the id the trace was sent under; that is not proof it
-arrived (a refused connection or a wrong key is logged by the SDK, not raised). Tracing never changes a result, and
-`cost.seconds` counts the graph only, not tracing. Tests always run with tracing off.
+not finish within 3 seconds. Otherwise it is `{"id": ...}`, the run id `run()` chose for the trace before it started.
+That is not proof it arrived: a wrong key (the server answers 401) and a tracer whose callbacks failed still return the
+id. A refused connection measured `None` after about 3 seconds, because the SDK's retries outlast the wait. So a
+LangSmith outage adds about 3 seconds to each traced request. If the graph raises with tracing on, the error goes up
+at once and the queued trace is not flushed. Tracing never changes a result, and `cost.seconds` counts the graph only,
+not tracing. Tests run with every key and switch cleared and send nothing to LangSmith; some send to a local capture
+server on 127.0.0.1 to prove that.
 
 ## Frontend (in progress)
 A React + TypeScript app is being built in `web/` to replace the page at `/`. It builds into `public/app/`
