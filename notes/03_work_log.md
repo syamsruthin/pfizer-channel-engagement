@@ -1274,3 +1274,10 @@ Read-only check. No artifact changed.
 - The verifier had flagged this as not verified.
 - Fix (main session, trivial edit, D229): the `/classic` route now gives a 307 to `/classic.html`; the test is updated.
 - pytest: 153 passed.
+- Fix commit `e0e83a0` pushed; production deployment `39ppukd85` live in about 60 s.
+  - `/classic` gives a 307 to `/classic.html` (200).
+  - `/` still gives a 307 to `/app/`.
+- Browser pane at 375×812 on the live URL:
+  - with storage cleared, `/` lands on `#/signin` with the six cards;
+  - tapping "Claims executive" lands on `#/claims` (inbox of 30, filter, oldest first);
+  - scrollWidth 375; no console errors.
