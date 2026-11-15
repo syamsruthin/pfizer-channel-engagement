@@ -37,7 +37,9 @@ One LangGraph graph in `agent/graph.py` (diagram in its docstring).
   the React screens replace it. Never put data into `innerHTML`.
 - Tracing: everything LangSmith is in `agent/trace.py`. It is off unless `LANGSMITH_API_KEY` is set; a run without
   our tracer runs inside `trace.off()`, so a `LANGSMITH_TRACING`-style switch traces nothing; every run first removes
-  LangChain's retired switches, which make it raise. It may never change or break a result.
+  LangChain's retired switches, which make it raise. It may never change or break a result. Reading from LangSmith
+  uses only `client.runs.*` / `client.traces.*`; never `read_run`, `list_runs`, `get_run_url` or
+  `tracer.get_run_url()` (removed 31 Jan 2027).
 - The pilot is a simulation: sign-in, mail arrival and decision storage are simulated and labelled on screen. The rules,
   the evidence and the graph are real.
 - Secrets live only in `.env` locally and in Vercel environment variables. Never commit them.
