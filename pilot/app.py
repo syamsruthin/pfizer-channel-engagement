@@ -3,10 +3,11 @@
 Run locally:   uvicorn app:app --reload        then open http://127.0.0.1:8000
 """
 import os
+import re
 from pathlib import Path
 
-from fastapi import FastAPI
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi import FastAPI, Header
+from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
 from pydantic import BaseModel
 
 from agent import data as D
@@ -24,6 +25,11 @@ class Request(BaseModel):
     cnf_code: str | None = None
 
 
+def demo_header(value: str | None) -> str | None:
+    """The demo user and session headers go to trace metadata only. Keep short, plain values; anything else is dropped."""
+    return value if value and re.fullmatch(r"[A-Za-z0-9_.:-]{1,64}", value) else None
+
+
 @app.get("/api/health")
 def health():
     return {"ok": True, "model_key_set": bool(os.getenv("OPENROUTER_API_KEY"))}
@@ -36,15 +42,16 @@ def emails():
 
 
 @app.post("/api/run")
-def run_view(req: Request):
+def run_view(req: Request, x_demo_user: str | None = Header(None), x_session_id: str | None = Header(None)):
+    who = {"user_id": demo_header(x_demo_user), "session_id": demo_header(x_session_id)}   # simulated sign-in: trace metadata only
     try:
         if req.view == "email":
             email = req.email or next((e for e in D.emails() if e["email_id"] == req.email_id), None)
             if email is None:
                 return JSONResponse({"error": f"Email {req.email_id} is not in claim_emails.csv."}, status_code=404)
-            return run(view="email", email=email)
+            return run(view="email", email=email, **who)
         if req.view in ("claim", "scheme", "stock"):
-            return run(view=req.view, claim_no=req.claim_no or "", cnf_code=req.cnf_code or "")
+            return run(view=req.view, claim_no=req.claim_no or "", cnf_code=req.cnf_code or "", **who)
         return JSONResponse({"error": f"Unknown view '{req.view}'."}, status_code=400)
     except Exception as err:      # say what went wrong instead of a bare 500
         return JSONResponse({"error": f"{type(err).__name__}: {err}"}, status_code=500)
@@ -52,7 +59,14 @@ def run_view(req: Request):
 
 @app.get("/")
 def index():
-    return FileResponse(ROOT / "public" / "index.html")
+    """The React app is the front page. public/ holds no index.html, so on Vercel no static file answers / before this route."""
+    return RedirectResponse("/app/")
+
+
+@app.get("/classic")
+def classic():
+    """The earlier plain page, kept reachable while the React screens settle."""
+    return FileResponse(ROOT / "public" / "classic.html")
 
 
 if not os.getenv("VERCEL"):       # on Vercel the platform serves public/

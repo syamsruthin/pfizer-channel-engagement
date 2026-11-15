@@ -3,7 +3,7 @@
 <h2>Seven problems found; schemes and allocation lead</h2>
 <table class="tbl">
 <tr class="hd"><th style="width:4%">#</th><th style="width:36%">Problem</th><th style="width:16%">Size</th><th style="width:28%">What kind of money</th><th style="width:16%">Owner</th></tr>
-<tr><td>1</td><td>Scheme stock returns as expiry</td><td>₹3.79 cr a year</td><td>Returns above normal rate</td><td>Sales (NSM)</td></tr>
+<tr><td>1</td><td>Scheme stock returns as expiry</td><td>₹2.1–3.8 cr a year</td><td>Estimate: returns above normal rate</td><td>Sales (NSM)</td></tr>
 <tr class="alt"><td>2</td><td>Stock sits in the wrong C&amp;F</td><td>₹5.15 cr a year</td><td>Unsupplied orders at PTS</td><td>Supply Chain</td></tr>
 <tr><td>3</td><td>Short-dated stock dispatched</td><td>~₹0.6 cr a year</td><td>Extra returns, overlaps 1</td><td>Supply Chain</td></tr>
 <tr class="alt"><td>4</td><td>Kolkata not picking oldest-first</td><td>₹59.9 lakh</td><td>Stock at risk, 41 lots</td><td>Supply Chain</td></tr>
@@ -13,5 +13,5 @@
 </table>
 <p class="note">Not additive: 1 and 3 overlap; 2 is sales value, not profit, and part is re-ordered; 4 and 6 are balances. A further ₹65.9 lakh a year is paid on claims with no invoice quoted, which need a person. The data reconciles to the QBR in all five quarters.</p>
 <div class="foot"><p class="ft">Year = 1 Oct 2025 to 30 Sep 2026. Every figure is printed by a script in discovery/</p><p class="ft">3 / 12</p></div>
-<aside>Evidence per row. 1: 09_final_sizing.py; example primary_sales.csv row 92742. 2: 03_supply.py; Lucknow is ₹2.39 cr of it. 3: 4,866 of 90,435 dispatch lines left with under 60% of shelf life. 4: discovery/out/kolkata_frozen_lots.csv, at 31 Aug 2026; first lot is blocked on 30 Jan 2027. 5: 05_claims_size.py; the duplicate is expiry_claims.csv rows 3269 and 3596. 6: mean 45.2 days. Looking forward: about ₹8.5 cr of claims are still to arrive on scheme stock already sold, against a provision of ₹2.45 cr. That is an extrapolation.</aside>
+<aside>Evidence per row. 1: 09_final_sizing.py and 12_scheme_excess_matched.py; ₹3.8 cr is the upper reading and ₹2.1 to 2.4 cr the lower, an association and not proof of cause; example primary_sales.csv row 92742. 2: 03_supply.py; Lucknow is ₹2.39 cr of it. 3: 4,866 of 90,435 dispatch lines left with under 60% of shelf life. 4: discovery/out/kolkata_frozen_lots.csv, at 31 Aug 2026; first lot is blocked on 30 Jan 2027. 5: 05_claims_size.py; the duplicate is expiry_claims.csv rows 3269 and 3596. 6: mean 45.2 days. Looking forward: about ₹8.5 cr of claims are still to arrive on scheme stock already sold, against a provision of ₹2.45 cr. That is an extrapolation.</aside>
 </section>

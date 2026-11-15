@@ -56,7 +56,7 @@ h3 { font-size: 34px; line-height: 1.2; font-weight: 600; }
 <h1>The money is in schemes and allocation, not the forecast</h1>
 <p class="lead">Discovery, design and a working pilot on the General Medicines channel. Data to 30 Sep 2026.</p>
 <div class="foot"><p class="ft">[Your name] · November 2026</p><p class="ft">Fictional teaching case by FDE Academy</p></div>
-<aside>Open with the answer. Returns above the normal rate on scheme stock are about ₹3.8 cr a year, and ₹5.2 cr a year of orders go unsupplied outside scheme windows while Kolkata holds 3.3 months of cover. A forecasting tool addresses neither.</aside>
+<aside>Open with the answer. Returns above the normal rate on scheme stock are estimated at ₹2.1 to 3.8 cr a year, and ₹5.2 cr a year of orders go unsupplied outside scheme windows while Kolkata holds 3.3 months of cover. A forecasting tool addresses neither.</aside>
 </section>
 
 <section id="ask" data-transition="fade">
@@ -78,7 +78,7 @@ h3 { font-size: 34px; line-height: 1.2; font-weight: 600; }
 <h2>Seven problems found; schemes and allocation lead</h2>
 <table class="tbl">
 <tr class="hd"><th style="width:4%">#</th><th style="width:36%">Problem</th><th style="width:16%">Size</th><th style="width:28%">What kind of money</th><th style="width:16%">Owner</th></tr>
-<tr><td>1</td><td>Scheme stock returns as expiry</td><td>₹3.79 cr a year</td><td>Returns above normal rate</td><td>Sales (NSM)</td></tr>
+<tr><td>1</td><td>Scheme stock returns as expiry</td><td>₹2.1–3.8 cr a year</td><td>Estimate: returns above normal rate</td><td>Sales (NSM)</td></tr>
 <tr class="alt"><td>2</td><td>Stock sits in the wrong C&amp;F</td><td>₹5.15 cr a year</td><td>Unsupplied orders at PTS</td><td>Supply Chain</td></tr>
 <tr><td>3</td><td>Short-dated stock dispatched</td><td>~₹0.6 cr a year</td><td>Extra returns, overlaps 1</td><td>Supply Chain</td></tr>
 <tr class="alt"><td>4</td><td>Kolkata not picking oldest-first</td><td>₹59.9 lakh</td><td>Stock at risk, 41 lots</td><td>Supply Chain</td></tr>
@@ -88,7 +88,7 @@ h3 { font-size: 34px; line-height: 1.2; font-weight: 600; }
 </table>
 <p class="note">Not additive: 1 and 3 overlap; 2 is sales value, not profit, and part is re-ordered; 4 and 6 are balances. A further ₹65.9 lakh a year is paid on claims with no invoice quoted, which need a person. The data reconciles to the QBR in all five quarters.</p>
 <div class="foot"><p class="ft">Year = 1 Oct 2025 to 30 Sep 2026. Every figure is printed by a script in discovery/</p><p class="ft">3 / 12</p></div>
-<aside>Evidence per row. 1: 09_final_sizing.py; example primary_sales.csv row 92742. 2: 03_supply.py; Lucknow is ₹2.39 cr of it. 3: 4,866 of 90,435 dispatch lines left with under 60% of shelf life. 4: discovery/out/kolkata_frozen_lots.csv, at 31 Aug 2026; first lot is blocked on 30 Jan 2027. 5: 05_claims_size.py; the duplicate is expiry_claims.csv rows 3269 and 3596. 6: mean 45.2 days. Looking forward: about ₹8.5 cr of claims are still to arrive on scheme stock already sold, against a provision of ₹2.45 cr. That is an extrapolation.</aside>
+<aside>Evidence per row. 1: 09_final_sizing.py and 12_scheme_excess_matched.py; ₹3.8 cr is the upper reading and ₹2.1 to 2.4 cr the lower, an association and not proof of cause; example primary_sales.csv row 92742. 2: 03_supply.py; Lucknow is ₹2.39 cr of it. 3: 4,866 of 90,435 dispatch lines left with under 60% of shelf life. 4: discovery/out/kolkata_frozen_lots.csv, at 31 Aug 2026; first lot is blocked on 30 Jan 2027. 5: 05_claims_size.py; the duplicate is expiry_claims.csv rows 3269 and 3596. 6: mean 45.2 days. Looking forward: about ₹8.5 cr of claims are still to arrive on scheme stock already sold, against a provision of ₹2.45 cr. That is an extrapolation.</aside>
 </section>
 
 <section id="why" data-transition="fade">
@@ -159,7 +159,7 @@ h3 { font-size: 34px; line-height: 1.2; font-weight: 600; }
 
 <section id="graph" data-transition="fade">
 <p class="eyebrow">THE DESIGN</p>
-<h2>Code makes every decision; the model reads and explains</h2>
+<h2>Code works out every recommendation; the model reads and explains</h2>
 <div class="flow">
 <div class="step"><p class="nm">route</p><p class="ds">by view: claim, scheme or stock</p></div>
 <x-shape kind="arrow-right" class="arr"></x-shape>
@@ -193,8 +193,8 @@ h3 { font-size: 34px; line-height: 1.2; font-weight: 600; }
 </ul>
 </div>
 </div>
-<div class="foot"><p class="ft">LangGraph: 9 nodes, conditional edges, 2 model calls. About 2,100 tokens a claim</p><p class="ft">7 / 12</p></div>
-<aside>Conditional edges choose the view, and after an email is read choose between a claim, a status question and not a claim. If the model cannot read the email the answer is needs a person. No tool loop: every lookup is known in advance. Cost: a claim from an email is two calls and a mean of 2,131 tokens, under 12 paise at the listed price and an assumed ₹90 to the dollar. Scheme and stock views cost nothing.</aside>
+<div class="foot"><p class="ft">LangGraph: 9 nodes, 3 conditional edges, at most 2 model calls. About 2,100 tokens a claim</p><p class="ft">7 / 12</p></div>
+<aside>The recommendation is a function, rules.decide, inside the rules step; it is not a node. The explain step uses a template, not the model, for scheme and stock. Conditional edges choose the view, and after an email is read choose between a claim, a status question and not a claim. If the model cannot read the email the answer is needs a person. No tool loop: every lookup is known in advance. Cost: a claim from an email is two calls and a mean of 2,131 tokens, under 12 paise at the listed price and an assumed ₹90 to the dollar. Scheme and stock views cost nothing.</aside>
 </section>
 
 <section id="accuracy" data-transition="fade">
@@ -210,7 +210,7 @@ h3 { font-size: 34px; line-height: 1.2; font-weight: 600; }
 <tr class="alt"><td>Approve</td><td>1</td><td>1</td></tr>
 <tr><td>Not found</td><td>1</td><td>1</td></tr>
 </table>
-<p class="note">18 real emails from the claims mailbox and 2 claims from the register, run through the live graph and model on 15 Nov 2026. 89 automated tests on the rules and the graph pass without a model.</p>
+<p class="note">18 real emails from the claims mailbox and 2 claims from the register, run through the live graph and model on 15 Nov 2026. 138 automated tests on the rules, the graph and the API pass without a model.</p>
 </div>
 <div class="col">
 <ul class="pts">
@@ -221,7 +221,7 @@ h3 { font-size: 34px; line-height: 1.2; font-weight: 600; }
 </ul>
 </div>
 </div>
-<p class="warn">The hand answers were agreed in the same work that built the rules. They have not yet been re-agreed independently.</p>
+<p class="warn">17 of the 20 hand answers were agreed in the same work that built the rules; 3 have been re-agreed independently. Matched means the final recommendation only.</p>
 <div class="foot"><p class="ft">pilot/checks/check_set.csv, run_checks.py; pytest</p><p class="ft">8 / 12</p></div>
 <aside>The costly error is a wrong approval, so it is counted on its own: none. Only one record in the check set expects an approval, which is thin; the wider mailbox run gives seven approvals that should also be hand-checked. The records were chosen to be awkward: three resubmissions (one already credited, one still pending, one with three extra packs), a claim made more than 90 days after expiry, the documented duplicate from the register, a claim number that does not exist, and three emails that are not claims.</aside>
 </section>
@@ -255,12 +255,12 @@ h3 { font-size: 34px; line-height: 1.2; font-weight: 600; }
 <h2>Six of seven problems covered; the money in each view’s reach</h2>
 <table class="tbl">
 <tr class="hd"><th style="width:17%">View</th><th style="width:33%">Money in its reach</th><th style="width:50%">What the pilot shows today, at 30 Sep 2026</th></tr>
-<tr><td>Scheme outlook</td><td>₹3.79 cr a year of returns above the normal rate; about ₹8.5 cr still to come on stock already sold</td><td>55 of 90 product and C&amp;F pairs to leave out. On the rest, ₹24.3 lakh expected back, ₹18.8 lakh of it because of the scheme.</td></tr>
+<tr><td>Scheme outlook</td><td>₹2.1 to 3.8 cr a year of returns above the normal rate, an estimate; about ₹8.5 cr still to come on stock already sold</td><td>55 of 90 product and C&amp;F pairs to leave out. Across every pair with stock, ₹24.3 lakh expected back, ₹18.8 lakh of it because of the scheme; ₹19.5 lakh of it on the 35 pairs not left out.</td></tr>
 <tr class="alt"><td>Stock at risk</td><td>₹5.15 cr a year of orders unsupplied outside scheme windows; stock at risk in Kolkata</td><td>Kolkata: 37 lots worth ₹48.3 lakh not moving, each with its block date. Products at zero, with the C&amp;F that holds spare stock.</td></tr>
 <tr><td>Claim check</td><td>₹21–23 lakh a year paid against clear rules; ₹65.9 lakh a year paid with no invoice quoted; ₹95.95 lakh pending</td><td>Approve, reject or needs a person on each claim, with the rule and rows, and its wait against the 30-day limit.</td></tr>
 </table>
 <p class="note">These are the sums the decisions touch, not savings claimed. How much is recovered depends on what the owners decide: which pairs the National Sales Manager leaves out, whether allocation shares are reviewed, whether Kolkata picks oldest-first. The figures are not additive.</p><div class="foot"><p class="ft">Sources: 09_final_sizing.py, 03_supply.py, 05_claims_size.py; pilot scheme and stock views</p><p class="ft">10 / 12</p></div>
-<aside>Method for the ₹3.79 cr: claims on scheme-bought stock × (scheme rate − non-scheme rate) ÷ scheme rate, by tier, on batches whose claim window has closed. Covered: 1 schemes and 3 short-dated dispatch through the scheme outlook; 2 allocation and 4 Kolkata picking through stock at risk; 5 claims against policy and 6 slow credit notes through the claim check, where 6 appears as a wait note on each claim. Not covered: 7 breakage, at ₹8 lakh in 30 months. The CFO’s December question, the expiry impact of schemes, is answered by the return-rate table and the ₹8.5 cr extrapolation against a provision of ₹2.45 cr.</aside>
+<aside>Method for the scheme estimate: claims on scheme-bought stock × (scheme rate − non-scheme rate) ÷ scheme rate, by tier, on batches whose claim window has closed. That gives ₹3.8 cr, and ₹3.7 to 3.9 cr when matched by product and shelf life. Comparing invoice lines gives ₹2.1 to 2.4 cr. The data cannot say which is nearer. Covered: 1 schemes and 3 short-dated dispatch through the scheme outlook; 2 allocation and 4 Kolkata picking through stock at risk; 5 claims against policy and 6 slow credit notes through the claim check, where 6 appears as a wait note on each claim. Not covered: 7 breakage, at ₹8 lakh in 30 months. The CFO’s December question, the expiry impact of schemes, is answered by the return-rate table and the ₹8.5 cr extrapolation against a provision of ₹2.45 cr.</aside>
 </section>
 
 <section id="risks" data-transition="fade">
@@ -271,7 +271,7 @@ h3 { font-size: 34px; line-height: 1.2; font-weight: 600; }
 <h3>Risks</h3>
 <ul class="pts">
 <li><b>Sizes are first-pass.</b> Re-run from the raw files, not yet hand-checked row by row.</li>
-<li><b>The ₹3.79 cr compares unlike stock.</b> Scheme and non-scheme lines differ in product and shelf life; a matched range is still to be computed.</li>
+<li><b>The scheme estimate is a range, ₹2.1 to 3.8 cr.</b> Product and shelf life do not explain it, but the scheme cannot be separated from quarter-end selling pressure.</li>
 <li><b>Free goods were under the cap last quarter,</b> at 2.82%, but ₹9.78 cr of scheme orders went unsupplied in that window.</li>
 <li><b>The pilot is a simulation</b> on extracts to 30 Sep 2026. It writes to no system.</li>
 </ul>

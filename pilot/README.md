@@ -22,8 +22,8 @@ agent/graph.py          the LangGraph graph: state, nodes, edges
 agent/trace.py          LangSmith tracing, on only when LANGSMITH_API_KEY is set
 data/                   cleaned extracts (each row keeps `src_row`, its line in the raw CSV)
 scripts/prepare_data.py cleans the raw extracts into data/
-public/                 index.html, app.js, style.css (the current page, at /)
-public/app/             the React build (committed), served at /app/
+public/                 classic.html, app.js, style.css (the earlier plain page, at /classic)
+public/app/             the React build (committed), served at /app/; / redirects there
 web/                    React + TypeScript + Vite source for public/app/
 tests/                  test_rules.py, test_graph.py, test_web.py, test_trace.py (no API key needed)
 checks/                 check_set.csv, run_checks.py, run_emails.py
@@ -35,7 +35,7 @@ python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt uvicorn pytest httpx
 cp .env.example .env               # add your OpenRouter key
 pytest -q
-uvicorn app:app --reload           # http://127.0.0.1:8000
+uvicorn app:app --reload           # http://127.0.0.1:8000 (redirects to /app/)
 ```
 
 ## Tracing (LangSmith)
@@ -68,11 +68,19 @@ at once and the queued trace is not flushed. Tracing never changes a result, and
 not tracing. Tests run with every key and switch cleared and send nothing to LangSmith; some send to a local capture
 server on 127.0.0.1 to prove that.
 
-## Frontend (in progress)
-A React + TypeScript app is being built in `web/` to replace the page at `/`. It builds into `public/app/`
-and is served at `/app/` (hash routes such as `/app/#/about`). The built files are committed, so the deploy
-needs no Node build step. The old page stays at `/` until the React app covers the same three views.
-Needs Node 20 (20.10 tested) or 22; the test runner (Vitest 4) does not support Node 21 or 23.
+## Frontend
+A React + TypeScript app in `web/`, built into `public/app/` and served at `/app/` (hash routes). `/` redirects to
+`/app/`; the earlier plain page stays at `/classic` (`public/classic.html`; there is no `public/index.html`, so no static
+file answers `/` before the FastAPI redirect, on Vercel or locally). The built files are committed, so the deploy needs no
+Node build step. Needs Node 20 (20.10 tested) or 22; the test runner (Vitest 4) does not support Node 21 or 23.
+
+Screens: `#/signin` (demo users, no password), `#/claims` (the 30 mailbox emails), `#/claims/:id` (the email beside the
+result of `view: "email"`), `#/schemes`, `#/stock` (one C&F, or all six as six requests), `#/about`.
+Sign-in is simulated: the demo user and a random session id are kept in `localStorage` (the app works without it) and
+sent as `X-Demo-User` and `X-Session-Id` on every request. `/api/run` passes them to `run()` as `user_id` and
+`session_id`, which go to trace metadata only; a value that is missing, longer than 64 characters or not made of
+letters, digits, `_ . : -` becomes `None`. Each role sees its own menu; this is enforced in the browser only and is not
+security. No decision is recorded yet.
 ```bash
 cd web && npm install
 npm run dev          # http://localhost:5173/app/ , /api goes to uvicorn on port 8000
@@ -92,4 +100,5 @@ npm run build        # writes ../public/app/ ; commit the result
 ## What the model does and does not do
 The model reads one email into a form and writes a two-sentence note. Code checks the form against the email
 text, applies every rule, chooses the recommendation, and replaces the note with a template if it contains a
-number that is not in the facts. Scheme and stock views use no model at all.
+number that is not in the facts, contradicts the recommendation, or says the claim was decided, approved or
+rejected (the tool recommends; the named owner decides). Scheme and stock views use no model at all.

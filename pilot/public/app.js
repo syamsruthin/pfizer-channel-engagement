@@ -24,7 +24,7 @@ $("email").addEventListener("change", () => { $("claim").value = ""; showMail();
 
 const evidence = (list) => (list || []).map((e) => `<div class="ev">${esc(e.file)} row${e.row_count > 1 ? "s" : ""} ${e.rows.join(", ")}${e.row_count > e.rows.length ? ` … (${e.row_count} rows)` : ""} · ${Object.entries(e.values || {}).map(([k, v]) => `${esc(k)}=${esc(v)}`).join(", ")}</div>`).join("");
 const tag = (s) => `<span class="tag ${esc(String(s).split(" ")[0])}">${esc(String(s).replace("_", " "))}</span>`;
-const head = (d, rec) => `<div class="card ${esc(String(rec).split(" ")[0])}"><div class="rec">${esc(rec)}</div><div class="owner">Decided by: ${esc(d.decided_by)}</div><p>${esc(d.note)}</p>
+const head = (d, rec) => `<div class="card ${esc(String(rec).split(" ")[0])}"><div class="rec">${esc(rec)}</div><div class="owner">Decision owner: ${esc(d.decided_by)}</div><p>${esc(d.note)}</p>
   <div class="ev">Note written by: ${esc(d.note_by)} · ${d.cost.model_calls} model call(s), ${d.cost.tokens} tokens, ${d.cost.seconds}s</div></div>`;
 
 function renderClaim(d) {
@@ -42,8 +42,9 @@ function renderClaim(d) {
 
 function renderScheme(d) {
   const s = d.summary;
+  const short = d.rows.some((r) => r.recommendation === "LEAVE OUT" && r.first_batch); // left out for shelf life, with stock
   let h = head(d, `${s.leave_out} of ${s.pairs} product and C&F pairs: LEAVE OUT`) +
-    `<div class="kpis"><div><b>${inr(s.expected_return_inr)}</b>expected back from the rest</div><div><b>${inr(s.extra_from_scheme_inr)}</b>of that, because of the scheme</div>
+    `<div class="kpis"><div><b>${inr(s.expected_return_inr)}</b>expected back across every pair with stock${short ? ", including those to leave out for short shelf life" : ""}</div><div><b>${inr(s.extra_from_scheme_inr)}</b>of that, because of the scheme</div>
      <div><b>${s.free_goods_pct}%</b>free goods last quarter (cap ${s.cap_pct}%, CO-POL-014 §4.4)</div></div>
      <h2>Not checked by this tool</h2>` + (d.not_checked || []).map((n) => `<p class="hint">${esc(n.test)} ${esc(n.why)} (${esc(n.clause)})</p>`).join("") +
     `<h2>By product and C&amp;F, as of ${esc(d.as_of)}</h2><div class="wrap"><table><tr><th>C&amp;F</th><th>Product</th><th>Recommendation</th><th>Why</th><th>Rule</th></tr>` +

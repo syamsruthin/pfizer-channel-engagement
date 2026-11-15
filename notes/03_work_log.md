@@ -749,3 +749,483 @@ User pasted a LangSmith notice: `GET /runs/{run_id}` and `POST /runs/query` call
    https://github.com/syamsruthin/pfizer-channel-engagement/pull/1 opened against `main`. The repo has no CI checks.
    This line was added after the commit and is not in it.
    Merged into `main` by the user as 8ce4baa; local `main` fast-forwarded.
+
+## 15 Nov 2026 — Vercel preview (T0-01/T0-02 on Vercel): setup check
+
+Found: no Vercel CLI on this machine; no `.vercel/` link; GitHub repo `syamsruthin/pfizer-channel-engagement` is private
+under the personal account (the guide's Hobby rule allows this; an organisation-owned private repo would not deploy)
+and has never had a deployment. The app is in `pilot/`, not the repo root, so the Vercel Root Directory must be
+`pilot` (the guide's example uses `./` for a repo that holds only the starter). `pilot/app.py` exposes `app` for the
+FastAPI preset; `pilot/public/app/` (built React) is committed, so no Node build step. No `vercel.json`. Next: the
+user creates the Vercel project in the dashboard (account and GitHub permission are theirs to grant), then the main
+session checks `/api/health`, `/app/` and one traced run.
+
+## 15 Nov 2026 — Vercel preview: live checks on https://pfizer-channel-engagement.vercel.app
+
+The user created the Vercel project (Root Directory `pilot`, FastAPI preset, keys as Vercel environment variables) and
+sent the production URL. Main session checks, all read-only except the app's own runs and their traces:
+1. `GET /api/health` → 200 `{"ok":true,"model_key_set":true}`. `/` (plain page) 200; `/app/` and `/app` 200 serve the
+   React build; `/app/assets/index-DngoG2-u.js` 200 (235,885 B, the committed bundle); `GET /api/emails` 200.
+2. `POST /api/run {"view":"stock"}` → 200 in 0.39 s, trace id `90a1a54e-cc95-47d6-bd25-aa34506de5f9`.
+   `POST /api/run {"view":"email","email_id":"EML-022"}` → 200 in 4.07 s, APPROVE, decided by the Commercial Finance
+   claims executive role, note by model, cost `{model_calls: 2, tokens: 2246, seconds: 3.67}`, trace id
+   `96af54d8-2957-46c6-9b98-5fee75ca52f5`. Both returned a trace id, so the 3 s flush finished on Vercel.
+   Two more stock runs were sent while checking the region header (step 5); they made two more traces.
+3. Read back from LangSmith with `client.runs.query(project_ids=[...], trace_id=..., selects=[...])` only (D184):
+   stock trace 5 runs, 1 root `stock`; email trace 21 runs, root `claim-email`, two `ChatOpenAI` runs of 742 and 1,504
+   tokens = 2,246, matching the app; their costs $0.000141 + $0.00015375. Root metadata `rules_version 80d73632030c`;
+   `thread_id` and `user_id` empty because the curl calls sent no session or user (expected). No run has an error.
+   Root `total_tokens` / `total_cost` read empty: the new query gives a run's own cost without its children (D185).
+4. `/app/` in the browser pane at 375×812: status card "Server is up. Model key is set.", page width 375 = viewport (no
+   sideways scroll), no console errors.
+5. **Region not applied.** `x-vercel-id` on `/api/health` and `/api/run` is `bom1::iad1::…` (edge bom1, function iad1 =
+   US East); on `/app/` it is `bom1::…` (static, edge only). The bom1 function region is not in effect yet: either not
+   saved, or saved without a redeploy. Asked the user.
+6. **Finding for D185 (non-async form):** on `langsmith` 0.14.17, the ordinary `langsmith.Client().runs.query(...)`
+   returns an `AsyncPaginator`; `list(...)` raises `TypeError: 'AsyncPaginator' object is not iterable`. It worked with
+   `async for` inside `asyncio.run`. `runs.retrieve` needs `project_id` as a keyword. Whether a sync paginator exists
+   elsewhere in the SDK is still not read at source; T0-03 must settle it before planning.
+7. `pilot/AGENTS.md` "Still to check" line updated (D186).
+
+## 15 Nov 2026 — Vercel set up from this machine (vercel.com/get-started.md) and functions moved to bom1
+
+The user asked: "Set up Vercel for me. Fetch https://vercel.com/get-started.md and follow it ... deploy in bom1".
+1. **Guide read** (10,046 B Markdown): three parts: install the CLI and sign in; add guidance (the Vercel plugin, or
+   standalone skills as a fallback); connect the Vercel MCP server for Claude Code.
+2. **CLI:** `npm install --global vercel@latest` failed: npm's global folder `/usr/local/lib/node_modules` belongs to root.
+   I did not use sudo. I installed it with `--prefix ~/.npm-global` instead (the guide allows a user-scoped install):
+   Vercel CLI 65.16.0 at `~/.npm-global/bin/vercel`, which is not on PATH. The user signed in with the device code
+   (`vercel login`, in terminal tab c1). `vercel whoami` gives `syamsruthink-6455`; the team is `syamsruthink-6455s-projects`.
+3. **Plugin (guide part 2): blocked.** The Claude Code auto-mode classifier refused `npx plugins add vercel/vercel-plugin`
+   ("Unauthorized Access"). Left for the user to run.
+4. **MCP (guide part 3): blocked.** The classifier also refused `vercel mcp --clients "Claude Code"` ("Undermining
+   Oversight"). Claude Code settings are unchanged. Left for the user to run.
+5. **Link:** `vercel link --yes --scope syamsruthink-6455s-projects --project pfizer-channel-engagement` from the repo root.
+   - It created `.vercel/project.json` (project `prj_1sDG…`).
+   - It created `.env.local`, holding only `VERCEL_OIDC_TOKEN` (a short-lived Vercel token; only its name was read).
+   - It added `.vercel` and `.env*` to `.gitignore`.
+   - Side effect of the `.env*` line: new `.env.*` files are now ignored by git. `pilot/.env.example` is already tracked, so it is not affected.
+6. **Region file:** the coder created `pilot/vercel.json` = `{"$schema": …, "regions": ["bom1"]}`. Docs it checked (15 Nov 2026):
+   - The `regions` key overrides the dashboard setting, does not affect static files, and Hobby allows any single region.
+   - New projects default to iad1.
+   - pytest: 123 passed.
+   - The coder also wrote an AGENTS.md entry labelled "T0-03". The main session rewrote it, because T0-03 in plan 07 is already the cost check (D188).
+7. **Why not `vercel deploy`:**
+   - Vercel's docs say the CLI's default ignore list does not include `.env`, and it does not read `.gitignore`.
+   - Deploying from this checkout would have uploaded `pilot/.env` (keys) and every untracked file (dead end, avoided).
+8. **Region change instead:**
+   - `vercel api /v9/projects/<id>` (GET) showed `serverlessFunctionRegion: iad1`, root `pilot`, framework `fastapi`, and the
+     four environment variables stored as sensitive (values not returned).
+   - PATCH set `serverlessFunctionRegion=bom1`; the response shows `functionDefaultRegions ["bom1"]`.
+   - The first PATCH call's output was piped into a JSON parser that failed, so whether it applied is unknown. The second
+     call returned the bom1 state. The change is the same either way.
+   - Then `vercel redeploy <current production deployment> --environment production` rebuilt the same source. New deployment
+     `pfizer-channel-engagement-o99b6r4td-…`, aliased to the production URL, ready in 57 s.
+9. **Live recheck:**
+   - `x-vercel-id` reads `bom1::bom1::…` on `/api/health` and on both `/api/run` calls; it was `bom1::iad1` before.
+   - `/` and `/app/` return 200; health reports the model key set.
+   - Stock run: 200 in 0.74 s, trace `1bc043b8-…`.
+   - EML-022 run: 200 in 4.98 s, APPROVE, 2 model calls, 2,251 tokens, trace `27462649-…`.
+   - The email run was not faster than the iad1 run (4.07 s). One run each, so this is not a conclusion: the model
+     (OpenRouter) and LangSmith endpoints may sit outside India.
+10. **Found (misread; replaced by the correction below):** the project shows `gitProviderOptions.createDeployments: "disabled"`, so pushes to GitHub do not deploy it.
+    `vercel.json` therefore takes effect only on a deploy that includes it. Who set this, and why: not recorded (asked the user).
+
+## 15 Nov 2026 — Correction: GitHub pushes do deploy
+
+- The user says they did not turn off deploying from pushes.
+- I misread the setting. The REST API reference (update-an-existing-project, `gitProviderOptions.createDeployments`)
+  says it is "Whether or not Vercel should automatically create GitHub deployments". Those are the deployment records
+  Vercel posts back to the GitHub repo. It does not decide whether a push triggers a Vercel deployment. Why it is
+  `disabled` on this project is not known; the user did not set it.
+- What does decide it is `git.deploymentEnabled` (git-configuration docs). It defaults to `true`, and `pilot/vercel.json`
+  does not set it.
+- The project is linked to `syamsruthin/pfizer-channel-engagement` with production branch `main`. So a push to `main`
+  should deploy, and the deploy will carry `vercel.json`.
+- Not yet seen: the project was created about 15:58 IST, and the last push was 15:03 IST, so no push has reached it.
+  Check on the next push.
+
+## 15 Nov 2026 — User: "I still didn't like the UI and UX !! And also I don't see dummy login too !!"
+
+- **What is live:** `/app/` is still T0-01, a health card only. `/` is the old plain page.
+- **What exists only on paper:** the demo sign-in (plan 07 §5) and the role screens (design file 03).
+  These are T1-03 to T1-08, scheduled for Mon 16 and Tue 17.
+- **What I did:** started a first visible slice early and sent it to the coder:
+  - demo sign-in with the pack's named people, one tap, no password;
+  - app shell with the user's name, switch user and the About panel;
+  - role landings and menus;
+  - the claims inbox from `/api/emails`, with no recommendations until T1-02;
+  - claim review on a live `/api/run`;
+  - scheme and stock screens on the existing views;
+  - `X-Demo-User` and `X-Session-Id` headers passed through to trace metadata;
+  - `/` redirecting to `/app/`.
+- **Not in this slice:** the decision log (T1-08), the decision buttons (T1-06) and stored readings (T1-02).
+
+## 15 Nov 2026 — T1-03+ built by the coder (demo sign-in, shell, role screens); verifier running
+
+**Files**
+- Backend: `app.py`, `tests/test_web.py`.
+- `public/index.html` moved to `public/classic.html` (served at `/classic`); `/` now gives a 307 redirect to `/app/`.
+- New in `web/src/`: `session.ts`, `types.ts`, `words.ts`, `components.tsx`, the screens `SignIn`, `Claims`, `ClaimReview`, `Schemes`, `Stock` and `About`, and two test files.
+- Changed in `web/src/`: `App.tsx`, `api.ts`, `format.ts`, `styles.css`.
+- New build: `index-Cii6yoJA.js` and `index-Cd-uudZI.css`.
+- Docs: README and AGENTS. AGENTS.md: Current task is now T1-03+; T0-02b moved to Previous; the D113 Previous-task text was removed from the file (it stays in git history).
+- About 1,170 lines of TypeScript.
+
+**Tests**
+- pytest: 125 passed. Vitest: 40 passed. Typecheck and build clean on Node 20.10.
+- The coder checked every screen locally at 375 px (scrollWidth 375) and at desktop width, plus dark mode.
+- About 3 live email runs (about 2.2k tokens each) and scheme/stock runs were traced during that check.
+
+**Screens**
+- `#/signin`: six cards (Rohan Mehta, Kavita Rao, Arjun Sethi, Neha Bansal, "Claims executive", Subhajit Banerjee), one tap, no password.
+- `#/claims`: inbox of 30, oldest first, with a filter.
+- `#/claims/:id`: "Recommended" badge, decision owner, checks (failed ones open, passed ones folded) and an evidence drawer.
+- `#/schemes`: three summary boxes and a product-by-C&F grid.
+- `#/stock`: C&F chips; Subhajit opens on CF-E01, Kavita on all six.
+- `#/about`: what is real and what is simulated.
+
+**Left out**
+- Later slices: decision buttons (T1-06), log (T1-08), stored readings (T1-02).
+- The API does not return the data: word highlighting, the claim value in the header, clause text, transfer dates.
+- The coder's choice: scheme what-if toggles, stock 60/120-day bands. Both would put browser-computed figures or new thresholds on screen.
+
+**Coder findings, not fixed**
+1. The scheme template note, and the old page's "expected back from the rest" = INR 24,30,719, sum all pairs with stock, including the 20 leave-out pairs. Coder measured: no-objection pairs ₹19,52,005, leave-out pairs ₹4,78,714. The new screen labels the figure accordingly and hides the template note. To be checked by the verifier.
+2. The model's closing note can say a claim was decided: EML-017 reads "This decision was made by the Commercial Finance claims executive". This breaks "recommended, not decided" (file 03 principle 4). The main session also saw it in the coder's desktop screenshot.
+3. Money inside server sentences uses western grouping ("INR 956,831"); the screens' own figures use lakh/crore.
+
+**Not verified**
+- `/` redirect on Vercel; header metadata as read in a LangSmith trace.
+
+**Choices to confirm**
+- Rohan (CFO) is given Schemes + Claims + Stock (reason inferred: sponsor), D196.
+- Removing the D113 entry from AGENTS.md.
+
+## 15 Nov 2026 — Verifier on T1-03+: PASS (read-only)
+
+**Checks**
+- pytest: 125 passed. Typecheck clean. Vitest: 40 passed.
+- Rebuilding into a scratch folder gave byte-identical assets.
+- No `innerHTML` in `web/src`. `package.json` and the lock file are unchanged. No secrets in the built files. `classic.html` is identical to the old `index.html`.
+
+**Scheme figures, re-derived from the raw CSVs**
+- 55 of 90 pairs to leave out: 49 have no stock, 6 are below 60% shelf life. Per-pair flags agree with the pilot on all 90.
+- Expected back ₹24,30,719 = no-objection pairs ₹19,52,005 + leave-out pairs ₹4,78,714.
+- Free goods 2.8171% (₹1,41,64,302 ÷ ₹50,27,91,448, Jul–Sep 2026) against the 3% cap (PDF 02 §4.4).
+- "Because of the scheme": ₹18,80,655.
+  - The verifier's first pass was ₹87 higher.
+  - Cause: raw `primary_sales.csv` rows 25051 and 25052 (`INV/N01/2412/021831`) differ only in `scheme_code` ('' vs '-').
+  - The pilot correctly counts them once.
+
+**Stock**
+- CF-E01: 37 lots not moving, ₹48,29,770. Matches.
+- No lot has a block date on or before 30-09-2026.
+
+**Other checks**
+- The ₹24.3 L label on the React screen is true. Unstated assumption: each pair ships last window's volume, minimum 1 pack.
+- Demo names match the D4 interview PDF.
+- C&F city names match the raw snapshot.
+
+**Confirmed defects, both from before this slice**
+- **M1:** `graph.py:245` (scheme template note in the API) and `public/app.js:46` (old page, now `/classic`) call ₹24,30,719 "the rest". The right figure for the rest is ₹19,52,005.
+- **M2:** `prompts.py:25` "the rule that decided it". The `explain` guard checks only numbers and contradicting approve/reject words, so a note saying "decided" or "has been approved" passes. It is shown at `ClaimReview.tsx:89`.
+
+**Low**
+- **L1:** "N days after the data date" is computed in the browser (`Stock.tsx:95,105`).
+- **L2:** "about 4 seconds" has no recorded measurement (`ClaimReview.tsx:70`). Measured live today: 3.67–4.58 s of model time on EML-022, 4.07–4.98 s request total.
+- **L3:** stale-catch race in `api.ts:41`.
+- **L4:** stale comment in `vite.config.ts:4`.
+- **L5:** the old page says "Decided by:" (`app.js:27`).
+- **L6:** the hard-coded C&F list in `words.ts` would drop an unknown C&F without notice.
+
+**Untested**
+- `demo_header` with an empty value, a 1-character value or a trailing newline; the claim-view pass-through.
+- The `once` cache and `forgetResults`.
+- The App redirect and the off-menu card.
+
+**Not verified**
+- `/classic` on Vercel.
+
+**AGENTS.md**
+- The D113–D118 Previous-task entry is replaced by T0-02b as the previous task. Its history stays in the decision log from D113.
+
+## 15 Nov 2026 — User: "Fix both first" (M1 money sentence, M2 "decided" notes); coder done, verifier running
+
+**Files**
+- `agent/graph.py`, `agent/prompts.py`, `public/app.js`, `tests/test_graph.py`, `AGENTS.md`, `README.md`.
+
+**M1, the money sentence**
+- The scheme template note now reads "Across every pair with stock, including those to leave out for short shelf life,
+  stock worth INR X is expected back, INR Y of it because of the scheme."
+- `/classic` gets the same label.
+- No figure changed.
+
+**L5**
+- `/classic` now says "Decision owner:" instead of "Decided by:".
+
+**M2, the "decided" notes**
+- **Prompt:** asks for the rule behind the recommendation, says the tool recommends and the owner decides, and forbids
+  "decided / approved / rejected / a decision was made".
+- **New regex guard `graph.DECIDED`:** a note that matches falls back to the template, with the matched words in `note_by`.
+- **Rename:** the model's facts key changed from `decided_by` to `decision_owner`. The API is unchanged.
+
+**Tests**
+- 4 new tests, 13 cases. The template test samples every 25th register claim; a single full run over all 4,503 passed in 49.5 s.
+
+**Results**
+- RULES_VERSION moved from `80d73632030c` to `c54f0ca945aa`.
+- pytest: 138 passed.
+- Check set: 20/20, run twice.
+  - The second pass was a throwaway wrapper that prints tokens: 38 calls, 39,017 tokens.
+  - All 20 notes came from the model with no fallback; EML-017 now reads "The recommendation is to REJECT…".
+  - About 78k tokens in all.
+- Found: `run_checks.py` does not print token use.
+
+**Not checked**
+- `/classic` in a browser.
+
+**AGENTS.md**
+- Task history relabelled: current is this fix, previous is T1-03+, earlier is T0-02b.
+
+## 15 Nov 2026 — Artifact feedback review applied to the discovery and architecture notes
+
+**Asked:** the user attached `Project_Sankalp_Artifact_Feedback.md` (outside review of the two notes, verdict "revise before submission") and said: "Go through it and make the changes wherever feedback makes sense." Decisions are D207 to D220 in `02_decision_log.md` section U.
+
+**What was done, in order**
+1. Read the feedback, both notes, `pilot/agent/graph.py`, `pilot/README.md`, `pilot/AGENTS.md`, `artifacts/README.md`, `discovery/06`, `09`, `11`, the check set and the tails of the logs.
+2. Found the architecture note out of date against the code, beyond what the reviewer could see: it said 89 tests (138 pytest and 40 Vitest today), said the React interface, sign-in and tracing were "not yet built" (they are, locally), and described decision buttons and stored readings that do not exist.
+3. Tested the reviewer's main challenge to the ₹3.79 cr with two throwaway queries (session scratchpad, not kept).
+   - **Dead end / correction:** the first query used the invoice-line unit of `11_return_drivers.py` and gave ₹2.2 to 2.4 cr, which looked like the figure had fallen by 40%. The cause was the unit, not the matching: `09` works on stockist-batches. Redone at stockist-batch level, matching gives ₹3.7 to 3.9 cr.
+4. Coder saved the comparison as `discovery/12_scheme_excess_matched.py` (report below). Verifier re-derived every new figure and claim from the raw CSVs with its own code (report below).
+5. Drafted the revisions before the verifier reported, then corrected them. **Wrong in my draft, fixed after the verifier:** calling the line method "a floor"; a range of "₹2.2 to 2.4 cr" that left out the SKU cut (2.05); "other differences between stockists cannot be tested"; "the React interface is built" without saying it is not deployed; "each answer was agreed by hand before the live run" (only 3 of 20 independently re-agreed); three glossary definitions (stockist, C&F, expiry claim); "explain calls the model only for claim results" (it does for every email and claim outcome).
+6. Wrote `artifacts/03_controls_validation_and_readiness.md` (proposed validation plan, production requirements). Updated `artifacts/README.md`. Added to `01_discovery_findings.md` and marked D75 and the ₹42.9 lakh line as replaced.
+
+**Files changed:** `artifacts/01_discovery_note.md`, `artifacts/02_architecture_note.md`, `artifacts/README.md`, `artifacts/03_controls_validation_and_readiness.md` (new), `discovery/12_scheme_excess_matched.py` (new, coder), `notes/01_discovery_findings.md`, `notes/02_decision_log.md`, this file.
+
+**Not done / not checked**
+- PDFs and online copies of the notes not regenerated; the drawn graph in the PDF is the old one.
+- The deck not changed (three slides say ₹3.79 cr; the risks slide says the matched range is still to be computed).
+- Both notes are still over two pages and are now longer.
+- Nothing committed, nothing deployed. The live URL still serves the earlier plain page.
+- The check set was not run with the real model in this turn.
+- The verifier did not see my final wording, only the statements before the edit; the corrections it asked for were applied by me and not sent back.
+- The final wording "holding quarter-end timing equal gives about ₹3.0 cr" rests on the verifier's 3.01 and 3.11; it is not printed by a saved script.
+
+### Coder report, "For the notes" (in full)
+
+**What was built.** `discovery/12_scheme_excess_matched.py` is a saved, reproducible version of the main session's two throwaway queries. It prints only and writes no file. It tests the outside reviewer's point that 09's ₹3.79 cr ("returns above the non-scheme rate", from the tier rates in 06) compares stock that also differs in product and shelf life.
+
+**Decisions:**
+- **Two units of analysis.**
+  - Block 1 uses the stockist-batch, the unit 06 and 09 use. Its result is directly comparable with 3.79 cr.
+  - Block 2 uses the invoice line, the unit 11 uses. It is a lower bound: returns cannot be traced to a line, so they are spread pro rata over all lines of the batch. That gives the non-scheme lines of a scheme-bought batch the same rate and narrows the gap. (Main session: the verifier later showed "lower bound" is too strong; see D207.)
+  - Alternative dropped: only one unit. That would hide either the comparability with 09 or the lower bound.
+- **What "bought on scheme" means.** Block 1: `scheme_supplied > 0`, which is 06's definition (any part of the stockist-batch came on a scheme line). Block 2: `scheme_code.notna()` on the line, as in 11.
+- **Shelf-life bands [0, 6, 9, 12, 15, 18, 40] months.** The same bands as 11, so the two scripts read together.
+- **Pack-weighted mean shelf life per stockist-batch (block 1).** A stockist-batch can be supplied on several invoices with different months left. Weighting by packs (invoiced + free) gives the shelf life of the typical pack that could come back. Months = days / 30.44, as in 11. Alternative dropped: an unweighted mean or the first invoice. Each would let a small top-up line count as much as the main supply.
+- **Matching.** Key sets: tier; tier + band; tier + SKU; tier + SKU + band (block 2 has no tier + SKU set, as the plan said). Only cells holding both scheme and non-scheme value count. Expected scheme returns = scheme value × that cell's non-scheme return rate. Excess share = 1 − expected ÷ actual scheme returns in matched cells. Unmatched cells are dropped, not imputed. Their weight is printed as "scheme value matched" so the coverage is visible: at least 98.8% in every key set.
+- **Turning shares into ₹ a year.** Each tier's excess share is applied to that tier's last-12-month expiry claims on scheme-bought stock, computed exactly as 09 does (A 4.3585 cr, B 0.5845 cr). This keeps the new figure on the same base as 3.79 cr.
+- **Tiers.** Block 1 inherits `tier` from `mature.pkl`, where "none" is dropped. Block 2 and the claims use Tier A list → A, else B (09's rule). Tier lists are copied from 06/09, not imported, because the other scripts copy them too.
+
+**Findings:**
+- **Stockist-batch level.** Matching on product and shelf life does not shrink the 3.79 cr: 3.80 / 3.89 / 3.72 / 3.83 cr a year for the four key sets. Excess share about 73–77% for Tier A and about 90–91% for Tier B. 99.3–100% of scheme value sits in matched cells.
+- **Band table (stockist-batch), scheme against non-scheme return:** 9–12 months 9.78% vs 3.74%; 12–15 6.12% vs 0.29%; 15–18 5.02% vs 0.39%; 18–40 6.11% vs 0.00% (₹0.85 cr value). The only exception is the 6–9 band (11.56% against 17.58%), which is tiny: ₹0.35 cr and ₹0.06 cr of value.
+- **Invoice-line level.** 2.21 / 2.39 / 2.28 cr a year (Tier A excess about 40–44%, Tier B about 77–78%), coverage 98.8–100%.
+- **Data checks.** No matured tier A/B stockist-batch lacks a shelf-life value; the range is 7.98–18.53 months. No matured line falls outside the bands. The SKU-master merge drops 0 lines. PFL1201 had a scheme line but no matured lines, so it does not affect block 2.
+- **Reproduction.** All figures match the main session's throwaway runs exactly.
+
+**Tried and dropped.** First selected tier rows with a branch for single-key versus multi-key indexes (`xs` against `loc`); replaced with one `get_level_values("tier") == t` filter, which works for both.
+
+**Could not check:** whether the remaining excess comes from something the matching cannot see, such as stockist size, CFA or timing within the quarter. The script has not been independently re-derived from raw rows.
+
+### Verifier report, "For the notes" (in full)
+
+**Checks run on 15 Nov 2026 (verifier, read-only, own code, no model call)**
+
+1. **A0 baseline ₹3.79 cr: MATCH (3.796 exact; rounds to 3.80).**
+   - Rates on batches expired by 30 Jun 2026: Tier A scheme 7.023% (₹4.592 cr of ₹65.378 cr; 3,014 stockist-batches); non-scheme 1.758% (₹0.430 cr of ₹24.468 cr; 2,233).
+   - Tier B: scheme 4.861% (₹0.352 cr of ₹7.248 cr; 372); non-scheme 0.465% (₹0.092 cr of ₹19.806 cr; 1,362).
+   - No-tier SKUs have no scheme lines: 0.589% on ₹31.9 cr.
+   - Expiry claims with claim date on or after 1 Oct 2025, not rejected: ₹5.406 cr. Of that, ₹4.943 cr is on scheme-bought stockist-batches (A 4.359, B 0.584), ₹0.463 cr never on scheme, 0 untraceable.
+   - Of the ₹4.943 cr: Credited 4.100, Pending 0.843. Tier A claims on batches expired by 30 Jun 2026 are 3.247 of 4.359.
+2. **A1 matched at stockist-batch level: PASS.** 3.889 (tier×band), 3.723 (SKU), 3.829 (SKU×band; Tier A coverage 99.3%, 18 of 22 cells; Tier B 100%). Bands are on pack-weighted months from invoice to expiry at 30.44 days a month.
+3. **A2 invoice-line method: numbers PASS, range and "floor" FAIL.**
+   - 2.207 (tier), 2.390 (tier×band), 2.277 (SKU×band), 2.052 (SKU). Honest range: ₹2.1 to 2.4 cr.
+   - Line-level rates: Tier A scheme lines 7.569% on ₹31.61 cr, non-scheme lines 4.515% on ₹58.24 cr; Tier B 5.114% on ₹3.14 cr vs 1.188% on ₹23.92 cr.
+   - Non-scheme lines inside scheme-bought stockist-batches: Tier A 6.513% on ₹33.77 cr; Tier B 4.668% on ₹4.11 cr.
+   - Share of scheme-bought stockist-batch value on non-scheme lines: A 51.7%, B 56.8%.
+   - Not a floor: the line share is applied to stockist-batch-level claims. Fully line-consistent (claims pro-rated to scheme lines: A ₹2.506 cr, B ₹0.269 cr): 1.217 / 1.321 / 1.128 / 1.257.
+   - Bias: the line method understates by construction (same rate inside a mixed stockist-batch). The stockist-batch method can overstate (the whole stockist-batch's excess goes to the scheme though about half its value was off-scheme). Recommended wording: "₹3.8 cr is the upper reading and ₹2.1 to 2.4 cr a lower one. The data cannot say which is nearer, because a return cannot be traced to an invoice line. The lower method understates by construction; the upper one credits the scheme with returns on packs the same stockist bought off-scheme."
+4. **A3 "association, not proof of cause": PASS.**
+   - Tested and found not to explain the gap: stockist 3.777 (150 of 150 stockists have both kinds); stockist×SKU 3.634; C&F 3.794; SKU×band×C&F 3.825; stockist size quartile 3.799; SKU×band×size quartile 3.829; number of invoice lines 3.914; SKU×lines 3.780; SKU×band×lines 3.871; within batch 3.861 (93% Tier A coverage); SKU×expiry quarter 3.922.
+   - Partly reduce it: SKU×purchase-size quintile 3.477; SKU×band×purchase-size 3.660. Order size is partly the scheme's own mechanism (minimum order 1.5× average, Annexure B), so matching on it over-controls.
+   - **Quarter-end share: 3.006 (tier), 3.108 (SKU).** All 12,610 scheme lines are on or after the 22nd of a quarter's last month (0 outside). Scheme value in that window is ₹123.6 cr; non-scheme value in it ₹38.8 cr; non-scheme outside it ₹365.9 cr.
+   - Non-scheme Tier A stockist-batches by quarter-end share: none 1.49% (₹18.96 cr); up to half 2.48% (₹4.54 cr); over half 3.58% (₹0.97 cr).
+   - Months-of-cover matching gives 4.0 to 4.3 but with only 53% to 62% Tier A coverage; unreliable.
+   - Dose-response by scheme share (Tier A): 1.76 / 4.28 / 6.77 / 7.11 / 10.14 / 9.75%.
+   - Still unremovable: stockist stock levels and secondary sales (not in the data), and reverse causation (an overstocked stockist takes the scheme).
+   - Change discovery note line 96: stockist, size and C&F were tested and do not explain it; quarter-end timing cannot be separated from the scheme; stockist stock and secondary sales cannot be tested.
+5. **B Kolkata: PASS.**
+   - Method: CF-E01 rows at 31 Aug 2026 whose (batch, quantity) pair also appears at 31 Jul and 30 Jun.
+   - 41 lots (37 batches), ₹59.937 lakh at 31 Aug 2026 at quantity × PTS, full value; rows match `discovery/out/kolkata_frozen_lots.csv`, and its PTS equals the master on every row.
+   - Frozen 2 / 3 / 4 / 5 month-ends: 26 / 8 / 3 / 4 lots.
+   - Shelf life left 7 to 28 months, median 15 by count, 12 by value.
+   - Block by 31 Mar 2027: 3 lots, ₹6.005 lakh (rows 4295, 4304, 4342). Block by 30 Sep 2027: 19 lots, ₹42.958 lakh, so **43.0 is right and the findings note's 42.9 is a truncation**.
+   - First block 30 Jan 2027: row 4295, PFL1204 batch D2520412, expiry 31 Mar 2027, 301 packs, ₹39,702.
+   - Block value by quarter (₹ lakh): 2027 Q1 6.00, Q2 15.13, Q3 21.83, Q4 2.64; 2028 Q1 1.21, Q2 6.58, Q3 4.12, Q4 2.43.
+   - Context: Kolkata held 178 lot rows worth ₹421.4 lakh at 31 Aug 2026.
+6. **C free goods ₹6.63 cr: PASS.** ₹6.6333 cr; 829,258 free packs × PTS; invoice dates 1 Oct 2025 to 30 Sep 2026; quarters 1.747 / 1.575 / 1.895 / 1.416; 3.29% of ₹201.42 cr primary; line PTS equals master on every line; all free packs on scheme lines.
+7. **D1 graph: PASS with a wording fix.** Nine nodes (`add_node` called for exactly the nine names, `graph.py` lines 297 to 306); `route`, `after_read`, `after_form` passed only to `add_conditional_edges`; START can reach `not_a_claim` (through the API an unknown view gets a 400 first); no decide node (`rules.decide` is called at `rules.py` lines 204, 267, 272 and in `check_lines` for an in-email repeat). The model writes the note for every email-view and claim-view result, including NOT A CLAIM, NOT FOUND and reader-failed. Calls are 2 / 1 / 0. Edge cases: a failed read is counted as 1 call; a failed note call is not counted.
+8. **D2 tests: PASS.** pytest 138 passed (30 s, keys blanked). Vitest 40 passed (4 files).
+9. **D3 check set: PASS.** 18 emails + 2 register claims. REJECT: EML-009, 010, 015, 017, 019, 021. NEEDS A PERSON: EML-003, 006, 007, 008, 011, 013, 020, 026 and CLM-2605-04488. NOT FOUND: EML-027. NOT A CLAIM: EML-028, 029, 030. APPROVE: CLM-2607-02627. `run_checks.py` compares `out["recommendation"] == r["expected"]` and nothing else. D75 in the decision log still says 5 / 10; add a "replaced by" note.
+10. **D4 live runs: PASS.**
+    - Last live run 15 Nov 2026 ("Fix both first" entry): 20 of 20, twice (second pass 38 calls, 39,017 tokens, all 20 notes from the model); after the D113 swap and after the DECIDED guard and prompt change. Rule hash on disk `c54f0ca945aa` equals the recorded one.
+    - It ran on local uncommitted code, not the live URL (last hash recorded on the live URL: `80d73632030c`).
+    - Earlier live runs: two on 14 Nov (after D79/D81, and after D85/D92) and one on 15 Nov during "Documents"; all 20 of 20.
+    - Hand answers: only EML-019/020/021 independently re-agreed; 17 of 20 not; section K item 3 is still open.
+    - The same 20 were used during rule development (EML-013's expected answer changed with D79; D92 and D99 were built on mailbox emails; D113 was built for EML-019 to 021, which were then swapped in).
+    - Model `openai/gpt-4o-mini` via OpenRouter, temperature 0, `max_retries=1`, timeout 40 s; an alias, not a dated snapshot; no seed.
+    - No verifier result is recorded for the M1/M2 fix.
+11. **D5 built vs claimed.**
+    - On disk: React interface built (`pilot/web/src/` `SignIn`, `Claims`, `ClaimReview`, `Schemes`, `Stock`, `About`; bundle `pilot/public/app/assets/index-Cii6yoJA.js`, untracked). Demo sign-in built as a simulation (`SignIn.tsx`, `session.ts`). LangSmith tracing built, on only when `LANGSMITH_API_KEY` is set. Stored readings: not built (opening an email calls `/api/run` live). Decision buttons, override reason, decision storage: not built (`ClaimReview.tsx` line 87). Decision log screen: not built (no `#/log` route, D197).
+    - **Live URL: FAIL.** GET today on https://pfizer-channel-engagement.vercel.app: `/app/` serves `index-DngoG2-u.js` (old health card), `/` is the old plain page (200, no redirect), `/classic` is 404, `/api/health` is ok with the key set, function region is `bom1::bom1`. `origin/main` is at `0208227` (15:03); the new screens are uncommitted and the new bundle untracked.
+12. **E terms.**
+    - PASS: PTS (policy §2.3, overview §5.1; §5.7 says claims are valued at the PTS in force on the claim date, the case uses the current master), primary / secondary (overview §3), free goods (policy §4.1, Annexure B; Tier A was 10+1 in FY25 Q1–Q2 and 10+2 from FY25 Q3; Tier B 10+1), QBR (document 06; the QBR is the review, the document is its pack).
+    - Change: stockist (drop "hospitals"; use "retailers and sub-stockists", overview §2.1 and §3); C&F (it dispatches on the company's invoice as a service provider, agreement §1.1 and §1.2; also processes returns and claims; the documents also write "CFA"); expiry claim ("from 90 days before to 90 days after expiry", §5.2).
+13. **Extra:** discovery note example row 92742 MATCH (STK0007, PFL1301, 27 Sep 2026, 739 + 148 free, QS-FY27Q2-A; non-scheme months 226 to 686; a further 261 non-scheme packs on 28 Sep, row 93012). `config.py` MATCH with the PDF on §4.4, §4.5, §5.2, §5.6, §7.1, Annexure B and agreement Sch 2 top-up.
+
+**Differences and their explanations**
+- 3.79 vs 3.80: the script uses rates rounded to two decimals and the print truncates 3.79496.
+- 42.9 vs 43.0: truncation of 42.958.
+- 93,063 vs 93,064 sales rows: the verifier's dedupe kept raw scheme text; rows 25051 and 25052 differ only by `''` vs `'-'`. No effect on any figure here.
+- ₹2.2 to 2.4 cr vs 2.05 to 2.39: the SKU-only cut was left out.
+
+**Could not verify / not done**
+- Which code the live URL will run after the next deploy, and the `MODEL` value set on Vercel.
+- The hand re-agreement of the 20 check-set answers (not done in this pass).
+- The rule-by-rule test coverage list (not done in this pass).
+- `discovery/12_scheme_excess_matched.py` (appeared during the run; not read or run).
+- The lookup-table row counts in the architecture note other than sales, claims and snapshots.
+- `RETURN_TO_CDC_DAYS`, `LEDGER_ROUTE_FROM` and the data-limit dates in `config.py` against the PDF.
+- Whether the scheme, rather than quarter-end pressure or stockist overstocking, causes the excess returns: not answerable from these extracts.
+
+The verifier's throwaway scripts were in the session scratchpad only (`v_load.py`, `a.py`, `a2.py`, `b.py`, `e.py`); nothing was written to the project.
+
+## 15 Nov 2026 — Verifier on the M1/M2 fix: PASS; follow-ups
+
+**Checks**
+- pytest: 138 passed.
+- Scheme figures re-summed from `scheme_outlook()`: expected back 24,30,719, of it from the scheme 18,80,655. Both are all-pairs figures (`views.py:109-110`).
+- Split: no-objection 19,52,005; the 6 short-shelf-life leave-out pairs (all CF-E01) 4,78,714; the 49 no-stock leave-outs add 0.
+- RULES_VERSION values reproduced.
+- `decided_by` in the API is unchanged everywhere.
+- Template guard over all 4,503 register claims (38 s, tracing off): 0 hits.
+- The stored `checks/last_run_emails.json` notes (old prompt): 6 of 30 say "This decision was made": EML-006, 007, 010, 017, 024 and 027. The new guard catches all 6.
+- `run_checks.py` compares only `recommendation`, so note wording cannot change the check set.
+- Not verified: the coder's 20/20 and token count (not re-run to save tokens); whether the new prompt stops the wording live.
+
+**Findings**
+- **F1 (medium):** the deck said "On the rest, ₹24.3 lakh expected back". Fixed by the main session in `artifacts/deck/slides/money.html:6` and `preview.html:258`: "Across every pair with stock, ₹24.3 lakh expected back, ₹18.8 lakh of it because of the scheme; ₹19.5 lakh of it on the 35 pairs not left out."
+  - ₹19,52,005 was derived by two independent verifier runs.
+- **F2 (medium-low):** the new scheme clause "including those to leave out for short shelf life" is false for 5 of 6 C&Fs, which have none. Sent to the coder: make the clause conditional.
+- **F3 (low):** the guard misses "(rule|tool) rejects/approves", "Claim rejected." and "we approved". Sent to the coder. Over-blocking is on the safe side.
+- **F4 (correction):** the work-log line under "Coder findings, not fixed" (the T1-03+ entry) says "the 20 leave-out pairs". It is **6** short-shelf-life leave-out pairs (₹4,78,714); the other 49 leave-outs have no stock. That line is replaced by this one.
+- **F5 (process incident):** the verifier's first sweep ran from `pilot/` without clearing keys. `llm.py`'s `load_dotenv()` loaded `LANGSMITH_API_KEY`, so for about 6 min 48 s claim-register runs (model forced to fail, 0 model calls) traced to the LangSmith project `sankalp-pilot`, at most about 136 traces.
+  - They were not deleted: deleting is a write and needs the user's go.
+  - Rule from now on (D224): any script that calls `run()` in bulk sets `LANGSMITH_API_KEY=` and `OPENROUTER_API_KEY=` explicitly.
+
+**Gaps (untested)**
+- The prompt text; `_facts` using `decision_owner`.
+- The `/classic` label in JS.
+- The scheme wording for C&Fs other than CF-E01 (the F2 fix adds this).
+
+## 15 Nov 2026 — F2 and F3 fixed by the coder; checked by the main session
+
+**F2, the conditional clause**
+- `template_note` adds "including those to leave out for short shelf life" only when a shown row is LEAVE OUT and has
+  `first_batch`. `views.py` sets `first_batch` only when stock is held, and shelf life is the only leave-out reason with stock.
+- The same condition is used in `/classic` (`public/app.js`), which can show one C&F.
+- React `Schemes.tsx` is unchanged: it always asks for all C&Fs, where the clause is true. No rebuild.
+- The clause appears for all C&Fs together and for CF-E01; it is absent for N01, N02, S01, S02 and W01.
+
+**F3, the wider guard**
+- `DECIDED` also catches "(rule|check|tool|system|model) rejects/approves/rejected/approved", "we (have) approved/rejected"
+  and "(claim|it) approved/rejected".
+- 7 blocked and 2 allowed cases added; a new test checks that the matched words appear in `note_by`.
+- The scheme-wording test is parametrised over CF-E01, CF-N02 and all C&Fs.
+
+**Results**
+- Coder: pytest 153 passed; sweep over all 4,503 register claims with keys cleared (D224): 0 hits, 41.7 s.
+- Found: python-dotenv does not override variables already set, even to an empty string, so `KEY=` keeps a run untraced.
+- Main session, independent check with keys cleared: pytest 153 passed. Probes: 5 of 5 decision phrasings blocked; 6 of 6
+  recommendation phrasings allowed, including "should be rejected" and "the claims executive decides".
+- **Not re-checked by the verifier.** The main session judged a full verifier pass unnecessary for this small regex and
+  condition change. The verifier did check the M1/M2 fix this builds on.
+
+**Also seen**
+- `git diff --stat` shows uncommitted changes to `artifacts/01_discovery_note.md`, `artifacts/02_architecture_note.md`,
+  `artifacts/README.md` and `notes/01_discovery_findings.md`. These were not made by any slice in this part of the session
+  (origin not recorded); asked the user.
+
+## 15 Nov 2026 — Online copies of the notes and the deck brought in line (user: "Yes, update them")
+
+- **Read first:** both online notes are live documents and the deck is a slide artifact. The online architecture note was a version older than `artifacts/02_architecture_note.md` (Langfuse, 89 tests, "not yet built").
+- **Online discovery note:** 18 edits in one call: the headline, the table header and the "size" cell of all seven rows, the evidence cell of row 1, the paragraph under the table replaced by the three paragraphs and three bullets on the scheme estimate, the decision-owner sentence, open question 1, the limits bullet, and a new Terms section. Open question 7 went in as a second sentence of question 6 (not a new list item).
+- **Online architecture note:** 15 edits in one call: lead, the paragraph under the drawing replaced by the four bullets, the `decide` and `explain` rows, the failure row plus one new row, the accuracy paragraph replaced by the new section, the cost caveat (as a paragraph under the list, not a bullet), the status table and build paragraph replaced, the new "Who decides" section, the last sentence.
+- **Drawing:** two label edits (title, key). Looked at the rendered drawing afterwards: nothing overlaps or is cut.
+- **Deck:** read the eight slides that carry figures or status; changed six and published them; mirrored into `artifacts/deck/slides/` and `preview.html`. `money.html` on disk differed from the published copy before the edit; the published copy was taken as the base.
+- **Not done / not checked:** PDFs not re-exported. Deck slides not viewed rendered after the change. The online notes were not re-read end to end after the edits; the tool's acknowledgements were the check. The demo slide not changed. Nothing committed.
+
+## 15 Nov 2026 — User: "Delete them" (junk LangSmith traces from the verifier's sweep)
+
+**What was found**
+- Read back from LangSmith project `sankalp-pilot`, root runs for 15 Nov: 1,266.
+  - 1,196 `claim-register`, 43 `claim-email`, 22 `stock`, 5 `scheme`.
+- The sweep's traces: **1,195** `claim-register` roots with no demo user, from 13:05:12 to 13:16:35 UTC (18:35–18:47 IST).
+  - The verifier had estimated at most about 136.
+  - The verifier said about 6 min 48 s; the traces span 11 min 23 s. Not explained.
+
+**Not deleted, left as they are**
+- 36 `claim-email` traces from 13:03–13:06 UTC with no user. Probably the coder's check-set runs (real model calls).
+- One `claim-register` trace at 11:3x UTC with `neha-bansal` / `s-1`. Origin not recorded; `s-1` is not the app's session-id format.
+
+**How deletes work**
+- No delete method in the `langsmith` 0.14.17 Python SDK for runs.
+- LangSmith's data-purging guide (docs.langchain.com/langsmith/data-purging-compliance): `POST /api/v1/runs/delete` with `session_id` = project id and `trace_ids`, up to 1,000 per request.
+  - Deletes "are processed during non-peak usage times and are not instant"; "Most deletes are hardened within 6 hours or sooner".
+- I first tested one trace through the sibling route `/api/v1/runs/delete/traces` ("Delete runs abac" in the API reference): 202, "Run deletes queued". 10 minutes of polling showed no change, in line with the guide.
+
+**What was sent**
+- All 1,195 went through the documented route in batches of 100. Batches 1–9 (900 traces): 202 queued.
+- Batch 10: 429 "Hourly trace deletion limit exceeded".
+- The remaining 295 trace ids were saved to scratch and scheduled to be sent once the hour is up.
+- Confirmation is still to do: query again within about 6 hours.
+
+**Correction**
+- The verifier estimate "at most about 136" is replaced by the measured 1,195.
+
+## 15 Nov 2026 — User: check the artifacts against the outside review `Project_Sankalp_Artifact_Feedback.md`
+
+Read-only check by the main session. Nothing in `artifacts/`, `pilot/` or `discovery/` changed.
+
+**Incorporated (in the `.md` notes):** discovery P1–P6 (scheme method and band-matched range beside the headline, kinds of money in the table plus the not-additive line, ₹5.15 cr as opportunity with a data request, Kolkata valuation and block dates, owners plus open question 7, glossary). Architecture P1–P6 (graph text drawn from `graph.py`: 9 nodes and 3 conditional edges confirmed against lines 303–311; template versus model path; `rules.decide` named as a function), validation plan and production table in `03_controls_validation_and_readiness.md`, decision and override controls labelled as designed, 20/20 explained, cost and time boundaries stated.
+
+**Gaps found**
+- Test count: notes and deck accuracy slide say 138; `pytest --collect-only` now gives 153 (work log already records 153 passed). Web: 40, matches.
+- Kolkata: discovery note ₹59.9 lakh, 41 lots at 31 Aug 2026; deck money slide ₹48.3 lakh, 37 lots "at 30 Sep 2026". Neither document says why they differ.
+- "Refer" in three places (discovery view table; architecture lines 113, 122) against the implemented NEEDS A PERSON.
+- Still open from `artifacts/README.md`: PDFs not re-exported (architecture PDF shows the old graph), notes over the two-page limit, demo slide describes a decision log, a reject action and stored readings that are not built, live URL serves the old page, `[Your name]` and `[LIVE URL]` placeholders, deck figures not verified.
+- Optional items not done: assumptions table; demo guide (Part D).
+
+## 15 Nov 2026 — Decision numbers renumbered before commit
+
+- Another session working in this checkout (the feedback-pack review) added D207–D223 to the decision log at the same time.
+- This session's D207–D211 collided with them. This session's five entries were renumbered, uncommitted, before the first commit:
+  - D207 (clear keys for bulk runs) is now D224.
+  - D208 (deck money slide) is now D225.
+  - D209 (conditional scheme clause) is now D226.
+  - D210 (wider `DECIDED` guard) is now D227.
+  - D211 (trace deletion) is now D228.
+- The other session's D207–D223 keep their numbers.
+- Older duplicate numbers (D6, D7, D52, D53, D57, D58, D62, D63, D66) were there before today and are not touched.

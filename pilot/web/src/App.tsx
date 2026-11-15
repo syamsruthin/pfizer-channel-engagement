@@ -1,79 +1,87 @@
-import { useEffect, useState } from 'react';
-import { Link, Route, Routes } from 'react-router-dom';
-import { ApiError, getHealth, type Health } from './api';
+import { useState } from 'react';
+import { Link, Navigate, NavLink, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
+import About from './About';
+import { forgetResults } from './api';
+import ClaimReview from './ClaimReview';
+import Claims from './Claims';
+import Schemes from './Schemes';
+import SignIn from './SignIn';
+import Stock from './Stock';
+import {
+  AREA_LABEL, areaOf, currentSession, landingPath, newSessionId, pathAfterSignIn, setCurrentSession, userById, type DemoUser,
+} from './session';
 
 export default function App() {
+  const [user, setUser] = useState<DemoUser | undefined>(() => userById(currentSession()?.userId));
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  function signIn(u: DemoUser) {
+    setCurrentSession({ userId: u.id, sessionId: newSessionId() });
+    setUser(u);
+    const from = (location.state as { from?: string } | null)?.from;
+    navigate(pathAfterSignIn(u, from), { replace: true });
+  }
+
+  function switchUser() {
+    setCurrentSession(null);
+    forgetResults();
+    setUser(undefined);
+    navigate('/signin');
+  }
+
+  if (!user) {
+    return (
+      <>
+        <header className="top">
+          <span className="brand">Sankalp</span>
+          <Link to="/about" className="sim">Simulation</Link>
+        </header>
+        <main>
+          <Routes>
+            <Route path="/signin" element={<SignIn onPick={signIn} />} />
+            <Route path="/about" element={<About />} />
+            <Route path="*" element={<Navigate to="/signin" replace state={{ from: location.pathname }} />} />
+          </Routes>
+        </main>
+      </>
+    );
+  }
+
+  const area = areaOf(location.pathname);
+  const allowed = !area || user.areas.includes(area);
   return (
     <>
       <header className="top">
-        <Link to="/" className="brand">Sankalp</Link>
+        <Link to={landingPath(user)} className="brand">Sankalp</Link>
+        <nav className="menu" aria-label="Main">
+          {user.areas.map((a) => <NavLink key={a} to={'/' + a}>{AREA_LABEL[a]}</NavLink>)}
+        </nav>
         <Link to="/about" className="sim">Simulation</Link>
+        <div className="me">
+          <span><b>{user.name}</b> <span className="muted small">{user.role}</span></span>
+          <button className="link small" onClick={switchUser}>Switch user</button>
+        </div>
       </header>
       <main>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/about" element={<About />} />
-          <Route path="*" element={<p>Page not found. <Link to="/">Go home</Link>.</p>} />
-        </Routes>
+        {allowed ? (
+          <Routes>
+            <Route path="/signin" element={<Navigate to={landingPath(user)} replace />} />
+            <Route path="/claims" element={<Claims />} />
+            <Route path="/claims/:id" element={<ClaimReview />} />
+            <Route path="/schemes" element={<Schemes />} />
+            <Route path="/stock" element={<Stock startCnf={user.cnf} />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/" element={<Navigate to={landingPath(user)} replace />} />
+            <Route path="*" element={<p className="card">Page not found. <Link to={landingPath(user)}>Go to your start page</Link>.</p>} />
+          </Routes>
+        ) : (
+          <p className="card">
+            {AREA_LABEL[area!]} is not in the menu for {user.role}. Switch user to see it. (This is a demo of who uses what,
+            enforced in the browser only.)
+          </p>
+        )}
       </main>
     </>
-  );
-}
-
-type Status = { state: 'loading' } | { state: 'ok'; health: Health } | { state: 'error'; message: string };
-
-function Home() {
-  const [status, setStatus] = useState<Status>({ state: 'loading' });
-
-  useEffect(() => {
-    getHealth()
-      .then((health) => setStatus({ state: 'ok', health }))
-      .catch((err: Error) =>
-        setStatus({
-          state: 'error',
-          message: err instanceof ApiError ? `The server returned an error: ${err.message}` : 'Could not reach the server.',
-        }),
-      );
-  }, []);
-
-  return (
-    <section className="card" aria-live="polite">
-      <h1>System status</h1>
-      {status.state === 'loading' && <p>Checking the server…</p>}
-      {status.state === 'ok' && (
-        <p className="ok">
-          Server is up. Model key {status.health.model_key_set ? 'is set' : 'is not set: live reads will fail'}.
-        </p>
-      )}
-      {status.state === 'error' && <p className="err">{status.message}</p>}
-    </section>
-  );
-}
-
-// From production_plan/07_production_simulation_plan.md, section 2.
-const REAL_AND_SIMULATED = [
-  ['Every rule and recommendation (rules.py, views.py)', 'Sign-in: demo users, no passwords, no accounts'],
-  ['File-and-row evidence', 'Mail arrival: the 30-message extract stands in for a mailbox feed'],
-  ['The LangGraph graph, run live on request', 'Decision storage: the browser, mirrored to LangSmith; no database'],
-  ['The model reading an email, verified in code', 'Credit note handoff: a logged line, nothing is sent'],
-  ['Tracing and token counts in LangSmith (cost once a price entry is set)', '"Today": the date of the latest email in the extract'],
-  ['The check set and tests', 'Access control: screens are chosen by role in the browser only'],
-];
-
-function About() {
-  return (
-    <section className="card">
-      <h1>What is real and what is simulated</h1>
-      <table>
-        <thead>
-          <tr><th scope="col">Real</th><th scope="col">Simulated, and labelled as such</th></tr>
-        </thead>
-        <tbody>
-          {REAL_AND_SIMULATED.map(([real, sim]) => (
-            <tr key={real}><td>{real}</td><td>{sim}</td></tr>
-          ))}
-        </tbody>
-      </table>
-    </section>
   );
 }

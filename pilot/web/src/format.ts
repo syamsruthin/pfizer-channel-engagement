@@ -30,3 +30,36 @@ export function inr(n: number): string {
   if (lakhs < 100) return `${sign}₹${lakhs} L`;   // 99,99,999 rounds to 100 L, so it falls through to ₹1 cr
   return `${sign}₹${Math.round(a / (CRORE / 10)) / 10} cr`;
 }
+
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+// '2026-10-01' (API dates) or '01-10-2026' (claim_emails.csv) -> [2026, 10, 1]; undefined if neither.
+function parts(s: string): [number, number, number] | undefined {
+  let m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
+  if (m) return [+m[1], +m[2], +m[3]];
+  m = /^(\d{2})-(\d{2})-(\d{4})$/.exec(s);
+  if (m) return [+m[3], +m[2], +m[1]];
+  return undefined;
+}
+
+// One date style on every screen: 01 Oct 2026. Anything unreadable is shown as it came.
+export function dateText(s: string): string {
+  const p = parts(s);
+  if (!p || p[1] < 1 || p[1] > 12) return s;
+  return `${String(p[2]).padStart(2, '0')} ${MONTHS[p[1] - 1]} ${p[0]}`;
+}
+
+// A number for sorting dates in either style (yyyymmdd); 0 if unreadable, so those sort first.
+export function dateKey(s: string): number {
+  const p = parts(s);
+  return p ? p[0] * 10000 + p[1] * 100 + p[2] : 0;
+}
+
+// Whole days from one date to another (negative if the second is earlier); undefined if either is unreadable.
+export function daysBetween(from: string, to: string): number | undefined {
+  const a = parts(from), b = parts(to);
+  if (!a || !b) return undefined;
+  return Math.round((Date.UTC(b[0], b[1] - 1, b[2]) - Date.UTC(a[0], a[1] - 1, a[2])) / 86_400_000);
+}
+
+export const count = (n: number) => n.toLocaleString('en-IN');

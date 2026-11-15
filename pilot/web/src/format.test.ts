@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { inr, inrExact } from './format';
+import { dateKey, dateText, daysBetween, inr, inrExact } from './format';
 
 describe('inrExact', () => {
   it('uses Indian digit grouping', () => {
@@ -48,5 +48,32 @@ describe('inr', () => {
     expect(inr(-539000)).toBe('-₹5.4 L');
     expect(inr(NaN)).toBe('not available');
     expect(inr(-Infinity)).toBe('not available');
+  });
+});
+
+describe('dateText', () => {
+  it('writes both input styles one way', () => {
+    expect(dateText('2026-10-01')).toBe('01 Oct 2026');
+    expect(dateText('01-10-2026')).toBe('01 Oct 2026');
+    expect(dateText('2027-03-01')).toBe('01 Mar 2027');
+  });
+  it('leaves anything it cannot read as it came', () => {
+    expect(dateText('')).toBe('');
+    expect(dateText('2026-13-01')).toBe('2026-13-01');
+    expect(dateText('Sep 2026')).toBe('Sep 2026');
+  });
+});
+
+describe('dateKey and daysBetween', () => {
+  it('orders both styles together', () => {
+    expect(dateKey('01-10-2026')).toBe(dateKey('2026-10-01'));
+    expect(dateKey('30-09-2026')).toBeLessThan(dateKey('2026-10-01'));
+    expect(dateKey('x')).toBe(0);
+  });
+  it('counts whole days, across a month and a year end', () => {
+    expect(daysBetween('2026-09-30', '2027-03-01')).toBe(152);
+    expect(daysBetween('2026-09-30', '2026-09-30')).toBe(0);
+    expect(daysBetween('2026-10-01', '2026-09-30')).toBe(-1);
+    expect(daysBetween('2026-09-30', 'soon')).toBeUndefined();
   });
 });

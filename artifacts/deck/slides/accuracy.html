@@ -11,7 +11,7 @@
 <tr class="alt"><td>Approve</td><td>1</td><td>1</td></tr>
 <tr><td>Not found</td><td>1</td><td>1</td></tr>
 </table>
-<p class="note">18 real emails from the claims mailbox and 2 claims from the register, run through the live graph and model on 15 Nov 2026. 89 automated tests on the rules and the graph pass without a model.</p>
+<p class="note">18 real emails from the claims mailbox and 2 claims from the register, run through the live graph and model on 15 Nov 2026. 138 automated tests on the rules, the graph and the API pass without a model.</p>
 </div>
 <div class="col">
 <ul class="pts">
@@ -22,7 +22,7 @@
 </ul>
 </div>
 </div>
-<p class="warn">The hand answers were agreed in the same work that built the rules. They have not yet been re-agreed independently.</p>
+<p class="warn">17 of the 20 hand answers were agreed in the same work that built the rules; 3 have been re-agreed independently. Matched means the final recommendation only.</p>
 <div class="foot"><p class="ft">pilot/checks/check_set.csv, run_checks.py; pytest</p><p class="ft">8 / 12</p></div>
 <aside>The costly error is a wrong approval, so it is counted on its own: none. Only one record in the check set expects an approval, which is thin; the wider mailbox run gives seven approvals that should also be hand-checked. The records were chosen to be awkward: three resubmissions (one already credited, one still pending, one with three extra packs), a claim made more than 90 days after expiry, the documented duplicate from the register, a claim number that does not exist, and three emails that are not claims.</aside>
 </section>

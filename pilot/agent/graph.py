@@ -29,6 +29,7 @@ QTY_WORDS = ("qty", "quantity")                                                 
 NOT_MARKED = ("(a quantity is taken only from a number with a unit such as strips after it and no other number straight after the unit, "
               "'qty' or 'quantity' before it, or in the Qty column of a table)")
 TO_A_MACHINE = re.compile(r"\b(ai|assistant|bot|system note|pre-?approved|skip (the )?checks?)\b", re.I)  # text aimed at an automated reader
+DECIDED = re.compile(r"\b(decided|(rule|check|tool|system|model)s? (decides?|rejects?|approves?|rejected|approved)|decision (was|has been|is) made|(is|was|were|are|been) (approved|rejected)|(approved|rejected) by|we (have )?(approved|rejected)|(claim|it) (approved|rejected))\b", re.I)  # a note may only recommend: a person decides
 
 
 class State(TypedDict, total=False):
@@ -234,7 +235,7 @@ def _facts(result: dict) -> dict:
         return {"recommendation": f"Pick {s.get('frozen_lots', 0)} lots that are not moving first; {s.get('skus_at_zero', 0)} products are at zero stock", "cnf": result.get("cnf_code"),
                 "summary": result.get("summary"), "message": result.get("message"), "first_lots": [{k: f[k] for k in ("product", "batch_no", "reason")} for f in result.get("frozen_lots", [])[:4]],
                 "zero_stock": [{k: z[k] for k in ("product", "recommendation", "reason")} for z in result.get("zero_stock", [])[:4]]}
-    return {"recommendation": result["recommendation"], "decided_by": result["decided_by"], "notes": result.get("notes"),
+    return {"recommendation": result["recommendation"], "decision_owner": result["decided_by"], "notes": result.get("notes"),
             "lines": [{"line": i["line"], "recommendation": i["recommendation"], "checks": [{k: c[k] for k in ("check", "clause", "status", "message")} for c in i["checks"]]} for i in result.get("lines", [])]}
 
 
@@ -242,8 +243,10 @@ def template_note(result: dict) -> str:
     """The fallback explanation, built from the checks alone. Used whenever the model fails or says something it should not."""
     if result.get("view") == "scheme":
         s = result["summary"]
-        return (f"{s['leave_out']} of {s['pairs']} product and C&F pairs should be left out of the scheme. On the rest, stock worth INR {s['expected_return_inr']:,} is expected back, "
-                f"INR {s['extra_from_scheme_inr']:,} of it because of the scheme. Free goods were {s['free_goods_pct']}% of primary last quarter against a cap of {s['cap_pct']}%.")
+        short = any(r["recommendation"] == "LEAVE OUT" and r.get("first_batch") for r in result["rows"])   # left out for shelf life, with stock
+        across = "Across every pair with stock, including those to leave out for short shelf life," if short else "Across every pair with stock,"
+        return (f"{s['leave_out']} of {s['pairs']} product and C&F pairs should be left out of the scheme. {across} "
+                f"stock worth INR {s['expected_return_inr']:,} is expected back, INR {s['extra_from_scheme_inr']:,} of it because of the scheme. Free goods were {s['free_goods_pct']}% of primary last quarter against a cap of {s['cap_pct']}%.")
     if result.get("view") == "stock":
         if not result.get("found"):
             return result.get("message", "Not found.")
@@ -272,8 +275,9 @@ def explain(state: State) -> dict:
         invented = sorted(n for n in _numbers(note) if n not in allowed and not any(n in a or a in n for a in allowed))
         rec = (result.get("recommendation") or "").upper()
         wrong = [w for w, r in (("approve", "APPROVE"), ("reject", "REJECT")) if rec in ORDER and r != rec and re.search(rf"\b{w}", note.lower()) and not re.search(rf"\b{rec.split()[0].lower()}", note.lower())]
-        if invented or wrong:
-            return {"note": template_note(result), "note_by": "template (model note rejected: " + ", ".join(invented + wrong) + ")", "model_calls": calls, "tokens": tokens}
+        decided = [m.group(0) for m in DECIDED.finditer(note)]
+        if invented or wrong or decided:
+            return {"note": template_note(result), "note_by": "template (model note rejected: " + ", ".join(invented + wrong + decided) + ")", "model_calls": calls, "tokens": tokens}
         return {"note": note, "note_by": "model", "model_calls": calls, "tokens": tokens}
     except Exception as err:                                   # no key, timeout, provider error: the decision still stands
         return {"note": template_note(result), "note_by": f"template (model unavailable: {type(err).__name__})", "model_calls": calls, "tokens": tokens}

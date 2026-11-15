@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { api, ApiError } from './api';
+import { setCurrentSession } from './session';
 
 const reply = (body: string, status = 200) => vi.stubGlobal('fetch', vi.fn(async () => new Response(body, { status })));
 
@@ -37,5 +38,18 @@ describe('api', () => {
     vi.stubGlobal('fetch', vi.fn(async () => { throw new TypeError('Failed to fetch'); }));
     const err = await api('/x').catch((e) => e);
     expect(err).not.toBeInstanceOf(ApiError);
+  });
+});
+
+describe('api headers', () => {
+  it('sends the demo user and session with every request, and keeps the caller\'s headers', async () => {
+    const seen = vi.fn(async (_path: string, _init?: RequestInit) => new Response('{}'));
+    vi.stubGlobal('fetch', seen);
+    setCurrentSession({ userId: 'neha-bansal', sessionId: 's-123' });
+    await api('/api/run', { method: 'POST', headers: { 'Content-Type': 'application/json' } });
+    expect(seen.mock.calls[0][1]?.headers).toEqual({ 'Content-Type': 'application/json', 'X-Demo-User': 'neha-bansal', 'X-Session-Id': 's-123' });
+    setCurrentSession(null);
+    await api('/api/emails');
+    expect(seen.mock.calls[1][1]?.headers).toEqual({});
   });
 });

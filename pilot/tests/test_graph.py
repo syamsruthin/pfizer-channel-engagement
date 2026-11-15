@@ -143,6 +143,66 @@ def test_note_with_an_invented_number_is_replaced_by_the_template(monkeypatch):
     assert out["note_by"].startswith("template") and "98765" not in out["note"]
 
 
+BLOCKED_NOTES = ["This decision was made by the Commercial Finance claims executive.", "The claim has been rejected under the window rule.",
+                 "Reject: the window rule decided it.", "The claim is approved.", "Rejected by the window rule.", "Approved by finance.",
+                 "The decision has been made to reject.", "The rule decides this claim.", "The window rule rejects this claim.",
+                 "The tool rejects this claim.", "The check approves it.", "We have rejected this claim.", "We approved it.", "Claim rejected.",
+                 "It approved: every rule was met."]
+
+
+@pytest.mark.parametrize("note", BLOCKED_NOTES)
+def test_note_that_says_the_claim_was_decided_is_replaced_by_the_template(monkeypatch, note):
+    """M2: the tool recommends and a person decides, so a model note may never say a decision was made."""
+    use(monkeypatch, fake_reader([LINE]), note=note)
+    out = g.run(view="email", email=EMAIL)
+    assert out["recommendation"] == "REJECT" and out["note_by"].startswith("template (model note rejected:") and out["note"] != note
+
+
+@pytest.mark.parametrize("note, words", [("The window rule rejects this claim.", "rule rejects"), ("Claim rejected.", "Claim rejected"),
+                                         ("We have rejected this claim.", "We have rejected"), ("The check approves it.", "check approves")])
+def test_the_blocked_words_are_named_in_note_by(monkeypatch, note, words):
+    """F3: the reviewer can see which words made the note fall back to the template."""
+    use(monkeypatch, fake_reader([LINE]), note=note)
+    assert words in g.run(view="email", email=EMAIL)["note_by"]
+
+
+@pytest.mark.parametrize("note", ["We recommend rejecting this claim under the window rule; the decision owner decides.",
+                                  "Recommended: reject. The claim was sent after the window in CO-POL-014 §5.2.",
+                                  "The tool recommends rejecting it, and the Commercial Finance claims executive decides.",
+                                  "Under the window rule this claim should be rejected; the decision owner decides.",
+                                  "The tool recommends approving it; every rule checked was met."])
+def test_note_that_only_recommends_is_kept(monkeypatch, note):
+    use(monkeypatch, fake_reader([LINE]), note=note)
+    out = g.run(view="email", email=EMAIL)
+    assert out["note_by"] == "model" and out["note"] == note
+
+
+def test_template_notes_never_use_decision_words(monkeypatch):
+    """The fallback must itself pass the guard: every 25th register claim (all three outcomes; all 4,503 take about 50 s with tracing off) and each view."""
+    def boom(*a, **k): raise TimeoutError("no model")
+    monkeypatch.setattr(llm, "explain", boom)
+    runs = [g.run(view="claim", claim_no=n) for n in D.table("expiry_claims").claim_no.iloc[::25]]
+    assert {r["recommendation"] for r in runs} == {"APPROVE", "REJECT", "NEEDS A PERSON"}
+    notes = [r["note"] for r in runs]
+    notes += [g.run(view="scheme", cnf_code=c)["note"] for c in ("CF-N02", "CF-E01")] + [g.run(view="stock", cnf_code="CF-E01")["note"]]
+    assert all(n and not g.DECIDED.search(n) for n in notes)
+
+
+SHORT_CLAUSE = "including those to leave out for short shelf life"
+
+
+@pytest.mark.parametrize("cnf, has_clause", [("CF-E01", True), ("CF-N02", False), (None, True)])
+def test_scheme_note_says_the_expected_return_covers_every_pair_with_stock(monkeypatch, cnf, has_clause):
+    """M1: the expected-back figure sums every pair with stock, including the ones to leave out, so the note may not say 'the rest'.
+    F2: the short-shelf-life clause appears only when a shown pair is left out for shelf life with stock (CF-E01 and all six have one; CF-N02 none)."""
+    use(monkeypatch, fake_reader([]))
+    out = g.run(view="scheme", cnf_code=cnf)
+    short = any(r["recommendation"] == "LEAVE OUT" and r.get("first_batch") for r in out["rows"])
+    assert short == has_clause and (SHORT_CLAUSE in out["note"]) == has_clause
+    assert "the rest" not in out["note"] and "Across every pair with stock" in out["note"]
+    assert f"INR {out['summary']['expected_return_inr']:,} is expected back" in out["note"]
+
+
 def test_model_failure_still_returns_a_decision(monkeypatch):
     def boom(*a, **k): raise TimeoutError("provider down")
     monkeypatch.setattr(llm, "explain", boom)

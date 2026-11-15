@@ -1,0 +1,113 @@
+// Shapes of what the API returns. Only the fields the screens use are listed.
+
+export type Evidence = { file: string; rows: number[]; row_count: number; values?: Record<string, unknown> };
+
+export type Email = {
+  email_id: string;
+  received_date: string;                 // dd-mm-yyyy, as in claim_emails.csv
+  from_name: string;
+  stockist_code_by_mailbox_rule: string;
+  subject: string;
+  body: string;
+};
+
+export type Cost = { model_calls: number; tokens: number; seconds: number };
+
+type RunCommon = { decided_by?: string; note: string; note_by: string; cost: Cost };
+
+export type Check = { check: string; clause: string; status: string; message: string; evidence: Evidence[] };
+
+export type ClaimLine = {
+  line: { product_text?: string; sku_code?: string | null; batch_no?: string | null; qty?: number | null; invoice_ref?: string | null };
+  recommendation: string;
+  checks: Check[];
+};
+
+export type ClaimResult = RunCommon & {
+  view: 'email' | 'claim';
+  recommendation: string;
+  claim_no?: string;
+  claim_date?: string;
+  source?: { file: string; email_id?: string; rows?: number[] };
+  notes?: string[];
+  lines: ClaimLine[];
+};
+
+export type SchemeRow = {
+  cnf_code: string;
+  sku_code: string;
+  product: string;
+  tier: string;
+  stock_packs: number;
+  last_scheme_packs: number;
+  first_batch?: string;
+  months_left_first_batch?: number;
+  rsl_first_batch_pct?: number;
+  expected_return_pct?: number;
+  expected_return_inr?: number;
+  recommendation: string;
+  reason: string;
+  clause: string;
+  evidence: Evidence[];
+};
+
+export type SchemeResult = RunCommon & {
+  view: 'scheme';
+  as_of: string;
+  summary: {
+    pairs: number;
+    leave_out: number;
+    expected_return_inr: number;
+    extra_from_scheme_inr: number;
+    free_goods_pct: number;
+    cap_pct: number;
+  };
+  not_checked: { test: string; clause: string; why: string }[];
+  rate_table: { months_left: string; on_scheme: boolean; return_pct: number; invoice_lines: number }[];
+  rate_source: string;
+  rows: SchemeRow[];
+};
+
+export type FrozenLot = {
+  sku_code: string;
+  product: string;
+  batch_no: string;
+  packs: number;
+  blocked_from: string;
+  value_inr: number;
+  recommendation: string;
+  reason: string;
+  clause: string;
+  evidence: Evidence[];
+};
+
+export type ZeroStock = {
+  sku_code: string;
+  product: string;
+  monthly_outward_packs: number;
+  recommendation: string;
+  reason: string;
+  clause: string;
+  source_cnf?: string;
+  spare_packs?: number;
+  evidence: Evidence[];
+};
+
+export type StockResult = RunCommon & {
+  view: 'stock';
+  found: boolean;
+  message?: string;
+  cnf_code: string;
+  city: string;
+  as_of: string;
+  summary: {
+    stock_value_inr: number;
+    months_of_cover: number | null;
+    skus_at_zero: number;
+    skus_total: number;
+    frozen_lots: number;
+    frozen_value_inr: number;
+  };
+  frozen_lots: FrozenLot[];
+  zero_stock: ZeroStock[];
+};

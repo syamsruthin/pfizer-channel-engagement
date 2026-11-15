@@ -16,3 +16,5 @@ pfizer-fde-use-case.zip
 discovery/out/*.pkl
 
 node_modules/
+.vercel
+.env*

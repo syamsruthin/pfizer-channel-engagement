@@ -2,23 +2,31 @@
 
 15 Nov 2026
 
-The money is lost in how stock is sold and where it is sent, not in the forecast: quarter-end schemes return about ₹3.8 cr a year above the normal rate, and ₹5.2 cr a year of orders go unsupplied outside scheme windows while Kolkata holds 3.3 months of cover.
+The money is lost in how stock is sold and where it is sent, not in the forecast: stock bought on quarter-end schemes comes back at ₹2.1 to 3.8 cr a year above the normal rate, and ₹5.2 cr a year of orders go unsupplied outside scheme windows while Kolkata holds 3.3 months of cover. Both are estimates from the extracts; what kind of money each one is, and how far it can be trusted, is stated beside it.
 
 ## Ranked problems
 
-The extracts reconcile to the QBR scorecard in all five quarters (Q1 FY27: primary ₹51.36 cr, expiry claims 2.75%, C&F stock ₹14.05 cr), so the figures below can be trusted to the row. Values are at PTS. "A year" is 1 Oct 2025 to 30 Sep 2026.
+The extracts reconcile to the QBR scorecard in all five quarters (Q1 FY27: primary ₹51.36 cr, expiry claims 2.75%, C&F stock ₹14.05 cr), so the source rows can be trusted. Values are at PTS (price to stockist; terms are defined at the end). "A year" is 1 Oct 2025 to 30 Sep 2026 unless a row gives another date.
 
-| # | Problem | Size and what kind of money | Evidence | Owner |
+| # | Problem | Size, and what kind of money it is | Evidence | Owner |
 | --- | --- | --- | --- | --- |
-| 1 | Quarter-end schemes load stock that comes back as expiry | ₹3.79 cr a year of returns above the non-scheme rate. Free goods cost a further ₹6.63 cr a year. | `primary_sales.csv` joined to `expiry_claims.csv`, script `09_final_sizing.py`. Example: row 92742, 739 + 148 free packs on 27 Sep 2026 against a normal 226 to 686 a month. Policy §4.4. | Arjun Sethi, National Sales Manager; CFO for cap exceptions |
-| 2 | Stock sits in the wrong C&F | ₹5.15 cr a year of orders unsupplied outside scheme windows (PTS value, not profit; part is re-ordered). Lucknow ₹2.39 cr of it. | `03_supply.py`; `cnf_stock_snapshot.csv` at 30 Sep 2026: Lucknow 0.3 months of cover and 23 of 36 SKUs at zero, Kolkata 3.3 months. | Kavita Rao, Head of Supply Chain |
-| 3 | Short-dated stock is dispatched | About ₹0.6 cr a year of extra returns. Approximate, and overlaps with 1. | 4,866 of 90,435 dispatch lines left with under 60% of shelf life (policy §7.1). `primary_sales.csv` rows 81944 and 81945. | Kavita Rao; C&F agents |
-| 4 | Kolkata does not pick oldest-first | ₹59.9 lakh of stock at risk in 41 lots at 31 Aug 2026; the first reaches the 60-day block on 30 Jan 2027. | `discovery/out/kolkata_frozen_lots.csv`; 51% to 67% of Kolkata lines shipped a newer batch, 0% at every other C&F. Agreement §6.3. | Kavita Rao; Kolkata C&F |
-| 5 | Claims credited against policy | ₹21 to 23 lakh a year clear-cut. A further ₹65.9 lakh a year paid on claims with no invoice quoted, which need a person, not a rule. | `05_claims_size.py`. Duplicate: `expiry_claims.csv` rows 3269 and 3596, each credited ₹26,846.40. Policy §5.2, §5.5, §5.6. | Neha Bansal, Controller |
-| 6 | Credit notes take 45 days against 30 | 360 claims pending, ₹95.95 lakh. A cash and service matter: valid claims are still paid. | `05_claims_size.py`; mean 45.2 days, 76% over the limit (policy §5.6). | Neha Bansal |
-| 7 | Breakage in transit | ₹8 lakh in 30 months. Not pursued. | 182 claims in `expiry_claims.csv`. | None |
+| 1 | Quarter-end schemes load stock that comes back as expiry | **Estimate:** ₹2.1 to 3.8 cr a year of returns above the non-scheme rate, by two methods (below). An association, not proof of cause. **Realised cost:** free goods of ₹6.63 cr a year, free packs at PTS. | `primary_sales.csv` joined to `expiry_claims.csv`, scripts `09_final_sizing.py` and `12_scheme_excess_matched.py`. Example: row 92742, 739 + 148 free packs on 27 Sep 2026 against a normal 226 to 686 a month. Policy §4.4. | Arjun Sethi, National Sales Manager; CFO for cap exceptions |
+| 2 | Stock sits in the wrong C&F | **Opportunity, not a confirmed loss:** ₹5.15 cr a year of order lines not supplied outside scheme windows. It is sales value at PTS, not profit; part is re-ordered, and the extract does not say why a line was not supplied (open question 1). Lucknow ₹2.39 cr of it. | `03_supply.py`; `cnf_stock_snapshot.csv` at 30 Sep 2026: Lucknow 0.3 months of cover and 23 of 36 SKUs at zero, Kolkata 3.3 months. | Kavita Rao, Head of Supply Chain |
+| 3 | Short-dated stock is dispatched | **Estimate:** about ₹0.6 cr a year of extra returns. Approximate, and overlaps with 1. | 4,866 of 90,435 dispatch lines left with under 60% of shelf life (policy §7.1). `primary_sales.csv` rows 81944 and 81945. | Kavita Rao; C&F agents |
+| 4 | Kolkata does not pick oldest-first | **Exposure, not a loss:** ₹59.9 lakh in 41 lots that had not moved for two or more month-ends at 31 Aug 2026. It is the full value of those lots at PTS, not weighted by the chance of loss. ₹6.0 lakh reaches the 60-day block by March 2027 (the first lot on 30 Jan) and ₹43.0 lakh by September 2027; picked oldest-first, none need be lost. | `discovery/out/kolkata_frozen_lots.csv`; 51% to 67% of Kolkata lines shipped a newer batch, 0% at every other C&F. Agreement §6.3. | Kavita Rao; Kolkata C&F |
+| 5 | Claims credited against policy | **Realised:** ₹21 to 23 lakh a year credited on claims that fail a policy rule on the register's own data; each still needs a person to confirm before any recovery. A further ₹65.9 lakh a year paid on claims with no invoice quoted, which need a person, not a rule. | `05_claims_size.py`. Duplicate: `expiry_claims.csv` rows 3269 and 3596, each credited ₹26,846.40. Policy §5.2, §5.5, §5.6. | Neha Bansal, Controller |
+| 6 | Credit notes take 45 days against 30 | **Timing, not a saving:** 360 claims pending, ₹95.95 lakh, at 30 Sep 2026. Valid claims are still paid. | `05_claims_size.py`; mean 45.2 days, 76% over the limit (policy §5.6). | Neha Bansal |
+| 7 | Breakage in transit | **Realised:** ₹8 lakh in 30 months. Not pursued. | 182 claims in `expiry_claims.csv`. | None |
 
-The figures are not additive: 1 and 3 overlap, and 2 is sales value while 1 and 5 are cash. One number looks forward: at past return rates about ₹8.5 cr of claims are still to arrive on scheme stock already sold, against a returns provision of ₹2.45 cr (QBR §3.2). That is an extrapolation, not a forecast.
+The figures must not be added into one benefit. They are different kinds of money: realised costs (free goods, claims credited), estimates against a comparison rate (1, 3), an opportunity in sales value (2), an exposure that can still be avoided (4) and a timing matter (6). 1 and 3 also overlap.
+
+One number looks forward: at past return rates about ₹8.5 cr of claims are still to arrive on scheme stock already sold, against a returns provision of ₹2.45 cr (QBR §3.2). It is a possible exposure from applying past rates to stock already in the trade, not a booked liability and not a forecast.
+
+**How the scheme estimate is worked out.** Take the year's expiry claims on stock the stockist bought on a scheme line (₹4.94 cr, of which ₹0.84 cr is still pending). Multiply by the share of the scheme return rate that lies above the non-scheme rate, tier by tier. The rates are measured on batches that expired by 30 Jun 2026, so their claim window has closed: 7.0% on ₹65.4 cr of Tier A stock bought on scheme against 1.8% on ₹24.5 cr not on scheme; 4.9% against 0.5% for Tier B. That gives ₹3.8 cr.
+
+- **Like compared with like.** Scheme and non-scheme stock differ in product and shelf life, so the comparison was repeated inside each product and shelf-life band: ₹3.7 to 3.9 cr. Repeating it inside each stockist, each C&F and each stockist size gives ₹3.6 to 3.9 cr. None of these explains the gap.
+- **Upper and lower reading.** ₹3.8 cr counts a stockist's whole purchase of a batch as scheme stock if any of it came on a scheme line, though about half its value did not. Comparing invoice lines gives ₹2.1 to 2.4 cr, and that understates, because a return cannot be traced to a line. The data cannot say which is nearer.
+- **What it does not prove.** Every scheme line is invoiced from the 22nd of a quarter's last month, so the scheme cannot be separated from quarter-end selling pressure; holding quarter-end timing equal gives about ₹3.0 cr, on a thin base. An overstocked stockist may also be the one who takes the scheme, and there is no stockist stock or secondary sales data to test that. The figure is the size of an association, not a saving that a change to schemes is proven to deliver.
 
 ## Why it happens
 
@@ -54,13 +62,15 @@ The CFO asked to see the expiry impact of schemes before December. The answer is
 
 ## Problems and users chosen
 
-One system with shared data and rules, and three users who each make a named decision. It recommends; the owner decides.
+One system with shared data and rules, and three users who each make a named decision. It recommends or flags; the named owner decides, and nothing it shows is a credit note, a circular or a stock movement.
 
 | View | User and decision | When | Problems covered |
 | --- | --- | --- | --- |
 | Scheme outlook | National Sales Manager decides which product and C&F pairs to leave out of the circular; the CFO sees expected returns and free goods against the cap | Before each quarter-end | 1, 3 |
 | Stock at risk | Regional Distribution Manager and Head of Supply Chain decide which lots to pick first and where to request a return to the central warehouse | Monthly | 2, 4 |
 | Claim check | Commercial Finance claims executive approves, rejects or refers each claim before a credit note is raised | Every claim, about 150 a month | 5, 6 |
+
+The owners are as the policy, the C&F agreement and the interviews name them, and are to be confirmed with the client. Carrying out a decision sits with others: the C&F moves the stock, and a claim with no invoice also needs the Area Manager's written approval (policy §5.4).
 
 Left out, with the reason:
 
@@ -72,17 +82,18 @@ Left out, with the reason:
 
 For the client:
 
-1. Do unsupplied order lines include credit blocks as well as stock-outs? This decides how much of the ₹5.15 cr is a supply problem.
+1. Do unsupplied order lines include credit blocks and cancellations as well as stock-outs? Until this is known the ₹5.15 cr is an opportunity, not a loss caused by supply. Data needed: the status and reason code of each order line.
 2. What is the C&F handling-fee rate? It is needed to size the contract remedies not claimed from Kolkata.
 3. For claims with no invoice, was the ledger check and written Area Manager approval (policy §5.4) done? The register shows only "approved".
 4. Was oldest-first picking switched off when the Kolkata warehouse system changed in February 2026?
 5. Can secondary sales or stockist stock be obtained for even a few large stockists? It would make the §4.5 stock norm testable.
 6. Who reviews allocation shares, and when was it last done?
+7. Are the decision owners in the table above the people who hold that authority today?
 
 Limits of these figures:
 
 - Sizes are first-pass. Each was re-run from the raw files on 15 Nov 2026, but the rows behind the headline numbers have not been hand-checked one by one.
-- The ₹3.79 cr compares scheme and non-scheme stock that also differ in product and shelf life. A band-matched range has not been computed yet.
+- The scheme estimate is an association with a range. Product, shelf life, stockist and C&F do not explain it; quarter-end timing and stockist stock could not be separated from it.
 - 971 expiry claims (₹85.4 lakh credited) are on batches made before October 2023, which are missing from the batch master and cannot be checked.
 
 ## Sources
@@ -91,5 +102,15 @@ Limits of these figures:
 - **Client documents:** Trade Terms, Schemes and Returns Policy CO-POL-014 v4.2; C&F Agency Agreement SC-AGR-CF-003; QBR finance pack; stakeholder interviews; the inbox export and six voice notes.
 - **Drugs Rules 1945, Rule 65(17):** consolidated text on the [CDSCO website](https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2022/drug_rules/Drugs%20Rules,%201945.pdf), read 15 Nov 2026.
 - **CBIC Circular No. 72/46/2018-GST of 26 Oct 2018**, on the return of time-expired medicines: [GST Council copy](https://gstcouncil.gov.in/sites/default/files/2024-06/circular-no-72_new.pdf), read 15 Nov 2026.
+
+## Terms
+
+- **PTS:** price to stockist, the price the company invoices a stockist. Every rupee value here is packs multiplied by PTS.
+- **C&F:** carrying and forwarding agent, the contracted regional warehouse (CFA in the client's documents) that holds the company's stock, dispatches it to stockists on the company's invoice and receives their claims. There are six.
+- **Stockist:** the distributor that buys from the company through a C&F and sells on to retailers and sub-stockists.
+- **Primary sales:** company to stockist. Secondary sales, stockist to retailer, are not in the data.
+- **Scheme and free goods:** a quarter-end offer of extra packs; 10+2 means two free with ten bought.
+- **Expiry claim:** a stockist's claim for credit on near-expiry or expired stock, allowed from 90 days before expiry to 90 days after it (policy §5.2).
+- **QBR:** the quarterly business review finance pack.
 
 Fictional teaching case by FDE Academy. Pfizer Limited is not involved; every person, figure and record is invented.

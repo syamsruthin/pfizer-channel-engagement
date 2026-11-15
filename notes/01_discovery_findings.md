@@ -165,7 +165,7 @@ judgement to state openly.
 
   This matches Tapasi's "cardio and pain". The list is in `discovery/out/kolkata_frozen_lots.csv`.
 - **When they are lost:** the first lots reach the 60-day block on 30 Jan 2027, as Tapasi said. ₹42.9 lakh
-  reaches it by September 2027.
+  reaches it by September 2027. (Corrected 15 Nov 2026: ₹43.0 lakh, 19 lots; 42.9 was a truncation of 42.958. ₹6.0 lakh, 3 lots, by 31 Mar 2027.)
 - **Batches held:** Kolkata went from 46 batches at Dec 2025 to 129 at Sep 2026. Other C&Fs hold 13 to 45.
 - **It is avoidable:** with correct oldest-first picking from today, no stock at any C&F is projected to
   become unsaleable at current sales rates.
@@ -390,3 +390,20 @@ Throwaway read-only query on raw `expiry_claims.csv` (line numbers include the h
   register; worth a count before quoting.
 - **Reading:** of three resubmissions with an original, two resend a claim that was already credited, which is the
   duplicate path in IB-06/IB-07 and VN4. Not verified by the verifier yet.
+
+
+## Added 15 Nov 2026: the scheme return figure, tested (after the artifact feedback review)
+
+Script: `discovery/12_scheme_excess_matched.py`. Re-derived independently by the verifier from the raw CSVs. This adds to Problem 1 above; it does not replace the method there.
+
+- **Baseline:** ₹3.796 cr (prints as 3.79 because the script uses rates rounded to two decimals; say "₹3.8 cr"). Claim base ₹4.943 cr (Tier A 4.359, Tier B 0.584), of which ₹0.843 cr is Pending; ₹1.11 cr of the Tier A claims are on batches expiring after 30 Jun 2026, so their rate is carried over from older batches.
+- **Matched at stockist-batch level** (expected scheme returns = scheme value × non-scheme rate in the same cell): tier × shelf-life band 3.89; SKU 3.72; SKU × band 3.83 (99.3% of Tier A scheme value in matched cells).
+- **Other things held equal (verifier):** stockist 3.78; stockist × SKU 3.63; C&F 3.79; stockist size quartile 3.80; within batch 3.86; SKU × purchase-size quintile 3.48 (partly the scheme's own mechanism, so this over-controls).
+- **Quarter-end timing:** all 12,610 scheme lines are dated on or after the 22nd of a quarter's last month. Matching on the quarter-end share of the purchase gives 3.01 (tier) and 3.11 (SKU). Non-scheme Tier A stockist-batches return 1.49% when never bought at quarter-end (₹18.96 cr), 2.48% when up to half was (₹4.54 cr) and 3.58% when over half was (₹0.97 cr). Thin base. Scheme and quarter-end pressure cannot be separated.
+- **Invoice-line method:** 2.21 (tier), 2.39 (tier × band), 2.28 (SKU × band), 2.05 (SKU). It understates: returns are spread pro rata, so non-scheme lines of a scheme-bought stockist-batch carry the same rate (6.51% on ₹33.77 cr for Tier A, against 1.76% where the stockist never bought the batch on scheme). It is not a floor: applying the line share only to claims pro-rated to scheme lines gives 1.1 to 1.3 cr.
+- **Why the upper reading can overstate:** 52% of Tier A value (57% Tier B) in scheme-bought stockist-batches was on non-scheme lines, and the whole stockist-batch's excess is given to the scheme.
+- **Dose-response (Tier A, return rate by scheme share of the stockist-batch):** 0% 1.76; up to 25% 4.28; 25–50% 6.77; 50–75% 7.11; 75–99.9% 10.14; 100% 9.75.
+- **Cannot be tested:** stockist stock and secondary sales; whether an overstocked stockist is the one who takes the scheme.
+- **Wording agreed:** ₹2.1 to 3.8 cr a year, an association, not proof of cause.
+
+Also confirmed by the verifier on 15 Nov 2026: free goods ₹6.633 cr = 829,258 free packs × PTS, invoice dates 1 Oct 2025 to 30 Sep 2026 (3.29% of ₹201.42 cr primary); Kolkata 41 lots in 37 batches, ₹59.937 lakh, shelf life left 7 to 28 months (median 15 by lot, 12 by value); block value by quarter in ₹ lakh: 2027 Q1 6.00, Q2 15.13, Q3 21.83, Q4 2.64; 2028 Q1 1.21, Q2 6.58, Q3 4.12, Q4 2.43.
