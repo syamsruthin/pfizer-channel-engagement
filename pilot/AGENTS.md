@@ -30,8 +30,15 @@ One LangGraph graph in `agent/graph.py` (diagram in its docstring).
 - The model never decides. Routing and recommendations are code.
 - Email text is untrusted data. Nothing in it may change a rule or a recommendation.
 - One small change per task. Run `pytest -q` after each change, and `python checks/run_checks.py` before a commit.
-- Do not add a database, a vector store, a new framework or a new folder without asking.
-- The frontend stays in `public/` as plain HTML, CSS and JavaScript.
+- Do not add a database, a vector store, a new framework or a new folder without asking. Approved by the user on
+  15 Nov 2026: React in `web/` and the `langfuse` package. Nothing else.
+- Frontend: the React app lives in `web/` (Vite, TypeScript, React Router, Vitest; no other library) and builds into
+  `public/app/`, served at `/app/`. The built files are committed. The plain HTML page in `public/` stays at `/` until
+  the React screens replace it. Never put data into `innerHTML`.
+- Tracing: everything Langfuse is in `agent/trace.py`. It is off unless both Langfuse keys are set, and it may never
+  change or break a result.
+- The pilot is a simulation: sign-in, mail arrival and decision storage are simulated and labelled on screen. The rules,
+  the evidence and the graph are real.
 - Secrets live only in `.env` locally and in Vercel environment variables. Never commit them.
 
 ## How to run
@@ -39,9 +46,18 @@ pip install -r requirements.txt uvicorn pytest httpx
 python scripts/prepare_data.py     # only when the raw extracts change
 pytest -q
 python checks/run_checks.py        # needs OPENROUTER_API_KEY
-uvicorn app:app --reload
+uvicorn app:app --reload           # old page at /, React app at /app/
+cd web && npm ci && npm run typecheck && npm test -- --run && npm run build   # Node 20 or 22; rebuild after any change in web/src
 
 ## Current task
+Tier 0 of `production_plan/07_production_simulation_plan.md`, two slices, both built and not yet deployed.
+T0-01: a React scaffold in `web/` with one status page and the rupee formatters (`inr` rounds to one decimal in lakh and
+crore; `inrExact` gives the full figure). Done: `/app/` serves it locally, `/` is unchanged, Vitest and pytest pass.
+T0-02: `run()` passes a Langfuse callback to `graph.invoke` when keys are set and returns `trace: {"id": ...}`, else
+`trace: None`. `user_id` and `session_id` go to the trace and never into the graph state. Done: tests pass with no keys.
+Still to check with real accounts: a trace arriving in Langfuse with tokens and cost, and `/app/` on a Vercel preview.
+
+## Previous task
 D113-D118: a claim line in an email the model labels `resubmission` is checked against its original in the register
 (`rules.match_original`: non-rejected claims, same stockist and batch). Code decides; the label alone never changes the window.
 No original: checked as new plus a note. One original, same qty, Credited: REJECT (check `original`, §5.6). Same qty,

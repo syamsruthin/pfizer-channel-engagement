@@ -14,3 +14,5 @@ __pycache__/
 # redundant / regenerable
 pfizer-fde-use-case.zip
 discovery/out/*.pkl
+
+node_modules/

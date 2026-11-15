@@ -433,3 +433,77 @@ out and EML-019, EML-020, EML-021 in (still 20). D113–D118 move from **Propose
 4. **F4:** the three answers depend on the model labelling the email `resubmission`; with `claim`, EML-020 is REJECT. `checks/last_run_emails.json` is stale for EML-020 until a live run.
 5. Not run: the check set and mailbox with the real model (needs the key; costs tokens).
 6. Older items seen in review, not from this slice: `graph.py` in-email repeat clause literal outside `config.py`; three "decided by" strings in `graph.py` differ from `rules.DECIDED_BY`.
+
+---
+
+## T. Production simulation: plan, documents and Tier 0 (15 Nov 2026)
+
+Scope change by the user on 15 Nov 2026: present the pilot as a **production simulation** (a simulated working day with
+named users, decisions and a traceable run) instead of a one-form page. The user also asked for React, Langfuse and dummy
+logins. Plan: `production_plan/07_production_simulation_plan.md` (revision 2). The user told the main session to set the
+working agreement aside while writing the plan and the three documents, so those were not verified or logged at the
+time; this section records them after the fact. Tier 0 code followed the agreement (coder, verifier, notes).
+
+### Scope and approach
+
+| # | Decision | Why | Where | Basis |
+|---|---|---|---|---|
+| D124 | The pilot is a production simulation, not a production system. Real: rules, evidence, graph, model calls, tracing. Simulated and labelled: sign-in, mail arrival, decision storage, credit-note handoff, "today". | The brief is a pilot on static extracts; a database, log-ins and writes to client systems are out of scope. The demo must show a named user deciding. | `production_plan/07` §2 | Recorded (user) |
+| D125 | React for the interface (Vite, TypeScript, React Router, Vitest; nothing else). Replaces D54's "plain HTML/CSS/JavaScript" for the frontend. | User's instruction. The brief allows React and gives it no marks; it warns of build steps. Cost accepted. | `pilot/web/`; `pilot/AGENTS.md` | Recorded (user) |
+| D126 | Langfuse traces every graph run. | User's instruction: "track everything with clear traceable logs and LLM costs". | `pilot/agent/trace.py` | Recorded (user) |
+| D127 | Dummy logins: listed demo users, one tap, no password; role screens chosen in the browser only. | User's instruction. The brief requires a URL that opens on any phone with no log-in, so nothing may block entry. Not access control, and labelled so. | `production_plan/07` §5 (not built yet) | Recorded (user) |
+| D128 | No database, no queue. Decisions will live in the browser and be mirrored to Langfuse. Model readings of the 30 emails will be stored once and re-checked in code. | The build guide lists a database or queue as a warning sign; the server must stay stateless for Vercel. | `production_plan/07` §3 (not built yet) | Recorded |
+| D129 | Files 02, 04 and 05 of `production_plan/` (a real production design) are kept as reference only. Earlier advice to put the live URL behind access control is withdrawn. | Written before the scope was clarified. The brief forbids a log-in on the URL. | `production_plan/README.md` | Recorded |
+
+### Documents (created outside the working agreement; not verified)
+
+| # | Decision | Why | Where | Basis |
+|---|---|---|---|---|
+| D130 | Discovery note, architecture note and a 12-slide deck were written on 15 Nov and saved in `artifacts/`. | User's request. | `artifacts/` | Recorded (user) |
+| D131 | The notes quote money by kind: "returns above the non-scheme rate", "PTS value of unsupplied orders", "stock at risk", and say the figures are not additive. | Feedback analysis T9; a panel will ask what kind of money each figure is. | `artifacts/01_discovery_note.md` | Recorded |
+| D132 | Cost per claim is stated as an upper bound: mean 2,131 tokens priced wholly at the output rate ($0.60 per million), under $0.0013; ₹90 per dollar is an assumption. | The stored run holds total tokens only, not the input/output split. | `artifacts/02_architecture_note.md` | Recorded |
+| D133 | Two rules were read at source and cited: Drugs Rules 1945 r.65(17) (CDSCO consolidated text) and CBIC Circular 72/46/2018-GST (GST Council copy). CGST s.34(2), the GST rate on medicines, DPCO and AIOCD norms are not quoted. | Only what was opened at the regulator's own site is cited; the CBIC s.34 page failed to load. | `artifacts/`; deck slide 12 notes | Recorded |
+
+### Tier 0, slice T0-01: React scaffold
+
+| # | Decision | Why | Where | Basis |
+|---|---|---|---|---|
+| D134 | Source in `pilot/web/`; build output in `pilot/public/app/`; served at `/app/` (Vite `base`). The old page stays at `/`. | The old page is the fallback until the React screens reach parity (plan T2-05 removes it). | `web/vite.config.ts` | Recorded |
+| D135 | The built files are committed, not ignored. No `vercel.json` or build command. | Vercel serves `public/` from its CDN as today, so the deploy needs no Node step. Whether Vercel runs `npm` for a FastAPI project is unverified. | `pilot/.gitignore` | Recorded |
+| D136 | Hash routes (`HashRouter`). | Static hosting needs no rewrite rules. | `web/src/main.tsx` | Recorded |
+| D137 | Versions, pinned exactly: vite 6.4.5, @vitejs/plugin-react 4.7.0, vitest 4.1.12, react and react-dom 19.2.9, react-router-dom 7.18.5, typescript 5.9.3. | Local Node is 20.10. Vite 7 and plugin-react 5 need Node 20.19; Vitest 5 needs 22.12. Vitest 3.2.7 had two critical and one moderate advisory; 4.1.12 has none. | `web/package.json` | Recorded (coder) |
+| D138 | `web/.npmrc` sets `legacy-peer-deps=true`. | npm 10.2.3 crashes resolving Vitest 4's optional peers (`edgesOut`). Verifier: needed for a fresh install, not for `npm ci`; hides no conflict today, would hide future ones. | `web/.npmrc` | Recorded (coder; verifier confirmed) |
+| D139 | Local serving: `html=True` on the existing `StaticFiles` mount. The `VERCEL` guard stays. | One argument. `/` keeps its explicit route. Dropped: a separate `/app/` route (and `/app` would 404). | `pilot/app.py` | Recorded (coder) |
+| D140 | `inr()` rounds to one decimal in lakh and crore, half away from zero, after rounding to paise; 100.0 L is shown as ₹1 cr; under a lakh whole rupees. **Replaces** the coder's first version, which cut the decimal. | The documents quote rounded figures (₹48.3 lakh). A card saying 48.2 beside them is a number a panellist cannot reproduce. Cutting also lost a tenth on float noise (289999.99999999994 → "₹2.8 L"). | `web/src/format.ts` | Recorded (main session, after verifier) |
+| D141 | `inrExact()` shows paise only when present, then two digits; non-finite input shows "not available" in both functions. Screens must offer the exact figure beside a short one. | "₹NaN" must never appear; "not found" over a guess. | `web/src/format.ts` | Recorded |
+| D142 | `api()` throws `ApiError` (with status) for an error reply or a 2xx reply that is not JSON; a network failure stays a plain error. Message order: `error`, FastAPI `detail`, then "HTTP status". | The first version returned null on a non-JSON 200 and the page went blank (verifier). The screen must tell "no answer" from "answered with an error". | `web/src/api.ts` | Recorded (main session, after verifier) |
+| D143 | The route test reads the built `index.html` and checks each asset is served. | Hashed names change on each build; this catches a missing or partial build. It does not catch a build that is merely out of date. | `tests/test_web.py` | Recorded (coder) |
+
+### Tier 0, slice T0-02: Langfuse tracing
+
+| # | Decision | Why | Where | Basis |
+|---|---|---|---|---|
+| D144 | `langfuse==5.2.0`. | Latest at install on 15 Nov 2026; no pinned package changed (verifier: `pip freeze` equals the pins). It brings in OpenTelemetry packages. | `requirements.txt` | Recorded (coder) |
+| D145 | Everything Langfuse is in `agent/trace.py`; imported inside functions. | With no keys it is never loaded and nothing is sent (verified with sockets blocked). | `agent/trace.py` | Recorded (coder) |
+| D146 | Tracing is on only when both `LANGFUSE_PUBLIC_KEY` and `LANGFUSE_SECRET_KEY` are non-empty. `.env.example` leaves them empty. | Copying the example must not switch tracing on with fake keys. | `trace.enabled`; `.env.example` | Recorded (coder) |
+| D147 | One new callback handler per `run()`, passed in the `config` of `graph.invoke` with metadata: view, record id, data date, model, rules version; trace name `claim-email`, `claim-register`, `scheme` or `stock`; tag = view. | Each node becomes a span and each model call a generation. Recommendation and note source are not tagged yet: they are known only after the run. | `trace.config_for` | Recorded (coder) |
+| D148 | `run(*, user_id=None, session_id=None, **request)`, keyword-only. They go to the trace and never into the graph state or the result. `app.py` does not pass them yet. | Dummy logins (D127) will supply them. Keyword-only keeps `run("x")` an error, as before. | `graph.run` | Recorded |
+| D149 | The result gains `trace`: `{"id": ...}` or `None`. The id is `handler.last_trace_id`. No URL. | A URL needs the project id, which is a network call. Dropped: making the id first with `trace_context`, which invents a parent span. | `graph.run` | Recorded (coder) |
+| D150 | `trace` is `None` unless the flush finished within the wait. | Verifier: the id is set locally at span start, so it was being returned when nothing reached Langfuse. Still not proof of arrival: a refused connection or wrong key is logged by the SDK, not raised. | `trace.flush`; README | Recorded (main session, after verifier) |
+| D151 | Flush before returning, bounded to 3 seconds by a daemon thread. | A serverless function is frozen after the response. The SDK's flush has no timeout (6.1 s measured unbounded). 3 s is an operating setting, not a policy number, so it is in `trace.py`. | `trace.FLUSH_WAIT_SECONDS` | Recorded (coder) |
+| D152 | `cost.seconds` measures `graph.invoke` only. | Verifier: with Langfuse unreachable a stock view with no model calls showed about 3 s on screen. | `graph.run` | Recorded (main session, after verifier) |
+| D153 | Rules version = first 12 hex characters of SHA-256 over `config.py`, `agent/rules.py`, `agent/views.py`, `agent/prompts.py`, `agent/graph.py`, `agent/llm.py`, in that order. Value on 15 Nov: `ebc2f2b47e1b`. `data/` is not included; the data date is sent. | The first version left out `graph.py`, which holds the quantity and verification logic (verifier). | `trace.rules_hash` | Recorded (main session, after verifier) |
+| D154 | A Langfuse failure never changes a result: handler build, config, flush and id read are each inside `try/except`; no re-run without tracing. | A re-run would double model calls. Callback errors are caught by LangChain. | `graph.run` | Recorded (coder) |
+| D155 | `tests/conftest.py` removes both Langfuse keys for every test. | `llm.py` calls `load_dotenv()`, so real keys in `.env` would otherwise make tests trace. | `tests/conftest.py` | Recorded (coder) |
+| D156 | The README states what leaves for Langfuse: every node's input and output (email body, sender, stockist code, the form, the result) and both prompts and replies. | Verifier: the first text listed only the metadata. The data is fictional; production would self-host or mask. | `pilot/README.md` | Recorded (main session, after verifier) |
+
+### Open after Tier 0
+
+1. Nothing is committed. The user reads the diffs and commits: one commit for T0-01, one for T0-02.
+2. Not verified, needs the user's accounts: a trace arriving in Langfuse with spans, tokens and cost; the price definition for `openai/gpt-4o-mini`; Langfuse cost against OpenRouter's; Vercel serving `/app/`; whether `pilot/web/package.json` changes Vercel's build.
+3. The follow-up fixes (D140, D142, D150 to D153, D156) were checked by the coders' tests and a re-run by the main session (107 pytest, 17 Vitest), not by a second verifier pass.
+4. A stale committed build cannot be detected by tests: rebuild after any change in `web/src`.
+5. Both notes in `artifacts/` are over two pages (5 and 6 as exported). No figure in them went through the verifier. They describe the React interface, demo sign-in and tracing as designed.
+6. The deck's slide layouts were not viewed rendered.
+7. The brief lists "log-ins" as out of scope; D127 has no password and blocks nobody, but a panellist could ask.
+8. Reason not recorded: why the user wants React and Langfuse beyond the instruction itself. Ask.

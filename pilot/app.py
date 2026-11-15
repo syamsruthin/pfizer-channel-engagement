@@ -58,4 +58,5 @@ def index():
 if not os.getenv("VERCEL"):       # on Vercel the platform serves public/
     from fastapi.staticfiles import StaticFiles
 
-    app.mount("/", StaticFiles(directory=ROOT / "public"), name="public")
+    # html=True serves a folder's index.html, so /app/ opens the React build in public/app/.
+    app.mount("/", StaticFiles(directory=ROOT / "public", html=True), name="public")

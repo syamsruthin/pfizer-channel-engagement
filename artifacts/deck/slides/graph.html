@@ -1,0 +1,39 @@
+<section id="graph" data-transition="fade">
+<p class="eyebrow">THE DESIGN</p>
+<h2>Code makes every decision; the model reads and explains</h2>
+<div class="flow">
+<div class="step"><p class="nm">route</p><p class="ds">by view: claim, scheme or stock</p></div>
+<x-shape kind="arrow-right" class="arr"></x-shape>
+<div class="model"><p class="nm">read_email</p><p class="ds">model fills a fixed form</p></div>
+<x-shape kind="arrow-right" class="arr"></x-shape>
+<div class="step"><p class="nm">verify_form</p><p class="ds">code drops what is not in the email</p></div>
+<x-shape kind="arrow-right" class="arr"></x-shape>
+<div class="step"><p class="nm">rules</p><p class="ds">code: windows, sums, joins</p></div>
+<x-shape kind="arrow-right" class="arr"></x-shape>
+<div class="model"><p class="nm">explain</p><p class="ds">model writes a note; code checks it</p></div>
+<x-shape kind="arrow-right" class="arr"></x-shape>
+<div class="person"><p class="nm">decision</p><p class="ds">a named person</p></div>
+</div>
+<div class="cols">
+<div class="col">
+<h3>Code does</h3>
+<ul class="pts">
+<li>Every fact: batch, expiry, packs supplied, price</li>
+<li>Every rule with a number, from one config file with its clause</li>
+<li>Approve, reject or needs a person</li>
+<li>Scheme and stock views: no model at all</li>
+</ul>
+</div>
+<div class="col">
+<h3>The model does</h3>
+<ul class="pts">
+<li>Reads a free-text stockist email into a form</li>
+<li>Writes a two-sentence note for a claim</li>
+<li>Nothing a formula can do, and never the decision</li>
+<li>Its note is replaced by a template if it adds a number</li>
+</ul>
+</div>
+</div>
+<div class="foot"><p class="ft">LangGraph: 9 nodes, conditional edges, 2 model calls. About 2,100 tokens a claim</p><p class="ft">7 / 12</p></div>
+<aside>Conditional edges choose the view, and after an email is read choose between a claim, a status question and not a claim. If the model cannot read the email the answer is needs a person. No tool loop: every lookup is known in advance. Cost: a claim from an email is two calls and a mean of 2,131 tokens, under 12 paise at the listed price and an assumed ₹90 to the dollar. Scheme and stock views cost nothing.</aside>
+</section>

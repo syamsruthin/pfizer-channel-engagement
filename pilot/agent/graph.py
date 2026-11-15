@@ -18,7 +18,7 @@ import pandas as pd
 from langgraph.graph import END, START, StateGraph
 
 from agent import data as D
-from agent import llm, rules as R, views as V
+from agent import llm, rules as R, trace as T, views as V
 
 ORDER = {"REJECT": 3, "NEEDS A PERSON": 2, "APPROVE": 1}
 OUTER_UNITS = re.compile(r"\b(box|boxes|carton|cartons|case|cases)\b", re.I)                       # quantity not counted in packs
@@ -306,8 +306,26 @@ b.add_edge("explain", END)
 graph = b.compile()
 
 
-def run(**request) -> dict:
-    t = time.time()
-    final = graph.invoke({**request, "model_calls": 0, "tokens": 0})
+def run(*, user_id: str | None = None, session_id: str | None = None, **request) -> dict:
+    """user_id and session_id go only to the Langfuse trace, never into the graph state or the result."""
+    handler, config = None, None
+    if T.enabled():
+        try:
+            handler = T.make_handler()
+            config = T.config_for(request, handler, user_id, session_id)
+        except Exception:                                      # tracing must never stop a run
+            handler, config = None, None
+    t = time.time()                                            # seconds measures the graph only, not tracing
+    final = graph.invoke({**request, "model_calls": 0, "tokens": 0}, config=config)
+    seconds = round(time.time() - t, 2)
+    trace = None
+    if handler is not None:
+        try:
+            trace_id = getattr(handler, "last_trace_id", None)  # set by the Langfuse handler when the graph's first span starts
+            if T.flush() and trace_id:                         # no id unless the flush finished in time
+                trace = {"id": trace_id}
+        except Exception:
+            trace = None
     return {**final["result"], "note": final["note"], "note_by": final["note_by"], "form": final.get("form"),
-            "cost": {"model_calls": final.get("model_calls", 0), "tokens": final.get("tokens", 0), "seconds": round(time.time() - t, 2)}}
+            "cost": {"model_calls": final.get("model_calls", 0), "tokens": final.get("tokens", 0), "seconds": seconds},
+            "trace": trace}

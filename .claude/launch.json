@@ -1,6 +1,7 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "sankalp-pilot", "runtimeExecutable": "bash", "runtimeArgs": ["-c", "cd pilot && ../.venv/bin/uvicorn app:app --port 8000"], "port": 8000 }
+    { "name": "sankalp-pilot", "runtimeExecutable": "bash", "runtimeArgs": ["-c", "cd pilot && ../.venv/bin/uvicorn app:app --port 8000"], "port": 8000 },
+    { "name": "sankalp-web", "runtimeExecutable": "bash", "runtimeArgs": ["-c", "cd pilot/web && npm run dev -- --port 5173 --strictPort"], "port": 5173 }
   ]
 }

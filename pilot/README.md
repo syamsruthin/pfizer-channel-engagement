@@ -19,10 +19,13 @@ agent/data.py           loads the cleaned CSVs once; exact lookups with file and
 agent/rules.py          the claim rules, plain Python
 agent/views.py          scheme outlook and stock at risk, plain Python
 agent/graph.py          the LangGraph graph: state, nodes, edges
+agent/trace.py          Langfuse tracing, on only when the Langfuse keys are set
 data/                   cleaned extracts (each row keeps `src_row`, its line in the raw CSV)
 scripts/prepare_data.py cleans the raw extracts into data/
-public/                 index.html, app.js, style.css
-tests/                  test_rules.py, test_graph.py (no API key needed)
+public/                 index.html, app.js, style.css (the current page, at /)
+public/app/             the React build (committed), served at /app/
+web/                    React + TypeScript + Vite source for public/app/
+tests/                  test_rules.py, test_graph.py, test_web.py, test_trace.py (no API key needed)
 checks/                 check_set.csv, run_checks.py, run_emails.py
 ```
 
@@ -33,6 +36,36 @@ pip install -r requirements.txt uvicorn pytest httpx
 cp .env.example .env               # add your OpenRouter key
 pytest -q
 uvicorn app:app --reload           # http://127.0.0.1:8000
+```
+
+## Tracing (Langfuse)
+Off unless `LANGFUSE_PUBLIC_KEY` and `LANGFUSE_SECRET_KEY` are both set (`LANGFUSE_BASE_URL` picks the region).
+When on, each `run()` is one trace named `claim-email`, `claim-register`, `scheme` or `stock`: every graph node is a
+span and each model call a generation with its tokens. The trace carries the view, the email id, claim number or C&F
+code, the data date, the model name and `rules_version`, a 12-character hash of `config.py`, `agent/rules.py`,
+`agent/views.py`, `agent/prompts.py`, `agent/graph.py` and `agent/llm.py` (not `data/`). `run(user_id=..., session_id=...)`
+(keyword only) sends user and session to Langfuse only, never into the result.
+
+What leaves for Langfuse when tracing is on is more than this metadata: every graph node's input and output (for an
+email, that includes the email body, the sender's name, the stockist code, the form the model returned and the whole
+result) and both model prompts and replies. The pilot's data is fictional. A real deployment would self-host Langfuse
+(it is open source) or mask email text before sending.
+
+The result gains `trace`. It is `None` when tracing is off, when setting it up or flushing raised, or when the flush did
+not finish within 3 seconds. Otherwise it is `{"id": ...}`, the id the trace was sent under; that is not proof it
+arrived (a refused connection or a wrong key is logged by the SDK, not raised). Tracing never changes a result, and
+`cost.seconds` counts the graph only, not tracing. Tests always run with tracing off.
+
+## Frontend (in progress)
+A React + TypeScript app is being built in `web/` to replace the page at `/`. It builds into `public/app/`
+and is served at `/app/` (hash routes such as `/app/#/about`). The built files are committed, so the deploy
+needs no Node build step. The old page stays at `/` until the React app covers the same three views.
+Needs Node 20 (20.10 tested) or 22; the test runner (Vitest 4) does not support Node 21 or 23.
+```bash
+cd web && npm install
+npm run dev          # http://localhost:5173/app/ , /api goes to uvicorn on port 8000
+npm test -- --run    # Vitest
+npm run build        # writes ../public/app/ ; commit the result
 ```
 
 ## Accuracy

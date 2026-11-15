@@ -515,3 +515,36 @@ Also from the verifier: the screen shows "qty none" in the line header for a dro
 - **Dead end / mishap:** the coder's scratch `replay.py` had been overwritten by another script in the shared
   scratchpad; recreated as `replay_coder.py`. No project file affected.
 - **Not done:** live-model run; commit.
+
+## 15 Nov 2026 — Production review, simulation plan, documents, Tier 0 code
+
+1. **Review of the pilot.** Read all of `pilot/`, ran the tests (89 passed), used the three views in a browser at desktop
+   and 375 px, probed the API. Wrote `production_plan/01` to `06` as a plan for a real production system. Found: quarter
+   start computed as `month - 2` (`views.py:96`, fails for January and February); number guard accepts a substring
+   (`graph.py:270`); two money formats on one card; stock table unusable at phone width; scheme list 14,015 px tall.
+2. **Scope corrected by the user:** a production simulation, not production. Re-read the brief and build guide. Wrote
+   `production_plan/07`. Corrections to the first pass: no access control on the URL; route tests do exist
+   (`test_graph.py:202`); keep and regenerate `last_run_emails.json`.
+3. **User added React, Langfuse and dummy logins.** `07` rewritten as revision 2. Read the Langfuse and Vercel docs:
+   handler import path, flush on serverless, cost needs a matching model definition (direct OpenRouter cost capture is
+   documented only for the OpenAI wrapper), Hobby plan limits, Vercel build command and `public/` serving.
+4. **Documents.** Re-ran `01_reconcile.py`, `09_final_sizing.py`, `05_claims_size.py`: headline figures reproduce. Ran
+   `checks/run_checks.py` live: 20 of 20, no wrong approval. Read Rule 65(17) and Circular 72/46/2018-GST at source.
+   Created the discovery note, architecture note and deck online and in `artifacts/`. Exported notes are 5 and 6 pages.
+5. **Tier 0 code**, two coders in parallel on separate files:
+   - T0-01 React scaffold: built; verifier passed 12 of 12 checks with findings (decimal cut understates and breaks on
+     float noise; blank page on a non-JSON 200). Follow-up fixed both (D140, D142). 17 Vitest tests.
+   - T0-02 Langfuse tracing: built; verifier passed 10 of 10 with findings (id returned when nothing was sent; screen
+     time included the flush; README under-described what is sent; hash missed `graph.py`). Follow-up fixed all four
+     (D150 to D153, D156).
+   - Main session updated `pilot/AGENTS.md` and re-ran: **107 pytest passed, 17 Vitest passed, typecheck clean.**
+6. **Dead ends and mishaps.**
+   - CBIC's own page for CGST s.34 would not load (certificate error); s.34(2) is therefore not quoted.
+   - The docs PDF fetches came back as raw bytes; text was extracted locally with `pdftotext`.
+   - `artifacts/deck/preview.html` could not be opened in the browser pane, so slide layout is unchecked.
+   - Coder (T0-02): a command that also counted lines in `.env` was blocked; it should not have been attempted.
+   - Coder (T0-01): Vitest 3.2.7 installed first, dropped for advisories; npm 10.2.3 then crashed on Vitest 4 (`.npmrc`).
+   - Coder (T0-02): a timing test on a real stock run failed (the graph alone takes about 0.5 s) and was rewritten.
+   - Verifier (T0-01) left scratch folders in the session scratchpad, outside the project.
+7. **Not done:** commit; Vercel preview; Langfuse account, keys and price definition; Tier 1 onward; cutting the notes to
+   two pages; verifier pass on the documents.
