@@ -1281,3 +1281,26 @@ Read-only check. No artifact changed.
   - with storage cleared, `/` lands on `#/signin` with the six cards;
   - tapping "Claims executive" lands on `#/claims` (inbox of 30, filter, oldest first);
   - scrollWidth 375; no console errors.
+
+## 15 Nov 2026 — User: "Yes, make them in md files, re-generate the pdf files and update the deck too" (the five feedback points)
+
+Decisions D230 to D235.
+
+**Changed**
+- `artifacts/01_discovery_note.md`: reconciliation paragraph (totals, not rows); free goods at PTS value in row 1 and the not-additive line; limits bullet; script paths as `discovery/…`; repository-root line in Sources.
+- `artifacts/02_architecture_note.md`: "20 case records, 18 emails from the case's claims mailbox"; `pilot/config.py`, `pilot/agent/data.py`, `pilot/checks/check_set.csv`, `artifacts/03_…`; new sentence on cleaned copies in `pilot/data/` and the path convention; removed the line saying the PDF must be redrawn.
+- `pilot/README.md` line 98: "20 case records".
+- Deck, local (`slides/problems.html`, `accuracy.html`, `why.html`, `preview.html`) and online (version 1794751750-47c7): the same three wording changes.
+- Online discovery note: the same edits; open questions 6 and 7 split into two items (the README's to-do).
+- Online architecture note: the same edits; embed caption "9 nodes, 3 conditional edges, at most 2 model calls"; the graph drawing redrawn (D232) and looked at in a screenshot before export.
+- PDFs re-exported from the online notes, A4.
+
+**Found**
+- `pilot/data/` CSVs differ from `data-pack/data/` (primary sales 93,063 against 93,809 rows; claims 4,503 against 4,526): the pilot reads cleaned copies. The lookup table's row counts are of those.
+- The first text edits online put "pilot/" and "artifacts/" in as plain text beside the code span; fixed by replacing those three paragraphs whole.
+
+**Not done / not checked**
+- The discovery PDF is now 9 pages (was 5) and the architecture PDF 8 (was 6). The earlier export was of older, shorter text; the ranked table's Size column is narrow and rows do not split across pages, which leaves a half-empty page 2. Both notes remain far over the two-page limit.
+- Pages 4 to 9 of the discovery PDF and 4 to 8 of the architecture PDF were not looked at.
+- Not changed, as not asked: "138 tests" (now 153) in the architecture note and accuracy slide; the Kolkata ₹59.9 lakh / ₹48.3 lakh difference; "refer" wording; the demo slide.
+- The `.md` and online copies are kept in step by hand.

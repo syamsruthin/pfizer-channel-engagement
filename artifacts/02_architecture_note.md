@@ -27,8 +27,6 @@ explain:  claim and email results (every outcome) -> MODEL writes the note; code
 - **Every path ends in the `explain` node, but not every path calls the model.** Model calls per run: two for an email, one for a claim from the register, none for scheme or stock.
 - **The recommendation is not a node.** It is the function `rules.decide`, called inside `check_lines` and `claim_status`.
 
-The drawn version in `02_architecture_note.pdf` was exported before this text was corrected and must be redrawn from it.
-
 ## Code and model
 
 If a formula can do it, the model does not. The model never chooses a recommendation.
@@ -44,11 +42,11 @@ If a formula can do it, the model does not. The model never chooses a recommenda
 | `explain` | Model for a claim or email result, guarded; template for scheme and stock | A two-sentence note for the claims executive. Code replaces it with a template if it contains a number that is not in the facts, contradicts the recommendation, or says the claim has been decided. |
 | The decision | A named person | Credit notes, scheme circulars and stock returns stay with their owners. A recommendation is not a credit note and posts nothing. |
 
-Every policy number lives in `config.py` with its clause. None appears in a prompt.
+Every policy number lives in `pilot/config.py` with its clause. None appears in a prompt.
 
 ## Lookups and the data each reads
 
-There is no tool loop: every lookup a rule needs is known in advance, so each is a plain function in `agent/data.py`. Each returns the file and row numbers it used, which is the evidence shown on screen. The files are loaded once into memory; no CSV is ever put in a prompt.
+The pilot reads cleaned copies of the extracts in `pilot/data/`, written by `pilot/scripts/prepare_data.py` from the raw files in `data-pack/data/`, which are never edited; row counts below are of the cleaned copies. File paths in this note are from the root of the project repository. There is no tool loop: every lookup a rule needs is known in advance, so each is a plain function in `pilot/agent/data.py`. Each returns the file and row numbers it used, which is the evidence shown on screen. The files are loaded once into memory; no CSV is ever put in a prompt.
 
 | Lookup | File (rows) | Used for |
 | --- | --- | --- |
@@ -80,11 +78,11 @@ Known limits, stated in the README: a pack size written like a quantity ("10 str
 ## Accuracy: what has been measured
 
 - **Automated tests:** 138 on the rules, the graph and the API, with the model replaced by a fake, so they need no key; 40 on the interface.
-- **Check set:** 20 real records, 18 mailbox emails and 2 claims from the register. The expected answers are 6 REJECT, 9 NEEDS A PERSON, 1 NOT FOUND, 3 NOT A CLAIM and 1 APPROVE. Each answer was agreed by hand from the source rows and is in `checks/check_set.csv` with its reason; 3 of the 20 have been re-agreed by an independent check.
+- **Check set:** 20 case records, 18 emails from the case's claims mailbox and 2 claims from the register. The expected answers are 6 REJECT, 9 NEEDS A PERSON, 1 NOT FOUND, 3 NOT A CLAIM and 1 APPROVE. Each answer was agreed by hand from the source rows and is in `pilot/checks/check_set.csv` with its reason; 3 of the 20 have been re-agreed by an independent check.
 - **Result:** 20 of 20 on a live run on 15 Nov 2026, with no wrong approval. "Matched" means the final recommendation equals the hand answer; it does not score each field the model read. It ran on the code as it stands locally, with the model set to `openai/gpt-4o-mini` at temperature 0; that name is not a dated version, so the provider can change what it serves.
 - **File and row evidence** on every figure, so a person can check any result.
 
-What this does not show. Twenty records are a pilot check, not a reliability figure. The same records were used while the rules were built, 17 of the hand answers were agreed in that same work, the set holds one approval, and awkward records were chosen on purpose, so it says little about the ordinary claim. The other 12 mailbox emails have no hand answer. A larger labelled set, field-level scoring, and wrong approvals counted apart from wrong rejections and referrals are proposed, not done; the plan is in `03_controls_validation_and_readiness.md`.
+What this does not show. Twenty records are a pilot check, not a reliability figure. The same records were used while the rules were built, 17 of the hand answers were agreed in that same work, the set holds one approval, and awkward records were chosen on purpose, so it says little about the ordinary claim. The other 12 mailbox emails have no hand answer. A larger labelled set, field-level scoring, and wrong approvals counted apart from wrong rejections and referrals are proposed, not done; the plan is in `artifacts/03_controls_validation_and_readiness.md`.
 
 ## Cost per run
 
@@ -132,4 +130,4 @@ Choices not taken, and why:
 - **No retrieval or vector store.** Lookups are exact keys; the policy numbers are in code.
 - **No database or writes to client systems.** A pilot on static extracts to 30 Sep 2026.
 
-For production the client would need to provide a mailbox feed, nightly invoice and stock data, single sign-on, a store for decisions with second approval, and a model provider under contract. The full list of production requirements, none of them built, is in `03_controls_validation_and_readiness.md`.
+For production the client would need to provide a mailbox feed, nightly invoice and stock data, single sign-on, a store for decisions with second approval, and a model provider under contract. The full list of production requirements, none of them built, is in `artifacts/03_controls_validation_and_readiness.md`.

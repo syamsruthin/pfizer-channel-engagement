@@ -5,9 +5,9 @@ Written 15 Nov 2026. Local copies of the three documents created as Claude artif
 | File | What it is | Online copy |
 |---|---|---|
 | `01_discovery_note.md` | Discovery note, editable source | [Discovery note](https://claude.ai/artifact/JyFYw3hPvcgGZZiaDRyKcZ) |
-| `01_discovery_note.pdf` | The same, exported from the online copy (A4, 5 pages) | |
+| `01_discovery_note.pdf` | The same, exported from the online copy (A4, 9 pages) | |
 | `02_architecture_note.md` | Architecture note, editable source; the graph is in text form | [Architecture note](https://claude.ai/artifact/JxZuq7p4UHdpZAs6u9BLi5) |
-| `02_architecture_note.pdf` | The same, exported with the drawn graph (A4, 6 pages) | |
+| `02_architecture_note.pdf` | The same, exported with the drawn graph (A4, 8 pages) | |
 | `03_controls_validation_and_readiness.md` | Supports the architecture note: proposed validation plan and production requirements. Proposed work only; local file, no online copy | |
 | `deck/slides/*.html` | The 12 slides, one file each, with speaker notes in `<aside>` | [Steering group deck](https://claude.ai/artifact/2dqvZ28YFYfFAWq3B1PKZG) |
 | `deck/deck.json`, `deck/deck.css` | Slide order and shared styles | |
@@ -15,10 +15,9 @@ Written 15 Nov 2026. Local copies of the three documents created as Claude artif
 
 ## To do before submitting
 
-- **Both notes are over the two-page limit** (5 and 6 pages as exported). They need cutting.
-- **The online copies of both notes and the deck were brought in line with the revised `.md` files on 15 Nov 2026** (`notes/02_decision_log.md` section U, D221 to D223). The graph drawing in the online architecture note was corrected in its labels. **The two PDFs were not re-exported** and still show the old text and drawing; export them again from the online copies.
+- **Both notes are over the two-page limit** (9 and 8 pages as exported). They need cutting.
+- **The online copies of both notes and the deck were brought in line with the revised `.md` files on 15 Nov 2026** (`notes/02_decision_log.md` section U, D221 to D223). On the same day the five follow-up feedback points (free goods at PTS value, totals versus rows, the graph, "case records", paths) went into the `.md` files, the online copies and the deck (D230 to D235); the graph drawing was redrawn from `pilot/agent/graph.py`, and both PDFs were re-exported from the online copies.
 - Deck: six slides changed (cover notes, problems, graph, accuracy, money, risks). The demo slide still describes a decision log, a "reject" action and stored readings, which are not built.
-- In the online discovery note the new open question 7 is written as a second sentence of question 6.
 - The live URL still serves the earlier plain page. Deploy and check it before the architecture note's status column can say "deployed".
 - The cover has `[Your name]` and the demo slide has `[LIVE URL]`.
 - The deck's slide layouts were sized by estimate and have not been viewed rendered. Page through the online copy for overflow.

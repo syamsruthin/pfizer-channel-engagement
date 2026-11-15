@@ -86,7 +86,7 @@ h3 { font-size: 34px; line-height: 1.2; font-weight: 600; }
 <tr class="alt"><td>6</td><td>Credit notes take 45 days, not 30</td><td>₹95.95 lakh</td><td>Pending cash, 360 claims</td><td>Controller</td></tr>
 <tr><td>7</td><td>Breakage in transit</td><td>₹8 lakh in 30 months</td><td>Not pursued</td><td>None</td></tr>
 </table>
-<p class="note">Not additive: 1 and 3 overlap; 2 is sales value, not profit, and part is re-ordered; 4 and 6 are balances. A further ₹65.9 lakh a year is paid on claims with no invoice quoted, which need a person. The data reconciles to the QBR in all five quarters.</p>
+<p class="note">Not additive: 1 and 3 overlap; 2 is sales value, not profit, and part is re-ordered; 4 and 6 are balances. A further ₹65.9 lakh a year is paid on claims with no invoice quoted, which need a person. The extracts' totals reconcile to the QBR in all five quarters; single rows are not yet hand-checked.</p>
 <div class="foot"><p class="ft">Year = 1 Oct 2025 to 30 Sep 2026. Every figure is printed by a script in discovery/</p><p class="ft">3 / 12</p></div>
 <aside>Evidence per row. 1: 09_final_sizing.py and 12_scheme_excess_matched.py; ₹3.8 cr is the upper reading and ₹2.1 to 2.4 cr the lower, an association and not proof of cause; example primary_sales.csv row 92742. 2: 03_supply.py; Lucknow is ₹2.39 cr of it. 3: 4,866 of 90,435 dispatch lines left with under 60% of shelf life. 4: discovery/out/kolkata_frozen_lots.csv, at 31 Aug 2026; first lot is blocked on 30 Jan 2027. 5: 05_claims_size.py; the duplicate is expiry_claims.csv rows 3269 and 3596. 6: mean 45.2 days. Looking forward: about ₹8.5 cr of claims are still to arrive on scheme stock already sold, against a provision of ₹2.45 cr. That is an extrapolation.</aside>
 </section>
@@ -109,7 +109,7 @@ h3 { font-size: 34px; line-height: 1.2; font-weight: 600; }
 <div class="col">
 <ul class="pts">
 <li><b>The scheme asks for a load:</b> 10+2 from the 22nd, minimum order 1.5 times a normal month. 29.6% of FY26 primary fell in those nine days.</li>
-<li><b>Sales did not grow.</b> ₹205.0 cr in FY25, ₹204.1 cr in FY26. Free goods rose from ₹6.45 cr to ₹7.72 cr.</li>
+<li><b>Sales did not grow.</b> ₹205.0 cr in FY25, ₹204.1 cr in FY26. Free goods, valued at PTS, rose from ₹6.45 cr to ₹7.72 cr.</li>
 <li><b>What is loaded must come back.</b> A stockist may not sell an expired drug, only hold it for the manufacturer to reimburse (Drugs Rules 1945, Rule 65(17)).</li>
 <li><b>Each return is a tax document.</b> It is settled by a credit note against the original supply (CGST Act s.34; CBIC Circular 72/46/2018-GST).</li>
 </ul>
@@ -210,7 +210,7 @@ h3 { font-size: 34px; line-height: 1.2; font-weight: 600; }
 <tr class="alt"><td>Approve</td><td>1</td><td>1</td></tr>
 <tr><td>Not found</td><td>1</td><td>1</td></tr>
 </table>
-<p class="note">18 real emails from the claims mailbox and 2 claims from the register, run through the live graph and model on 15 Nov 2026. 138 automated tests on the rules, the graph and the API pass without a model.</p>
+<p class="note">18 case emails from the claims mailbox and 2 claims from the register, run through the live graph and model on 15 Nov 2026. 138 automated tests on the rules, the graph and the API pass without a model.</p>
 </div>
 <div class="col">
 <ul class="pts">
