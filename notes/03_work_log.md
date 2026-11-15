@@ -745,3 +745,7 @@ User pasted a LangSmith notice: `GET /runs/{run_id}` and `POST /runs/query` call
 5. **Not covered by the guides (for LangChain):** the overview's built-in prompt says `create_feedback` now needs the
    project ID, but the guide's own sections and tables do not say so; the runs and query-runs pages give no removal
    date or minimum version and defer to the overview.
+6. User approved push and PR: branch `langsmith-smithdb-readback` pushed; PR
+   https://github.com/syamsruthin/pfizer-channel-engagement/pull/1 opened against `main`. The repo has no CI checks.
+   This line was added after the commit and is not in it.
+   Merged into `main` by the user as 8ce4baa; local `main` fast-forwarded.
