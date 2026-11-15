@@ -1229,3 +1229,48 @@ Read-only check by the main session. Nothing in `artifacts/`, `pilot/` or `disco
   - D211 (trace deletion) is now D228.
 - The other session's D207–D223 keep their numbers.
 - Older duplicate numbers (D6, D7, D52, D53, D57, D58, D62, D63, D66) were there before today and are not touched.
+
+## 15 Nov 2026 — User: five feedback points on the current versions; "check if these are valid points first"
+
+Read-only check. No artifact changed.
+
+1. **Free goods "realised cost" → PTS value: valid.** `09_final_sizing.py` line 41 values free goods as `free_qty × pts_inr`. The extracts hold no cost column (`sku_master.csv` has PTS and MRP only), so ₹6.63 cr is the PTS value of packs given free, not a cost to the company. Discovery note lines 13 and 21 call it a realised cost.
+2. **Aggregate reconciliation versus row validation: valid.** Discovery note line 9 says the QBR reconciliation means "the source rows can be trusted". The reconciliation (`notes/01_discovery_findings.md` §1, `01_reconcile.py`) matches quarterly totals only, after cleaning removed 746 sales and 23 claim duplicate rows. It does not check single rows; the note's own limits section says headline rows were not hand-checked.
+3. **Redraw architecture PDF: valid.** The PDF's page 1 graph has no direct route → not_a_claim edge, shows `explain` as "model, checked" for every path, says "Code makes every decision" and "all six branches end in explain"; page 2 table still has a `decide` row and "refer". The `.md` was corrected; the PDF was not.
+4. **"20 real records" → "20 case records": valid.** The case is fictional ("every record is invented"). Found at architecture note line 83, deck `accuracy.html` line 14 and `preview.html` line 213 ("18 real emails"), `pilot/README.md` line 98.
+5. **Referenced supporting files: checked, all present.** Every file and folder named in the three notes and the sources slide exists and is tracked in git at commit a611d6e (scripts 01, 02, 03, 05, 07, 09, 11, 12; data extracts; `discovery/out/kolkata_frozen_lots.csv`; `pilot/checks/check_set.csv`, `run_checks.py`; `config.py`, `agent/data.py`, `graph.py`; `production_plan/`; notes 01 and 02). Weakness: paths are written three ways (repo root, `pilot/`-relative such as `config.py` and `checks/check_set.csv`, bare file names), and none would resolve if only the PDFs are submitted.
+
+## 15 Nov 2026 — User: "commit and push and deploy this new changes to vercel"
+
+**Commit**
+- Checked the working tree first. Besides this session's work, it held another session's feedback-pack revisions:
+  - artifacts and deck edits;
+  - `artifacts/03_controls_validation_and_readiness.md`;
+  - `discovery/12_scheme_excess_matched.py`;
+  - decision log D207–D223.
+- Those are recorded and verifier-checked in the notes, so they went in the same commit.
+- Decision-number collision fixed first (entry above).
+- Pre-commit: pytest 153 passed with keys cleared; typecheck clean; Vitest 40 passed. Nothing `.env`/`.vercel` staged; no key values in the diff.
+- `run_checks.py` was not re-run: it ran 20/20 after the prompt change, and later changes touched only the regex and the template wording.
+- Commit `a611d6e` on `main`, pushed (`0208227..a611d6e`).
+
+**Deploy**
+- The push started production deployment `3ell2tjcj` (`dpl_GmDaRrqQGrADcFDV6Gby5UZSp36L`), Ready about 4 min after the push.
+- This confirms push deploys work (D190).
+
+**Live checks**
+- `/` gives a 307 to `/app/`.
+- `/app/` serves the new bundle `index-Cii6yoJA.js`.
+- `/api/health` returns 200 with `x-vercel-id: bom1::bom1`.
+- EML-017 with `X-Demo-User: claims-executive` and `X-Session-Id: s-deploycheck00001`:
+  - 200 in 4.90 s, REJECT, `note_by` model, 2 calls, 2,238 tokens, trace `4adc67b7-…`;
+  - the note opens "The recommendation is to REJECT…" (it used to say "This decision was made by…");
+  - it still contains "This decision is based on rule CO-POL-014 §5.5". The guard allows this; it is softer, but still calls it a decision. Not fixed; noted.
+- The scheme note carries the new wording, with INR 2,430,719 and 1,880,655.
+
+**Failure: `/classic` returned 500**
+- Vercel log: `RuntimeError: File at path /var/task/public/classic.html does not exist.`
+- The function bundle does not include `public/`; the CDN serves it (`/classic.html` returned 200).
+- The verifier had flagged this as not verified.
+- Fix (main session, trivial edit, D229): the `/classic` route now gives a 307 to `/classic.html`; the test is updated.
+- pytest: 153 passed.

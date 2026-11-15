@@ -15,7 +15,9 @@ def test_react_app_at_app_root_redirects_and_old_page_at_classic():
     assert '<div id="root">' in new.text and "/app/assets/" in new.text   # the Vite build, base /app/
     r = c.get("/", follow_redirects=False)
     assert r.status_code == 307 and r.headers["location"] == "/app/"
-    old = c.get("/classic")
+    moved = c.get("/classic", follow_redirects=False)
+    assert moved.status_code == 307 and moved.headers["location"] == "/classic.html"   # Vercel: CDN serves public/
+    old = c.get("/classic.html")
     assert old.status_code == 200 and "app.js" in old.text and '<div id="root">' not in old.text
     assert not (ROOT / "public" / "index.html").exists()                  # so no static file can answer / on Vercel
 

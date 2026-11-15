@@ -65,8 +65,9 @@ def index():
 
 @app.get("/classic")
 def classic():
-    """The earlier plain page, kept reachable while the React screens settle."""
-    return FileResponse(ROOT / "public" / "classic.html")
+    """The earlier plain page, kept reachable while the React screens settle. A redirect, not a file read:
+    on Vercel public/ is served by the CDN and is not in the function bundle."""
+    return RedirectResponse("/classic.html", status_code=307)
 
 
 if not os.getenv("VERCEL"):       # on Vercel the platform serves public/
