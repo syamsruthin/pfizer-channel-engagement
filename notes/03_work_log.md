@@ -1340,3 +1340,30 @@ Decisions D230 to D235.
 **Check**
 - Main session, independently: pytest 156 passed; probes give 4/4 blocked and 4/4 allowed as intended.
 - Not sent to the verifier: a small regex and prompt change.
+- Commit `eae3595` pushed; production deployment `4v6e8vdos` Ready 09:18 IST.
+  - Live EML-017: REJECT, `note_by` model, note "…This aligns with the rule CO-POL-014 §5.5…" (no "decision").
+
+## 16 Nov 2026 — T1-02 planned (main session) and sent to the coder
+
+**Stored readings**
+- `data/email_readings.json`: for each of the 30 emails, the model's raw form *before* `verify_form`, plus the model name and the date read.
+- Made once by a script (`scripts/read_emails.py`), which calls only `read_email`.
+
+**The graph**
+- An email request carrying a stored form skips `read_email` and runs `verify_form`, the rules and a template note live.
+- No model call, so the inbox always reflects the current rules and cannot fail on a provider outage (plan 07 "Stored readings").
+
+**`GET /api/inbox`**
+- 30 rows: email id, received date, sender, stockist, kind, recommendation, decision owner.
+- Claim value in rupees, as a number added to the line results by code (today it exists only inside a sentence).
+- The deciding check in a few words.
+- Credit-note due date = received + `CN_DAYS` (§5.6).
+  - A date, not "days left": "days left" would need an invented "today" in a static-data simulation.
+- Traced as one trace when keys are set.
+
+**Tests**
+- 30 rows; zero model calls (the model is made to raise); every check-set email record agrees with `expected`.
+
+**Out of this slice**
+- The inbox UI columns (T1-04, next).
+- Decision buttons (T1-06).
