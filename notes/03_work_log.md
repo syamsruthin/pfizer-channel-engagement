@@ -1544,3 +1544,11 @@ User chose "Relabel as last pick day" after the boundary discussion (D238 open p
 - Only this slice's `pilot/` files.
 - The other session's uncommitted `pilot/` changes (`agent/views.py`, `web/src/Stock.tsx`, `screens.test.ts`, `types.ts`, `tests/test_views.py`, the rebuilt bundle, `public/app.js`) are left out.
 - The notes files are committed whole, so they include the other session's uncommitted note entries.
+- **T1-02 pushed and live.**
+  - Commit `bfae226` (this slice's files only).
+  - Clean-worktree pytest on the commit: 179 passed. The working tree's 181 includes the other session's 2 uncommitted stock tests.
+  - Live `GET /api/inbox` (`bom1::bom1`): 30 rows in 1.9 s, `cost` 0 model calls / 0 tokens.
+    - Counts: NEEDS 11, REJECT 7, APPROVE 5, none 3, NOT A CLAIM 3, NOT FOUND 1.
+    - EML-020 due 2026-10-22; EML-025 "Status query: pending, 6 days past §5.6"; EML-019 ₹17,448.20 with no due date; EML-021 ₹5,893.40.
+  - Trace `bef2a15a-…` read back: one root `claims-inbox`, 271 runs, `use_stored_form`/`verify_form`/`explain` ×30 each, no `read_email`.
+  - `data/email_readings.json` ships on Vercel: the open question from the verifier is now answered.
