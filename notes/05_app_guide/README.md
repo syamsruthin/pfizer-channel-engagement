@@ -1,6 +1,8 @@
 # The Sankalp pilot, screen by screen: how to use it, read it and explain it
 
 Written 16 Nov 2026 from the code as committed at `eae3595` (`pilot/web/src/*`, `pilot/agent/*`, `pilot/config.py`).
+Re-checked the same day against `102c050` (T1-02) plus the uncommitted stock changes D239 and D260: see
+"Changes since the guide was written" at the end.
 It covers every screen, every label, every badge and every number in the pilot, what each one means, how it is worked
 out, and how to explain it to a client. Paths are from the repository root.
 
@@ -71,3 +73,16 @@ For pharma terms in depth, see `notes/04_domain_onboarding/03_glossary.md`.
 
 Not covered: how the code is built or deployed (see `pilot/AGENTS.md`, `pilot/README.md`) and the business case
 (see `notes/01_discovery_findings.md`).
+
+## Changes since the guide was written (re-checked 16 Nov 2026 against `102c050` + uncommitted D239/D260)
+
+| Change | On a screen today? | Where the guide covers it |
+|---|---|---|
+| Stock: "Blocked from" → "Last day it can be picked", same date (D239) | Yes: Stock, classic | 06, 08, 09 |
+| Stock: the 60-day clauses beside the date; expiry in the evidence (D260) | Yes: Stock, classic | 06, 08 |
+| Claims: boxes, cartons or cases count as "not in packs" only when a number is written before them ("43 boxes"), not "the cartons are sealed" (T1-02, `graph.OUTER_COUNT`) | Yes: claim review | 04, "Supplied to this stockist" |
+| Claims: the Value check's evidence carries the value as a number (`value inr`), and each result carries line and email totals (T1-02) | Only the drawer's extra "value inr" line | 04, "Value" |
+| New `GET /api/inbox`: all 30 emails re-checked from stored model readings (`pilot/data/email_readings.json`), no model call, one trace; each row with recommendation, deciding check, claimed value, credit-note due date, and for a status query found in the register a status answer instead of a recommendation (T1-02, `pilot/agent/inbox.py`) | **No.** The inbox screen still lists emails from `/api/emails` and runs each one live when opened | Not described screen by screen until a screen uses it; the backend is summarised in 03, "Coming next" |
+| New closing-note source "template (asked for, no model call)" | No (only `/api/inbox` uses it) | 02, cost line |
+
+Nothing else under `pilot/web/src` changed, so 01, 05 and 07 stand as written.

@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { splitChecks } from './ClaimReview';
 import { toGrid } from './Schemes';
-import { lotsByBlockDate } from './Stock';
+import { lotsByLastPickDay } from './Stock';
 import type { Check, SchemeRow, StockResult } from './types';
 import { checkName, recTone, recWord } from './words';
 
@@ -35,11 +35,11 @@ describe('scheme grid', () => {
 });
 
 describe('stock board', () => {
-  it('merges lots from every C&F, soonest block date first, keeping each lot\'s C&F', () => {
+  it('merges lots from every C&F, soonest last pick day first, keeping each lot\'s C&F', () => {
     const res = (cnf: string, dates: string[]) => ({
-      cnf_code: cnf, as_of: '2026-09-30', frozen_lots: dates.map((d) => ({ blocked_from: d, batch_no: cnf + d })),
+      cnf_code: cnf, as_of: '2026-09-30', frozen_lots: dates.map((d) => ({ last_pick_day: d, batch_no: cnf + d })),
     }) as unknown as StockResult;
-    const lots = lotsByBlockDate([res('CF-E01', ['2027-04-01', '2027-03-01']), res('CF-N01', ['2027-03-15'])]);
-    expect(lots.map((l) => [l.cnf, l.blocked_from])).toEqual([['CF-E01', '2027-03-01'], ['CF-N01', '2027-03-15'], ['CF-E01', '2027-04-01']]);
+    const lots = lotsByLastPickDay([res('CF-E01', ['2027-04-01', '2027-03-01']), res('CF-N01', ['2027-03-15'])]);
+    expect(lots.map((l) => [l.cnf, l.last_pick_day])).toEqual([['CF-E01', '2027-03-01'], ['CF-N01', '2027-03-15'], ['CF-E01', '2027-04-01']]);
   });
 });

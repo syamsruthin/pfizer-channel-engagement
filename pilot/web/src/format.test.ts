@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { dateKey, dateText, daysBetween, inr, inrExact } from './format';
+import { dateKey, dateText, daysBetween, inr, inrExact, lastPickText } from './format';
 
 describe('inrExact', () => {
   it('uses Indian digit grouping', () => {
@@ -75,5 +75,14 @@ describe('dateKey and daysBetween', () => {
     expect(daysBetween('2026-09-30', '2026-09-30')).toBe(0);
     expect(daysBetween('2026-10-01', '2026-09-30')).toBe(-1);
     expect(daysBetween('2026-09-30', 'soon')).toBeUndefined();
+  });
+});
+
+describe('lastPickText', () => {
+  it('names the last pick day and the days from the data date', () => {
+    expect(lastPickText('2027-03-01', '2026-09-30')).toBe('Last day it can be picked: 01 Mar 2027 · 152 days after the data date');
+  });
+  it('leaves the day count off when a date is unreadable', () => {
+    expect(lastPickText('2027-03-01', '')).toBe('Last day it can be picked: 01 Mar 2027');
   });
 });

@@ -37,6 +37,6 @@ DATA_AS_OF = date(2026, 9, 30)           # last day of the sales, stock and clai
 CLAUSES = {
     "window": "CO-POL-014 §5.2", "invoice": "CO-POL-014 §5.3", "ledger": "CO-POL-014 §5.4", "quantity": "CO-POL-014 §5.5",
     "repeat": "CO-POL-014 §5.6", "settlement": "CO-POL-014 §5.6", "value": "CO-POL-014 §5.7", "billing_cfa": "CO-POL-014 §5.1", "party": "CO-POL-014 §8.3",
-    "stock_norm": "CO-POL-014 §4.5", "moq": "CO-POL-014 Annexure B", "cap": "CO-POL-014 §4.4", "rsl": "CO-POL-014 §7.1", "block": "CO-POL-014 §7.2",
+    "stock_norm": "CO-POL-014 §4.5", "moq": "CO-POL-014 Annexure B", "cap": "CO-POL-014 §4.4", "rsl": "CO-POL-014 §7.1", "block": "CO-POL-014 §7.1–7.2; SC-AGR-CF-003 Sch 2 §2.3",
     "fefo": "SC-AGR-CF-003 §6.3", "return_cdc": "SC-AGR-CF-003 Sch 2 §2.5",
 }

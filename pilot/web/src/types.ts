@@ -73,7 +73,8 @@ export type FrozenLot = {
   product: string;
   batch_no: string;
   packs: number;
-  blocked_from: string;
+  last_pick_day: string;
+  last_pick_clause: string;
   value_inr: number;
   recommendation: string;
   reason: string;

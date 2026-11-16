@@ -63,3 +63,10 @@ export function daysBetween(from: string, to: string): number | undefined {
 }
 
 export const count = (n: number) => n.toLocaleString('en-IN');
+
+// The lot card's date line: "Last day it can be picked: 01 Mar 2027 · 152 days after the data date".
+// The day count is left off if either date is unreadable.
+export function lastPickText(lastPickDay: string, asOf: string): string {
+  const days = daysBetween(asOf, lastPickDay);
+  return `Last day it can be picked: ${dateText(lastPickDay)}` + (days === undefined ? '' : ` · ${count(days)} days after the data date`);
+}

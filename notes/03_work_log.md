@@ -1581,6 +1581,25 @@ User chose "Relabel as last pick day" after the boundary discussion (D238 open p
 **Where the coder works**
 - An isolated git worktree from `102c050`, because another session is editing `pilot/` (`views.py`, `config.py`, `format.ts`, `Stock.tsx`, bundle) in the main checkout at the same time.
 
+## 16 Nov 2026 — Stock view: the 60-day clauses shown beside the last pick day (D260, D261)
+
+User: "Yes, add it" (verifier finding on D239: the date rested on clauses not on screen).
+
+**Coder slice (not committed):** `config.CLAUSES["block"]` = "CO-POL-014 §7.1–7.2; SC-AGR-CF-003 Sch 2 §2.3" (was "CO-POL-014 §7.2", used nowhere). `views.stock_risk` adds `last_pick_clause` to each lot and `expiry` to the snapshot evidence values. `web/src/format.ts` new `lastPickText(lastPickDay, asOf)` → "Last day it can be picked: 01 Mar 2027 · 152 days after the data date", with two Vitest tests; `Stock.tsx` shows it plus the clause tag; `types.ts` field. `public/app.js` shows the clause under the date (escaped). `tests/test_views.py` one new test. React rebuilt: bundle `index-BmyOvWwY.js` (replaces the uncommitted D239 bundle `index-BTcJ4Cm_.js`; committed `index-Cii6yoJA.js` deleted). Coder choice not in the plan: "· N days after the data date" is no longer greyed, as the label is one string. AGENTS.md not updated (other session's file).
+
+**Verifier (fresh context) — For the notes, summarised from its full report:**
+- Scope: only D260 on top of D239; other session's files untouched. PASS.
+- HEAD vs working tree for six C&Fs + unknown code: identical apart from the new field, the evidence `expiry` and the reworded reason; 37 Kolkata lots, ₹48,29,770, same order (18 lots share a last pick day; tie order kept). PASS.
+- Raw re-derivation: 37 lots, ₹48,29,770, every lot's expiry and cited rows match. Raw quirks: C&F codes without hyphen on all six C&Fs (CFE01 47 rows, CFW01 34, CFS01 31, CFS02 22, CFN01 18, CFN02 13); 265 of 5,015 quantity cells not plain integers. Days from data date to last pick day: 152 to 822. Sum-then-round ₹48,29,772 vs shown ₹48,29,770: per-lot rounding, same at HEAD.
+- Clauses from the PDFs: POL §7.1 (dispatch), §7.2 (blocked in SAP, destroyed under §5.6, written off against the inventory provision), AGR Sch 2 §2.3 item 4 (must not be picked). No other clause states the 60-day rule. PASS.
+- No literal 60 outside `config.py`; `app.js` escapes the new fields. PASS.
+- Mutations: 6 of 7 caught; dropping §7.2 passed → fixed by D261 (exact-string assertion); pytest 182 passed after the fix (main session run).
+- pytest 182, typecheck clean, Vitest 42; rebuild sha256 identical to the committed build; `index.html` references only the new bundle. PASS.
+- Gaps left: no test that either screen renders the clause tag (`Stock.tsx:103`, `app.js:63`); the 46-character tag has `white-space: nowrap` (`styles.css:96`) and may overflow a narrow card — not looked at in a browser; the tag cites §2.3, the rule is its item 4.
+- Not run: live URL (not deployed), `checks/run_checks.py`.
+
+**Guide:** `notes/05_app_guide/06` and `08` describe the clause tag and the expiry in the evidence.
+
 ## 16 Nov 2026 — Crash fix and T1-04 built in a worktree (branch `worktree-agent-a766d54ceca9b6b68`)
 
 **Commit A `abd2764`: the crash**
@@ -1664,6 +1683,16 @@ User chose "Relabel as last pick day" after the boundary discussion (D238 open p
 - The other session's uncommitted `pilot/` edits touch the same front-end files, so the checkout cannot fast-forward until that session commits or sets its work aside.
 - The verifier has not reviewed this slice. Checks so far: the coder's walk, the main session's live walk, and the main session's recompute of the summary.
 
+## 16 Nov 2026 — App guide re-checked against later code
+
+User: "There were code changes.. check the App guide docs now if they are up to date."
+
+- Compared `eae3595` (guide written) with `102c050` (T1-02, other session) plus the uncommitted D239/D260. Under `pilot/web/src` only the stock files changed (D239/D260, already in the guide). The other changes are server-side: `graph.py` (stored readings, `template_only`, `OUTER_COUNT`, value totals, register facts on `claim_status`), `rules.value_at_pts` (`value_inr` in evidence), `agent/inbox.py` + `GET /api/inbox`, `data.readings()`.
+- On screen today: only the outer-units change and the extra "value inr" line in the Value evidence. Checked across all 30 emails: the old rule matched EML-006 ("cartons", no count) and EML-008 ("43 boxes"); the new rule matches only EML-008. EML-006 stays Needs a person (no batch), but its quantity is no longer flagged as not in packs.
+- `/api/inbox` is not used by any screen yet (the inbox still uses `/api/emails` and runs each email live when opened).
+- Updated: `notes/05_app_guide/README.md` (re-check line and a "Changes since the guide was written" table), `03_claims_inbox.md` ("Coming next" section on `/api/inbox`), `04_claim_review.md` (outer-units rule, EML-006, `value inr`), `02_reading_any_screen.md` (new note source "template (asked for, no model call)"). 01, 05, 07 unchanged; 06, 08, 09 already current.
+- Not checked: the rendered pages (read from source code).
+
 ## 16 Nov 2026 — User: "make the UI in light mode.. currently it is dark mode"
 
 - **Cause:** `web/src/styles.css` had a `@media (prefers-color-scheme: dark)` block that swapped every colour token. The user's device is in dark mode.
@@ -1673,3 +1702,36 @@ User chose "Relabel as last pick day" after the boundary discussion (D238 open p
 - **Checks:** typecheck clean; Vitest 52 passed. New bundle `index-D8QBJHRV.js` + `index-NIveV3gV.css`; the JS hash changes because it references the CSS file.
 - Commit `082b540` on `light-mode`.
 - The push to `main` was **refused by the auto-mode permission check**: this request named the change, not a deploy. Asked the user.
+
+## 16 Nov 2026 — User: "commit all the necessary files which are not committed now"
+
+**What was uncommitted**
+- The other session's work sat in the main checkout, on base `102c050`, 4 commits behind `origin/main`:
+  - stock view D239/D260/D261: `agent/views.py`, `config.py`, `web/src/Stock.tsx`, `format.ts` and its test, `screens.test.ts`, `types.ts`, `public/app.js`, new `tests/test_views.py`;
+  - the app guide `notes/05_app_guide/` (README + 01–09);
+  - a CLAUDE.md line for the guide;
+  - `notes/00_project_picture.md`;
+  - its note entries in 02 and 03;
+  - a rebuilt bundle `index-BmyOvWwY.js`.
+
+**How it was merged** (in the clean worktree `notes-sync`, at `origin/main` `828df18`)
+- Files only that session changed were copied.
+- Files both sides changed got a three-way `git merge-file` against `102c050`.
+  - `types.ts`: clean.
+  - `screens.test.ts`: import conflict, resolved to `lotsByLastPickDay` without `Email`.
+  - Notes 02 and 03: both sessions appended at the same point; both kept, the other session's first.
+- The other session's bundle was **not** copied (built before T1-04); it was rebuilt instead.
+
+**Left out on purpose**
+- The deletion of the whole `notes/feedback_report_pack/` folder (13 files) in the main checkout.
+- No note records it, and CLAUDE.md still lists that folder.
+- Asked the user; the files stay in git.
+- `.claude/worktrees/` is not committed either.
+
+**Checks on the merged tree (keys cleared)**
+- pytest: 184 passed (181 + 3 from `test_views.py`).
+- Typecheck clean; Vitest 54 passed.
+- Build `index-DSv-35Fs.js` / `index-BAFqB_xJ.css`.
+
+**After this**
+- The main checkout still holds these same edits uncommitted, on the old base. It must be brought to `origin/main`, and its now-committed edits dropped, before anyone commits from it again.

@@ -131,14 +131,14 @@ def stock_risk(cnf_code: str) -> dict:
             n += 1; same.append(prev.src_row.iloc[0])
         if n >= 2:
             newer = D.table("primary_sales"); newer = newer[(newer.cnf_code == cnf_code) & (newer.sku_code == r.sku_code) & (newer.invoice_date > dates[-3]) & (newer.batch_no != "") & (newer.batch_no != r.batch_no)]
-            block = r.expiry_date - pd.Timedelta(days=C.BLOCK_DAYS_TO_EXPIRY)
+            last_pick = r.expiry_date - pd.Timedelta(days=C.BLOCK_DAYS_TO_EXPIRY)
             frozen.append({"sku_code": r.sku_code, "product": sk.loc[r.sku_code].product_description, "batch_no": r.batch_no, "packs": int(r.qty_on_hand_packs),
-                           "unchanged_month_ends": n + 1, "expiry": str(r.expiry_date.date()), "blocked_from": str(block.date()),
+                           "unchanged_month_ends": n + 1, "expiry": str(r.expiry_date.date()), "last_pick_day": str(last_pick.date()),
                            "value_inr": round(r.qty_on_hand_packs * sk.loc[r.sku_code].pts_inr), "other_batches_invoiced_meanwhile": int(newer.batch_no.nunique()),
-                           "recommendation": "PICK FIRST", "clause": C.CLAUSES["fefo"],
-                           "reason": f"Same quantity at {n + 1} month-ends while {newer.batch_no.nunique()} other batch(es) of this product were invoiced. It is blocked from {block:%d %b %Y} and then destroyed.",
-                           "evidence": [D.ev("cnf_stock_snapshot", same, qty_on_hand_packs=int(r.qty_on_hand_packs))] + ([D.ev("primary_sales", newer.src_row, batches_invoiced=int(newer.batch_no.nunique()))] if len(newer) else [])})
-    frozen.sort(key=lambda x: x["blocked_from"])
+                           "last_pick_clause": C.CLAUSES["block"], "recommendation": "PICK FIRST", "clause": C.CLAUSES["fefo"],
+                           "reason": f"Same quantity at {n + 1} month-ends while {newer.batch_no.nunique()} other batch(es) of this product were invoiced. It can be picked until {last_pick:%d %b %Y}; after that it is blocked and then destroyed.",
+                           "evidence": [D.ev("cnf_stock_snapshot", same, qty_on_hand_packs=int(r.qty_on_hand_packs), expiry=str(r.expiry_date.date()))] + ([D.ev("primary_sales", newer.src_row, batches_invoiced=int(newer.batch_no.nunique()))] if len(newer) else [])})
+    frozen.sort(key=lambda x: x["last_pick_day"])
     # 2. SKUs at zero here, and the C&Fs holding more than the contract's two months
     allc = sn[sn.snapshot_date == as_of].groupby(["cnf_code", "sku_code"]).agg(qty=("qty_on_hand_packs", "sum"), outward=("avg_monthly_outward_packs", "max"), rows=("src_row", list)).reset_index()
     mine = allc[allc.cnf_code == cnf_code]

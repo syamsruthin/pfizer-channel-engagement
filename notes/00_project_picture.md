@@ -993,6 +993,9 @@ Found by re-checking every source file against the notes above.
 18. **How does Finance currently recover a wrongly paid credit** (debit note, or netting against the next
     credit note)? Source: Malhotra's 12 Aug email, "kindly advise how to recover". Decides how much of H1 is
     recoverable rather than only preventable.
+19. **Does SAP move C&F stock to blocked when fewer than 60 days remain, or at 60 days or fewer?** Source: policy
+    §7.1–7.2, contract Sch 2 §2.3 (all say "less than / below 60 days"). The pilot shows expiry − 60 as the last pick
+    day (D239); if SAP blocks at 60, every last pick day is one day earlier.
 
 ---
 

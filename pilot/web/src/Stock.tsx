@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { errorText, runStock } from './api';
 import { ErrorBox, EvidenceDrawer, Loading, Money, RecBadge } from './components';
-import { count, dateText, daysBetween } from './format';
+import { count, dateText, lastPickText } from './format';
 import type { FrozenLot, StockResult, ZeroStock } from './types';
 import { cityOf, CNFS } from './words';
 
@@ -10,11 +10,11 @@ type Lot = FrozenLot & { cnf: string; asOf: string };
 
 const FIRST = 20;   // cards shown in each list before "Show all"; display only
 
-// Lots from every C&F shown, soonest block date first.
-export function lotsByBlockDate(results: StockResult[]): Lot[] {
+// Lots from every C&F shown, soonest last pick day first.
+export function lotsByLastPickDay(results: StockResult[]): Lot[] {
   return results
     .flatMap((r) => r.frozen_lots.map((l) => ({ ...l, cnf: r.cnf_code, asOf: r.as_of })))
-    .sort((a, b) => a.blocked_from.localeCompare(b.blocked_from));
+    .sort((a, b) => a.last_pick_day.localeCompare(b.last_pick_day));
 }
 
 export default function Stock({ startCnf }: { startCnf?: string }) {
@@ -56,7 +56,7 @@ function Board({ results }: { results: StockResult[] }) {
   const [allZero, setAllZero] = useState(false);
   const missing = results.filter((r) => !r.found);
   const found = results.filter((r) => r.found);
-  const lots = lotsByBlockDate(found);
+  const lots = lotsByLastPickDay(found);
   const zero = found.flatMap((r) => r.zero_stock.map((z) => ({ ...z, cnf: r.cnf_code })));
   return (
     <>
@@ -78,7 +78,7 @@ function Board({ results }: { results: StockResult[] }) {
         ))}
       </div>
 
-      <h2 className="section">Lots not moving, soonest block date first</h2>
+      <h2 className="section">Lots not moving, soonest last pick day first</h2>
       {lots.length === 0 && <p className="card">None found. Every lot changed quantity in the last two month-ends.</p>}
       <ul className="cards">{(allLots ? lots : lots.slice(0, FIRST)).map((l, i) => <LotCard key={i} l={l} />)}</ul>
       {!allLots && lots.length > FIRST && <button className="more" onClick={() => setAllLots(true)}>Show all {lots.length} lots</button>}
@@ -92,7 +92,6 @@ function Board({ results }: { results: StockResult[] }) {
 }
 
 function LotCard({ l }: { l: Lot }) {
-  const days = daysBetween(l.asOf, l.blocked_from);
   return (
     <li className="card item">
       <div className="line-head">
@@ -101,8 +100,7 @@ function LotCard({ l }: { l: Lot }) {
       </div>
       <p className="muted small">{cityOf(l.cnf)} · batch {l.batch_no} · {count(l.packs)} packs · <Money value={l.value_inr} /></p>
       <p className="days">
-        Blocked from {dateText(l.blocked_from)}
-        {days !== undefined && <span className="muted small"> · {count(days)} days after the data date</span>}
+        {lastPickText(l.last_pick_day, l.asOf)} <span className="clause">{l.last_pick_clause}</span>
       </p>
       <p>{l.reason} <span className="clause">{l.clause}</span></p>
       <EvidenceDrawer items={l.evidence} />
