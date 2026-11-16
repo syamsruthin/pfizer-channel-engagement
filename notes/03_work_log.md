@@ -1552,3 +1552,124 @@ User chose "Relabel as last pick day" after the boundary discussion (D238 open p
     - EML-020 due 2026-10-22; EML-025 "Status query: pending, 6 days past §5.6"; EML-019 ₹17,448.20 with no due date; EML-021 ₹5,893.40.
   - Trace `bef2a15a-…` read back: one root `claims-inbox`, 271 runs, `use_stored_form`/`verify_form`/`explain` ×30 each, no `read_email`.
   - `data/email_readings.json` ships on Vercel: the open question from the verifier is now answered.
+
+## 16 Nov 2026 — User: "Build T1-04", plus a live route crash
+
+**The report**
+- "After selecting a scheme evidence cell and navigating via the in-app Claims link, the page rendered blank". Console: `TypeError: T is not a function` in `index-Cii6yoJA.js`.
+- The user asked: no blank route views or uncaught client-side exceptions through the full navigation sequence.
+
+**Reproduced live by the main session**
+- Rohan Mehta → Schemes → pick a cell → header "Claims".
+- Result: `#root` empty, `window.onerror` "Uncaught TypeError: T is not a function".
+
+**Cause**
+- `web/src/Schemes.tsx:129` is `useEffect(() => box.current?.scrollIntoView({ block: 'nearest' }), [r])`.
+- The concise arrow returns `scrollIntoView`'s return value. Current Chrome returns a Promise from scroll methods, so React keeps it as the effect's cleanup and calls it on unmount.
+- No error boundary, so the whole app unmounted.
+
+**Fix sent to the coder**
+- Block-bodied effects everywhere.
+- An error boundary around the routed screen.
+- A Vitest guard against concise-arrow effects.
+- A full navigation walk for all six users.
+
+**Also sent: T1-04**
+- The inbox on `/api/inbox` with Claims / Status tabs and a summary computed on the server.
+- Columns: value with note, recommendation, why, credit-note due; sort and filter; cards at 375 px.
+
+**Where the coder works**
+- An isolated git worktree from `102c050`, because another session is editing `pilot/` (`views.py`, `config.py`, `format.ts`, `Stock.tsx`, bundle) in the main checkout at the same time.
+
+## 16 Nov 2026 — Crash fix and T1-04 built in a worktree (branch `worktree-agent-a766d54ceca9b6b68`)
+
+**Commit A `abd2764`: the crash**
+- `Schemes.tsx` effect given a block body (it was the only concise-arrow effect in `web/src`).
+- `ScreenErrorBoundary`, a plain class, wraps the routed screen; the header stays outside it, and it resets on a path change.
+- `effects.test.ts` scans `src/*.tsx` as raw text for concise-arrow `useEffect` / `useLayoutEffect`.
+- No render/unmount Vitest test: there is no DOM environment, and adding one needs approval.
+
+**Commit B `e4d5293`: T1-04**
+- `inbox.summary()` on the server: the Claims tab (claim and resubmission) by recommendation, total `value_inr`, with and without value; the other tab by kind.
+- `#/claims` rewritten on `/api/inbox`:
+  - tabs "Claims 22" and "Status queries and other 8";
+  - summary line; recommendation chips; text filter;
+  - sort: credit-note due (nulls last), then value; also received and value;
+  - columns: Stockist, Received, Value (`Money` + `value_note`), Recommended (status rows show a Status badge and the register sentence), Why (+ clause), Credit note due;
+  - cards under 760 px;
+  - "Readings stored on … by …; the checks re-run live on every load. No model call", with the "no model call" taken from `cost.model_calls`.
+- The review pager follows the inbox order.
+- The text filter no longer searches email bodies: the rows carry none.
+
+**Results**
+- pytest: 181 passed (179 + 2 summary tests).
+- Typecheck clean; Vitest 51 passed; bundle `index-53YZ_hps.js`.
+
+**Navigation walk (coder, 127.0.0.1:8011, keys cleared)**
+- All six users at desktop, three at 375 px.
+- Every menu item, one detail each, then every other menu item, About and Switch user.
+- The Rohan crash path passes.
+- Deep links: an unknown email (ErrorBox), an off-menu route (card), an unknown route ("Page not found").
+- A forced `scrollIntoView` throw shows the boundary card, and it clears on navigation.
+- Server down shows an ErrorBox.
+- 0 uncaught errors; no sideways scroll at 375 px.
+
+**Found**
+- A signed-out deep link `#/claims/EML-010` lands on `#/claims` after sign-in. Not blank, but wrong. This was in the code before. Sent back to the coder.
+- EML-024 reads "pending, within §5.6 (due 03 Oct 2026)", measured at the 30 Sep data date, though the email arrived 08 Oct. Not changed; a later wording point.
+
+**Main-session check**
+- Recomputed from the live `/api/inbox` rows: 22 claims, 17 with a value totalling ₹4,83,134.00, without value EML-006, 007, 008, 016 and 018; 5 / 10 / 7.
+- This matches the coder's pinned summary. The row values were derived independently earlier (verifier and main session).
+- Deep-link follow-up, commit `4aa65ce` on the same branch:
+  - `HashRouter useTransitions={false}`. React Router 7 wraps navigations in `startTransition`, so a `setUser` in the same click rendered on the old path first.
+  - That caused two bugs: a signed-out deep link lost its target on sign-in, and Switch user carried the old page to the next user.
+  - The signed-in `/signin` route now uses `pathAfterSignIn(user, fromState(state))`; new `session.fromState` + a test.
+  - Browser, 6 cases: claims executive deep link → review EML-010; Kavita → `#/stock`; Rohan, Arjun and Subhajit after Switch user → their own landing page; Rohan crash path → inbox. A short regression walk passed; 0 errors.
+  - Vitest 52, pytest 181, bundle `index-CJb80IOX.js`.
+- Push of the branch to `origin/main` was **refused by the auto-mode permission check**: the user had asked to build T1-04, not to deploy. Waiting for the user's go.
+- Not yet done:
+  - verifier review of this slice;
+  - the live walk;
+  - committing this session's notes, which sit uncommitted in the main checkout alongside the other session's notes.
+
+## 16 Nov 2026 — User: "Push and deploy" — crash fix, T1-04 and deep-link fix live
+
+**Push and deploy**
+- Pushed branch `worktree-agent-a766d54ceca9b6b68` to `main`: `102c050..4aa65ce`, commits `abd2764`, `e4d5293`, `4aa65ce`.
+- No key values in the diff.
+- Vercel serves bundle `index-CJb80IOX.js` within about 10 s of the check.
+- Live `/api/inbox` summary: claims 22; APPROVE 5 / NEEDS A PERSON 10 / REJECT 7; ₹4,83,134 over 17 rows; 5 without value.
+
+**Live walk, desktop (main session, browser pane)**
+- A collector on window `error`, `unhandledrejection` and `console.error`.
+- For each of the six users: sign in, every menu item, one detail (scheme cell / claim review + pager › / stock C&F chip), every other menu item, About, Switch user.
+- **37 steps, 0 failures**: no empty `#root`, no error card, no collected error.
+- The claim reviews ran the live model, so they made real model calls and traces.
+
+**Live walk, 375 px: 13 steps, all PASS, scrollWidth 375 throughout**
+- Signed-out deep link `#/claims/EML-010` → `#/signin` → claims executive lands on `#/claims/EML-010`; the pager goes to EML-021.
+- Inbox shows "Claims 22 / Status queries and other 8".
+- Status tab shows "pending, 14 days past §5.6".
+- Rohan crash path (cell → header Claims) → inbox, then Stock and Schemes.
+- Kavita lands on `#/stock`; Neha lands on `#/claims`.
+- `read_console_messages`: none.
+
+**Screenshot**
+- Neha's inbox at 375 px shows the summary "22 claims · ₹4.8 L claimed (5 without a value) · 5 approve · 10 need a person · 7 reject" and the chips.
+- First card: EML-020 Matrix Medicos ₹26,713, Needs a person, "No invoice quoted §5.4", credit note due 22 Oct 2026.
+
+**Open**
+- This session's notes (from T1-02 onward) are uncommitted in the main checkout, which is now 3 commits behind `origin/main`.
+- The other session's uncommitted `pilot/` edits touch the same front-end files, so the checkout cannot fast-forward until that session commits or sets its work aside.
+- The verifier has not reviewed this slice. Checks so far: the coder's walk, the main session's live walk, and the main session's recompute of the summary.
+
+## 16 Nov 2026 — User: "make the UI in light mode.. currently it is dark mode"
+
+- **Cause:** `web/src/styles.css` had a `@media (prefers-color-scheme: dark)` block that swapped every colour token. The user's device is in dark mode.
+- **Fix:** a main-session trivial edit. The dark block is removed; the light tokens and `color-scheme: light` stay.
+  - The old page (`public/style.css`) has no dark rules.
+  - Made in a new worktree `.claude/worktrees/light-mode` on branch `light-mode` from `origin/main` (`4aa65ce`), because the main checkout is behind and holds the other session's edits.
+- **Checks:** typecheck clean; Vitest 52 passed. New bundle `index-D8QBJHRV.js` + `index-NIveV3gV.css`; the JS hash changes because it references the CSS file.
+- Commit `082b540` on `light-mode`.
+- The push to `main` was **refused by the auto-mode permission check**: this request named the change, not a deploy. Asked the user.
