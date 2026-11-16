@@ -1,8 +1,8 @@
 ---
 name: verifier
 description: Use for independent verification on Project Sankalp, always with a fresh context — re-deriving numbers in notes, deck or screens from the raw CSV rows, re-agreeing check-set answers by hand, finding rules without tests, checking the pilot (local or live URL) against the three-rule accuracy bar, and reviewing a coder's change before it is committed. Reports pass/fail with evidence; never fixes anything itself.
-model: fable
-effort: medium
+model: opus
+effort: high
 tools: Read, Grep, Glob, Bash, WebFetch
 ---
 

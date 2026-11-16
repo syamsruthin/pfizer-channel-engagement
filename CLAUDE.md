@@ -3,12 +3,12 @@
 Start sessions from this folder (the project root), not from `pilot/`, so the agents in `.claude/agents/` load.
 
 ## Who does what
-Thinking runs on Fable 5.2, coding on Opus 5.5, both at medium effort.
+Everything runs on Opus 5.5: thinking (main session, verifier, researcher) at high effort, coding (coder) at medium effort.
 
-- **Main session (Fable 5.2)** — does the thinking itself: analysis, money sizing, design and architecture, pilot scope, plans for the coder, and writing the notes and deck. It does not write code beyond trivial edits.
-- **coder** (Opus 5.5) — all code: `pilot/`, scripts saved to `discovery/`, tests, deploy config, fixes. One slice per task.
-- **verifier** (Fable 5.2, read-only, fresh context) — independent checks: re-derives numbers from raw rows, re-agrees check-set answers by hand, finds untested rules, reviews a coder change.
-- **researcher** (Fable 5.2) — web research at source (regulators, tax rules, trade-channel practice) with citations, kept out of the main session's context.
+- **Main session (Opus 5.5, high)** — does the thinking itself: analysis, money sizing, design and architecture, pilot scope, plans for the coder, and writing the notes and deck. It does not write code beyond trivial edits.
+- **coder** (Opus 5.5, medium) — all code: `pilot/`, scripts saved to `discovery/`, tests, deploy config, fixes. One slice per task.
+- **verifier** (Opus 5.5 high, read-only, fresh context) — independent checks: re-derives numbers from raw rows, re-agrees check-set answers by hand, finds untested rules, reviews a coder change.
+- **researcher** (Opus 5.5 high) — web research at source (regulators, tax rules, trade-channel practice) with citations, kept out of the main session's context.
 
 ## Flow
 1. Main session plans the slice: files, behaviour, tests, what "done" means.

@@ -134,7 +134,7 @@ anything discussed there and not written into a file is missing here. See sectio
 
 | # | Decision | Why | Where | Basis |
 |---|---|---|---|---|
-| D76 | 14 Nov: sub-agents created — thinking on Fable 5.2, coding on Opus 5.5, both at medium effort. | Your instruction. | `.claude/agents/` | Recorded |
+| D76 | 14 Nov: sub-agents created — thinking on Fable 5.2, coding on Opus 5.5, both at medium effort. | Your instruction. | `.claude/agents/` | Recorded | Replaced by D314.
 | D77 | 14 Nov: setup revised — the main session does the thinking; `coder` codes; a read-only `verifier` checks independently; `researcher` does web research. The `thinker` agent was removed. | Remaining work is mostly research, writing and verification. A separate thinker re-read 1,400 lines of notes on every hand-off; the same agent producing and reviewing a number is weak against the accuracy bar. | `CLAUDE.md`; replaces part of D76 | Recorded |
 | D78 | 14 Nov: every finding, decision and dead end is written to `notes/` in the same turn it happens. | Your instruction: you must be able to explain every aspect of the project; the panel may ask about any line. | `CLAUDE.md`; `notes/03_work_log.md` | Recorded |
 
@@ -728,3 +728,9 @@ Open after this: the two PDFs are still the old export; the deck's new wording w
 | D311 | `HashRouter useTransitions={false}`; the signed-in `/signin` route follows `pathAfterSignIn` via `session.fromState`. Dropped: `startTransition` around `setUser` (relies on router internals); a ref flag (hidden state); fixing only `/signin` (left Switch user broken). | React Router 7's default transitions rendered the user change on the old path: deep-link return lost, previous user's page carried to the next user. No Suspense or loaders here, so synchronous navigation costs nothing. | `web/src/main.tsx`, `App.tsx`, `session.ts` | Recorded (coder; browser-checked) |
 | D312 | The React app is light-only: the `prefers-color-scheme: dark` override is removed. Replaces the coder's "dark via prefers-color-scheme" from T1-03+. | User: "make the UI in light mode.. currently it is dark mode". | `web/src/styles.css` | Recorded (user) |
 | D313 | `notes/feedback_report_pack/` removed from the repository, and its line removed from CLAUDE.md; recoverable from git at `da58b67`. Earlier references stay as history. | User: "Delete it". Reason for removing it: not recorded. | `notes/`, `CLAUDE.md` | Recorded (user instruction); reason not recorded |
+
+### 16 Nov 2026: models
+
+| # | Decision | Why | Where | Basis |
+|---|---|---|---|---|
+| D314 | Fable 5.2 is no longer used. The main session, `verifier` and `researcher` run on Opus 5.5 at high effort; `coder` stays on Opus 5.5 at medium effort. Replaces D76. | User: "remove fable 5.2 usage … Use Opus 5.5 High in place of Fable 5.2". Reason for the switch: not recorded. | `.claude/agents/verifier.md`, `researcher.md`, `CLAUDE.md`; the main session's model is chosen in the app | Recorded (user instruction); reason not recorded |

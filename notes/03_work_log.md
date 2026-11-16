@@ -1774,3 +1774,9 @@ User: "There were code changes.. check the App guide docs now if they are up to 
 
 **Not committed**
 - This note's own commit and push were refused by the auto-mode permission check. It is left for the user to commit.
+
+## 16 Nov 2026 — User: "remove fable 5.2 usage … Use Opus 5.5 High in place of Fable 5.2"
+
+- **Changed:** `verifier` and `researcher` agents now run on `model: opus`, `effort: high` (were `fable` / `medium`). `coder` is unchanged (Opus, medium). CLAUDE.md's "Who does what" now names Opus 5.5 for every role (D314, replaces D76).
+- **Not changed:** the history entries that mention Fable (D76, the 14 Nov work-log entry) stay as history. D76 is marked "Replaced by D314".
+- **Main session:** the model is picked in the app's model selector. The session was not switched from here.

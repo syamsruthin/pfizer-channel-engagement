@@ -1,8 +1,8 @@
 ---
 name: researcher
 description: Use for research at source on Project Sankalp that would flood the main session — Indian pharma trade channel practice (C&F agents, stockists, schemes, expiry returns), regulator and tax rules the client documents cite by number (Drugs and Cosmetics Rules, CDSCO, GST treatment of credit notes and expired-goods returns, DPCO/NPPA), and industry benchmarks. Returns cited findings; does not design or code.
-model: fable
-effort: medium
+model: opus
+effort: high
 tools: Read, Grep, Glob, Bash, WebSearch, WebFetch, Write, Edit
 ---
 
