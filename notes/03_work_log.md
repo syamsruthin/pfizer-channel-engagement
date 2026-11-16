@@ -1735,3 +1735,10 @@ User: "There were code changes.. check the App guide docs now if they are up to 
 
 **After this**
 - The main checkout still holds these same edits uncommitted, on the old base. It must be brought to `origin/main`, and its now-committed edits dropped, before anyone commits from it again.
+- Pushed as `5eb9814`. Light theme then reapplied on top, in the same worktree, as `4a72320`.
+  - Same one-block CSS change as `082b540` on the `light-mode` branch. That branch is not used: its bundle would conflict with the rebuilt one.
+  - Vitest 54; bundle `index-CwBD0_OJ.js`.
+- Live after about 100 s.
+- Browser pane emulating `prefers-color-scheme: dark` at 375 px, on a fresh load: body `rgb(244, 245, 247)`, text `rgb(27, 34, 48)` (the light tokens); `#root` rendered; no console errors.
+- A first load showed the old bundle `index-CJb80IOX.js` from the browser cache. A user may need one hard refresh.
+- Live stock API for CF-E01: `found: True`.
