@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  areaOf, DEMO_USERS, demoHeaders, landingPath, loadSession, newSessionId, pathAfterSignIn, saveSession, userById,
+  areaOf, DEMO_USERS, demoHeaders, fromState, landingPath, loadSession, newSessionId, pathAfterSignIn, saveSession, userById,
 } from './session';
 
 // A Storage stand-in: a Map, or one that throws on every call (blocked site data).
@@ -40,6 +40,14 @@ describe('paths', () => {
     expect(pathAfterSignIn(neha, '/stock')).toBe('/claims');
     expect(pathAfterSignIn(neha, '/')).toBe('/claims');
     expect(pathAfterSignIn(neha, undefined)).toBe('/claims');
+  });
+  it('reads the page to return to from the redirect\'s router state, and nothing else', () => {
+    expect(fromState({ from: '/claims/EML-010' })).toBe('/claims/EML-010');
+    expect(fromState(null)).toBeUndefined();
+    expect(fromState(undefined)).toBeUndefined();
+    expect(fromState({ order: ['EML-001'] })).toBeUndefined();
+    expect(fromState({ from: 42 })).toBeUndefined();
+    expect(fromState({ from: 'https://example.com/' })).toBeUndefined();
   });
 });
 

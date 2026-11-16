@@ -62,6 +62,9 @@ summary line, chips by recommendation, text filter, sort (credit note due then v
 Pure helpers in `web/src/inbox.ts`. A row opens `#/claims/:id`, whose ‹ › follows the order the inbox showed. No "days left".
 Done: pytest pins the summary (22 claims, ₹4,83,134 over 17 with a value, 5 / 10 / 7; 5 status queries, 3 not a claim);
 Vitest covers tabs, sort, filter, chips, pager, words; cards at 375 px with no sideways scroll.
+Follow-up: a signed-out deep link (`#/claims/EML-010`) now returns there after sign-in when it is in the user's menu
+(`session.fromState`; the signed-in `/signin` route uses `pathAfterSignIn`), and Switch user no longer carries the old page
+to the next user: `HashRouter useTransitions={false}` in `main.tsx`, so a navigation renders with the state change beside it.
 
 ## Previous task
 Crash fix: Schemes → open a cell → Claims went blank ("T is not a function"). The detail's effect was a concise arrow

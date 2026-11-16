@@ -109,7 +109,9 @@ result of `view: "email"`), `#/schemes`, `#/stock` (one C&F, or all six as six r
 Sign-in is simulated: the demo user and a random session id are kept in `localStorage` (the app works without it) and
 sent as `X-Demo-User` and `X-Session-Id` on every request. `/api/run` passes them to `run()` as `user_id` and
 `session_id`, which go to trace metadata only; a value that is missing, longer than 64 characters or not made of
-letters, digits, `_ . : -` becomes `None`. Each role sees its own menu; this is enforced in the browser only and is not
+letters, digits, `_ . : -` becomes `None`. A signed-out visit to a screen goes to sign-in and, after it, back to that screen
+if it is in the user's menu, else to their start page. The router runs without React transitions (`useTransitions={false}`),
+so a navigation renders together with the sign-in or Switch user beside it. Each role sees its own menu; this is enforced in the browser only and is not
 security. No decision is recorded yet. A screen that throws while it renders or runs an effect shows a card ("This screen
 hit an error", the message, a link to the start page, Reload) instead of a blank page; the header keeps working and
 moving to another screen clears it. Every effect has a block body (`src/effects.test.ts` fails otherwise).

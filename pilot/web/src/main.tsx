@@ -6,7 +6,9 @@ import './styles.css';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <HashRouter>
+    {/* No transitions: a navigation then renders together with the state change beside it (sign-in, Switch user),
+        so the app never renders the new user on the old page, or no user on the old page, in between. */}
+    <HashRouter useTransitions={false}>
       <App />
     </HashRouter>
   </StrictMode>,

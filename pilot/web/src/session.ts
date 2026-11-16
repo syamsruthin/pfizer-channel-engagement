@@ -45,6 +45,12 @@ export function pathAfterSignIn(u: DemoUser, from: string | undefined): string {
   return landingPath(u);
 }
 
+// The page that sent a signed-out visitor to sign in, from the router state the redirect set; undefined if none or not a path.
+export function fromState(state: unknown): string | undefined {
+  const from = (state as { from?: unknown } | null)?.from;
+  return typeof from === 'string' && from.startsWith('/') ? from : undefined;
+}
+
 export function newSessionId(random: () => number = Math.random): string {
   let s = 's-';
   for (let i = 0; i < 16; i++) s += Math.floor(random() * 36).toString(36);

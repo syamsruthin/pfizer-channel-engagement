@@ -9,7 +9,7 @@ import Schemes from './Schemes';
 import SignIn from './SignIn';
 import Stock from './Stock';
 import {
-  AREA_LABEL, areaOf, currentSession, landingPath, newSessionId, pathAfterSignIn, setCurrentSession, userById, type DemoUser,
+  AREA_LABEL, areaOf, currentSession, fromState, landingPath, newSessionId, pathAfterSignIn, setCurrentSession, userById, type DemoUser,
 } from './session';
 
 export default function App() {
@@ -20,8 +20,7 @@ export default function App() {
   function signIn(u: DemoUser) {
     setCurrentSession({ userId: u.id, sessionId: newSessionId() });
     setUser(u);
-    const from = (location.state as { from?: string } | null)?.from;
-    navigate(pathAfterSignIn(u, from), { replace: true });
+    navigate(pathAfterSignIn(u, fromState(location.state)), { replace: true });
   }
 
   function switchUser() {
@@ -70,7 +69,8 @@ export default function App() {
         <ScreenErrorBoundary resetKey={location.pathname} home={landingPath(user)}>
           {allowed ? (
             <Routes>
-              <Route path="/signin" element={<Navigate to={landingPath(user)} replace />} />
+              {/* A signed-in user on /signin goes on to the page that sent them to sign in, as signIn does. */}
+              <Route path="/signin" element={<Navigate to={pathAfterSignIn(user, fromState(location.state))} replace />} />
               <Route path="/claims" element={<Claims />} />
               <Route path="/claims/:id" element={<ClaimReview />} />
               <Route path="/schemes" element={<Schemes />} />
