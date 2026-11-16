@@ -1,4 +1,6 @@
-// Shared pieces: badge, money, evidence drawer, loading and error states.
+// Shared pieces: badge, money, evidence drawer, loading and error states, and the screen error boundary.
+import { Component, type ReactNode } from 'react';
+import { Link } from 'react-router-dom';
 import { count, inr, inrExact } from './format';
 import type { Evidence } from './types';
 import { fieldLabel, recTone, recWord, statusTone, statusWord, TONE_ICON, type Tone } from './words';
@@ -75,4 +77,35 @@ export function CostLine({ cost, noteBy }: { cost: { model_calls: number; tokens
       {cost.model_calls} model {cost.model_calls === 1 ? 'call' : 'calls'} · {count(cost.tokens)} tokens · {cost.seconds} s
     </p>
   );
+}
+
+// Catches an error while a screen renders or runs an effect, so the page shows a card instead of going blank.
+// The header stays outside it and keeps working. A new route (resetKey) clears the error. React has no hook for this,
+// so it is a class component.
+type BoundaryProps = { resetKey: string; home: string; children: ReactNode };
+export class ScreenErrorBoundary extends Component<BoundaryProps, { error: Error | null }> {
+  state = { error: null as Error | null };
+
+  static getDerivedStateFromError(error: unknown) {
+    return { error: error instanceof Error ? error : new Error(String(error)) };
+  }
+
+  componentDidUpdate(prev: BoundaryProps) {
+    if (prev.resetKey !== this.props.resetKey && this.state.error) this.setState({ error: null });
+  }
+
+  render() {
+    const { error } = this.state;
+    if (!error) return this.props.children;
+    return (
+      <div className="card error" role="alert">
+        <p><b>This screen hit an error.</b></p>
+        <p className="muted small">{error.message || 'No message.'}</p>
+        <p>
+          <Link to={this.props.home}>Go to your start page</Link> or{' '}
+          <button className="link" onClick={() => window.location.reload()}>Reload</button>
+        </p>
+      </div>
+    );
+  }
 }

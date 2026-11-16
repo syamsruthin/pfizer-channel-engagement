@@ -126,7 +126,11 @@ export default function Schemes() {
 
 function CellDetail({ r, onClose }: { r: SchemeRow; onClose: () => void }) {
   const box = useRef<HTMLDivElement>(null);
-  useEffect(() => box.current?.scrollIntoView({ block: 'nearest' }), [r]);   // bring the detail into view on a new pick
+  // Bring the detail into view on a new pick. A block body, so the effect returns nothing: current Chrome returns a
+  // Promise from scrollIntoView, and React would keep that as the cleanup and call it on unmount (a blank page).
+  useEffect(() => {
+    box.current?.scrollIntoView({ block: 'nearest' });
+  }, [r]);
   return (
     <div className="card detail" aria-live="polite" ref={box}>
       <div className="line-head">

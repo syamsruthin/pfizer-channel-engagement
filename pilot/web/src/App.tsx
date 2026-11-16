@@ -4,6 +4,7 @@ import About from './About';
 import { forgetResults } from './api';
 import ClaimReview from './ClaimReview';
 import Claims from './Claims';
+import { ScreenErrorBoundary } from './components';
 import Schemes from './Schemes';
 import SignIn from './SignIn';
 import Stock from './Stock';
@@ -38,11 +39,13 @@ export default function App() {
           <Link to="/about" className="sim">Simulation</Link>
         </header>
         <main>
-          <Routes>
-            <Route path="/signin" element={<SignIn onPick={signIn} />} />
-            <Route path="/about" element={<About />} />
-            <Route path="*" element={<Navigate to="/signin" replace state={{ from: location.pathname }} />} />
-          </Routes>
+          <ScreenErrorBoundary resetKey={location.pathname} home="/signin">
+            <Routes>
+              <Route path="/signin" element={<SignIn onPick={signIn} />} />
+              <Route path="/about" element={<About />} />
+              <Route path="*" element={<Navigate to="/signin" replace state={{ from: location.pathname }} />} />
+            </Routes>
+          </ScreenErrorBoundary>
         </main>
       </>
     );
@@ -64,23 +67,25 @@ export default function App() {
         </div>
       </header>
       <main>
-        {allowed ? (
-          <Routes>
-            <Route path="/signin" element={<Navigate to={landingPath(user)} replace />} />
-            <Route path="/claims" element={<Claims />} />
-            <Route path="/claims/:id" element={<ClaimReview />} />
-            <Route path="/schemes" element={<Schemes />} />
-            <Route path="/stock" element={<Stock startCnf={user.cnf} />} />
-            <Route path="/about" element={<About />} />
-            <Route path="/" element={<Navigate to={landingPath(user)} replace />} />
-            <Route path="*" element={<p className="card">Page not found. <Link to={landingPath(user)}>Go to your start page</Link>.</p>} />
-          </Routes>
-        ) : (
-          <p className="card">
-            {AREA_LABEL[area!]} is not in the menu for {user.role}. Switch user to see it. (This is a demo of who uses what,
-            enforced in the browser only.)
-          </p>
-        )}
+        <ScreenErrorBoundary resetKey={location.pathname} home={landingPath(user)}>
+          {allowed ? (
+            <Routes>
+              <Route path="/signin" element={<Navigate to={landingPath(user)} replace />} />
+              <Route path="/claims" element={<Claims />} />
+              <Route path="/claims/:id" element={<ClaimReview />} />
+              <Route path="/schemes" element={<Schemes />} />
+              <Route path="/stock" element={<Stock startCnf={user.cnf} />} />
+              <Route path="/about" element={<About />} />
+              <Route path="/" element={<Navigate to={landingPath(user)} replace />} />
+              <Route path="*" element={<p className="card">Page not found. <Link to={landingPath(user)}>Go to your start page</Link>.</p>} />
+            </Routes>
+          ) : (
+            <p className="card">
+              {AREA_LABEL[area!]} is not in the menu for {user.role}. Switch user to see it. (This is a demo of who uses what,
+              enforced in the browser only.)
+            </p>
+          )}
+        </ScreenErrorBoundary>
       </main>
     </>
   );

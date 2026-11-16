@@ -106,7 +106,9 @@ Sign-in is simulated: the demo user and a random session id are kept in `localSt
 sent as `X-Demo-User` and `X-Session-Id` on every request. `/api/run` passes them to `run()` as `user_id` and
 `session_id`, which go to trace metadata only; a value that is missing, longer than 64 characters or not made of
 letters, digits, `_ . : -` becomes `None`. Each role sees its own menu; this is enforced in the browser only and is not
-security. No decision is recorded yet.
+security. No decision is recorded yet. A screen that throws while it renders or runs an effect shows a card ("This screen
+hit an error", the message, a link to the start page, Reload) instead of a blank page; the header keeps working and
+moving to another screen clears it. Every effect has a block body (`src/effects.test.ts` fails otherwise).
 ```bash
 cd web && npm install
 npm run dev          # http://localhost:5173/app/ , /api goes to uvicorn on port 8000

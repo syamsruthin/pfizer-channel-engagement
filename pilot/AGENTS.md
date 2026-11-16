@@ -56,6 +56,14 @@ uvicorn app:app --reload           # / redirects to the React app at /app/; old 
 cd web && npm ci && npm run typecheck && npm test -- --run && npm run build   # Node 20 or 22; rebuild after any change in web/src
 
 ## Current task
+Crash fix: Schemes → open a cell → Claims went blank ("T is not a function"). The detail's effect was a concise arrow
+returning `scrollIntoView(...)`, which current Chrome makes a Promise; React called it as the cleanup on unmount.
+Every `useEffect` now has a block body; `web/src/effects.test.ts` fails on a concise-arrow effect in any screen. A plain
+class error boundary (`ScreenErrorBoundary` in `components.tsx`) wraps the routed screen: an error shows a card with the
+message, a link to the start page and Reload; the header stays; a new route clears it.
+Done: Vitest guard passes; Schemes → cell → Claims shows the Claims screen.
+
+## Previous task
 T1-02: stored readings and `GET /api/inbox`. `scripts/read_emails.py` stores the model's raw form for each of the 30 emails in
 `data/email_readings.json`. A request with `stored_form` skips `read_email` (code node `use_stored_form`), then the same rules;
 `template_only` makes `explain` use the template. Each email line gets `value_inr` (packs x PTS, from the value check), the email a total. The inbox row's value is what the email
@@ -69,13 +77,12 @@ only on APPROVE / NEEDS A PERSON, from the original's register date for a resubm
 differs; an outer unit counts only when attached to a number ("43 boxes"). Done: tests pin EML-019/020/021/022/023/024/025,
 EML-006/008 and run_many's error row; no recommendation changes except status queries found in the register; pytest passes with no keys.
 
-## Previous task
+## Earlier tasks
 Wording fix, M1 + M2. M1: the scheme note and the old page say the expected-back figure covers every pair with stock,
 including those to leave out (not "the rest"); old page label "Decision owner:". M2: the explain prompt names the rule behind
 the recommendation and never says a decision was made; `explain` falls back to the template on decision wording.
 Done: tests pin the scheme wording, each blocked phrasing, the allowed ones and the template; pytest and check set 20/20 pass.
 
-## Earlier task
 T0-02b: tracing moves to LangSmith, keeping every behaviour of T0-02. `run()` makes a uuid4 run id, passes
 a `LangChainTracer` with that id, run name, tag and metadata in the `graph.invoke` config when `LANGSMITH_API_KEY` is set,
 and returns `trace: {"id": ...}` only if the client flushed within 3 s, else `trace: None`. `user_id` and `session_id` go to
