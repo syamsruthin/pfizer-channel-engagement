@@ -1750,3 +1750,27 @@ User: "There were code changes.. check the App guide docs now if they are up to 
 - The files stay in git history: `git show da58b67:notes/feedback_report_pack/<file>`.
 - What was taken from the pack is already in the notes (D207–D223 and the feedback-pack entries in this log). Earlier mentions of the folder in the notes and in `production_plan/06` are left as history.
 - Why it was deleted: the user's instruction. The other session had already deleted it on disk without recording a reason; that reason is still not recorded.
+
+## 16 Nov 2026 — User: "update the main checkout to origin/main"
+
+**Check before discarding** (lesson from 15 Nov: confirm before discarding uncommitted work)
+- No file had been edited after the 16:15 merge.
+- Every locally modified file is identical to `origin/main`, or every line it added is present there: CLAUDE.md, notes 02/03, `types.ts`, `screens.test.ts`.
+- The only local-only file was the other session's stale bundle `index-BmyOvWwY.js`, built before T1-04 and superseded.
+
+**Backup**
+- Tracked changes: branch `backup/main-checkout-2026-11-16` (`6ab331a`, made with `git stash create`, so the shared stash list is untouched).
+- Untracked files (11): copied to the scratchpad.
+
+**Update**
+- `git reset --hard origin/main` → `310c5fd`; the stale bundle removed.
+- `main...origin/main` is level and clean.
+- `index.html` references `index-CwBD0_OJ.js` / `index-NIveV3gV.css`, both present.
+- pytest: 184 passed (keys cleared).
+
+**Cleanup**
+- Removed the helper worktrees `notes-sync`, `light-mode` and `agent-a766d54ceca9b6b68`.
+- Their branches remain: `notes-sync`, `light-mode`, `worktree-agent-a766d54ceca9b6b68`.
+
+**Not committed**
+- This note's own commit and push were refused by the auto-mode permission check. It is left for the user to commit.
