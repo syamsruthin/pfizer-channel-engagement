@@ -1742,3 +1742,11 @@ User: "There were code changes.. check the App guide docs now if they are up to 
 - Browser pane emulating `prefers-color-scheme: dark` at 375 px, on a fresh load: body `rgb(244, 245, 247)`, text `rgb(27, 34, 48)` (the light tokens); `#root` rendered; no console errors.
 - A first load showed the old bundle `index-CJb80IOX.js` from the browser cache. A user may need one hard refresh.
 - Live stock API for CF-E01: `found: True`.
+
+## 16 Nov 2026 — User: "Delete it" (`notes/feedback_report_pack/`)
+
+- Deleted the folder from the repository: 13 files, the outside review's files 01–11, README, and our analysis `12_our_analysis_of_this_pack.md`.
+- Removed its line from CLAUDE.md's list of notes.
+- The files stay in git history: `git show da58b67:notes/feedback_report_pack/<file>`.
+- What was taken from the pack is already in the notes (D207–D223 and the feedback-pack entries in this log). Earlier mentions of the folder in the notes and in `production_plan/06` are left as history.
+- Why it was deleted: the user's instruction. The other session had already deleted it on disk without recording a reason; that reason is still not recorded.

@@ -27,7 +27,6 @@ The user must be able to explain every aspect and decision of this project. Noth
 - `notes/03_work_log.md` — every piece of work in order: what was done, what it found, what it changed, dead ends included.
 - `notes/04_domain_onboarding/` — pharma domain and project onboarding guide for a newcomer: channel, terms, stakeholders, every email and voice note, scenarios, workflow, requirements, and a central traceability matrix (README explains the labels and source keys).
 - `notes/05_app_guide/` — the pilot screen by screen: how to use each tab, what every label, badge, check and figure means, how it is worked out, and a demo script with likely questions (README is the index).
-- `notes/feedback_report_pack/` — an outside review of the project zip (files 01–11, README) and our analysis of it (`12_our_analysis_of_this_pack.md`): what to take, adapt and drop.
 
 Rules:
 - Write to the notes in the same turn the work happens, before reporting it as done. Work that is not in the notes is not finished.
