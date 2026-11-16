@@ -14,7 +14,9 @@ One tool for three named owners at the client, on static extracts to 30 Sep 2026
 ## Architecture
 One LangGraph graph in `agent/graph.py` (diagram in its docstring).
 - Model nodes (2): `read_email` fills a form from one email; `explain` writes the closing note for a claim.
-- Code nodes: `verify_form`, `check_lines`, `claim_status`, `not_a_claim`, `reader_failed`, `scheme`, `stock`.
+- Code nodes: `verify_form`, `check_lines`, `claim_status`, `not_a_claim`, `reader_failed`, `scheme`, `stock`, `use_stored_form`.
+- An email request with `stored_form` (the inbox, from `data/email_readings.json`) skips `read_email`; `template_only` makes
+  `explain` use the template. `/api/inbox` (`agent/inbox.py`) runs all 30 that way: no model call, one trace.
 - `claim_status` also shows a register claim's wait for its credit note against §5.6, as a note that never changes the recommendation.
 - `check_lines` matches a line the model labels a resubmission to its original in the register (`rules.check_resubmitted_line`, stockist and batch);
   the label alone changes no rule.
@@ -54,17 +56,24 @@ uvicorn app:app --reload           # / redirects to the React app at /app/; old 
 cd web && npm ci && npm run typecheck && npm test -- --run && npm run build   # Node 20 or 22; rebuild after any change in web/src
 
 ## Current task
+T1-02: stored readings and `GET /api/inbox`. `scripts/read_emails.py` stores the model's raw form for each of the 30 emails in
+`data/email_readings.json`. A request with `stored_form` skips `read_email` (code node `use_stored_form`), then the same rules;
+`template_only` makes `explain` use the template. Each email line gets `value_inr` (packs x PTS, from the value check), the email a total. The inbox row's value is what the email
+claims (packs as read x PTS, `rules.value_at_pts`), with a `value_note` when the checked amount differs.
+`/api/inbox` runs all 30 stored readings, no model call, one trace when tracing is on.
+Done: tests show 30 rows, zero model calls, and the check set's email answers; pytest passes with no keys.
+Follow-up (verifier findings): a status query whose claim is in the register shows no recommendation but a `status_answer`
+(register status, receipt, credit-note due, days past §5.6 at the data date) and the register's claim value; `credit_note_due`
+only on APPROVE / NEEDS A PERSON, from the original's register date for a resubmission chasing a pending claim; the inbox
+`value_inr` is what the email claims (packs as read x PTS, `rules.value_at_pts`), with `value_note` where the checked amount
+differs; an outer unit counts only when attached to a number ("43 boxes"). Done: tests pin EML-019/020/021/022/023/024/025,
+EML-006/008 and run_many's error row; no recommendation changes except status queries found in the register; pytest passes with no keys.
+
+## Previous task
 Wording fix, M1 + M2. M1: the scheme note and the old page say the expected-back figure covers every pair with stock,
 including those to leave out (not "the rest"); old page label "Decision owner:". M2: the explain prompt names the rule behind
 the recommendation and never says a decision was made; `explain` falls back to the template on decision wording.
 Done: tests pin the scheme wording, each blocked phrasing, the allowed ones and the template; pytest and check set 20/20 pass.
-
-## Previous task
-T1-03+: demo sign-in, app shell and role screens in `web/`, on the existing APIs. `#/signin` (demo users as cards, no password,
-labelled simulated), a shell with role menu and switch-user, `#/claims` inbox, `#/claims/:id` review (`view: "email"`),
-`#/schemes`, `#/stock`, `#/about`. Every request sends `X-Demo-User` and `X-Session-Id`; `/api/run` passes them to `run()` as
-`user_id` / `session_id` (trace metadata only). `/` redirects to `/app/`; the old page moves to `/classic`.
-Done: pytest, typecheck, Vitest and build pass; checked at 375 px and desktop. No decision buttons, no stored readings, no `#/log`.
 
 ## Earlier task
 T0-02b: tracing moves to LangSmith, keeping every behaviour of T0-02. `run()` makes a uuid4 run id, passes

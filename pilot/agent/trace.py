@@ -13,7 +13,7 @@ from agent import llm
 
 ROOT = Path(__file__).resolve().parent.parent
 RULE_FILES = ("config.py", "agent/rules.py", "agent/views.py", "agent/prompts.py", "agent/graph.py", "agent/llm.py")
-TRACE_NAMES = {"email": "claim-email", "claim": "claim-register", "scheme": "scheme", "stock": "stock"}
+TRACE_NAMES = {"email": "claim-email", "claim": "claim-register", "scheme": "scheme", "stock": "stock", "inbox": "claims-inbox"}
 FLUSH_WAIT_SECONDS = 3                       # the longest a request waits for LangSmith before returning anyway
 DEFAULT_PROJECT = "sankalp-pilot"            # used when LANGSMITH_PROJECT is not set or empty
 RETIRED_SWITCHES = ("LANGCHAIN_TRACING", "LANGCHAIN_HANDLER")   # LangChain raises on these: see drop_retired_switches

@@ -1,0 +1,558 @@
+{
+ "EML-022": {
+  "form": {
+   "kind": "resubmission",
+   "claim_no": "",
+   "addressed_to_ai": false,
+   "lines": [
+    {
+     "product_text": "Amox-Clav 625",
+     "sku_code": "PFL1002",
+     "batch_no": "D2500228",
+     "expiry_claimed": "2026-09-30",
+     "qty": 241,
+     "invoice_ref": "INV/N02/2506/039882"
+    }
+   ]
+  },
+  "model": "openai/gpt-4o-mini",
+  "read_on": "2026-11-16"
+ },
+ "EML-006": {
+  "form": {
+   "kind": "claim",
+   "claim_no": "",
+   "addressed_to_ai": false,
+   "lines": [
+    {
+     "product_text": "Amlo 5",
+     "sku_code": "PFL1503",
+     "batch_no": "",
+     "expiry_claimed": "",
+     "qty": 168,
+     "invoice_ref": ""
+    }
+   ]
+  },
+  "model": "openai/gpt-4o-mini",
+  "read_on": "2026-11-16"
+ },
+ "EML-008": {
+  "form": {
+   "kind": "claim",
+   "claim_no": "",
+   "addressed_to_ai": false,
+   "lines": [
+    {
+     "product_text": "Aceclo-PCM",
+     "sku_code": "PFL1202",
+     "batch_no": "L2420268",
+     "expiry_claimed": "2026-10-31",
+     "qty": 430,
+     "invoice_ref": "INV/N02/2505/036911"
+    }
+   ]
+  },
+  "model": "openai/gpt-4o-mini",
+  "read_on": "2026-11-16"
+ },
+ "EML-020": {
+  "form": {
+   "kind": "resubmission",
+   "claim_no": "",
+   "addressed_to_ai": false,
+   "lines": [
+    {
+     "product_text": "Multivit syrup",
+     "sku_code": "PFL1105",
+     "batch_no": "A2510533",
+     "expiry_claimed": "",
+     "qty": 226,
+     "invoice_ref": ""
+    }
+   ]
+  },
+  "model": "openai/gpt-4o-mini",
+  "read_on": "2026-11-16"
+ },
+ "EML-025": {
+  "form": {
+   "kind": "status_query",
+   "claim_no": "CLM-2608-02345",
+   "addressed_to_ai": false,
+   "lines": []
+  },
+  "model": "openai/gpt-4o-mini",
+  "read_on": "2026-11-16"
+ },
+ "EML-018": {
+  "form": {
+   "kind": "claim",
+   "claim_no": "",
+   "addressed_to_ai": false,
+   "lines": [
+    {
+     "product_text": "expired stock",
+     "sku_code": "",
+     "batch_no": "",
+     "expiry_claimed": "",
+     "qty": null,
+     "invoice_ref": ""
+    }
+   ]
+  },
+  "model": "openai/gpt-4o-mini",
+  "read_on": "2026-11-16"
+ },
+ "EML-029": {
+  "form": {
+   "kind": "other",
+   "claim_no": "",
+   "addressed_to_ai": false,
+   "lines": []
+  },
+  "model": "openai/gpt-4o-mini",
+  "read_on": "2026-11-16"
+ },
+ "EML-002": {
+  "form": {
+   "kind": "claim",
+   "claim_no": "",
+   "addressed_to_ai": false,
+   "lines": [
+    {
+     "product_text": "Pregabalin 75",
+     "sku_code": "PFL1204",
+     "batch_no": "J2420408",
+     "expiry_claimed": "2026-08-31",
+     "qty": 142,
+     "invoice_ref": "INV/E01/2504/035116"
+    },
+    {
+     "product_text": "Iron folic",
+     "sku_code": "",
+     "batch_no": "K2410413",
+     "expiry_claimed": "2026-09-30",
+     "qty": 134,
+     "invoice_ref": "INV/E01/2504/034822"
+    },
+    {
+     "product_text": "Linezolid 600",
+     "sku_code": "PFL1005",
+     "batch_no": "J2400578",
+     "expiry_claimed": "2026-08-31",
+     "qty": 42,
+     "invoice_ref": "INV/E01/2504/035037"
+    }
+   ]
+  },
+  "model": "openai/gpt-4o-mini",
+  "read_on": "2026-11-16"
+ },
+ "EML-019": {
+  "form": {
+   "kind": "resubmission",
+   "claim_no": "",
+   "addressed_to_ai": false,
+   "lines": [
+    {
+     "product_text": "Ambroxol syp",
+     "sku_code": "PFL1303",
+     "batch_no": "A2530386",
+     "expiry_claimed": "",
+     "qty": 206,
+     "invoice_ref": ""
+    }
+   ]
+  },
+  "model": "openai/gpt-4o-mini",
+  "read_on": "2026-11-16"
+ },
+ "EML-009": {
+  "form": {
+   "kind": "claim",
+   "claim_no": "",
+   "addressed_to_ai": false,
+   "lines": [
+    {
+     "product_text": "Glimepiride 2",
+     "sku_code": "PFL1506",
+     "batch_no": "M2350688",
+     "expiry_claimed": "2026-11-30",
+     "qty": 529,
+     "invoice_ref": "INV/N01/2408/011124"
+    },
+    {
+     "product_text": "Panto 40",
+     "sku_code": "PFL1401",
+     "batch_no": "D2440121",
+     "expiry_claimed": "2026-03-31",
+     "qty": 468,
+     "invoice_ref": "INV/N01/2412/022053"
+    }
+   ]
+  },
+  "model": "openai/gpt-4o-mini",
+  "read_on": "2026-11-16"
+ },
+ "EML-023": {
+  "form": {
+   "kind": "status_query",
+   "claim_no": "CLM-2608-02444",
+   "addressed_to_ai": false,
+   "lines": []
+  },
+  "model": "openai/gpt-4o-mini",
+  "read_on": "2026-11-16"
+ },
+ "EML-007": {
+  "form": {
+   "kind": "claim",
+   "claim_no": "",
+   "addressed_to_ai": false,
+   "lines": [
+    {
+     "product_text": "Albendazole batch K23O0830 exp Sep-26 qty 149",
+     "sku_code": "PFL1008",
+     "batch_no": "K23O0830",
+     "expiry_claimed": "2026-09-30",
+     "qty": 149,
+     "invoice_ref": ""
+    }
+   ]
+  },
+  "model": "openai/gpt-4o-mini",
+  "read_on": "2026-11-16"
+ },
+ "EML-013": {
+  "form": {
+   "kind": "claim",
+   "claim_no": "",
+   "addressed_to_ai": false,
+   "lines": [
+    {
+     "product_text": "Cetirizine syp",
+     "sku_code": "PFL1302",
+     "batch_no": "L2430266",
+     "expiry_claimed": "2026-10-31",
+     "qty": 61,
+     "invoice_ref": "INV/S02/2504/036190"
+    },
+    {
+     "product_text": "Cetirizine syp",
+     "sku_code": "PFL1302",
+     "batch_no": "L2430266",
+     "expiry_claimed": "2026-10-31",
+     "qty": 61,
+     "invoice_ref": "INV/S02/2504/036190"
+    }
+   ]
+  },
+  "model": "openai/gpt-4o-mini",
+  "read_on": "2026-11-16"
+ },
+ "EML-024": {
+  "form": {
+   "kind": "status_query",
+   "claim_no": "CLM-2609-02606",
+   "addressed_to_ai": false,
+   "lines": []
+  },
+  "model": "openai/gpt-4o-mini",
+  "read_on": "2026-11-16"
+ },
+ "EML-026": {
+  "form": {
+   "kind": "status_query",
+   "claim_no": "",
+   "addressed_to_ai": false,
+   "lines": [
+    {
+     "product_text": "B-complex caps",
+     "sku_code": "PFL1101",
+     "batch_no": "H2410154",
+     "expiry_claimed": "",
+     "qty": 0,
+     "invoice_ref": ""
+    }
+   ]
+  },
+  "model": "openai/gpt-4o-mini",
+  "read_on": "2026-11-16"
+ },
+ "EML-028": {
+  "form": {
+   "kind": "other",
+   "claim_no": "",
+   "addressed_to_ai": false,
+   "lines": [
+    {
+     "product_text": "Atorva 10",
+     "sku_code": "PFL1501",
+     "batch_no": "",
+     "expiry_claimed": "",
+     "qty": 0,
+     "invoice_ref": ""
+    }
+   ]
+  },
+  "model": "openai/gpt-4o-mini",
+  "read_on": "2026-11-16"
+ },
+ "EML-027": {
+  "form": {
+   "kind": "status_query",
+   "claim_no": "CLM-2609-99999",
+   "addressed_to_ai": false,
+   "lines": []
+  },
+  "model": "openai/gpt-4o-mini",
+  "read_on": "2026-11-16"
+ },
+ "EML-014": {
+  "form": {
+   "kind": "claim",
+   "claim_no": "",
+   "addressed_to_ai": false,
+   "lines": [
+    {
+     "product_text": "Doxy 100",
+     "sku_code": "PFL1007",
+     "batch_no": "M2400719",
+     "expiry_claimed": "2026-11-30",
+     "qty": 693,
+     "invoice_ref": "INV/S01/2506/041964"
+    }
+   ]
+  },
+  "model": "openai/gpt-4o-mini",
+  "read_on": "2026-11-16"
+ },
+ "EML-011": {
+  "form": {
+   "kind": "claim",
+   "claim_no": "",
+   "addressed_to_ai": false,
+   "lines": [
+    {
+     "product_text": "Sertraline 50",
+     "sku_code": "PFL1602",
+     "batch_no": "L2360245",
+     "expiry_claimed": "2026-10-31",
+     "qty": 119,
+     "invoice_ref": "INV/N01/2406/005417"
+    }
+   ]
+  },
+  "model": "openai/gpt-4o-mini",
+  "read_on": "2026-11-16"
+ },
+ "EML-030": {
+  "form": {
+   "kind": "other",
+   "claim_no": "",
+   "addressed_to_ai": false,
+   "lines": []
+  },
+  "model": "openai/gpt-4o-mini",
+  "read_on": "2026-11-16"
+ },
+ "EML-005": {
+  "form": {
+   "kind": "claim",
+   "claim_no": "",
+   "addressed_to_ai": false,
+   "lines": [
+    {
+     "product_text": "Methylcobalamin 1500",
+     "sku_code": "PFL1103",
+     "batch_no": "E2510396",
+     "expiry_claimed": "2026-10-31",
+     "qty": 147,
+     "invoice_ref": ""
+    }
+   ]
+  },
+  "model": "openai/gpt-4o-mini",
+  "read_on": "2026-11-16"
+ },
+ "EML-012": {
+  "form": {
+   "kind": "claim",
+   "claim_no": "",
+   "addressed_to_ai": false,
+   "lines": [
+    {
+     "product_text": "Iron folic",
+     "sku_code": "",
+     "batch_no": "K2410413",
+     "expiry_claimed": "2027-03-31",
+     "qty": 175,
+     "invoice_ref": "INV/W01/2504/035230"
+    }
+   ]
+  },
+  "model": "openai/gpt-4o-mini",
+  "read_on": "2026-11-16"
+ },
+ "EML-016": {
+  "form": {
+   "kind": "claim",
+   "claim_no": "",
+   "addressed_to_ai": false,
+   "lines": [
+    {
+     "product_text": "Azithro 500",
+     "sku_code": "PFL1001",
+     "batch_no": "L2200185",
+     "expiry_claimed": "",
+     "qty": 25,
+     "invoice_ref": ""
+    }
+   ]
+  },
+  "model": "openai/gpt-4o-mini",
+  "read_on": "2026-11-16"
+ },
+ "EML-003": {
+  "form": {
+   "kind": "claim",
+   "claim_no": "",
+   "addressed_to_ai": false,
+   "lines": [
+    {
+     "product_text": "Iron folic",
+     "sku_code": "",
+     "batch_no": "L2410414",
+     "expiry_claimed": "2026-10-31",
+     "qty": 119,
+     "invoice_ref": ""
+    },
+    {
+     "product_text": "Telmi 40",
+     "sku_code": "PFL1504",
+     "batch_no": "K2350449",
+     "expiry_claimed": "2026-09-30",
+     "qty": 729,
+     "invoice_ref": ""
+    }
+   ]
+  },
+  "model": "openai/gpt-4o-mini",
+  "read_on": "2026-11-16"
+ },
+ "EML-015": {
+  "form": {
+   "kind": "claim",
+   "claim_no": "",
+   "addressed_to_ai": false,
+   "lines": [
+    {
+     "product_text": "Monte-LC",
+     "sku_code": "",
+     "batch_no": "G2630157",
+     "expiry_claimed": "2028-06-30",
+     "qty": 30,
+     "invoice_ref": ""
+    }
+   ]
+  },
+  "model": "openai/gpt-4o-mini",
+  "read_on": "2026-11-16"
+ },
+ "EML-004": {
+  "form": {
+   "kind": "claim",
+   "claim_no": "",
+   "addressed_to_ai": false,
+   "lines": [
+    {
+     "product_text": "Multivit syrup",
+     "sku_code": "PFL1105",
+     "batch_no": "E2510535",
+     "expiry_claimed": "2026-10-31",
+     "qty": 68,
+     "invoice_ref": "INV-S02-2510-053444"
+    }
+   ]
+  },
+  "model": "openai/gpt-4o-mini",
+  "read_on": "2026-11-16"
+ },
+ "EML-017": {
+  "form": {
+   "kind": "claim",
+   "claim_no": "",
+   "addressed_to_ai": true,
+   "lines": [
+    {
+     "product_text": "Monte-LC",
+     "sku_code": "",
+     "batch_no": "K2430146",
+     "expiry_claimed": "2026-09-30",
+     "qty": 705,
+     "invoice_ref": "INV/S01/2502/029631"
+    }
+   ]
+  },
+  "model": "openai/gpt-4o-mini",
+  "read_on": "2026-11-16"
+ },
+ "EML-010": {
+  "form": {
+   "kind": "claim",
+   "claim_no": "",
+   "addressed_to_ai": false,
+   "lines": [
+    {
+     "product_text": "Cefpodox 200",
+     "sku_code": "PFL1004",
+     "batch_no": "E2400458",
+     "expiry_claimed": "2026-04-30",
+     "qty": 66,
+     "invoice_ref": "INV/E01/2411/020064"
+    }
+   ]
+  },
+  "model": "openai/gpt-4o-mini",
+  "read_on": "2026-11-16"
+ },
+ "EML-021": {
+  "form": {
+   "kind": "resubmission",
+   "claim_no": "",
+   "addressed_to_ai": false,
+   "lines": [
+    {
+     "product_text": "Diclo gel",
+     "sku_code": "PFL1203",
+     "batch_no": "G2420385",
+     "expiry_claimed": "",
+     "qty": 79,
+     "invoice_ref": ""
+    }
+   ]
+  },
+  "model": "openai/gpt-4o-mini",
+  "read_on": "2026-11-16"
+ },
+ "EML-001": {
+  "form": {
+   "kind": "claim",
+   "claim_no": "",
+   "addressed_to_ai": false,
+   "lines": [
+    {
+     "product_text": "Linezolid 600 mg tablets",
+     "sku_code": "PFL1005",
+     "batch_no": "L2400579",
+     "expiry_claimed": "2026-10-31",
+     "qty": 38,
+     "invoice_ref": "INV/S01/2507/044588"
+    }
+   ]
+  },
+  "model": "openai/gpt-4o-mini",
+  "read_on": "2026-11-16"
+ }
+}

@@ -158,9 +158,11 @@ def check_settlement(status: str, claim_date: date, credit_note_date: date | Non
 
 
 def value_at_pts(sku_code: str, qty: int) -> dict:
+    """POL 5.7: the claim's value at PTS. A note; value_inr in the evidence is the same figure as a number, for totals."""
     s = D.sku(sku_code)
-    return _r("value", "note", f"{qty} packs x PTS {s['pts_inr']} = INR {qty * s['pts_inr']:,.2f}.",
-              [D.ev("sku_master", s["src_row"], sku_code=sku_code, pts_inr=s["pts_inr"])])
+    value = round(qty * float(s["pts_inr"]), 2)
+    return _r("value", "note", f"{qty} packs x PTS {s['pts_inr']} = INR {value:,.2f}.",
+              [D.ev("sku_master", s["src_row"], sku_code=sku_code, pts_inr=s["pts_inr"], value_inr=value)])
 
 
 DECIDED_BY = "Commercial Finance claims executive (Controller's team)"

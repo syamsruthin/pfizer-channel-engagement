@@ -10,7 +10,7 @@ from fastapi import FastAPI, Header
 from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
 from pydantic import BaseModel
 
-from agent import data as D
+from agent import data as D, inbox as I
 from agent.graph import run
 
 app = FastAPI(title="Project Sankalp pilot")
@@ -54,6 +54,15 @@ def run_view(req: Request, x_demo_user: str | None = Header(None), x_session_id:
             return run(view=req.view, claim_no=req.claim_no or "", cnf_code=req.cnf_code or "", **who)
         return JSONResponse({"error": f"Unknown view '{req.view}'."}, status_code=400)
     except Exception as err:      # say what went wrong instead of a bare 500
+        return JSONResponse({"error": f"{type(err).__name__}: {err}"}, status_code=500)
+
+
+@app.get("/api/inbox")
+def inbox(x_demo_user: str | None = Header(None), x_session_id: str | None = Header(None)):
+    """Every mailbox email re-checked from its stored reading (data/email_readings.json): no model call, one trace when tracing is on."""
+    try:
+        return I.inbox(user_id=demo_header(x_demo_user), session_id=demo_header(x_session_id))
+    except Exception as err:
         return JSONResponse({"error": f"{type(err).__name__}: {err}"}, status_code=500)
 
 

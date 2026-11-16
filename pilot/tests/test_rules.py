@@ -167,3 +167,10 @@ def test_match_original_none_and_needs_stockist_and_batch_both():
     assert case == "none" and o.empty
     assert R.check_original(case, o, 241)["message"] == f"No earlier claim for this stockist and batch in the register (which ends {C.DATA_AS_OF:%d %b %Y})."
     assert R.match_original("STK0028", "A2530386", 206)[0] == "none"   # same batch and quantity, the other Matrix Medicos: not an original
+
+
+def test_value_at_pts_gives_the_number_it_prints_with_its_sku_master_row():
+    v = R.value_at_pts("PFL1001", 3)                       # PTS 71.4 (sku_master.csv line 2)
+    e = v["evidence"][0]
+    assert e["file"] == "sku_master.csv" and e["rows"] == [2] and e["values"]["value_inr"] == 214.2
+    assert v["status"] == "note" and v["message"] == "3 packs x PTS 71.4 = INR 214.20."

@@ -4,6 +4,7 @@ the raw file name and the line number(s) in that file (`src_row`, header = line 
 The files in data/ are written by scripts/prepare_data.py from the raw extracts. Nothing here guesses:
 a lookup that finds nothing returns None or an empty list.
 """
+import json
 from functools import lru_cache
 from pathlib import Path
 
@@ -82,3 +83,10 @@ def claim(claim_no: str) -> dict | None:
 
 def emails() -> list[dict]:
     return pd.read_csv(DATA / "claim_emails.csv", dtype=str, keep_default_na=False).to_dict("records")
+
+
+def readings() -> dict:
+    """The model's stored readings of the mailbox emails, {email_id: {form, model, read_on}}, written by scripts/read_emails.py.
+    {} if the file is not there."""
+    p = DATA / "email_readings.json"
+    return json.loads(p.read_text()) if p.exists() else {}

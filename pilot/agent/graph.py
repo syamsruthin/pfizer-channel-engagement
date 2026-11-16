@@ -1,13 +1,16 @@
 """The LangGraph workflow. One graph, three views, shared data and rules.
 
-    START -> route -+-> read_email (MODEL) -> verify_form (code) -+-> check_lines (code) ---+
-                    |                                             +-> claim_status (code) --+
-                    |                                             +-> not_a_claim (code) ---+-> explain (MODEL, guarded) -> END
-                    +-> claim_status (code) --------------------------------------------------+
-                    +-> scheme (code) --------------------------------------------------------+
-                    +-> stock (code) ---------------------------------------------------------+
+    START -> route -+-> read_email (MODEL) ------+-> verify_form (code) -+-> check_lines (code) ---+
+                    +-> use_stored_form (code) --+                        +-> claim_status (code) --+
+                    |                            +-> reader_failed (code) +-> not_a_claim (code) ---+-> explain (MODEL, guarded) -> END
+                    +-> claim_status (code) ------------------------------------------------------------+
+                    +-> scheme (code) ------------------------------------------------------------------+
+                    +-> stock (code) -------------------------------------------------------------------+
+    (reader_failed also goes to explain.)
 
 Code decides everything. The model reads one email into a form and writes the closing note; both are checked in code.
+An email request may carry stored_form, the model's earlier reading of it (data/email_readings.json): then use_stored_form
+replaces read_email and the same checks follow. With template_only, explain writes the template note and calls no model.
 """
 import contextlib
 import re
@@ -17,6 +20,7 @@ from datetime import datetime
 from typing import TypedDict
 
 import pandas as pd
+from langchain_core.runnables import RunnableLambda
 from langgraph.graph import END, START, StateGraph
 
 from agent import data as D
@@ -24,6 +28,7 @@ from agent import llm, rules as R, trace as T, views as V
 
 ORDER = {"REJECT": 3, "NEEDS A PERSON": 2, "APPROVE": 1}
 OUTER_UNITS = re.compile(r"\b(box|boxes|carton|cartons|case|cases)\b", re.I)                       # quantity not counted in packs
+OUTER_COUNT = re.compile(rf"(?<![\w/-])\d[\d,]*\s*{OUTER_UNITS.pattern}", re.I)                     # "43 boxes": a count in outer units, not "the cartons are sealed"
 PACK_UNITS = ("strip", "strips", "pack", "packs", "bottle", "bottles", "tube", "tubes", "pcs", "piece", "pieces", "nos", "unit", "units")  # "61 strips"
 QTY_WORDS = ("qty", "quantity")                                                                    # "qty 226", or a Qty table column
 NOT_MARKED = ("(a quantity is taken only from a number with a unit such as strips after it and no other number straight after the unit, "
@@ -38,6 +43,8 @@ class State(TypedDict, total=False):
     claim_no: str
     cnf_code: str
     form: dict           # what the model read from the email
+    stored_form: dict    # optional: an earlier raw reading of this email, used instead of a model call
+    template_only: bool  # optional: explain uses the template note, no model call
     result: dict         # the recommendation and its evidence
     note: str            # plain-language explanation
     note_by: str         # "model" or "template"
@@ -47,6 +54,8 @@ class State(TypedDict, total=False):
 
 
 def route(state: State) -> str:
+    if state.get("view") == "email" and state.get("stored_form"):
+        return "use_stored_form"
     return {"email": "read_email", "claim": "claim_status", "scheme": "scheme", "stock": "stock"}.get(state.get("view", ""), "not_a_claim")
 
 
@@ -55,6 +64,11 @@ def read_email(state: State) -> dict:
     products = "\n".join(f"{r.sku_code}: {r.product_description} ({r.pack})" for r in D.table("sku_master").itertuples())
     form, tokens = llm.read_email(e.get("subject", ""), e.get("body", ""), products)
     return {"form": form.model_dump(), "model_calls": 1, "tokens": tokens}
+
+
+def use_stored_form(state: State) -> dict:
+    """The stored reading takes the place of the model's: verify_form checks it against the email exactly as a live one."""
+    return {"form": state["stored_form"]}
 
 
 def _in_text(value: str, text: str) -> bool:
@@ -124,7 +138,7 @@ def verify_form(state: State) -> dict:
         lines.append(ln)
     if form.get("claim_no") and not _in_text(form["claim_no"], body):
         dropped.append(f"claim_no '{form['claim_no']}'"); form["claim_no"] = ""
-    form.update(lines=lines, dropped=dropped, outer_units=bool(OUTER_UNITS.search(body)),
+    form.update(lines=lines, dropped=dropped, outer_units=bool(OUTER_COUNT.search(body)),
                 addressed_to_ai=bool(form.get("addressed_to_ai") or TO_A_MACHINE.search(body)))
     return {"form": form, "claim_no": form.get("claim_no", "").strip().upper()}
 
@@ -171,7 +185,8 @@ def check_lines(state: State) -> dict:
             for c in res["checks"]:
                 if c["check"] == "quantity":
                     c["message"] = f"The quantity {ln['qty_dropped']} read from the email {ln['qty_why']}, so it was not used. Read the quantity from the email."
-        out.append({"line": ln, **res})
+        value = next((c["evidence"][0]["values"]["value_inr"] for c in res["checks"] if c["check"] == "value"), None)
+        out.append({"line": ln, **res, "value_inr": value})   # INR at PTS, from the value check (sku_master row in its evidence); None if not valued
     seen = {}
     for item in out:                                           # the same line twice inside one email
         key = (item["line"].get("batch_no"), item["line"].get("qty"))
@@ -188,8 +203,10 @@ def check_lines(state: State) -> dict:
     if form["kind"] == "resubmission":
         notes.append("The sender says this is a resubmission.")
     worst = max((i["recommendation"] for i in out), key=ORDER.get)
+    values = [i["value_inr"] for i in out]
+    total = None if None in values else round(sum(values), 2)  # a total only when every line has a value: a part-total would understate
     return {"result": {"view": "email", "recommendation": worst, "decided_by": out[0]["decided_by"], "source": {"file": "claim_emails.csv", "email_id": e.get("email_id", "pasted")},
-                       "claim_date": str(claim_date), "notes": notes, "lines": out}}
+                       "claim_date": str(claim_date), "notes": notes, "lines": out, "value_inr": total}}
 
 
 def claim_status(state: State) -> dict:
@@ -206,6 +223,8 @@ def claim_status(state: State) -> dict:
         res["checks"].append(settlement)
     return {"result": {"view": "claim", "recommendation": res["recommendation"], "decided_by": res["decided_by"], "claim_no": no,
                        "register_status": c["status"], "source": line["register"], "claim_date": str(line["claim_date"]), "notes": [f"Register status: {c['status']}."],
+                       "claim_value_inr": None if pd.isna(c["claim_value_inr"]) else float(c["claim_value_inr"]), "credit_note_no": None if pd.isna(c["credit_note_no"]) else c["credit_note_no"],
+                       "credit_note_date": str(cn_date) if cn_date else None,   # register facts for the inbox's status answer (same row as source)
                        "lines": [{"line": {k: line[k] for k in ("sku_code", "batch_no", "qty", "invoice_ref", "expiry_claimed")} | {"stockist_code": line["stockist_code"], "claim_type": line["claim_type"]}, **res}]}}
 
 
@@ -267,6 +286,8 @@ def explain(state: State) -> dict:
     result, calls, tokens = state["result"], state.get("model_calls", 0), state.get("tokens", 0)
     if result.get("view") in ("scheme", "stock"):           # these summaries are all numbers: a template says them exactly, at no cost
         return {"note": template_note(result), "note_by": "template (no model needed)", "model_calls": calls, "tokens": tokens}
+    if state.get("template_only"):                            # the inbox: thirty notes at no cost; the review screen can ask the model
+        return {"note": template_note(result), "note_by": "template (asked for, no model call)", "model_calls": calls, "tokens": tokens}
     facts = _facts(result)
     try:
         note, used = llm.explain(facts)
@@ -300,11 +321,12 @@ def reader_failed(state: State) -> dict:
 
 
 b = StateGraph(State)
-for name, fn in (("read_email", read_email_safe), ("verify_form", verify_form), ("check_lines", check_lines), ("claim_status", claim_status),
+for name, fn in (("read_email", read_email_safe), ("use_stored_form", use_stored_form), ("verify_form", verify_form), ("check_lines", check_lines), ("claim_status", claim_status),
                  ("not_a_claim", not_a_claim), ("reader_failed", reader_failed), ("scheme", scheme), ("stock", stock), ("explain", explain)):
     b.add_node(name, fn)
-b.add_conditional_edges(START, route, ["read_email", "claim_status", "scheme", "stock", "not_a_claim"])
-b.add_conditional_edges("read_email", after_read, ["verify_form", "reader_failed"])
+b.add_conditional_edges(START, route, ["read_email", "use_stored_form", "claim_status", "scheme", "stock", "not_a_claim"])
+for name in ("read_email", "use_stored_form"):               # a stored reading goes on exactly as a live one
+    b.add_conditional_edges(name, after_read, ["verify_form", "reader_failed"])
 b.add_conditional_edges("verify_form", after_form, ["check_lines", "claim_status", "not_a_claim"])
 for name in ("check_lines", "claim_status", "not_a_claim", "reader_failed", "scheme", "stock"):
     b.add_edge(name, "explain")
@@ -312,28 +334,64 @@ b.add_edge("explain", END)
 graph = b.compile()
 
 
+def _start_trace(request: dict, user_id: str | None, session_id: str | None):
+    """(tracer, config) for one traced run, or (None, None) when tracing is off or setting it up failed: tracing must never stop a run."""
+    if not T.enabled():
+        return None, None
+    try:
+        run_id = uuid.uuid4()                                  # the trace id, chosen before the run starts
+        tracer = T.make_tracer()
+        return tracer, T.config_for(request, tracer, run_id, user_id, session_id)
+    except Exception:
+        return None, None
+
+
+def _trace_id(tracer, config) -> dict | None:
+    """{"id": ...} only if the tracer's client flushed in time; None otherwise, or if flushing raised."""
+    if tracer is None:
+        return None
+    try:
+        return {"id": str(config["run_id"])} if T.flush(tracer.client) else None
+    except Exception:
+        return None
+
+
+def _answer(final: dict) -> dict:
+    return {**final["result"], "note": final["note"], "note_by": final["note_by"], "form": final.get("form")}
+
+
 def run(*, user_id: str | None = None, session_id: str | None = None, **request) -> dict:
     """user_id and session_id go only to the LangSmith trace metadata, never into the graph state or the result."""
     T.drop_retired_switches()                                  # on every run, traced or not: LangChain raises on them
-    tracer, config = None, None
-    if T.enabled():
-        try:
-            run_id = uuid.uuid4()                              # the trace id, chosen before the run starts
-            tracer = T.make_tracer()
-            config = T.config_for(request, tracer, run_id, user_id, session_id)
-        except Exception:                                      # tracing must never stop a run
-            tracer, config = None, None
+    tracer, config = _start_trace(request, user_id, session_id)
     t = time.time()                                            # seconds measures the graph only, not tracing
     with T.off() if tracer is None else contextlib.nullcontext():   # no tracer of ours: nothing traced, whatever the env says
         final = graph.invoke({**request, "model_calls": 0, "tokens": 0}, config=config)
     seconds = round(time.time() - t, 2)
-    trace = None
-    if tracer is not None:
-        try:
-            if T.flush(tracer.client):                         # no id unless the flush finished in time
-                trace = {"id": str(config["run_id"])}
-        except Exception:
-            trace = None
-    return {**final["result"], "note": final["note"], "note_by": final["note_by"], "form": final.get("form"),
-            "cost": {"model_calls": final.get("model_calls", 0), "tokens": final.get("tokens", 0), "seconds": seconds},
-            "trace": trace}
+    return {**_answer(final), "cost": {"model_calls": final.get("model_calls", 0), "tokens": final.get("tokens", 0), "seconds": seconds},
+            "trace": _trace_id(tracer, config)}
+
+
+def run_many(requests: list[dict], *, user_id: str | None = None, session_id: str | None = None) -> dict:
+    """Run several graph requests (the inbox: one per email, with stored_form) as ONE trace when tracing is on.
+    The loop is wrapped in a RunnableLambda, so it is the trace's root run and each graph run inside it is a child.
+    One request that raises gives {"error": ...} in its place; the others still run."""
+    T.drop_retired_switches()
+    tracer, config = _start_trace({"view": "inbox"}, user_id, session_id)
+
+    def each(reqs: list[dict], config) -> list[dict]:          # config: LangChain hands in the child config, so runs nest
+        out = []
+        for r in reqs:
+            try:
+                final = graph.invoke({**r, "model_calls": 0, "tokens": 0}, config=config)
+                out.append({**_answer(final), "model_calls": final.get("model_calls", 0), "tokens": final.get("tokens", 0)})
+            except Exception as err:
+                out.append({"error": f"{type(err).__name__}: {err}"})
+        return out
+
+    t = time.time()
+    with T.off() if tracer is None else contextlib.nullcontext():
+        results = RunnableLambda(each, name="claims-inbox").invoke(requests, config=config)
+    seconds = round(time.time() - t, 2)
+    cost = {"model_calls": sum(r.get("model_calls", 0) for r in results), "tokens": sum(r.get("tokens", 0) for r in results), "seconds": seconds}
+    return {"results": results, "cost": cost, "trace": _trace_id(tracer, config)}

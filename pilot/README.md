@@ -20,12 +20,15 @@ agent/rules.py          the claim rules, plain Python
 agent/views.py          scheme outlook and stock at risk, plain Python
 agent/graph.py          the LangGraph graph: state, nodes, edges
 agent/trace.py          LangSmith tracing, on only when LANGSMITH_API_KEY is set
+agent/inbox.py          the claims inbox: the 30 stored readings re-checked by the graph, one row each
 data/                   cleaned extracts (each row keeps `src_row`, its line in the raw CSV)
+data/email_readings.json the model's stored raw reading of each mailbox email (scripts/read_emails.py)
 scripts/prepare_data.py cleans the raw extracts into data/
+scripts/read_emails.py  reads the 30 emails with the model once and stores the raw forms (needs OPENROUTER_API_KEY)
 public/                 classic.html, app.js, style.css (the earlier plain page, at /classic)
 public/app/             the React build (committed), served at /app/; / redirects there
 web/                    React + TypeScript + Vite source for public/app/
-tests/                  test_rules.py, test_graph.py, test_web.py, test_trace.py (no API key needed)
+tests/                  test_rules.py, test_graph.py, test_inbox.py, test_web.py, test_trace.py (no API key needed)
 checks/                 check_set.csv, run_checks.py, run_emails.py
 ```
 
@@ -37,6 +40,29 @@ cp .env.example .env               # add your OpenRouter key
 pytest -q
 uvicorn app:app --reload           # http://127.0.0.1:8000 (redirects to /app/)
 ```
+
+## Claims inbox (stored readings)
+`data/email_readings.json` holds the model's reading of each of the 30 mailbox emails, as the model returned it (before
+`verify_form`), with the model name and the date read. `python scripts/read_emails.py` rewrites it (44,722 tokens on
+16 Nov 2026, printed by the script); an email the model could not read is stored as a failed reading. `GET /api/inbox` runs every stored reading
+through the graph with `stored_form` (the code node `use_stored_form` takes the place of `read_email`, then the same
+checks) and `template_only` (the template note), so it makes no model call and always applies the current rules. One row
+per email: email id, received date, sender, the mailbox rule's stockist code and its name, kind, recommendation, who
+decides, the deciding check in a few words with its clause, and:
+- value in INR: what the email claims, packs as read x PTS (`rules.value_at_pts`, `sku_master.csv` rows) for every line with a
+  batch in the batch master and a quantity in packs, whatever the rules said; null unless every line has one. `value_note`
+  says where the checks valued something else (already credited, only the extra packs checked, a line written twice, a line
+  not valued). The review screen's line values are the checked ones.
+- credit note due (CO-POL-014 §5.6, received + 30 days) only on a claim or resubmission recommended APPROVE or NEEDS A PERSON
+  with nothing already credited; for a resubmission chasing a Pending claim, 30 days from that claim's date in the register.
+- a status query whose claim is in the register has no recommendation (that claim's own checks are not an answer to the
+  email) but a `status_answer`: register status, credit note number and date if credited, register date, credit note due,
+  and days past it at 30 Sep 2026 (the data date) or at the credit note date; its value is the register's `claim_value_inr`
+  (null with a note when the register leaves it blank). A status query with no claim number stays NEEDS A PERSON, one not
+  in the register NOT FOUND.
+An email with no stored reading, or whose checks raised, gets a row with no recommendation and a note. With tracing on,
+the whole inbox is one trace named `claims-inbox`.
+Opening one email still runs the live graph with the model (`/api/run`).
 
 ## Tracing (LangSmith)
 Off unless `LANGSMITH_API_KEY` is set. `LANGSMITH_PROJECT` names the project (default `sankalp-pilot`, also when empty)

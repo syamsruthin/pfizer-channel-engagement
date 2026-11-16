@@ -1367,3 +1367,180 @@ Decisions D230 to D235.
 **Out of this slice**
 - The inbox UI columns (T1-04, next).
 - Decision buttons (T1-06).
+
+## 16 Nov 2026 — App guide (`notes/05_app_guide/`)
+
+User: "Create a detailed description or explanation notes on how to interpret and explain all the tabs … in a new folder."
+
+**Done**
+- Read every screen (`pilot/web/src/*.tsx`, `words.ts`, `format.ts`, `components.tsx`, `session.ts`), the rules and views (`pilot/agent/rules.py`, `views.py`, `graph.py`, `config.py`), the classic page (`pilot/public/app.js`) and the check set.
+- Ran `views.scheme_outlook()`, `views.stock_risk()` for all six C&Fs, and `graph.claim_status` for CLM-2607-02627 and CLM-2605-04488 (no model call) to get real figures and messages.
+- Wrote README + 01–09 (D236). Added the folder to `CLAUDE.md`.
+- Correction in the same turn: the first draft of `04_claim_review.md` had made-up example messages (PTS, dates, supplied counts); replaced with the real output of the two check-set claims (D237). Also: server sentences use international comma grouping ("INR 956,831") while tiles use Indian (₹9,56,831); the guide now says so.
+- Not used: `checks/last_run_emails.json` for expected answers; it is an older run (EML-020 shows REJECT there; the hand-agreed answer is NEEDS A PERSON). Approve examples EML-001/002/004/012 are labelled as from that stored run, not hand-agreed.
+
+**Verifier (fresh context, from raw extracts) — For the notes, copied in full**
+
+Checks run (16 Nov 2026, verifier, read-only):
+1. Profiled the raw extracts. `cnf_stock_snapshot.csv` has 5,015 data rows, 14 snapshot dates (quarterly to 31-12-2025, monthly from 31-03-2026), 165 rows with un-hyphenated C&F codes (CFE01 etc.), 270 blank-batch zero rows, and 14 quantities with thousands separators at the latest date. `primary_sales.csv` has 93,809 data rows, three date formats, and scheme_code blank / NA / '-' meaning no scheme. `expiry_claims.csv` has 4,526 rows with 23 exact duplicates. No multi-line records in sales or snapshot, so line number = row.
+2. Stock value, months of cover, SKUs at zero and unchanged lots for all six C&Fs, re-derived from snapshot rows 4592–5016: all six MATCH. No SKU has more than one avg_monthly_outward value at a C&F on the latest date, so "max" is harmless.
+3. Kolkata unchanged lots: 37 lots, ₹48,29,770. MATCH. Split 17 / 14 / 3 / 3 at 3 / 4 / 5 / 7 month-ends.
+4. Example lot E2520531 (PFL1205, CF-E01): 3,705 packs at rows 3476, 3884, 4304, 4738; expiry 30-04-2027; value ₹5,26,480; 3 other batches invoiced after 31-07-2026. MATCH. Its earlier history: 3,856 on 30-04 and 31-05-2026 (rows 2674, 3060). No sales line of E2520531 at CF-E01 after 30 Jun 2026.
+5. Example zero PFL1001 at CF-E01: row 4670, outward 7,203; all other C&Fs at zero (rows 4592, 4634, 4848, 4904, 4960), so "needs a person". MATCH.
+6. Return-rate table, 10 cells: all MATCH on percentage and line count.
+7. Scheme examples CF-E01 PFL1101 and PFL1004: MATCH.
+8. Summary: 55 of 90 (49 + 6), ₹24,30,719, ₹18,80,655, 2.82% vs 3%. MATCH.
+9. `pilot/config.py` thresholds used by the two views checked against POL §4.4, §4.5, §7.1, §7.2, Annexure B and AGR §6.3, Sch 2 §2.2, §2.3, §2.5: all match.
+10. PTS on every sales line equals the `sku_master.csv` PTS (0 mismatches).
+11. `pytest -q` in `pilot/`: 156 passed.
+
+Differences and explanations:
+- "over 18 / no scheme" first came out at 1,120 lines and "from the scheme" at ₹18,80,742 (claimed 1,119 and ₹18,80,655). Cause: my first duplicate rule compared the raw scheme_code text; the pilot normalises '' / NA / '-' first and so also drops raw row 25052 as a duplicate of 25051. With the pilot's rule I get 1,119 and ₹18,80,655 exactly. Total duplicates removed from sales: 746 (745 exact + this one); cleaned file has 93,063 rows.
+- Rows 25051 / 25052 may be a real split line (ordered 462, invoiced 231 each). Open question for the decision log: is the duplicate-removal rule right for this pair? Effect ₹22,245, 1 line.
+- "Blocked from 01 Mar 2027": arithmetic correct (30-04-2027 minus 60 days), but the clause says "below / less than 60 days", which makes the first blocked day 02 Mar 2027. One-day boundary; decision needed and a test to pin it.
+- "Other batches invoiced meanwhile" is counted after 31 Jul 2026 (`dates[-3]`), not since the lot stopped moving (30 Jun 2026). Count is 3 on both windows for this lot; not checked for the other 36 lots.
+
+Could not verify / not checked:
+- Whether any batch that would ship in the scheme outlook has under 6 months left, where the code silently applies a 0% return rate. Not checked.
+- The "other batches invoiced" count for the 36 Kolkata lots other than E2520531.
+- The live URL and `checks/run_checks.py` were not run (not asked; spends tokens). The guide's figures were checked against the code and raw data, not against what the deployed page renders.
+- Whether removing the 745 exact duplicate sales rows is correct in general. Among them, 535 have ordered = invoiced, 26 have ordered blank, and 184 differ in some other way; I did not judge these.
+
+Untested rules to log: the 60% cut, the `n >= 2` unchanged rule, `blocked_from`, band edges, `MATURED`, and the spare-above-two-months rule in `pilot/agent/views.py` have no boundary test.
+
+**Open (needs the user):** the 60-day block boundary; whether raw rows 25051/25052 are a duplicate or a split line; boundary tests for `views.py` (a coder slice). Not changed in code: not asked.
+- Not checked: the guide against the rendered live pages (wording read from source code, not screenshots).
+
+## 16 Nov 2026 — T1-02 built by the coder (stored readings, `GET /api/inbox`); verifier running
+
+**Files**
+- New: `scripts/read_emails.py`, `data/email_readings.json`, `agent/inbox.py`, `tests/test_inbox.py`.
+- Changed: `agent/graph.py`, `rules.py`, `data.py`, `trace.py`, `app.py`, `tests/test_graph.py`, `tests/test_rules.py`, README, AGENTS.md (this time the permission check allowed the edit).
+
+**Readings run**
+- Keys for LangSmith cleared; 30 emails, `openai/gpt-4o-mini`, 44,722 tokens, 61 s, 0 failures.
+- Kinds: claim 19, resubmission 4 (EML-019 to 022), status query 5 (EML-023 to 027), other 3 (EML-028 to 030).
+
+**Graph**
+- New code node `use_stored_form`; `route` sends a request carrying `stored_form` there. It reuses `after_read` → `verify_form` / `reader_failed`.
+- `template_only` makes `explain` use the template.
+- `run_many` runs a list of requests as one trace root, `claims-inbox`.
+- The tracing set-up moved into `_start_trace` / `_trace_id` / `_answer`; `run()` behaviour unchanged.
+
+**Value**
+- `rules.value_at_pts` puts `value_inr` = round(qty × PTS, 2) in its evidence; line results carry it.
+- The email total is set only when every line has a value.
+
+**Inbox**
+- Rows: id, received (ISO), sender, mailbox stockist code and name, kind, recommendation, `decided_by`, `value_inr` with its source, deciding check with clause.
+- `credit_note_due` = received + `CN_DAYS` (§5.6), for claim and resubmission only.
+- One email that raises gives a row note; the others still return.
+
+**Results**
+- pytest: 171 passed with no keys (156 before).
+- Inbox: 18 of 18 check-set emails agree; 0 model calls; 0.26–0.34 s locally.
+- Across the 30: APPROVE 7, REJECT 8, NEEDS A PERSON 11, NOT A CLAIM 3, NOT FOUND 1.
+- `run_checks.py` not run: the live routing did not change.
+
+**Coder findings**
+- Status-query rows (EML-025, 023) show APPROVE / "All checks met": that is the register claim's own check.
+- `decided_by` wording differs between paths: "…(Controller's team)" vs without it. This was already the case before T1-02.
+- Every `credit_note_due` falls in Oct–Nov 2026, so "days left" (T1-04) needs a stated "as of" date.
+- For a larger resubmission, `value_inr` covers only the extra packs (EML-021 ₹223.80).
+- The inbox trace metadata names the model, though the inbox makes no model call.
+- Not checked: the live trace; `email_readings.json` on Vercel.
+- Decision numbers: another session (the app guide, `notes/05_app_guide/`) added D230–D238 in parallel.
+  - This session's D230 (committed in `eae3595`, the "this decision" guard) is renumbered D239, then D259 (the other session took D239 for the stock view, cited in `notes/05_app_guide/` and `pilot/tests/test_views.py`).
+  - This session's T1-02 entries D231–D245 are renumbered D240–D254.
+  - The other session's numbers are unchanged.
+
+## 16 Nov 2026 — Verifier on T1-02: core passes; three row-meaning defects; fixes sent to the coder
+
+**Passes**
+- pytest: 171 passed with keys cleared; the model was patched to raise.
+- The live path (no `stored_form`) still calls the reader; `stored_form={}` also takes the live path.
+- The `rules.py` message text is identical for 36 SKUs × 1–5000 packs.
+- Stored forms are raw and `verify_form` runs on them: EML-008 qty 430 ("43 boxes") dropped; a tampered EML-001 form lost batch, invoice and qty.
+- 13 values re-derived from raw `batch_master` + `sku_master`. Examples: EML-022 34,414.80 (rows 29 and 3), EML-010 12,348.60, EML-017 111,108.00.
+- `credit_note_due` = received + 30 with 0 mismatches. The §5.6 text was confirmed in PDF 02: "30 days from receipt of the claim".
+- Deciding checks were checked by hand on 13 rows, all correct.
+- 29 of 30 rows agree with the old run. EML-020 moved from REJECT to NEEDS A PERSON because of D113 resubmission matching (row 4477); this agrees with the check set.
+
+**Correction to the coder's counts recorded above**
+- The current inbox gives APPROVE 7, **REJECT 7, NEEDS A PERSON 12**, NOT A CLAIM 3, NOT FOUND 1.
+- REJECT 8 / NEEDS 11 were the old run's counts (`checks/last_run_emails.json`). The earlier line is replaced by this one.
+
+**Defects**
+- **D1 (high).** Status-query rows read as approvals.
+  - EML-025 and EML-023 show "APPROVE / All checks met". Their register claims are Pending and 6 and 14 days over §5.6 at 30 Sep (rows 4243, 4194).
+  - EML-024 shows "No invoice quoted" with no due date (register 03-09-2026, row 4314).
+- **D2 (medium-high).** `credit_note_due` shows on REJECT rows and on EML-019, which is already credited (CN/S02/2609/84578). EML-020's should be 2026-10-22 (the original's receipt, row 4477), not 2026-11-02.
+- **D3 (medium).** EML-021 shows ₹223.80 labelled "packs read from the email x PTS". The email claims 79 packs = ₹5,893.40, of which 76 (₹5,669.60) were credited under CLM-2608-02250 (row 4212).
+- **D5 (low-medium).** Value meaning varies: EML-013 counts a possible duplicate twice; EML-019 and the status queries show no value.
+- **D6 (low, pre-existing).** `OUTER_UNITS` matches "cartons are already sealed" in EML-006, so the quantity message is wrong. The recommendation is unchanged.
+
+**Main-session decisions, sent to the coder**
+- Status queries: no recommendation; a `status_answer` (register claim, status, due date, days over at `DATA_AS_OF`) and the register value.
+- `credit_note_due` only where a credit note may still be raised: APPROVE or NEEDS A PERSON, and not already credited. For a matched resubmission it is the original's receipt + 30.
+- The inbox value is what the email claims, with a note when the checked amount differs.
+- `OUTER_UNITS` narrowed so the word must be attached to a number.
+
+- Decision numbering from here: this session takes numbers from **D300** up, so its entries do not collide with the other session's, which is numbering upward from D239 in parallel.
+- Found: the other session is also changing `pilot/` (`tests/test_views.py`, `agent/views.py`, `web/src/Stock.tsx`, stock view) in this same checkout while this session's coder works there.
+
+## 16 Nov 2026 — Stock view: "Blocked from" becomes "Last day it can be picked" (D239)
+
+User chose "Relabel as last pick day" after the boundary discussion (D238 open point).
+
+**Clauses (read from the PDFs with pdftotext):** POL §7.1 "CFAs must not dispatch stock with less than 60 days to expiry"; §7.2 "falls below 60 days to expiry moves to restricted (blocked) stock"; AGR Sch 2 §2.3 item 4 "Stock with less than 60 days to expiry is blocked and must not be picked". On expiry − 60 exactly 60 days remain, so the shown date is the last pickable day, not the first blocked one.
+
+**Coder slice (not committed):** `pilot/agent/views.py` field `blocked_from` → `last_pick_day`, same value; reason "It can be picked until {date}; after that it is blocked and then destroyed."; `web/src/types.ts`, `Stock.tsx` (heading "Lots not moving, soonest last pick day first", card "Last day it can be picked: …", `lotsByBlockDate` → `lotsByLastPickDay`), `screens.test.ts`; `public/app.js` (column "Last pick day", heading "(soonest last pick day first)", which also fixes the old "oldest" wording); new `pilot/tests/test_views.py` (E2520531 → 2027-03-01; every lot expiry − last pick day = 60; no `blocked_from` key; sort order). React rebuilt: bundle `index-BTcJ4Cm_.js` replaces `index-Cii6yoJA.js`. pytest 173 passed; typecheck clean; Vitest 40 passed. AGENTS.md "Current task" not written: another session has uncommitted edits in it.
+
+**Verifier (fresh context) — For the notes, in summary of its full report:**
+- Diff is only the rename and rewording; other session's files untouched (by content). PASS.
+- Re-derived from raw `cnf_stock_snapshot.csv`: Kolkata 37 lots, ₹48,29,770; other C&Fs 0. HEAD vs working tree `stock_risk` identical except key and sentence; order identical (11 date ties, preserved). PASS. Dead end in its own script: 33 lots / ₹44,41,084 until it normalised raw codes written "CFE01" (rows 3839, 4253, 4692, 4758, 4811), which shows `prepare_data.py`'s `^CF-?` normalisation is needed for the 37.
+- Mutation tests: expiry − 59, − 61, old key, old sentence each fail both new tests; reversed/no sort fails test 2; config/hard-code mismatches caught. PASS.
+- Rebuild in scratch gives the same JS sha256; no reference to the old bundle; bundle has the new strings only. PASS.
+- Leftovers in `pilot/`: only the intended test name and `not in` assertion.
+- Findings: (1) duplicate D239 in the decision log — already resolved by the other session (its row renumbered D259; work log line ~1453); (2) the lot card shows only `SC-AGR-CF-003 §6.3`; the block clauses (POL §7.1/7.2, AGR Sch 2 §2.3) are not on screen and `config.CLAUSES["block"]` is unused by the stock view — predates this change; (3) pick vs dispatch: dispatch within 24 h (Sch 2 §2.3 item 5) could leave with 59 days against POL §7.1 — line added to guide 06 and 09; (4) no test pins the label text in `Stock.tsx` or anything in `public/app.js`; (5) old "blocked from" wording remains in `discovery/09_final_sizing.py`, `notes/01`, `notes/04_domain_onboarding/07` and `10`, `notes/feedback_report_pack/01` and `03`, `production_plan/03_ui_ux_redesign.md`, deck `money.html` — not reviewed; most are history.
+- Could not verify: live URL (redeploy needed), browser rendering, SAP's own boundary (client question 19).
+
+**Guide updated:** `notes/05_app_guide/06`, `08`, `09` use the new wording; boundary paragraph rewritten; pick-vs-ship caveat added. Client question 19 added to `notes/00_project_picture.md` §19.3.
+
+**Open:** commit (user); redeploy to see it live; candidate slice: show the block clause beside the date and pin the labels with a test.
+
+## 16 Nov 2026 — T1-02 inbox rows fixed (verifier D1, D2, D3/D5, D6); main-session check
+
+**Coder's changes**
+- `inbox.status_answer`: status queries found in the register have no recommendation. The row instead shows the register claim, status, receipt, credit-note due date and days past §5.6 at `DATA_AS_OF`, with the register value.
+- `credit_note_due`: only for claim or resubmission rows recommended APPROVE or NEEDS A PERSON, not already credited. A line chasing a Pending original starts from the original's register date.
+- Inbox `value_inr` = what the email claims (qty as read × PTS via `rules.value_at_pts`), with a `value_note` when the checked amount differs.
+- `claim_status` result gains `claim_value_inr`, `credit_note_no` and `credit_note_date` from the row it already reads.
+- New `OUTER_COUNT` regex: an outer-unit word counts only when attached to a number.
+
+**Coder results**
+- pytest: 181 passed with keys cleared.
+- Check set: 20/20 on stored readings and the register.
+- Graph counts unchanged: NEEDS 12, APPROVE 7, REJECT 7, NOT A CLAIM 3, NOT FOUND 1.
+- Inbox counts: NEEDS 11, REJECT 7, APPROVE 5, no recommendation 3 (EML-023, 024, 025), NOT A CLAIM 3, NOT FOUND 1.
+
+**Coder deviation from the brief**
+- EML-026 (no claim number, NEEDS A PERSON) and EML-027 (claim not in register, NOT FOUND) keep their recommendation.
+- They are check-set rows, and their outcome describes the email itself, not a register claim's checks. Accepted by the main session.
+
+**Coder findings**
+- EML-025's register row 4243 has a blank `claim_value_inr`; 135 of 4,503 register rows are blank in that column. The value is shown as null with a note; it is not valued at PTS.
+- EML-011 is now valued (₹7,639.80) although its stockist is unconfirmed, with a note.
+- `value_note` uses ₹; the server's own sentences use "INR".
+
+**Main-session check (keys cleared)**
+- pytest: 181 passed.
+- From the raw CSVs: EML-011 = 119 × 64.20 = ₹7,639.80 (L2360245 → PFL1602).
+- EML-024 → CLM-2609-02606, Pending, received 2026-09-03, ₹60,203.20, due 2026-10-03, within §5.6 at 30 Sep.
+- The other figures match the verifier's independent derivations: EML-021 5,893.40; EML-019 17,448.20; EML-023 21,859.60; 6 and 14 days; EML-020 due 2026-10-22.
+- No second verifier pass. Every number on these rows has now been derived independently, either by the verifier or by the main session.
+
+**Commit scope**
+- Only this slice's `pilot/` files.
+- The other session's uncommitted `pilot/` changes (`agent/views.py`, `web/src/Stock.tsx`, `screens.test.ts`, `types.ts`, `tests/test_views.py`, the rebuilt bundle, `public/app.js`) are left out.
+- The notes files are committed whole, so they include the other session's uncommitted note entries.
