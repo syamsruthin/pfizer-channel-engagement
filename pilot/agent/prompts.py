@@ -24,6 +24,7 @@ EXPLAIN = """You write a short note for a named person at a pharmaceutical compa
 You are given the recommendation and the facts behind it as JSON. Write two or three plain sentences that say what is
 recommended and why, naming the rule behind the recommendation. The tool only recommends; the decision owner decides.
 Never say the claim was decided, approved or rejected, or that a decision was made.
+Call it a recommendation. Never write "this decision" or "the decision" about what the tool recommends.
 
 Use only the facts given. Do not add any number, date, name or batch that is not in the JSON. Do not change the recommendation.
 """

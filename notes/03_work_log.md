@@ -1304,3 +1304,39 @@ Decisions D230 to D235.
 - Pages 4 to 9 of the discovery PDF and 4 to 8 of the architecture PDF were not looked at.
 - Not changed, as not asked: "138 tests" (now 153) in the architecture note and accuracy slide; the Kolkata ₹59.9 lakh / ₹48.3 lakh difference; "refer" wording; the demo slide.
 - The `.md` and online copies are kept in step by hand.
+
+## 15 Nov 2026 — Trace deletion progress (20:13 IST)
+
+- The first 900 deletes have taken effect: sweep traces listed fell from 1,195 to 295, and today's root runs from 1,266 to 390.
+- The remaining 295 were sent at 20:13 IST: 202 "Run deletes queued".
+- To confirm: they no longer list (LangSmith: within about 6 hours). Not yet checked.
+
+## 16 Nov 2026 — User: "Go ahead" (the list left at the usage limit)
+
+**1. Trace deletion confirmed**
+- LangSmith lists 0 of the 1,195 sweep traces.
+- Kept, still present: the 37 `claim-email` traces in the 13:xx UTC hour and the one `neha-bansal` / `s-1` trace.
+
+**2. "This decision is…" wording**
+- Coder slice:
+  - EXPLAIN prompt: "Call it a recommendation. Never write 'this decision' or 'the decision' about what the tool recommends."
+  - `graph.DECIDED` adds `(this|the|that|our|a) decision (is|was|has been|will be)` and `(this|that) decision`.
+  - 2 blocked and 1 allowed test case added.
+
+**Results**
+- pytest: 156 passed.
+- Template sweep over all 4,503 register claims plus the scheme and stock views (keys cleared): 0 hits.
+- Stored notes in `checks/last_run_emails.json` (old prompt): the guard now catches 22 of 30, against 6 before.
+  - "This decision is" was routine wording, not a one-off. The 8 not caught: EML-001, 003, 004, 008, 009, 014, 015 and 016, not read by hand.
+- Check set with the model, LangSmith cleared: 20/20, 0 fallbacks.
+  - Every note says "recommended" / "This recommendation is based on…".
+  - Tokens not captured: the wrapper read the wrong key; not re-run.
+
+**Coder findings**
+- AGENTS.md: its "Current task" edit was refused by the auto-mode permission check. No line became untrue, so it is left as is.
+- Known edge: "a decision is needed" or "the decision is yours" would fall back. The UI string "Recording a decision is…" would match but is never guarded.
+- Some model notes name no rule clause, e.g. EML-027 "the rule that all claims must be present in the claims register". A possible follow-up.
+
+**Check**
+- Main session, independently: pytest 156 passed; probes give 4/4 blocked and 4/4 allowed as intended.
+- Not sent to the verifier: a small regex and prompt change.

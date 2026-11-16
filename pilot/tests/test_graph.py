@@ -147,7 +147,7 @@ BLOCKED_NOTES = ["This decision was made by the Commercial Finance claims execut
                  "Reject: the window rule decided it.", "The claim is approved.", "Rejected by the window rule.", "Approved by finance.",
                  "The decision has been made to reject.", "The rule decides this claim.", "The window rule rejects this claim.",
                  "The tool rejects this claim.", "The check approves it.", "We have rejected this claim.", "We approved it.", "Claim rejected.",
-                 "It approved: every rule was met."]
+                 "It approved: every rule was met.", "This decision is based on rule CO-POL-014 §5.5.", "The decision is to reject this claim."]
 
 
 @pytest.mark.parametrize("note", BLOCKED_NOTES)
@@ -170,7 +170,8 @@ def test_the_blocked_words_are_named_in_note_by(monkeypatch, note, words):
                                   "Recommended: reject. The claim was sent after the window in CO-POL-014 §5.2.",
                                   "The tool recommends rejecting it, and the Commercial Finance claims executive decides.",
                                   "Under the window rule this claim should be rejected; the decision owner decides.",
-                                  "The tool recommends approving it; every rule checked was met."])
+                                  "The tool recommends approving it; every rule checked was met.",
+                                  "The decision owner decides whether to raise the credit note."])
 def test_note_that_only_recommends_is_kept(monkeypatch, note):
     use(monkeypatch, fake_reader([LINE]), note=note)
     out = g.run(view="email", email=EMAIL)

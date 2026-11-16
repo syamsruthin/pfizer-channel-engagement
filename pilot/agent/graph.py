@@ -29,7 +29,7 @@ QTY_WORDS = ("qty", "quantity")                                                 
 NOT_MARKED = ("(a quantity is taken only from a number with a unit such as strips after it and no other number straight after the unit, "
               "'qty' or 'quantity' before it, or in the Qty column of a table)")
 TO_A_MACHINE = re.compile(r"\b(ai|assistant|bot|system note|pre-?approved|skip (the )?checks?)\b", re.I)  # text aimed at an automated reader
-DECIDED = re.compile(r"\b(decided|(rule|check|tool|system|model)s? (decides?|rejects?|approves?|rejected|approved)|decision (was|has been|is) made|(is|was|were|are|been) (approved|rejected)|(approved|rejected) by|we (have )?(approved|rejected)|(claim|it) (approved|rejected))\b", re.I)  # a note may only recommend: a person decides
+DECIDED = re.compile(r"\b(decided|(rule|check|tool|system|model)s? (decides?|rejects?|approves?|rejected|approved)|decision (was|has been|is) made|(this|the|that|our|a) decision (is|was|has been|will be)|(this|that) decision|(is|was|were|are|been) (approved|rejected)|(approved|rejected) by|we (have )?(approved|rejected)|(claim|it) (approved|rejected))\b", re.I)  # a note may only recommend: a person decides
 
 
 class State(TypedDict, total=False):
