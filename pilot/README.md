@@ -60,6 +60,8 @@ decides, the deciding check in a few words with its clause, and:
   and days past it at 30 Sep 2026 (the data date) or at the credit note date; its value is the register's `claim_value_inr`
   (null with a note when the register leaves it blank). A status query with no claim number stays NEEDS A PERSON, one not
   in the register NOT FOUND.
+The response also has a `summary`: for claims and resubmissions, the count, the count by recommendation, the total of the
+values they have and how many have none; for every other row, the count by kind (a row with no kind counts as "not checked").
 An email with no stored reading, or whose checks raised, gets a row with no recommendation and a note. With tracing on,
 the whole inbox is one trace named `claims-inbox`.
 Opening one email still runs the live graph with the model (`/api/run`).
@@ -100,7 +102,9 @@ A React + TypeScript app in `web/`, built into `public/app/` and served at `/app
 file answers `/` before the FastAPI redirect, on Vercel or locally). The built files are committed, so the deploy needs no
 Node build step. Needs Node 20 (20.10 tested) or 22; the test runner (Vitest 4) does not support Node 21 or 23.
 
-Screens: `#/signin` (demo users, no password), `#/claims` (the 30 mailbox emails), `#/claims/:id` (the email beside the
+Screens: `#/signin` (demo users, no password), `#/claims` (the inbox from `/api/inbox`: two tabs, claims and resubmissions /
+status queries and the rest; the server's summary; filter chips by recommendation and a text filter; sorted by credit note due,
+then value, by default; a table on a laptop, cards on a phone), `#/claims/:id` (the email beside the
 result of `view: "email"`), `#/schemes`, `#/stock` (one C&F, or all six as six requests), `#/about`.
 Sign-in is simulated: the demo user and a random session id are kept in `localStorage` (the app works without it) and
 sent as `X-Demo-User` and `X-Session-Id` on every request. `/api/run` passes them to `run()` as `user_id` and

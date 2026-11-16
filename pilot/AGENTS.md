@@ -56,6 +56,14 @@ uvicorn app:app --reload           # / redirects to the React app at /app/; old 
 cd web && npm ci && npm run typecheck && npm test -- --run && npm run build   # Node 20 or 22; rebuild after any change in web/src
 
 ## Current task
+T1-04: the inbox screen `#/claims` on `GET /api/inbox` (one request). `agent/inbox.py` `summary()` adds the counts and
+the claimed total, so the browser computes no money. Two tabs (claims and resubmissions; status queries and the rest),
+summary line, chips by recommendation, text filter, sort (credit note due then value by default; received; value).
+Pure helpers in `web/src/inbox.ts`. A row opens `#/claims/:id`, whose ‹ › follows the order the inbox showed. No "days left".
+Done: pytest pins the summary (22 claims, ₹4,83,134 over 17 with a value, 5 / 10 / 7; 5 status queries, 3 not a claim);
+Vitest covers tabs, sort, filter, chips, pager, words; cards at 375 px with no sideways scroll.
+
+## Previous task
 Crash fix: Schemes → open a cell → Claims went blank ("T is not a function"). The detail's effect was a concise arrow
 returning `scrollIntoView(...)`, which current Chrome makes a Promise; React called it as the cleanup on unmount.
 Every `useEffect` now has a block body; `web/src/effects.test.ts` fails on a concise-arrow effect in any screen. A plain
@@ -63,7 +71,7 @@ class error boundary (`ScreenErrorBoundary` in `components.tsx`) wraps the route
 message, a link to the start page and Reload; the header stays; a new route clears it.
 Done: Vitest guard passes; Schemes → cell → Claims shows the Claims screen.
 
-## Previous task
+## Earlier tasks
 T1-02: stored readings and `GET /api/inbox`. `scripts/read_emails.py` stores the model's raw form for each of the 30 emails in
 `data/email_readings.json`. A request with `stored_form` skips `read_email` (code node `use_stored_form`), then the same rules;
 `template_only` makes `explain` use the template. Each email line gets `value_inr` (packs x PTS, from the value check), the email a total. The inbox row's value is what the email
@@ -77,7 +85,6 @@ only on APPROVE / NEEDS A PERSON, from the original's register date for a resubm
 differs; an outer unit counts only when attached to a number ("43 boxes"). Done: tests pin EML-019/020/021/022/023/024/025,
 EML-006/008 and run_many's error row; no recommendation changes except status queries found in the register; pytest passes with no keys.
 
-## Earlier tasks
 Wording fix, M1 + M2. M1: the scheme note and the old page say the expected-back figure covers every pair with stock,
 including those to leave out (not "the rest"); old page label "Decision owner:". M2: the explain prompt names the rule behind
 the recommendation and never says a decision was made; `explain` falls back to the template on decision wording.

@@ -1,5 +1,5 @@
 import { currentSession, demoHeaders } from './session';
-import type { ClaimResult, Email, SchemeResult, StockResult } from './types';
+import type { ClaimResult, Email, Inbox, SchemeResult, StockResult } from './types';
 
 // The server answered, but with an error (or with something that is not JSON).
 // A failure with no answer at all is the TypeError that fetch itself throws.
@@ -47,7 +47,8 @@ export const forgetResults = () => kept.clear();
 
 export type Health = { ok: boolean; model_key_set: boolean };
 export const getHealth = () => api<Health>('/api/health');
-export const getEmails = () => once('emails', () => api<Email[]>('/api/emails'));
+export const getEmails = () => once('emails', () => api<Email[]>('/api/emails'));   // the review page's email text
+export const getInbox = () => once('inbox', () => api<Inbox>('/api/inbox'));
 export const runEmail = (emailId: string) => once('email:' + emailId, () => post<ClaimResult>({ view: 'email', email_id: emailId }));
 export const runScheme = () => once('scheme', () => post<SchemeResult>({ view: 'scheme' }));
 export const runStock = (cnf: string) => once('stock:' + cnf, () => post<StockResult>({ view: 'stock', cnf_code: cnf }));

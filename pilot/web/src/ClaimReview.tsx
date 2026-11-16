@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
-import { errorText, getEmails, runEmail } from './api';
-import { sortEmails } from './Claims';
+import { Link, useLocation, useParams } from 'react-router-dom';
+import { errorText, getEmails, getInbox, runEmail } from './api';
 import { CostLine, ErrorBox, EvidenceDrawer, Loading, RecBadge, StatusBadge } from './components';
 import { dateText } from './format';
-import type { Check, ClaimLine, ClaimResult, Email } from './types';
+import { pagerOrder } from './inbox';
+import type { Check, ClaimLine, ClaimResult, Email, InboxRow } from './types';
 import { checkName, statusOrder } from './words';
 
 type Load<T> = { state: 'loading' } | { state: 'ok'; data: T } | { state: 'error'; message: string };
@@ -19,9 +19,15 @@ export default function ClaimReview() {
   const { id = '' } = useParams();
   const [emails, setEmails] = useState<Load<Email[]>>({ state: 'loading' });
   const [result, setResult] = useState<Load<ClaimResult>>({ state: 'loading' });
+  const [inbox, setInbox] = useState<InboxRow[]>([]);
+  const fromInbox = (useLocation().state as { order?: unknown } | null)?.order;
 
   useEffect(() => {
     getEmails().then((data) => setEmails({ state: 'ok', data })).catch((err) => setEmails({ state: 'error', message: errorText(err) }));
+  }, []);
+
+  useEffect(() => {
+    getInbox().then((data) => setInbox(data.rows)).catch(() => setInbox([]));   // only for ‹ ›: without it the pager is hidden
   }, []);
 
   useEffect(() => {
@@ -33,9 +39,10 @@ export default function ClaimReview() {
     return () => { live = false; };
   }, [id]);
 
-  const list = emails.state === 'ok' ? sortEmails(emails.data, false) : [];
-  const at = list.findIndex((e) => e.email_id === id);
-  const email = list[at];
+  const email = emails.state === 'ok' ? emails.data.find((e) => e.email_id === id) : undefined;
+  const list = pagerOrder(inbox, id, fromInbox);       // the inbox's order, so ‹ › walks the list the user came from
+  const at = list.indexOf(id);
+  const go = (to: string) => ({ to: `/claims/${to}`, state: { order: list } });
 
   return (
     <section>
@@ -44,8 +51,8 @@ export default function ClaimReview() {
         {at >= 0 && (
           <span className="pager">
             {at + 1} of {list.length}
-            {at > 0 ? <Link to={`/claims/${list[at - 1].email_id}`} aria-label="Previous email">‹</Link> : <span aria-hidden="true">‹</span>}
-            {at < list.length - 1 ? <Link to={`/claims/${list[at + 1].email_id}`} aria-label="Next email">›</Link> : <span aria-hidden="true">›</span>}
+            {at > 0 ? <Link {...go(list[at - 1])} aria-label="Previous email">‹</Link> : <span aria-hidden="true">‹</span>}
+            {at < list.length - 1 ? <Link {...go(list[at + 1])} aria-label="Next email">›</Link> : <span aria-hidden="true">›</span>}
           </span>
         )}
       </nav>

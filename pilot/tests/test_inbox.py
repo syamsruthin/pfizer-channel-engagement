@@ -189,3 +189,30 @@ def test_a_failing_tracer_does_not_change_the_inbox(monkeypatch):
     plain = I.inbox()["rows"]
     tracing_on(monkeypatch, Breaks())
     assert I.inbox()["rows"] == plain
+
+
+def test_inbox_summary_counts_both_tabs_and_totals_the_claimed_values(monkeypatch):
+    """T1-04: the screen shows these numbers as they come; it computes no money. Claims tab = claim or resubmission."""
+    no_model(monkeypatch)
+    out = TestClient(app).get("/api/inbox").json()
+    s, rows = out["summary"], out["rows"]
+    claims = [r for r in rows if r["kind"] in ("claim", "resubmission")]
+    assert s["claims"]["rows"] == 22 and s["claims"]["by_recommendation"] == {"APPROVE": 5, "NEEDS A PERSON": 10, "REJECT": 7}
+    assert s["claims"]["with_value"] == 17 and s["claims"]["without_value"] == 5
+    assert sorted(r["email_id"] for r in claims if r["value_inr"] is None) == ["EML-006", "EML-007", "EML-008", "EML-016", "EML-018"]
+    assert s["claims"]["value_inr"] == round(sum(r["value_inr"] for r in claims if r["value_inr"] is not None), 2) == 483134.0
+    assert s["other"] == {"rows": 8, "by_kind": {"status query": 5, "not a claim": 3}}
+    assert s["claims"]["rows"] + s["other"]["rows"] == 30
+
+
+def test_summary_puts_an_unchecked_row_in_the_other_tab_and_totals_nothing_when_there_is_no_value():
+    """Boundary: no rows gives a zero total with nothing missing; a row with no kind (no reading, or the checks raised)
+    is counted in the other tab as "not checked", never as a claim; a claim with no recommendation counts as NOT CHECKED."""
+    empty = I.summary([])
+    assert empty["claims"]["rows"] == 0 and empty["claims"]["value_inr"] == 0 and empty["claims"]["without_value"] == 0
+    assert empty["other"] == {"rows": 0, "by_kind": {}}
+    base = {"kind": None, "recommendation": None, "value_inr": None}
+    s = I.summary([base, {**base, "kind": "claim"}, {**base, "kind": "resubmission", "recommendation": "APPROVE", "value_inr": 100.0}])
+    assert s["other"] == {"rows": 1, "by_kind": {"not checked": 1}}
+    assert s["claims"]["by_recommendation"] == {"NOT CHECKED": 1, "APPROVE": 1}
+    assert s["claims"]["value_inr"] == 100.0 and s["claims"]["with_value"] == 1 and s["claims"]["without_value"] == 1

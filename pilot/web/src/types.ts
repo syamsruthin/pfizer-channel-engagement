@@ -111,3 +111,35 @@ export type StockResult = RunCommon & {
   frozen_lots: FrozenLot[];
   zero_stock: ZeroStock[];
 };
+
+// GET /api/inbox (agent/inbox.py): one row per mailbox email, re-checked from its stored reading. No model call.
+export type StatusAnswer = { claim_no: string; register_status: string; credit_note_due: string; clause: string; said: string };
+
+export type InboxRow = {
+  email_id: string;
+  received_date: string;                 // yyyy-mm-dd
+  from_name: string;
+  stockist_code: string | null;
+  stockist_name: string | null;
+  kind: string | null;                   // claim, resubmission, status query, not a claim, reader failed; null if not checked
+  recommendation: string | null;
+  decided_by: string | null;
+  value_inr: number | null;
+  value_source: { file: string; rows: number[]; how: string } | null;
+  value_note: string | null;
+  deciding_check: string | null;
+  deciding_clause: string | null;
+  credit_note_due: string | null;        // yyyy-mm-dd
+  credit_note_clause: string | null;
+  status_answer: StatusAnswer | null;
+  read_by: string | null;
+  read_on: string | null;
+  note: string | null;
+};
+
+export type InboxSummary = {
+  claims: { rows: number; by_recommendation: Record<string, number>; value_inr: number; with_value: number; without_value: number; value_how: string };
+  other: { rows: number; by_kind: Record<string, number> };
+};
+
+export type Inbox = { rows: InboxRow[]; summary: InboxSummary; cost: Cost };

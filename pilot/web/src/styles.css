@@ -127,20 +127,29 @@ input, select {
   border-radius: 6px; padding: 8px 10px; width: 100%;
 }
 
-/* Inbox */
-.inbox { list-style: none; padding: 0; margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); }
-.inbox li + li { border-top: 1px solid var(--line); }
-.inbox-row { display: grid; gap: 2px 16px; padding: 12px var(--gap); color: var(--ink); text-decoration: none; grid-template-columns: 1fr auto; }
-.inbox-row:hover { background: var(--accent-soft); }
-.inbox-row .when { grid-column: 2; grid-row: 1; font-size: 13px; color: var(--muted); }
-.inbox-row .who { grid-column: 1; grid-row: 1; display: flex; flex-direction: column; }
-.inbox-row .what { grid-column: 1 / 3; display: flex; flex-direction: column; }
-.inbox-row .subject { font-weight: 500; }
-.inbox-row .go { grid-column: 1 / 3; font-size: 13px; color: var(--accent); }
-@media (min-width: 900px) {
-  .inbox-row { grid-template-columns: 110px 220px 1fr 120px; align-items: start; }
-  .inbox-row .when, .inbox-row .who, .inbox-row .what, .inbox-row .go { grid-column: auto; grid-row: auto; }
-  .inbox-row .go { text-align: right; }
+/* Inbox: a table on a laptop, a card per email on a phone */
+.block { display: block; }
+.tabs { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 10px; }
+.tab {
+  font: inherit; font-weight: 500; padding: 8px 14px; border: 0; border-bottom: 3px solid transparent; background: none;
+  color: var(--ink); cursor: pointer;
+}
+.tab.on { border-bottom-color: var(--accent); color: var(--accent); }
+.summary { font-weight: 600; }
+.inbox-table { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); }
+.inbox-table thead th { position: sticky; top: 0; background: var(--card); }
+.inbox-tr { cursor: pointer; }
+.inbox-tr:hover { background: var(--accent-soft); }
+.inbox-table .note { white-space: normal; text-align: left; max-width: 260px; margin-left: auto; }
+.inbox-table td.num > div { white-space: nowrap; }
+@media (max-width: 760px) {
+  .inbox-table, .inbox-table tbody, .inbox-table tr, .inbox-table td { display: block; width: 100%; }
+  .inbox-table { background: none; border: 0; }
+  .inbox-table thead { display: none; }
+  .inbox-table tr { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 8px 12px; margin-bottom: 10px; }
+  .inbox-table td { border: 0; padding: 3px 0; display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 8px; text-align: left; }
+  .inbox-table td::before { content: attr(data-label); color: var(--muted); font-size: 13px; }
+  .inbox-table .note { max-width: none; margin: 0; }
 }
 
 /* Claim review */

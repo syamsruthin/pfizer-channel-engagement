@@ -144,11 +144,31 @@ def row(email: dict, out: dict | None, reading: dict | None) -> dict:
             "deciding_check": why, "deciding_clause": clause, "credit_note_due": due, "credit_note_clause": C.CLAUSES["settlement"] if due else None}
 
 
+def summary(rows: list[dict]) -> dict:
+    """The inbox's two tabs in numbers, so the screen computes no money. Claims: rows whose kind is claim or resubmission,
+    counted by recommendation, with the total of the values they have and how many have none (that total understates).
+    Other: every other row (status query, not a claim, reader failed, no reading), counted by kind."""
+    claims = [r for r in rows if r["kind"] in CLAIM_KINDS]
+    other = [r for r in rows if r["kind"] not in CLAIM_KINDS]
+    valued = [r["value_inr"] for r in claims if r["value_inr"] is not None]
+    by_rec, by_kind = {}, {}
+    for r in claims:
+        by_rec[r["recommendation"] or "NOT CHECKED"] = by_rec.get(r["recommendation"] or "NOT CHECKED", 0) + 1
+    for r in other:
+        by_kind[r["kind"] or "not checked"] = by_kind.get(r["kind"] or "not checked", 0) + 1
+    return {"claims": {"rows": len(claims), "by_recommendation": by_rec, "value_inr": round(sum(valued), 2),
+                       "with_value": len(valued), "without_value": len(claims) - len(valued),
+                       "value_how": "sum of value_inr over the claims rows that have one (each row carries its sku_master.csv rows)"},
+            "other": {"rows": len(other), "by_kind": by_kind}}
+
+
 def inbox(*, user_id: str | None = None, session_id: str | None = None) -> dict:
-    """One row per email in claim_emails.csv, in file order. An email with no stored reading gets a row with recommendation None."""
+    """One row per email in claim_emails.csv, in file order, and the summary of both tabs.
+    An email with no stored reading gets a row with recommendation None."""
     emails, stored = D.emails(), D.readings()
     have = [e for e in emails if e["email_id"] in stored]
     ran = G.run_many([{"view": "email", "email": e, "stored_form": stored[e["email_id"]]["form"], "template_only": True} for e in have],
                      user_id=user_id, session_id=session_id)
     results = dict(zip((e["email_id"] for e in have), ran["results"]))
-    return {"rows": [row(e, results.get(e["email_id"]), stored.get(e["email_id"])) for e in emails], "cost": ran["cost"], "trace": ran["trace"]}
+    rows = [row(e, results.get(e["email_id"]), stored.get(e["email_id"])) for e in emails]
+    return {"rows": rows, "summary": summary(rows), "cost": ran["cost"], "trace": ran["trace"]}
