@@ -87,9 +87,11 @@ Tests: packs claimed on this batch, **added to every earlier non-rejected claim 
 
 ### Claim window · CO-POL-014 §5.2 (`window`)
 
-Tests (expiry claims): the claim date (= email received date) is from **90 days before** expiry to **90 days after** it.
-- ✓ Met: "Near expiry: claim date 29 Jul 2026 is inside the window 02 Jul 2026 to 29 Dec 2026." (CLM-2607-02627; "Expired:" when the claim is after expiry.)
-- ✕ Not met: too late (EML-010: Cefpodoxime batch E2400458 expired 30 Apr 2026, claim 16 Oct 2026) or too early (EML-015: batch expires 30 Jun 2028; "The window opens on …").
+Tests (expiry claims): each claim type has its own window. **Near expiry** runs from **90 days before** expiry **to the expiry date**. **Expired** runs from the **expiry date to 90 days after** it. The claim date is the email received date for emails and the register date for register claims. Emails carry no claim type, so the date decides which window applies (changed 16 Nov 2026, D320–D323).
+- ✓ Met: "Near expiry: claim date 29 Jul 2026 is inside the near-expiry window 02 Jul 2026 to 30 Sep 2026 (90 days before expiry up to the expiry date)." (CLM-2607-02627.) After expiry: "Expired: claim date … is inside the expired window {expiry} to {expiry + 90}."
+- ! Needs a person: a register claim typed **Near expiry** but dated after expiry, or typed **Expired** but dated before expiry, while still within 90 days of expiry. Example: "Claimed as Near expiry, but dated 17 Sep 2026, 79 days after expiry (30 Jun 2026). The near-expiry window closed on 30 Jun 2026, and §5.2 rejects a claim outside its window. The date falls inside the Expired window (to 28 Sep 2026). Confirm the claim type and date before deciding." (CLM-2604-01611.) It is not an outright reject: in 14 of the 45 such register rows the claim number's month is earlier than the date, so the date itself may be wrong (D321).
+- ✕ Not met: too late (EML-010: Cefpodoxime batch E2400458 expired 30 Apr 2026, claim 16 Oct 2026) or too early (EML-015: batch expires 30 Jun 2028; "The window opens on …"). A claim more than 90 days either side of expiry fails whatever its type. For a register claim, the message also names its own window, e.g. "The near-expiry window closed on 30 Sep 2026, and no claim is accepted more than 90 days after expiry (29 Dec 2026)." On the expiry day itself both types pass, each with its own wording (D326).
+- Likely question: "Why isn't a Near-expiry claim dated after expiry rejected, as §5.2 says?" Answer: the date may be the error, not the type. The client credited 19 of the 45 such rows, and the goods are still inside the 90-day hard cap. A person confirms. The user confirmed "needs a person" on 17 Nov 2026 (D329).
 - For breakage in transit / short supply (register claims only): within **7 days of the invoice**; "Needs a person" if no invoice is found to date it.
 
 ### Earlier claims · CO-POL-014 §5.6 (`repeat`)

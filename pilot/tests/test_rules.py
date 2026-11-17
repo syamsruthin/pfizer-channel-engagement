@@ -22,6 +22,93 @@ def test_window_names_near_expiry_and_expired():
     assert "Expired" in R.check_window(EXP, EXP + timedelta(days=1))["message"]
 
 
+def test_near_expiry_pass_message_ends_the_window_on_the_expiry_date():
+    m = R.check_window(EXP, EXP - timedelta(days=10), "Near expiry")["message"]
+    assert "near-expiry window 02 Jul 2026 to 30 Sep 2026" in m
+    assert f"{C.NEAR_EXPIRY_DAYS_BEFORE} days before expiry up to the expiry date" in m
+    assert "29 Dec 2026" not in m                                   # expiry + 90 belongs to the Expired window only
+
+
+def test_expired_pass_message_starts_at_expiry():
+    m = R.check_window(EXP, EXP + timedelta(days=10), "Expired")["message"]
+    assert m.startswith("Expired:") and "expired window 30 Sep 2026 to 29 Dec 2026" in m
+
+
+def test_near_expiry_type_after_expiry_needs_a_person_at_expiry_passes_past_90_fails():
+    after = R.check_window(EXP, EXP + timedelta(days=1), "Near expiry")
+    assert after["status"] == "person"
+    assert "Claimed as Near expiry" in after["message"] and "1 day after expiry (30 Sep 2026)" in after["message"] and "29 Dec 2026" in after["message"]
+    assert R.check_window(EXP, EXP, "Near expiry")["status"] == "pass"
+    assert R.check_window(EXP, EXP + timedelta(days=C.EXPIRED_DAYS_AFTER + 1), "Near expiry")["status"] == "fail"
+
+
+def test_expired_type_before_expiry_needs_a_person_at_expiry_passes():
+    before = R.check_window(EXP, EXP - timedelta(days=1), "Expired")
+    assert before["status"] == "person"
+    assert "Claimed as Expired" in before["message"] and "expired window opens on 30 Sep 2026" in before["message"]
+    assert R.check_window(EXP, EXP, "Expired")["status"] == "pass"
+    assert R.check_window(EXP, EXP - timedelta(days=C.NEAR_EXPIRY_DAYS_BEFORE + 1), "Expired")["status"] == "fail"
+
+
+def test_mismatched_type_at_the_90_day_edges_still_needs_a_person():
+    assert R.check_window(EXP, EXP + timedelta(days=C.EXPIRED_DAYS_AFTER), "Near expiry")["status"] == "person"
+    assert R.check_window(EXP, EXP - timedelta(days=C.NEAR_EXPIRY_DAYS_BEFORE), "Expired")["status"] == "person"
+
+
+def test_expiry_day_keeps_the_expired_type_and_otherwise_says_near_expiry():
+    assert R.check_window(EXP, EXP, "Expired")["message"].startswith("Expired: claim date 30 Sep 2026 is inside the expired window 30 Sep 2026 to 29 Dec 2026")
+    assert R.check_window(EXP, EXP, "Near expiry")["message"].startswith("Near expiry:")
+    assert R.check_window(EXP, EXP, None)["message"].startswith("Near expiry:")
+
+
+def test_typed_fail_names_its_own_window_and_the_hard_limit():
+    late = R.check_window(EXP, EXP + timedelta(days=C.EXPIRED_DAYS_AFTER + 1), "Near expiry")
+    assert late["status"] == "fail" and "91 days after expiry (30 Sep 2026)" in late["message"]
+    assert "near-expiry window closed on 30 Sep 2026" in late["message"]
+    assert f"no claim is accepted more than {C.EXPIRED_DAYS_AFTER} days after expiry (29 Dec 2026)" in late["message"]
+    early = R.check_window(EXP, EXP - timedelta(days=C.NEAR_EXPIRY_DAYS_BEFORE + 1), "Expired")
+    assert early["status"] == "fail" and "expired window opens on 30 Sep 2026" in early["message"]
+    untyped = R.check_window(EXP, EXP + timedelta(days=C.EXPIRED_DAYS_AFTER + 1))["message"]
+    assert untyped.endswith("The window closed on 29 Dec 2026.")       # no type: the wording is unchanged
+
+
+def test_window_messages_say_1_day_not_1_days():
+    m = R.check_window(EXP, EXP - timedelta(days=1), "Expired")["message"]
+    assert "1 day before expiry" in m and "1 days" not in m
+
+
+def test_no_claim_type_takes_the_kind_from_the_date():
+    r = R.check_window(EXP, EXP + timedelta(days=1), None)
+    assert r["status"] == "pass" and r["message"].startswith("Expired:")
+
+
+def test_register_claim_window_is_its_own_type_window():
+    # CLM-2607-02627: Near expiry, dated 29 Jul 2026, batch K2440124 expires 30 Sep 2026.
+    res = R.check_claim_line(R.register_claim_line("CLM-2607-02627"))
+    w = next(c for c in res["checks"] if c["check"] == "window")
+    assert w["status"] == "pass" and "02 Jul 2026 to 30 Sep 2026" in w["message"]
+
+
+def test_register_near_expiry_claim_dated_after_expiry_needs_a_person():
+    # CLM-2604-01611: typed Near expiry, dated 17 Sep 2026, expiry 30 Jun 2026 (79 days after). APPROVE before this rule.
+    line = R.register_claim_line("CLM-2604-01611")
+    assert line["claim_type"] == "Near expiry" and str(line["claim_date"]) == "2026-09-17"
+    res = R.check_claim_line(line)
+    w = next(c for c in res["checks"] if c["check"] == "window")
+    assert w["status"] == "person" and "79 days after expiry (30 Jun 2026)" in w["message"]
+    assert res["recommendation"] == "NEEDS A PERSON"
+
+
+def test_register_near_expiry_claim_dated_exactly_90_days_after_expiry_needs_a_person():
+    # CLM-2605-02499 (expiry_claims.csv line 4505): typed Near expiry, dated 28 Sep 2026, expiry 30 Jun 2026: the last day before the hard limit.
+    line = R.register_claim_line("CLM-2605-02499")
+    assert line["register"]["rows"] == [4505]
+    res = R.check_claim_line(line)
+    w = next(c for c in res["checks"] if c["check"] == "window")
+    assert w["status"] == "person" and "90 days after expiry (30 Jun 2026)" in w["message"]
+    assert res["recommendation"] == "NEEDS A PERSON"
+
+
 def test_invoice_format_is_normalised_but_digits_never_change():
     assert R.normalise_invoice("inv-s02-2510-053444") == "INV/S02/2510/053444"
     assert R.normalise_invoice(" INV/N01/2412/022066 ") == "INV/N01/2412/022066"

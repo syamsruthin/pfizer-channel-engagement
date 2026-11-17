@@ -1780,3 +1780,62 @@ User: "There were code changes.. check the App guide docs now if they are up to 
 - **Changed:** `verifier` and `researcher` agents now run on `model: opus`, `effort: high` (were `fable` / `medium`). `coder` is unchanged (Opus, medium). CLAUDE.md's "Who does what" now names Opus 5.5 for every role (D314, replaces D76).
 - **Not changed:** the history entries that mention Fable (D76, the 14 Nov work-log entry) stay as history. D76 is marked "Replaced by D314".
 - **Main session:** the model is picked in the app's model selector. The session was not switched from here.
+
+## 16 Nov 2026 — Side task: claim window wording and rule for "Near expiry" (D320–D328)
+
+Started from a verifier aside during the onboarding-guide pass. CLM-2607-02627 read "Near expiry: … inside the window 02 Jul 2026 to 29 Dec 2026", although its batch expires 30 Sep 2026.
+
+**Read at source**
+- CO-POL-014 §5.2 (pdftotext) gives Near expiry from 90 days before expiry to the expiry date, and Expired from the expiry date to 90 days after. It says "A claim received outside its window is rejected".
+- `config.py` (both 90s) matches.
+- `rules.check_window` applied one combined window for both types and took no claim type, so the **rule was wrong as well as the wording**.
+- CLM-2607-02627 itself (29 Jul, −63 days) passes either way; only its wording changes.
+
+**Affected rows** (main session, then confirmed by the verifier independently from the raw CSVs)
+- 45 "Near expiry" register rows are dated 1–90 days after expiry: 19 Credited, 16 Pending, 10 Rejected. 14 of them have a claim-number month earlier than the date month.
+- Before the change they passed the window: 12 APPROVE, 33 NEEDS A PERSON.
+- 0 "Expired" rows are dated before expiry.
+- §S F6's "81" counts raw rows (45 + 36 more than 90 days late). The loader drops 23 exact duplicate rows (4,526 → 4,503), which gives 80; the difference is the duplicate pair at lines 4347/4348.
+
+**Changed** (coder, uncommitted)
+- `check_window` takes the claim type and applies each type's own window (D320).
+- A type/date mismatch inside the 90-day cap gives "person" (D321, open for the user); outside both windows still fails (D322).
+- Emails carry no type (D323).
+- The EML-020 graph test was updated (D324).
+
+**Result**
+- 12 register claims go APPROVE → NEEDS A PERSON. Total INR 387,100.20 (register figure): CLM-2507-04457, CLM-2510-04408, CLM-2604-01611, CLM-2604-01914, CLM-2605-02499, CLM-2606-01574, CLM-2606-02423, CLM-2606-02867, CLM-2606-02902, CLM-2607-01662, CLM-2608-02585, CLM-2608-02792.
+- No other row changes.
+
+**Verifier**
+- PASS, with five gaps:
+  - untested ±90 typed edges, so AGENTS.md overstated the coverage
+  - an Expired claim on its expiry day showed the near-expiry wording
+  - typed fail messages named the combined window
+  - the EML-020 check-set reason was incomplete
+  - "1 days"
+- 11 of 13 mutations were caught.
+
+**Gaps fixed by the coder** (D326–D328)
+- Re-checked by the main session: 196 pytest passed (keys unset); the offline check set is 20/20 with 0 model calls; the boundary table from −91 to +91 for each type matches §5.2.
+- The verifier was not re-run on the follow-up. The coder's own mutation run shows N1, N2 and the day-0 revert are now caught.
+
+**Check set**
+- `checks/run_checks.py` has no offline mode, so a throwaway scratchpad script ran the 20 rows with stored readings and `template_only` (D325).
+- `checks/last_run_emails.json` is stale and was not regenerated.
+
+**Notes**
+- `05_app_guide/04_claim_review.md`: the claim-window section is rewritten with the new wording, the needs-a-person case and a likely panel question.
+- `04_domain_onboarding/06_emails_explained.md` line 328 ("inside the window") is still true and is unchanged.
+
+**Numbering**
+- First written as D315–D320, then renumbered to D320–D325 at the main session's request, because the main checkout already holds D315–D319 for the onboarding update. Expect a merge conflict at the end of notes 02 and 03; keep both sides.
+
+**Not done**
+- Not committed (left to the user).
+- The live URL was not checked.
+
+## 17 Nov 2026 — User: "Keep needs a person" (D321 policy call)
+- The user confirmed D321: a type/date mismatch within the 90-day cap stays NEEDS A PERSON. Recorded as D329.
+- `05_app_guide/04_claim_review.md`: the likely-question answer now says the choice was confirmed, instead of "D321 is open".
+- No code change. Not committed (left to the user).

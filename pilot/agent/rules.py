@@ -52,16 +52,41 @@ def check_batch(batch_no: str | None, sku_code: str | None, expiry_claimed: str 
     return _r("batch", "pass", f"Batch {b['batch_no']} is {b['sku_code']}, expiry {b['expiry_date']:%d %b %Y}.", e, "Overview §5.2"), b
 
 
-def check_window(expiry: date, claim_date: date) -> dict:
-    """POL 5.2: from 90 days before expiry to 90 days after it."""
+def _days(n: int) -> str:
+    """'1 day', '2 days'."""
+    return f"{n} day" if n == 1 else f"{n} days"
+
+
+def check_window(expiry: date, claim_date: date, claim_type: str | None = None) -> dict:
+    """POL 5.2: Near expiry from 90 days before expiry to the expiry date; Expired from the expiry date to 90 days after.
+    A claim typed for one window but dated in the other needs a person, not a reject: the date or the type may be the error."""
     opens, closes = expiry - timedelta(days=C.NEAR_EXPIRY_DAYS_BEFORE), expiry + timedelta(days=C.EXPIRED_DAYS_AFTER)
     days = (claim_date - expiry).days
+    own = {"Near expiry": ("near-expiry", opens, expiry), "Expired": ("expired", expiry, closes)}.get(claim_type)   # (name, opens, closes)
     if claim_date > closes:
-        return _r("window", "fail", f"Claim dated {claim_date:%d %b %Y} is {days} days after expiry ({expiry:%d %b %Y}). The window closed on {closes:%d %b %Y}.")
+        said = f"Claim dated {claim_date:%d %b %Y} is {_days(days)} after expiry ({expiry:%d %b %Y}). "
+        if own is None:
+            return _r("window", "fail", said + f"The window closed on {closes:%d %b %Y}.")
+        return _r("window", "fail", said + f"The {own[0]} window closed on {own[2]:%d %b %Y}, and no claim is accepted more than "
+                  f"{C.EXPIRED_DAYS_AFTER} days after expiry ({closes:%d %b %Y}).")
     if claim_date < opens:
-        return _r("window", "fail", f"Claim dated {claim_date:%d %b %Y} is {-days} days before expiry ({expiry:%d %b %Y}). The window opens on {opens:%d %b %Y}.")
-    kind = "Expired" if days > 0 else "Near expiry"
-    return _r("window", "pass", f"{kind}: claim date {claim_date:%d %b %Y} is inside the window {opens:%d %b %Y} to {closes:%d %b %Y}.")
+        said = f"Claim dated {claim_date:%d %b %Y} is {_days(-days)} before expiry ({expiry:%d %b %Y}). "
+        if own is None:
+            return _r("window", "fail", said + f"The window opens on {opens:%d %b %Y}.")
+        return _r("window", "fail", said + f"The {own[0]} window opens on {own[1]:%d %b %Y}, and no claim is accepted earlier than "
+                  f"{C.NEAR_EXPIRY_DAYS_BEFORE} days before expiry ({opens:%d %b %Y}).")
+    if claim_type == "Near expiry" and days > 0:
+        return _r("window", "person", f"Claimed as Near expiry, but dated {claim_date:%d %b %Y}, {_days(days)} after expiry ({expiry:%d %b %Y}). "
+                  f"The near-expiry window closed on {expiry:%d %b %Y}, and §5.2 rejects a claim outside its window. "
+                  f"The date falls inside the Expired window (to {closes:%d %b %Y}). Confirm the claim type and date before deciding.")
+    if claim_type == "Expired" and days < 0:
+        return _r("window", "person", f"Claimed as Expired, but dated {claim_date:%d %b %Y}, {_days(-days)} before expiry ({expiry:%d %b %Y}). "
+                  f"The expired window opens on {expiry:%d %b %Y}, and §5.2 rejects a claim outside its window. "
+                  f"The date falls inside the near-expiry window (from {opens:%d %b %Y}). Confirm the claim type and date before deciding.")
+    if days > 0 or claim_type == "Expired":                    # the expiry day is in both windows: an Expired claim keeps its own
+        return _r("window", "pass", f"Expired: claim date {claim_date:%d %b %Y} is inside the expired window {expiry:%d %b %Y} to {closes:%d %b %Y}.")
+    return _r("window", "pass", f"Near expiry: claim date {claim_date:%d %b %Y} is inside the near-expiry window {opens:%d %b %Y} to {expiry:%d %b %Y} "
+              f"({C.NEAR_EXPIRY_DAYS_BEFORE} days before expiry up to the expiry date).")
 
 
 def _earlier(stockist_code: str, batch_no: str, claim_no: str | None):
@@ -195,7 +220,7 @@ def check_claim_line(line: dict) -> dict:
     if transit:
         checks.append(check_transit(line.get("invoice_ref"), line["claim_date"]))
     elif b is not None:
-        checks.append(check_window(b["expiry_date"].date(), line["claim_date"]))
+        checks.append(check_window(b["expiry_date"].date(), line["claim_date"], line.get("claim_type")))
     if b is not None and qty and qty > 0 and checks[0]["status"] == "pass":
         cn = line.get("claim_no")
         checks.append(check_repeat(stk, b["batch_no"], qty, cn))

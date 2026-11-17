@@ -436,7 +436,8 @@ def test_resubmission_of_a_credited_claim_is_rejected(monkeypatch):
 def test_resubmission_chasing_a_pending_claim_takes_its_own_check(monkeypatch):
     out, c = resubmission(monkeypatch, "EML-020", sku_code="PFL1105", batch_no="A2510533", qty=226)
     assert out["recommendation"] == "NEEDS A PERSON" and c["ledger"]["status"] == "person"   # no invoice on the original (§5.4)
-    assert c["window"]["status"] == "pass" and "22 Sep 2026" in c["window"]["message"]       # dated on the original, not on the email
+    # dated on the original, not on the email; the original is typed Near expiry but dated 84 days after expiry (§5.2)
+    assert c["window"]["status"] == "person" and "22 Sep 2026" in c["window"]["message"] and "Claimed as Near expiry" in c["window"]["message"]
     assert c["original"]["evidence"][0]["rows"] == [4477] and "Do not log a new claim" in c["original"]["message"]
     assert c["settlement"]["status"] == "note"
 
