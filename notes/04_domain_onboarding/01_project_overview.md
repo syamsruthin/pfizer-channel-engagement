@@ -155,6 +155,14 @@ goods against the 3% cap; (3) a **stock-at-risk** view for the Regional Distribu
 Chain each month — lots not being picked, products at zero, where spare stock sits. [`pilot/AGENTS.md`; decisions D35–D37]
 Details and the requirement-to-evidence chain are in [file 10](10_problems_requirements_and_solution.md).
 
+**Where it stands (added 16 Nov 2026).** The pilot is live at https://pfizer-channel-engagement.vercel.app. It is
+presented as a **production simulation**, with React screens and one-tap demo sign-in by role. Sign-in and mail
+arrival are simulated and labelled as such; decision storage is not built and the screens say so; the rules, evidence and graph are real
+(decisions D124, D125, D127, D187).
+
+The discovery note, architecture note and deck are in `artifacts/` (decision D130). How to use and explain each
+screen is in [`notes/05_app_guide/`](../05_app_guide/README.md).
+
 ---
 
 ## 7. Traceability for this file

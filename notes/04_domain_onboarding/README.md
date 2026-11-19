@@ -4,6 +4,9 @@ Written 14 Nov 2026 for a reader with **no pharma background**. Read it in order
 to explain how this business works, what is going wrong and why, what every person and message in the pack is
 really saying, and what the solution has to do, using the words the client uses.
 
+**Brought up to date on 16 Nov 2026** to decision D314 (see "Update of 16 Nov 2026" at the end). The pack-based
+content did not change; the money wording, the pilot status and the open points did.
+
 > The case is fictional teaching material by FDE Academy. Pfizer Limited is not involved. Every person, number,
 > partner and record is invented, except a few public facts marked as such in the pack
 > ([D1 §2 p.1], [RG p.2]). This guide talks about "the company" and "Pfizer" because the pack does.
@@ -89,3 +92,46 @@ where the analysis sections go beyond what was said.
   them at the source.
 - It does not change the pilot or the decisions. Where it describes the proposed solution it cites the decision
   log and `pilot/AGENTS.md`.
+
+---
+
+## Update of 16 Nov 2026
+
+The guide was written on 14 Nov, when the decision log reached D112. By 16 Nov it ran to D314. Nothing in the pack
+changed, so files 02–05, 13 and most of 06–08 stand as written. The rest was brought up to date in place. Each change
+says where it came from and keeps the old text or names what it replaces.
+
+| File | What changed | Source |
+|---|---|---|
+| 01 | "Where it stands": live URL, production simulation, `artifacts/`, link to the app guide | decisions D124, D125, D127, D130, D187 |
+| 06 Part C | Outcome column rebuilt from the claims inbox on stored readings (16 Nov, no model call) | decisions D113–D122, D240, D244, D255 |
+| 06 Part C | EML-019–021 are now hand-agreed; EML-005, 016 and 018 are marked as swapped out of the check set | decision log §S |
+| 06 Part C | EML-023–025 now show a status answer, not a recommendation | decision D255 |
+| 06 Part C | The 14 Nov note on resubmissions kept as history under a new note | — |
+| 07, 08 | "Block date" now reads "last day it can be picked" | decision D239 |
+| 08 | S12 workflow gains the resubmission step and the 16 Nov 20/20 run | decision D113; work log |
+| 08, 09, 10 | Money wording: scheme figure as the ₹2.1–3.8 cr range; ₹5.15 cr as an opportunity; ₹59.9 lakh as an exposure; ₹43.0 lakh (was ₹42.9); free goods at PTS value; the figures are not to be added | decisions D207–D212, D230 |
+| 10 | Requirement status updated: R-G3 (check set), R-G4, new R-G10 (live URL), R-CFO-2 (notes and deck written), R-SC-1/3, R-FIN-3, R-FIN-4 (resubmissions built, no longer a gap) | as cited in each row |
+| 10 | Claim steps add the resubmission match and the decision-wording guard | decisions D113, D204 |
+| 10 | "How it is presented" paragraph added | decisions D124, D125, D127, D158, D187, D196, D240, D244 |
+| 11 | A24 (two rules read at source), B7, B10 and B11 (kind of money) updated; new rows B24 and B25; table D updated | decisions D133, D207–D212, D230 |
+| 12 | G12, G15 and G16 updated; new G17–G19 (re-agreement, F2, register date oddities); new Q25 (decision owners) | decisions D113, D120, D133, D213, D216; decision log §S |
+
+**Not re-checked in this update:** the pack-based statements in files 02–05, 07 and 13. Nothing they rely on has
+changed.
+
+**Verifier pass, 16 Nov 2026 (decisions D318, D319).** Every figure matched its source, and all 30 file-06 outcomes
+matched the pilot. EML-019 to EML-021 were re-agreed by hand. Fixes made after it:
+
+| File | Fix |
+|---|---|
+| 10, 11 | R-G10 now cites BG p.8 (and PB p.4, p.6), not PB |
+| 12 | G19's "81 of 1,956" is now "81 of 2,652" |
+| 01, 10 | Decision storage is called not built, not simulated |
+| 06 | EML-023 to EML-025 status answers are dated at the 30 Sep data date |
+| 10 | Stale "block date" fixed |
+| 07, 08, 09, 11 | "First block 30 Jan 2027" now reads as the last pick day (D239) |
+| 06 | EML-020 cites D115, not D122 |
+| 12 | §K item 6 scope corrected |
+| 05 | ₹8.5 cr labelled a possible exposure (D210) |
+| 08, 10 | The 16 Nov real-model 20/20 is placed before D258, beside the 20/20 on stored readings with current code |

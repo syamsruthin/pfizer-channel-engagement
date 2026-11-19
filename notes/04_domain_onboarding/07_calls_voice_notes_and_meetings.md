@@ -229,11 +229,11 @@ is **OPEN Q4**.
 
 **Data check (DATA):** April–September 2026, 51–67% of Kolkata's invoice lines shipped a later-expiry batch while an
 older unblocked batch did not move; every other C&F 0%. At 31 Aug 2026, 41 frozen lots worth ₹59.9 lakh (gastro
-₹18.0 lakh, cardio ₹17.4 lakh, pain ₹16.9 lakh); first lots reach the 60-day block on **30 Jan 2027**, consistent with her
+₹18.0 lakh, cardio ₹17.4 lakh, pain ₹16.9 lakh); the first lots' last pick day is **30 Jan 2027** (blocked from the next day, decision D239), consistent with her
 "by January, February" [F01 Problem 4]. **Strongly reinforced** — her "cardio and pain" matches, with gastro too.
 
 **Decision needed (FACT):** she asks whether to pick old lots manually. **REQ:** the stock-at-risk view must list these
-lots with their block dates and recommend "pick first" (decision D74).
+lots with the last day each can be picked and recommend "pick first" (decisions D74, D239).
 
 **Analysis-section issues:** says the system lacks "a proper 'batch rule' (like First-In, First-Out or FIFO)" — the
 rule is **FEFO** (first *expiry*), not FIFO; says the software "directs pickers to collect inventory only from the

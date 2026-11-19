@@ -4,7 +4,8 @@ Labels and source keys: see [README](README.md).
 
 Use this file to challenge any statement in the guide. Find the concept or claim, read its type, follow the
 sources. "Relation" says whether multiple sources **reinforce**, **contradict** or **add context** to each other.
-"Guide" points to where it is explained.
+"Guide" points to where it is explained. Brought up to date on 16 Nov 2026 (rows A24, B7, B10, B11, B24, B25 and
+table D); the pack-based rows did not need changing.
 
 ---
 
@@ -35,7 +36,7 @@ sources. "Relation" says whether multiple sources **reinforce**, **contradict** 
 | A21 | Incentive plan linked to quarterly primary since Q3 FY25 | FACT | D6 §4 p.2 | VN3 ("only on 100% primary"); D6 §5 Item 1 | Reinforce | 02 §6 |
 | A22 | CN is a tax document reported to IRP | FACT | D1 §5 p.3; PB p.3 | D4 §4 ("IRN, GSTR-1") | Reinforce | 02 §7 |
 | A23 | Charter: read-only; owners decide; tool recommends; every figure traceable | FACT | D1 §6 p.4 | PB p.6 | Reinforce | 01 §4 |
-| A24 | Regulatory meanings (DPCO, Schedule H1, Ind AS 115, GST) | BACKGROUND | — (cited by number in D1 §3.1, D2) | — | Unverified | 02 §10 |
+| A24 | Regulatory meanings (DPCO, Schedule H1, Ind AS 115, GST) | BACKGROUND | — (cited by number in D1 §3.1, D2) | — | Unverified, except two rules read at source on 15 Nov 2026: Drugs Rules 1945 r.65(17) and CBIC Circular 72/46/2018-GST (decision D133). CGST s.34(2), the GST rate on medicines, DPCO and AIOCD norms are still not read at source | 02 §10 |
 
 ## B. Findings and interpretations
 
@@ -47,11 +48,11 @@ sources. "Relation" says whether multiple sources **reinforce**, **contradict** 
 | B4 | Scheme-bought stock returns ~4× (Tier A 7.0% vs 1.8%) | DATA | F01 Problem 1 | Reinforced by D6 §2, IB-25, VN2, VN3 | 08 S1 |
 | B5 | 91% of last-year claims on scheme-bought stock | DATA | F01 §3 | — | 08 S10 |
 | B6 | Free goods above cap 7 of last 8 quarters; FY27 Q2 2.817% | DATA | F01 §7.1 | Reinforces D6 §2, IB-12; corrects IB-11 reading (4.1% was a forecast) | 06 IB-11 |
-| B7 | ~₹8.5 cr still to come back on scheme stock (extrapolation) | DATA | F01 Problem 1; decision D25 | Adds to D6 §5 Item 1 ("Nobody had an estimate") | 05 §1 |
+| B7 | ~₹8.5 cr still to come back on scheme stock (extrapolation): a possible exposure, not a booked liability | DATA | F01 Problem 1; decisions D25, D210 | Adds to D6 §5 Item 1 ("Nobody had an estimate") | 05 §1 |
 | B8 | Lucknow 20 of 36 SKUs at zero, 31 Jul 2026 | FACT + DATA | IB-16; F01 Problem 2 | Exact match | 06 IB-16 |
 | B9 | Lucknow share of stock 15.5% → 3.4%; Kolkata 18.7% → 30.2% | DATA | F01 Problem 2 | Reinforces D4 §2, VN5, IB-03 | 08 S2 |
-| B10 | ₹5.15 cr/yr unsupplied outside scheme windows | DATA | F01 Problem 2; decision D26 | — | 08 S2 |
-| B11 | Kolkata 51–67% wrong-batch lines; 41 frozen lots ₹59.9 lakh; first block 30 Jan 2027 | DATA | F01 Problem 4 | Reinforces VN6; contradicts D3 p.4 (FEFO Yes), D4 §2, D4 §5 | 08 S3 |
+| B10 | ₹5.15 cr/yr unsupplied outside scheme windows: an opportunity, not a confirmed loss | DATA | F01 Problem 2; decisions D26, D211 | — | 08 S2 |
+| B11 | Kolkata 51–67% wrong-batch lines; 41 frozen lots ₹59.9 lakh (an exposure at full PTS value; ₹6.0 lakh blocked by Mar 2027, ₹43.0 lakh by Sep 2027); the first lots' last pick day is 30 Jan 2027 (expiry − 60; blocked from the next day, decision D239) | DATA | F01 Problem 4; decision D212 | Reinforces VN6; contradicts D3 p.4 (FEFO Yes), D4 §2, D4 §5 | 08 S3 |
 | B12 | Short-dated dispatch: 4,866 lines (₹23.9 cr) under 60% RSL | DATA | F01 Problem 3 | Reinforces IB-01; context to D4 §3 | 08 S6 |
 | B13 | Stockist-level overstock estimate does not predict returns | DATA | F01 §6; decision D38 | Contradicts the premise of Arjun's ask [D4 §3] | 05 §3 |
 | B14 | FEFO and 60% RSL rules can conflict | INTERP | D3 §6.3 vs D2 §7.1; N00 §13 item 11 | — | 02 §8 |
@@ -64,6 +65,8 @@ sources. "Relation" says whether multiple sources **reinforce**, **contradict** 
 | B21 | Primary ahead of prescriptions on Tier A | FACT | D6 §2 p.2 | Contradicts D4 §3 ("Rx support… is there") | 05 §3 |
 | B22 | "Company takes it back" used to sell schemes | FACT (spoken / written) | VN3; IB-25 | Reinforce each other | 07 VN3 |
 | B23 | Root-cause chain: incentive → push billing → take-back → expiry | INTERP | D6 §4, §1.1; VN3; IB-25; F01 Problem 1 | — | 09 §3 |
+| B24 | Scheme stock returns ₹2.1–3.8 cr/yr above the non-scheme rate: an estimate by two methods, an association, not proof of cause. Quarter-end timing is a confounder that cannot be removed. Replaces the single ₹3.8 cr | DATA + INTERP | F01 Problem 1 and its 15 Nov addition; `discovery/12_scheme_excess_matched.py`; decisions D207–D209 | Adds a caveat to B4 | 10 §2 |
+| B25 | Free goods ₹6.63 cr in the last four quarters is their value at PTS, not their cost to the company | DATA | F01 Problem 1 ("Free goods"); decision D230 | — | 10 §2 |
 
 ## C. Stakeholder statements (who said what, where)
 
@@ -104,15 +107,16 @@ sources. "Relation" says whether multiple sources **reinforce**, **contradict** 
 
 | Req | Evidence | Solution element | Decision |
 |---|---|---|---|
-| R-G1–R-G3 | PB p.6 | Evidence rows on every result; `config.py` clauses; check set | D10, D51, D75 |
-| R-G4 | D1 §6 | Recommend only; named decider on each result | D36, D41 |
+| R-G1–R-G3 | PB p.6 | Evidence rows on every result; `config.py` clauses; check set (20 case records, 20/20 on 16 Nov; 3 of 20 re-agreed independently) | D10, D51, D75, D216, D233 |
+| R-G4 | D1 §6 | Recommend only; decision owner named on each result; closing note may not say "decided" | D36, D41, D204, D217 |
+| R-G10 | BG p.8 ("no log-in"); PB p.4, p.6 (corrected from "PB per D127", decision D319) | Live URL, demo sign-in with no password | D127, D187, D191 |
 | R-G5, R-G6 | PB p.3–5 | One graph; model reads/explains only | D35, D43, D44 |
 | R-G7 | D1 §5.7; EML-017 | Untrusted text handling | D50 |
 | R-CFO-1, R-NSM-1 | IB-13; D4 §1, §3 | Scheme outlook | D73, D85–D87 |
 | R-NSM-3 | F01 §6 | "Not checked" list; deck explanation | D38, D39, D86 |
-| R-SC-1–R-SC-3 | D4 §2, §5; VN6; D3 Sch 2 §2.5 | Stock at risk | D29, D74 |
-| R-FIN-1–R-FIN-3 | D2 §5; D4 §4; IB-06–08, IB-15, IB-19, IB-21; VN4 | Claim check | D59–D72, D79, D81 |
-| R-FIN-4 | IB-07; VN4; EML-019–022 | Not built (gap) | — (OPEN Q8) |
+| R-SC-1–R-SC-3 | D4 §2, §5; VN6; D3 Sch 2 §2.5 | Stock at risk; last pick day (expiry − 60) with its clauses | D29, D74, D239, D260 |
+| R-FIN-1–R-FIN-3 | D2 §5; D4 §4; IB-06–08, IB-15, IB-19, IB-21; VN4 | Claim check; claims inbox with credit-note due date and status-query answers | D59–D72, D79, D81, D240–D257, D300–D303 |
+| R-FIN-4 | IB-07; VN4; EML-019–022 | Resubmission matched to its original in the register (`rules.check_resubmitted_line`); built 14 Nov 2026, replacing "not built (gap)" | D113–D122 (client confirmation still OPEN Q8; F2 open, D120) |
 
 ## E. Assumptions (not confirmed by any source)
 

@@ -72,12 +72,14 @@ forecasting failure [D1 App. A]. Neither loop starts in the forecast.
 
 ## 4. Where the money leaks, in rupees (DATA, F01 §2, first-pass)
 
+The rows are different kinds of money and must not be added together (decision D210; wording updated 16 Nov 2026).
+
 | Leak point | Step | Size |
 |---|---|---|
-| Scheme stock returning above the normal rate | 7–10 | ₹3.8 cr / yr (+ ₹6.6 cr / yr free goods) |
-| Orders unsupplied outside scheme windows | 7 | ₹5.15 cr / yr (sales value at PTS, not profit; some re-ordered) |
+| Scheme stock returning above the normal rate | 7–10 | ₹2.1–3.8 cr / yr, an estimate and an association (decision D207, replaces ₹3.8 cr) (+ ₹6.6 cr / yr free goods at PTS value, decision D230) |
+| Orders unsupplied outside scheme windows | 7 | ₹5.15 cr / yr (sales value at PTS, not profit; some re-ordered; an opportunity, not a confirmed loss, decision D211) |
 | Short-dated dispatch, extra returns | 7 | ~₹0.6 cr / yr (approximate; overlaps the first row) |
-| Kolkata frozen lots | 6, 15 | ₹60 lakh now; first write-off 30 Jan 2027 |
+| Kolkata frozen lots | 6, 15 | ₹59.9 lakh now, an exposure at full PTS (decision D212); first lots' last pick day 30 Jan 2027 (decision D239) |
 | Claims credited against policy, clear-cut | 11–13 | ₹21–23 lakh / yr |
 | No-invoice claims (needs a person, not leakage) | 11–13 | ₹66 lakh / yr credited |
 | Pending CNs (cash) | 13–14 | ₹95.95 lakh |

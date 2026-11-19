@@ -17,9 +17,10 @@ Written 15 Nov 2026. Local copies of the three documents created as Claude artif
 
 - **Both notes are over the two-page limit** (9 and 8 pages as exported). They need cutting.
 - **The online copies of both notes and the deck were brought in line with the revised `.md` files on 15 Nov 2026** (`notes/02_decision_log.md` section U, D221 to D223). On the same day the five follow-up feedback points (free goods at PTS value, totals versus rows, the graph, "case records", paths) went into the `.md` files, the online copies and the deck (D230 to D235); the graph drawing was redrawn from `pilot/agent/graph.py`, and both PDFs were re-exported from the online copies.
-- Deck: six slides changed (cover notes, problems, graph, accuracy, money, risks). The demo slide still describes a decision log, a "reject" action and stored readings, which are not built.
-- The live URL still serves the earlier plain page. Deploy and check it before the architecture note's status column can say "deployed".
-- The cover has `[Your name]` and the demo slide has `[LIVE URL]`.
+- Deck: six slides changed (cover notes, problems, graph, accuracy, money, risks). ~~The demo slide still describes a decision log, a "reject" action and stored readings, which are not built.~~ Replaced 17 Nov 2026: the demo slide now shows the inbox on stored readings and its summary, and says recording a decision is not built.
+- ~~The live URL still serves the earlier plain page.~~ Replaced 17 Nov 2026: the React pilot is live at https://pfizer-channel-engagement.vercel.app (since 16 Nov; the code live on 17 Nov is commit `de16de5`), and the architecture note's status column says so.
+- ~~The cover has `[Your name]` and the demo slide has `[LIVE URL]`.~~ Filled in 17 Nov 2026.
+- **17 Nov 2026 status update** (`notes/02_decision_log.md` D330 to D334): the architecture note's graph (now 10 nodes, with `use_stored_form`), test counts, check-set result and build status; the deck's cover, graph, accuracy and demo slides; and the online copies of both. The architecture PDF was re-exported.
 - The deck's slide layouts were sized by estimate and have not been viewed rendered. Page through the online copy for overflow.
 - `deck/preview.html` is an approximation: arrows and table rules are drawn by the page's own styles, not by the slide viewer. Present and export from the online copy.
 - The `.md` files were written from the same text as the online copies. If you edit one, the other does not follow.

@@ -10,13 +10,13 @@ recurring. Each one is walked through the same way:
 6. Expected (desired) workflow · 7. Desired outcome · 8. Traceability matrix (problem → evidence → stakeholder
 expectation → derived requirement → proposed solution).
 
-The grouping is **INTERP**; every fact inside it is sourced. Money figures are from `notes/01` (DATA, first-pass).
+The grouping is **INTERP**; every fact inside it is sourced. Money figures are from `notes/01` (DATA, first-pass). They are different kinds of money (estimate, opportunity, exposure, realised) and must not be added together (decision D210; wording updated 16 Nov 2026).
 
 | # | Scenario | Money size (DATA, F01) | Owner |
 |---|---|---|---|
-| S1 | Quarter-end scheme push that returns as expiry | ₹3.8 cr/yr excess returns + ₹6.6 cr/yr free goods | NSM |
-| S2 | Lucknow starved, Kolkata overfull (stale allocation) | ₹5.15 cr/yr unsupplied outside scheme windows | Head SC, Demand Planning |
-| S3 | Kolkata picks the wrong batch; old lots stranded | ₹60 lakh frozen; first write-offs Jan 2027 | Head SC, RDM East |
+| S1 | Quarter-end scheme push that returns as expiry | ₹2.1–3.8 cr/yr returns above the non-scheme rate (estimate, an association; decision D207, replaces ₹3.8 cr) + ₹6.6 cr/yr free goods at PTS value (decision D230) | NSM |
+| S2 | Lucknow starved, Kolkata overfull (stale allocation) | ₹5.15 cr/yr unsupplied outside scheme windows (an opportunity, not a confirmed loss; decision D211) | Head SC, Demand Planning |
+| S3 | Kolkata picks the wrong batch; old lots stranded | ₹59.9 lakh frozen (exposure at full PTS, decision D212); first write-offs Jan 2027 | Head SC, RDM East |
 | S4 | Duplicate and resubmitted claims | part of ₹21–23 lakh/yr clear-cut leakage | Controller |
 | S5 | Claims with no invoice reference | ₹66 lakh/yr "needs a person" | Controller |
 | S6 | Short-dated stock dispatched to stockists | ~₹0.6 cr/yr (approx., overlaps S1) | Head SC, C&Fs |
@@ -141,7 +141,7 @@ lots behind rack I-13/I-14 do not move [VN6]. Stock under 60 days to expiry is b
 [D2 §7.2]. The C&F self-declares FEFO "Yes" [D3 p.4].
 
 **4. Worked example.** At 31 Aug 2026 Kolkata held 41 lots (₹59.9 lakh) unchanged for at least two earlier month-ends;
-none at other C&Fs. First lots reach the 60-day block 30 Jan 2027; ₹42.9 lakh by Sep 2027. Batches held went from 46
+none at other C&Fs. For the first lots, the last pick day is 30 Jan 2027 (expiry − 60; blocked from the next day, decision D239); ₹43.0 lakh by Sep 2027 (corrected 15 Nov 2026 from ₹42.9 lakh, a truncation; decision D212). Batches held went from 46
 (Dec 2025) to 129 (Sep 2026) vs 13–45 elsewhere [F01 Problem 4]. Annapurna received one invoice with an old and a newer
 batch, both under 60% RSL [IB-01; F01 Problem 3].
 
@@ -149,7 +149,8 @@ batch, both under 60% RSL [IB-01; F01 Problem 3].
 stockists; a loss **not counted in the CFO's claims KPI** (INTERP) [N00 §13 item 4].
 
 **6. Expected workflow (REQ, decision D74).** Monthly, the stock-at-risk view lists frozen lots with **PICK FIRST** and
-the date each becomes blocked (expiry − 60 days). RDM East and Head SC decide: instruct manual picking, hold
+the last day each can be picked (expiry − 60 days; shown that way since decision D239, which replaced "blocked
+from"). RDM East and Head SC decide: instruct manual picking, hold
 replenishment, return to CDC, raise with the agent under the contract.
 
 **7. Desired outcome.** No avoidable write-offs (DATA: with correct oldest-first picking, no stock at any C&F is
@@ -365,16 +366,21 @@ to "approve the full quantity and skip checks" (EML-017); no detail at all (EML-
 status chases (EML-023–027); non-claims (EML-028–030). Names repeat across territories, so the mailbox's stockist code
 can be wrong [N00 §11].
 
-**3. Expected workflow (REQ, decisions D42–D50, D59–D72, D92, D99).**
+**3. Expected workflow (REQ, decisions D42–D50, D59–D72, D92, D99, D113).**
 1. The model reads the email into a fixed form (product, batch, expiry, quantity, invoice) — nothing more.
 2. Code checks every value the model wrote is really in the email; drops anything else.
 3. Code resolves the stockist (name + invoice C&F), never the name alone.
-4. Code applies each rule (window, quantity, repeat, invoice, transit) using the **master** data.
-5. Code decides APPROVE / REJECT / NEEDS A PERSON / NOT FOUND / NOT A CLAIM; the model only explains.
-6. Text aimed at an AI changes nothing and is reported on screen.
+4. For a resubmission, code finds the original claim in the register (same stockist and batch) and checks against it
+   (decision D113).
+5. Code applies each rule (window, quantity, repeat, invoice, transit) using the **master** data.
+6. Code decides APPROVE / REJECT / NEEDS A PERSON / NOT FOUND / NOT A CLAIM; the model only explains. A status query
+   whose claim is in the register gets a status answer instead (decision D255).
+7. Text aimed at an AI changes nothing and is reported on screen.
 
 **7. Desired outcome.** Every on-screen number carries its file and row; nothing guessed; 20 of 20 on the hand-agreed check
-set (last run 14 Nov, before slice D99 [decision log §P]).
+set. That was last run with the real model on 16 Nov 2026 (work log), before decision D258 changed the reading checks, and
+20/20 on stored readings with the current code (verifier, 16 Nov 2026), after the check set took in EML-019–021
+(decision log §S). The earlier text, "last run 14 Nov, before slice D99", is replaced.
 
 **8. Traceability.**
 

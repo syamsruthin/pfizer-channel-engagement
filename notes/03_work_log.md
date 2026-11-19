@@ -1839,3 +1839,183 @@ Started from a verifier aside during the onboarding-guide pass. CLM-2607-02627 r
 - The user confirmed D321: a type/date mismatch within the 90-day cap stays NEEDS A PERSON. Recorded as D329.
 - `05_app_guide/04_claim_review.md`: the likely-question answer now says the choice was confirmed, instead of "D321 is open".
 - No code change. Not committed (left to the user).
+
+## 16 Nov 2026 — User: "Are domain_onboarding docs up to date ?" then "Yes, update them"
+
+**Check**
+- `notes/04_domain_onboarding/` had not changed since the first commit (14 Nov). The latest decision it cited was D99; the log runs to D314.
+- Pack-based files (02–05, 13 and most of 06–08) were still right. The pilot-status, money-wording and open-question parts were behind.
+
+**Read**
+- Decision log §K and §R–§V.
+- `pilot/AGENTS.md` and the app guide README.
+- The 16 Nov "Go ahead" entry in this log, which has the 20/20 real-model run.
+- `artifacts/01_discovery_note.md`.
+
+**Ran**
+- The claims inbox on stored readings (`agent.inbox.inbox()`, `LANGSMITH_API_KEY` and `OPENROUTER_API_KEY` cleared, no model call). Read-only.
+- Summary: 22 claims (APPROVE 5, NEEDS A PERSON 10, REJECT 7; ₹4,83,134 over 17 with a value), 5 status queries, 3 not a claim. This matches the figures in AGENTS.md.
+- All 20 check-set answers agree.
+- Outcomes that changed from file 06's old column:
+  - EML-019: REJECT, already credited.
+  - EML-020: NEEDS A PERSON, no invoice on the original.
+  - EML-021: REJECT on the 3 extra packs.
+  - EML-022: APPROVE, no original.
+  - EML-023, 024 and 025: status answers, no recommendation. Before, these showed APPROVE, NEEDS A PERSON and APPROVE.
+
+**Changed:** files 01, 06, 07, 08, 09, 10, 11, 12 and the README of `notes/04_domain_onboarding/`. The change list is in that README under "Update of 16 Nov 2026" (decisions D315–D317).
+
+**Not done / not verified**
+- No verifier pass, because no new figure was derived (D317).
+- Pack-based statements were not re-read.
+- Files 02–05 and 13 are unchanged.
+- `notes/05_app_guide/` was not touched.
+
+## 16 Nov 2026 — User: "Verify first" (verifier on the onboarding-guide update, D315–D317)
+
+**Verifier report, "For the notes" section, copied in full:**
+
+Checks run, with results:
+- Read the full diff of `notes/04_domain_onboarding/` (01, 06–12, README), D315–D317 and the 16 Nov work-log entry.
+- **Money figures against sources:**
+  - ₹2.1–3.8 cr: notes/01:407, artifact:13/28, D207. MATCH.
+  - ₹6.6/6.63 cr: notes/01:73, artifact:13, D230. MATCH.
+  - ₹8.5 cr: notes/01:88, artifact:23, D25/D210. MATCH.
+  - ₹5.15 cr: notes/01:116, artifact:14, D211. MATCH.
+  - ₹59.9 lakh / 41 lots, ₹6.0 lakh by Mar 2027, ₹43.0 lakh by Sep 2027: notes/01:156/168, artifact:16, D212. MATCH.
+- **Re-derived from raw CSVs (throwaway):**
+  - Free goods: 829,258 packs, ₹6.633 cr, 3.29% of ₹201.42 cr. MATCH.
+  - Kolkata: 41 lots in 37 batches, ₹59.937 lakh. First expiry−60 is 30 Jan 2027; ₹6.005 lakh (3 lots) by 31 Mar 2027; ₹42.958 lakh (19 lots) by 30 Sep 2027; other C&Fs 0. MATCH.
+  - Dead end: a first attempt keyed by SKU×batch gave 27 lots / ₹38.4 lakh. The script and D29 count snapshot rows as lots.
+- **Register oddities:**
+  - 85 of 4,526 claim-number months differ from the date. MATCH.
+  - 81 "Near expiry" rows are dated after the claimed expiry (79 against the batch master), out of **2,652** "Near expiry" rows (2,636 after removing repeats), not 1,956.
+  - Filters tried for 1,956, none of which give it: removing repeats, batch in master (1,918), from Apr 2025 (1,808), invoice present (2,142), credited (2,417). The 1,956 is not reproducible.
+- **Register rows:** 4010, 4212, 4477, 4194, 4314 and 4243 read raw. Claim numbers, CN numbers, dates, statuses and the blank value on 4243 all MATCH.
+  - EML-023, 024 and 025 lateness by hand: 14 days late, due 03 Oct, 6 days late, all at 30 Sep.
+  - CLM-2609-99999 is not in the register.
+- **Inbox:** `agent.inbox.inbox()` with keys cleared gave 0 model calls and trace None.
+  - Summary: 22 claims (APPROVE 5, NEEDS A PERSON 10, REJECT 7), ₹4,83,134 over 17 with a value, 5 status queries, 3 not a claim.
+  - All 30 file-06 outcomes match.
+- **Hand re-agreement before comparing** (policy PDF §5.2, §5.4, §5.6):
+  - EML-019: REJECT. Line 4010 is credited, and the email is also 97 days after expiry.
+  - EML-020: NEEDS A PERSON. Line 4477 is pending and in the window, with no invoice. As a new claim it would be REJECT at 95 days.
+  - EML-021: REJECT. 76 packs credited on line 4212; the 3 extra are 108 days after expiry.
+  - All three agree with `check_set.csv` and the pilot.
+- **Check set:** 18 emails and 2 register claims; mix 6/9/1/3/1. The 12 emails outside it are as listed in G16.
+  - Offline score on current code: 20 of 20, including the two register claims via `run(view="claim")`.
+  - `pytest -q`: 184 passed with no keys.
+- **Decisions:** all those cited say what the guide says, except:
+  - D122 is cited for EML-020 where D115 governs.
+  - §K item 6 covers only Q1–18.
+- **Brief source for R-G10:**
+  - `02_project_brief.pdf` PDF p.4: "A live URL on any platform, working on a device you have never used".
+  - PDF p.6 puts "log-ins" in "Out of scope".
+  - "The URL works on a phone that has never seen it, with no log-in" is in `03_build_and_deploy_guide.pdf` PDF p.8.
+- **Live URL (headers only):** `/` returns 307 to `/app/`, which returns 200 with no log-in. `/api/health` returns `x-vercel-id bom1::bom1`.
+- **Tables:** all guide tables and the D315–D317 table are consistent. Older problems in the decision log:
+  - Line 137: the D76 row has an extra cell.
+  - Lines 650 and 664: tables with no header.
+
+Could not verify:
+- ₹8.5 cr and ₹5.15 cr: not re-derived, and no independent re-derivation is recorded.
+- ₹2.1–3.8 cr: not re-derived here (the verifier did so on 15 Nov).
+- Where 1,956 came from.
+- The live check set with the model: not run (it spends tokens).
+- Pack-based statements in 02–05, 07 and 13: not re-read.
+
+Open, out of scope here: the pilot's register-claim view describes the near-expiry window for CLM-2607-02627 as "02 Jul 2026 to 29 Dec 2026". Policy §5.2's near-expiry window ends on the expiry date. Flag it for a coder look.
+
+**Main session: fixes applied** (D318, D319; listed in the guide README under "Verifier pass"):
+
+| Finding | Fix |
+|---|---|
+| F1 | R-G10 now cites BG p.8 in files 10 and 11. D127 and D129 marked |
+| F2 | G19 now reads 81 of 2,652. The F6 line in decision log §S is marked |
+| F3 | "Decision storage simulated" corrected to "not built" in files 01 and 10 |
+| F4 | EML-023 to EML-025 status answers dated at the 30 Sep data date; EML-024 notes the due date had passed by its own date |
+| F5 | File 10's "block date" fixed; "first block 30 Jan 2027" now reads as the last pick day in 07, 08, 09 and 11 |
+| F6 | D115 cited for EML-020; §K item 6 scope stated in file 12; ₹8.5 cr labelled per D210 in file 05 |
+| F7 | The real-model 20/20 is placed before D258, beside the 20/20 on stored readings |
+
+**Corrections to this log and the decision log:**
+- The previous entry lists EML-022 under "Outcomes that changed". That is wrong: EML-022 was APPROVE before and after, and only the reason was added.
+- D317's "no verifier pass" is superseded by D318.
+
+**Not done:**
+- The old decision-log table glitches: line 137, and lines 650 and 664.
+- The pilot's near-expiry window wording.
+- No commit.
+
+## 17 Nov 2026 — User: "Check if the artifacts are up to date and clean or need any changes"
+
+**Checked (read-only)**
+- `artifacts.zip` (untracked, 17 Nov 10:23) unzipped to a scratch folder and diffed against `artifacts/`: identical apart from macOS `__MACOSX/` metadata. It is a copy, not new content.
+- Last commit touching `artifacts/`: 6e8f027 (15 Nov 19:59). Since then: T1-02 stored readings + `/api/inbox` (live), T1-04 inbox screen, deep-link sign-in, crash fix, light theme, stock clauses (D239, D260, D261), D305–D319.
+- Online architecture note (Claude Docs, rev 22) read by search: same stale text as the local `.md`. Online discovery note and deck not re-read.
+
+**Found stale**
+- `02_architecture_note.md` (local and online): Interface row "not yet deployed"; Inbox row "stored readings not built"; "Build status on 15 Nov" says the live URL serves the earlier plain page and stored readings are not built. Live since 16 Nov per this log. Tests "138 … 40 on the interface" vs 184 pytest and 54 Vitest now.
+- Deck: `cover.html` still `[Your name]`; `demo.html` still `[LIVE URL]` (live URL is in `notes/05_app_guide/README.md`), and still describes a decision log and stored readings; `accuracy.html` carries 138. Deck figures never verified.
+- `artifacts/README.md` to-do list: deploy item and stored-readings item out of date; two-page limit (9 and 8 pages) still open.
+- Discovery note: no pilot-status claims found by grep; G19 figure (81 of 2,652, D318) not checked against it.
+
+**Not changed:** nothing edited; awaiting the user's go-ahead.
+
+## 17 Nov 2026 — User: "Yes, update them" (artifacts brought up to date, D330–D334)
+
+**First pass (local)**
+- Gathered facts: pytest 184 and Vitest 54 on `d71ba53`; live `/` → `/app/`; live `/api/inbox` 30 rows, 0 model calls; `ClaimReview` runs the graph live (`runEmail`); there is no decision endpoint.
+- Edited: the architecture note (graph, nodes, lookups, tests, result, status table, build status), the cover, demo, accuracy and graph slides plus `preview.html`, and the README to-do list.
+
+**Verifier** (fresh context; report in full in the conversation, summary here)
+- Passed: 10 nodes and routing; `use_stored_form` and `template_only`; `data.readings()` and 30 readings; Vitest 54; the model-run 20/20 (from the log); offline 20/20 on stored readings and the register; inbox 22 / 5 / 10 / 7, ₹4,83,134 over 17, re-derived from raw `sku_master` and `batch_master`; live checks; decision recording not built; claim review runs live.
+- Also re-checked on the deployed code: scheme 55 of 90 pairs, ₹24,30,719 back, ₹18,80,655 from schemes, 2.82% against 3%; Kolkata 37 lots, ₹48,29,770, 7 of 36 at zero, 3.3 months.
+- F1: the live code is `de16de5`, one commit ahead of the checkout. It has 196 pytest tests, and its D320–D329 collided with this update's planned D numbers. EML-020 now decides on §5.2.
+- F2: the README claimed a PDF re-export that had not happened yet.
+- F3: the diagram was out of line.
+- F4: "3 conditional edges" when the code registers 4.
+- F5: the explain row left out inbox rows.
+- F6: "state a value" was wrong, and "from stored readings" left out the 2 register claims.
+- F7: the graph slide had no stored-reading path.
+- F8 to F10: older issues (see D334's open list).
+
+**Second pass**
+- Fast-forwarded to `de16de5` (D330). Backup branch `backup/main-checkout-2026-11-17`. Conflicts in notes 02 and 03 resolved by keeping both sides.
+- pytest re-run on `de16de5`: 196 passed (keys cleared).
+- Fixed F1 to F7: the diagram was regenerated by a script that asserts the junction columns, and the README decision range is now D330–D334.
+
+**Online**
+- Architecture doc: drawing edited in place (`use_stored_form` box, routing-function wording, a fourth key line) and published after a screenshot check. 19 text edits; the remaining "15 Nov" and "locally" hits are true history (cost basis).
+- Deck: version 10 has the four slide files only. The first two publishes were refused until the deck was re-read.
+- `artifacts/02_architecture_note.pdf`: re-exported from the online doc. `pdftotext` shows "Ten nodes", 196, "Status on 17 Nov 2026".
+
+**Not done / not verified**
+- The verifier did not re-run on the second-pass edits. They apply its own findings, and 196 was re-run by the main session.
+- Deck slides were not viewed rendered.
+- `artifacts.zip` is still an untracked stale copy of the old `artifacts/`.
+- D334's open items.
+- No commit.
+
+## 18 Nov 2026 — User: "Yes, fix both" (D335, D336)
+
+- **Traced:**
+  - "15 paise" has no source in the notes.
+  - The money slide's "On the rest" was D225's fix, lost from the slide file (only `preview.html` had it).
+- **Re-derived on `de16de5`, keys cleared:** `views.scheme_outlook()` gives 90 pairs, 55 left out, ₹24,30,719 back, ₹18,80,655 from schemes, ₹19,52,005 on the 35 not left out.
+- **Changed:**
+  - Note line 5: "under 12 paise … on average".
+  - `slides/money.html` scheme row, now matching the preview.
+- **Verifier (fresh, read-only): all PASS.**
+  - Paise: 63,923 tokens / 30 = 2,130.77 mean; $0.0012785 → 11.51 paise; max EML-002 is 17.88 paise; the input-rate floor is 2.88 paise.
+  - Scheme: an independent rebuild from `data-pack/data/` with its own cleaning gives the same 90 / 55 / 41 with stock / ₹24,30,719 / ₹18,80,655 / 35 pairs ₹19,52,005. Sensitivity: dropping duplicates on raw text moves the scheme figure by ₹87, and the rounding is unchanged.
+  - All 12 slides equal `preview.html`.
+  - Side check: "under ₹20 a month" holds (about 150 claims × 11.5 paise ≈ ₹17).
+  - Could not verify: OpenRouter prices not re-read online; ₹90 is an assumption; the input/output token split is not recorded.
+  - Script: scratchpad `scheme_indep.py` (outside the project).
+- **Online:**
+  - Architecture doc: one text edit (rev 38).
+  - Deck: version 11, `money.html` only.
+  - `artifacts/02_architecture_note.pdf` re-exported; `pdftotext` shows "under 12 paise … on average".
+- **Decision log:** D334 open items 1 and 2 marked "Replaced by D335/D336". Items 3 (two-page limit) and 4 (EML-020 §5.2 for the demo) stay open.
+- **Committed and pushed to `main` on 19 Nov 2026** (user: "commit and push the changes"). One commit covering D315–D319 (onboarding guide, 16 Nov) and D330–D336 (artifacts). `artifacts.zip` left out: it is an untracked, stale copy of the old `artifacts/`.

@@ -2,9 +2,9 @@
 <p class="eyebrow">THE DESIGN</p>
 <h2>Code works out every recommendation; the model reads and explains</h2>
 <div class="flow">
-<div class="step"><p class="nm">route</p><p class="ds">by view: claim, scheme or stock</p></div>
+<div class="step"><p class="nm">route</p><p class="ds">by view: email, claim, scheme or stock</p></div>
 <x-shape kind="arrow-right" class="arr"></x-shape>
-<div class="model"><p class="nm">read_email</p><p class="ds">model fills a fixed form</p></div>
+<div class="model"><p class="nm">read_email</p><p class="ds">model fills a fixed form; the inbox uses a stored reading</p></div>
 <x-shape kind="arrow-right" class="arr"></x-shape>
 <div class="step"><p class="nm">verify_form</p><p class="ds">code drops what is not in the email</p></div>
 <x-shape kind="arrow-right" class="arr"></x-shape>
@@ -34,6 +34,6 @@
 </ul>
 </div>
 </div>
-<div class="foot"><p class="ft">LangGraph: 9 nodes, 3 conditional edges, at most 2 model calls. About 2,100 tokens a claim</p><p class="ft">7 / 12</p></div>
-<aside>The recommendation is a function, rules.decide, inside the rules step; it is not a node. The explain step uses a template, not the model, for scheme and stock. Conditional edges choose the view, and after an email is read choose between a claim, a status question and not a claim. If the model cannot read the email the answer is needs a person. No tool loop: every lookup is known in advance. Cost: a claim from an email is two calls and a mean of 2,131 tokens, under 12 paise at the listed price and an assumed ₹90 to the dollar. Scheme and stock views cost nothing.</aside>
+<div class="foot"><p class="ft">LangGraph: 10 nodes, 3 routing functions, at most 2 model calls. About 2,100 tokens a claim</p><p class="ft">7 / 12</p></div>
+<aside>The recommendation is a function, rules.decide, inside the rules step; it is not a node. The explain step uses a template, not the model, for scheme, stock and the inbox, which re-checks each email from its stored reading. Conditional edges choose the view, and after an email is read choose between a claim, a status question and not a claim. If the model cannot read the email the answer is needs a person. No tool loop: every lookup is known in advance. Cost: a claim from an email is two calls and a mean of 2,131 tokens, under 12 paise at the listed price and an assumed ₹90 to the dollar. Scheme and stock views cost nothing.</aside>
 </section>
