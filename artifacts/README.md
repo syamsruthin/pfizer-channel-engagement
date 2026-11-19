@@ -8,6 +8,8 @@ Written 15 Nov 2026. Local copies of the three documents created as Claude artif
 | `01_discovery_note.pdf` | The same, exported from the online copy (A4, 9 pages) | |
 | `02_architecture_note.md` | Architecture note, editable source; the graph is in text form | [Architecture note](https://claude.ai/artifact/JxZuq7p4UHdpZAs6u9BLi5) |
 | `02_architecture_note.pdf` | The same, exported with the drawn graph (A4, 8 pages) | |
+| `01_discovery_note_short.md`, `.pdf` | Short version of the discovery note (3 pages as exported), added 19 Nov 2026. Same figures, no new ones | [Discovery note (short)](https://claude.ai/artifact/3WwiDvzrUzg69LSmtnBFct) |
+| `02_architecture_note_short.md`, `.pdf` | Short version of the architecture note (3 pages as exported), added 19 Nov 2026, with the graph and a one-table summary of the AWS design | [Architecture note (short)](https://claude.ai/artifact/RxSivJFqNyFdBcTe1eNABb) |
 | `03_controls_validation_and_readiness.md` | Supports the architecture note: proposed validation plan and production requirements. Proposed work only; local file, no online copy | |
 | `deck/slides/*.html` | The 12 slides, one file each, with speaker notes in `<aside>` | [Steering group deck](https://claude.ai/artifact/2dqvZ28YFYfFAWq3B1PKZG) |
 | `deck/deck.json`, `deck/deck.css` | Slide order and shared styles | |
@@ -15,7 +17,7 @@ Written 15 Nov 2026. Local copies of the three documents created as Claude artif
 
 ## To do before submitting
 
-- **Both notes are over the two-page limit** (9 and 8 pages as exported). They need cutting.
+- ~~**Both notes are over the two-page limit** (9 and 8 pages as exported). They need cutting.~~ Replaced 19 Nov 2026: the full notes are kept, and 3-page short versions sit beside them (D337). The full architecture note grew to 14 pages with the new "Future scope and production architecture" section (D338 to D341).
 - **The online copies of both notes and the deck were brought in line with the revised `.md` files on 15 Nov 2026** (`notes/02_decision_log.md` section U, D221 to D223). On the same day the five follow-up feedback points (free goods at PTS value, totals versus rows, the graph, "case records", paths) went into the `.md` files, the online copies and the deck (D230 to D235); the graph drawing was redrawn from `pilot/agent/graph.py`, and both PDFs were re-exported from the online copies.
 - Deck: six slides changed (cover notes, problems, graph, accuracy, money, risks). ~~The demo slide still describes a decision log, a "reject" action and stored readings, which are not built.~~ Replaced 17 Nov 2026: the demo slide now shows the inbox on stored readings and its summary, and says recording a decision is not built.
 - ~~The live URL still serves the earlier plain page.~~ Replaced 17 Nov 2026: the React pilot is live at https://pfizer-channel-engagement.vercel.app (since 16 Nov; the code live on 17 Nov is commit `de16de5`), and the architecture note's status column says so.

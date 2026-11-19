@@ -1,6 +1,6 @@
 # Project Sankalp: Architecture note
 
-15 Nov 2026; graph and build status updated 17 Nov 2026
+15 Nov 2026; graph and build status updated 17 Nov 2026; future scope and production architecture added 19 Nov 2026
 
 One LangGraph graph serves three users. Code works out every recommendation and carries the evidence; the model does two jobs, reading an email and writing a note, and code checks both. A named person makes the decision. A claim from an email uses about 2,100 tokens, under 12 paise of model cost on average.
 
@@ -134,3 +134,71 @@ Choices not taken, and why:
 - **No database or writes to client systems.** A pilot on static extracts to 30 Sep 2026.
 
 For production the client would need to provide a mailbox feed, nightly invoice and stock data, single sign-on, a store for decisions with second approval, and a model provider under contract. The full list of production requirements, none of them built, is in `artifacts/03_controls_validation_and_readiness.md`.
+
+## Future scope and production architecture
+
+Added 19 Nov 2026. This section is design only: nothing in it is built. The AWS facts behind it were checked at source on 19 Nov 2026 and are listed with links in `notes/research/aws_production_facts_2026-11-19.md`. The cloud-neutral design it builds on is in `production_plan/02_target_architecture.md`.
+
+### What comes next
+
+The phases follow `production_plan/05_roadmap_and_backlog.md`, which was written for a real programme after the submission; its Phase 0, hardening the pilot, is left out here. Claims come first. They are the smallest in rupees, but they need the identity, audit, workflow and live data that the other two views reuse.
+
+| Phase | Outcome |
+| --- | --- |
+| 1. Foundation | Database, single sign-on, roles, audit log, infrastructure as code, staging, deploy pipeline. The pilot's rules run against SQL, and every policy value carries an effective date. |
+| 2. Claims workplace | Queue, review screen, recorded decisions with reasons, second approval, the quantity reservation that stops double payment, and the 30-day clock. Two claims executives use it beside their current process. |
+| 3. Live data | Mailbox and ERP feeds, background reading, a credit-note request to the ERP, and drafted replies to stockists that a person sends. |
+| 4. Scheme planner and stock board | Circular drafts with approval, return rates predicted against actual, transfers between C&Fs, and alerts for lots nearing the 60-day block. If the client can supply secondary sales, the §4.5 stock-norm check and the stockist overstock list become possible. |
+| 5. Rollout | Penetration test, recovery drills, user acceptance by each owner, then one region before all. |
+
+What stays out of scope: automatic approval of any claim, a vector store, model fine-tuning and microservices.
+
+### Production architecture on AWS
+
+```
+                      +------------------- AWS Mumbai (ap-south-1) . private VPC . 3 Availability Zones -------------------+
+ People  ------------>| CloudFront + WAF --> Load balancer (ALB) --> API: ECS Fargate (FastAPI) --> Amazon Cognito         |
+ (browser, SSO)       | web app from S3                               |        |                     (SSO with client IdP) |
+                      |                                       +-------+        v                                           |
+                      |                                       v         Aurora PostgreSQL         Secrets Manager, KMS     |
+                      | Amazon S3                     Valkey cache      cases, decisions, audit,                           |
+                      | raw emails, loads,            (ElastiCache)     LangGraph checkpoints                              |
+                      | audit under Object Lock                                ^                                           |
+                      |       ^                                                |                                           |
+ Mailbox, ERP  ------>| Ingestion tasks --------> Amazon SQS ---------> Workers: ECS Fargate --> Amazon Bedrock            |
+ (emails, invoices,   | (to S3, then Aurora)      queue + dead-letter   (LangGraph graph)          Claude, India-only      |
+  stock)              |                                                                            via VPC endpoint        |
+                      | Ops: CloudWatch . CloudTrail . OpenTelemetry traces . LangSmith (self-hosted)                      |
+                      +----------------------------------------------------------------------------------------------------+
+                        DR: Hyderabad (ap-south-2, opt-in): Aurora backup copies; infrastructure rebuilt from code
+```
+
+| Layer | AWS service | What it does here | Why this choice |
+| --- | --- | --- | --- |
+| Edge | CloudFront with AWS WAF; the React build in S3 | Serves the web app over HTTPS and filters bad traffic before it reaches the API. | The interface is static files, as in the pilot. |
+| User authentication | Amazon Cognito user pool, federated to the client's identity provider by SAML 2.0 or OIDC | Single sign-on with no local passwords. Roles are Cognito groups, which appear in the token as `cognito:groups`: claims executive, controller, sales manager, distribution manager, head of supply chain, auditor (read-only), administrator. How the client's own identity-provider groups are mapped into them was not verified at source and is to be designed with the client. | The pilot's one-tap sign-in is a simulation. The API checks the token and the role on every request. The rule that the person who decides cannot also give the second approval is enforced in the API and the database, not in the browser. |
+| API | Application Load Balancer; ECS Fargate service running FastAPI in private subnets across 3 zones | The routes the pilot already has, plus recording decisions. | Containers suit background work and long-lived database connections better than the pilot's serverless host. |
+| Background work | Amazon SQS queue with a dead-letter queue; a second Fargate service runs the LangGraph graph | Every new email becomes a job, and a worker reads and checks it before anyone opens it. A job that keeps failing goes to "could not read", which means a person. | The interface never waits for the model. Duplicate deliveries do no harm, because the database refuses a second case for the same message. |
+| Database | Amazon Aurora PostgreSQL, Multi-AZ, with point-in-time recovery | The record of truth: reference data with its load ID and source row, cases, extractions, rule runs, check results, decisions and an insert-only audit log. | It keeps the pilot's file-and-row evidence as columns. The quantity reservation that stops double payment runs inside the transaction that records an approval. |
+| Memory | Run memory: LangGraph's `PostgresSaver` checkpointer, in Aurora, keyed by case. Case memory: decisions and audit rows. Long-term: past decisions and known stockist name variants, read by code. `PostgresStore` is available if a per-stockist store is needed. | A worker that stops halfway resumes from its last step. A reviewer sees each claim's history. | The person's review lives in the database, not in a paused graph, so a case can wait for days without holding a run open. No vector store: every lookup is an exact key. |
+| Cache | Amazon ElastiCache for Valkey | Holds queue counts and the inbox summary until the next decision, hot reference lookups, rate limits and the per-day model budget counter. | The model's reading of each email is stored for good in Aurora, keyed by a hash of the message, so it is never re-read by accident. The cache only holds values that can be rebuilt. |
+| Files | Amazon S3 with KMS encryption; audit exports under S3 Object Lock in compliance mode | Raw emails, attachments and load files, and the evidence pack for each credit note. | Under compliance mode nobody, including the account's root user, can delete a locked object version or shorten its retention. |
+| Ingestion | Scheduled Fargate tasks | Reads the claims mailbox through a read-only service account. Loads the nightly ERP files into S3 and then into Aurora. Each load is checked against control totals before it is used. | This replaces `pilot/scripts/prepare_data.py`. A load that fails its checks is set aside, and every user sees that the data is stale. |
+| Model | Amazon Bedrock through a VPC interface endpoint | Two jobs, as in the pilot: read an email into a form, and write the note. The model ID and prompt version are pinned and stored with each extraction, and there is a fallback model and a circuit breaker. | Bedrock does not use prompts or outputs to train models or share them with model providers. To keep prompts in India, use an India-only profile (`in.`), which routes only between Mumbai and Hyderabad. On 19 Nov 2026 such a profile exists for Claude Sonnet 5, Claude Opus 5 and Claude Haiku 4.5. The 5.5 models are offered from Mumbai only on a global profile, which can process data in any AWS region. Caveats: Sonnet 5 and Opus 5 are on profiles with limited model selection, and Haiku 4.5 has passed its "end of life no sooner than" date of 16 Oct 2026, so its life is not assured. The routing is confirmed with `GetInferenceProfile` at start-up, not taken from the prefix. The model is chosen by the evaluation set, not by default. `production_plan/02` §7 proposed the 5.5 models; that is replaced here. |
+| Secrets and keys | AWS Secrets Manager; AWS KMS | Database credentials and keys. Nothing in code or in environment files. | The pilot keeps keys in Vercel settings. |
+| Observability | CloudWatch logs, metrics and alarms; CloudTrail; OpenTelemetry traces; LangSmith self-hosted (an Enterprise add-on that needs a Kubernetes cluster beside ECS) or traces with email bodies masked | One ID follows a request from the browser through the worker to the model. Alarms cover failed loads, a growing dead-letter queue, the share of claims sent to a person, and model cost. | The pilot sends traces to LangSmith's cloud. In production, stockist emails stay with the client. |
+| Delivery | Infrastructure as code; container images; three environments (development, staging with masked data, production) | Every change is tested, deployed with a database migration step, and can be rolled back. | Policy and rule changes need a named approver. |
+| Recovery | Aurora backups copied to Hyderabad (ap-south-2) | If Mumbai is lost, the system is rebuilt from code in Hyderabad and restored from the copies. | Hyderabad is the second Indian region. It is opt-in, so it must be enabled on the account first. The recovery time and recovery point are for the client to set. |
+
+How a claim moves through it:
+1. An ingestion task reads a new email, stores it in S3, writes a message row and queues a job.
+2. A worker runs the graph: it reads the email (Bedrock), checks the form against the text, runs the rules and writes the note. The result is stored as a case that is ready for review.
+3. The claims executive signs in through Cognito and opens the case. The recommendation, evidence and rows are already there.
+4. The executive decides. An override needs a reason, and an override or a high value waits for a second person. The decision, the reservation of packs and the audit event are written in one transaction.
+5. After approval, a credit-note request goes to the ERP (phase 3), and the ERP's reference closes the case.
+
+Decisions for the client before phase 1:
+- **Must model calls stay in India, or only stored data?** This decides between the India-only profile and the newer models on the global profile. Under the DPDP Act 2023, s.16(1), personal data may go abroad unless the government restricts a country; no such restriction was found at a primary source. The DPDP Rules (G.S.R. 846(E), 13 Nov 2025) add conditions (Rule 15) and let a Significant Data Fiduciary be told to keep some data in India (Rule 13(4)); those rules apply from about May 2027.
+- **Which identity provider, by SAML or OIDC, and which of its groups map to which roles?**
+- **How long must emails, cases and audit evidence be kept?** This sets the S3 Object Lock retention.
+- **The recovery time and recovery point, and whether Hyderabad is needed at all.**

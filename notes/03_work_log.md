@@ -2019,3 +2019,47 @@ Open, out of scope here: the pilot's register-claim view describes the near-expi
   - `artifacts/02_architecture_note.pdf` re-exported; `pdftotext` shows "under 12 paise … on average".
 - **Decision log:** D334 open items 1 and 2 marked "Replaced by D335/D336". Items 3 (two-page limit) and 4 (EML-020 §5.2 for the demo) stay open.
 - **Committed and pushed to `main` on 19 Nov 2026** (user: "commit and push the changes"). One commit covering D315–D319 (onboarding guide, 16 Nov) and D330–D336 (artifacts). `artifacts.zip` left out: it is an untracked, stale copy of the old `artifacts/`.
+
+## 19 Nov 2026 — User: 2–3 page versions, and a future-scope and AWS production section (D337–D341)
+
+**Researcher** (`notes/research/aws_production_facts_2026-11-19.md`; report in the conversation; summary):
+- Bedrock is in Mumbai and Hyderabad. No current Claude model runs in-region in Mumbai.
+- `in.` profiles exist for Sonnet 5, Opus 5 and Haiku 4.5, and route only between Mumbai and Hyderabad. Claude 5.5 is global-only from Mumbai.
+- Bedrock does not train on or share prompts, and has PrivateLink endpoints.
+- Hyderabad is opt-in with 3 AZs and has every service needed.
+- Cognito supports SAML and OIDC. `cognito:groups` is in the ID and access tokens. IdP-group mapping was not verified.
+- Valkey is in all regions.
+- `langgraph-checkpoint-postgres` 3.2.1 provides `PostgresSaver`; `PostgresStore` exists.
+- LangSmith self-hosting is an Enterprise add-on on Kubernetes.
+- DPDP Rules: G.S.R. 846(E), 13 Nov 2025. Transfer abroad is allowed unless restricted (Act s.16(1)). Rules 13 and 15 apply from about May 2027.
+- Aurora: Multi-AZ, point-in-time recovery, AWS Backup support; Multi-AZ DB clusters lack continuous backup.
+- S3 Object Lock compliance mode.
+- Not found: an India profile for 5.5; any s.16 restriction at a primary source.
+
+**Written**
+- `artifacts/01_discovery_note_short.md` and `02_architecture_note_short.md`. New online docs: Discovery note (short) 3WwiDvzrUzg69LSmtnBFct; Architecture note (short) RxSivJFqNyFdBcTe1eNABb, which reuses the graph drawing.
+- Full architecture note: a "Future scope and production architecture" section with a phases table, an AWS text diagram, a drawn AWS diagram (online widget 6bb57988-9f5c, checked from a screenshot), a 14-row layer table, the claim flow, and the client decisions.
+
+**Verifier**: all figures and pilot facts match (196 pytest, 54 Vitest, check-set mix, cost). It spot-checked the AWS facts with WebFetch. Failures, all fixed:
+1. The IdP-group claim.
+2. The DPDP citation.
+3. Lost caveats in the short discovery note.
+4. The check-set caveat in the short architecture note.
+5. `production_plan/02` §7 conflicting with the design (marked replaced).
+6. "Object version".
+7. Model caveats (limited selection, Haiku 4.5 EOL date, `GetInferenceProfile`).
+8. A diagram border one column long.
+9. The date line, the LangSmith Kubernetes need, ingestion into Aurora (now labelled in both diagrams), and the dropped cross-references, now matching online.
+
+The verifier's full "For the notes" is in the conversation; its points are carried in D337–D341.
+
+**Page fitting** (A4 PDF exports from the online docs):
+- Short discovery: 4 pages → trimmed → 3. After the caveats were restored, 4 → merged the open-questions list and sources into one paragraph, dropped the problems intro, shortened the owner name → 3.
+- Short architecture: 3 → 4 after the caveats → status table turned into a paragraph, next steps and choices not taken merged → 3.
+- Full architecture: 14 pages.
+
+**Not done / not verified**
+- The verifier did not re-run on the fixes. They apply its own findings, and page counts and phrases were checked by `pdfinfo`/`pdftotext`.
+- Online and local wording for the short notes was mirrored by hand. The drawings exist only online and in the PDFs.
+- The full discovery note's "nine days" is left as is (D341 open item 3).
+- Committed and pushed to `main` on 19 Nov 2026 (user: "Commit and push"). `artifacts.zip` is left out.

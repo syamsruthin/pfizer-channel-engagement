@@ -139,6 +139,9 @@ received ─▶ reading ─▶ ready for review ─▶ decided ─▶ credit not
   terms. Replace the aggregator. Candidates should be chosen by the evaluation in file 04, not
   by default; a current small Claude model (`claude-haiku-5-5`) for reading with a larger one
   (`claude-sonnet-5-5`) as fallback is a sensible starting pair to test against the incumbent.
+  **Replaced 19 Nov 2026 (D339):** on AWS Bedrock the 5.5 models are offered from Mumbai only on a global
+  profile. If prompts must stay in India, the candidates are Claude Sonnet 5, Opus 5 or Haiku 4.5 on the India-only
+  (`in.`) profile. See the architecture note's production section and `notes/research/aws_production_facts_2026-11-19.md`.
 - Model id and prompt version are pinned and stored on every extraction.
 - **Cache by message hash**: a message is read once. Re-reading is an explicit, logged action.
 - Timeouts, retries with backoff, fallback model, a per-day budget, and a circuit breaker that
