@@ -2273,3 +2273,8 @@ Read all of `artifacts/`: both notes (full and short), `03_controls_validation_a
 - Main session re-ran the script and read the diff: same output. No separate verifier pass: the number is the 15 Nov verifier's own independent figure (2.052), now reproduced by the saved script with an unchanged method.
 - Slide 10 speaker note updated to cite the script; deck version 27; local copy updated.
 - Not done: nothing committed. The older causal wording (D371 b) is still open.
+
+## 24 Nov 2026 — User: "commit and push the changes"
+- Created branch `deck-charts-and-notes-2026-11-24` from `main` (the session's rule is to branch before committing on the default branch) and committed everything outstanding as one commit, `dec9507`, because the notes files mix entries from several slices (D342–D372). Pushed to `origin`.
+- Left out: `artifacts.zip` (a 17 Nov bundle of the artifacts, untracked, a generated copy). `demo_prep/` stays gitignored.
+- Not done: the branch is not merged into `main`; no pull request opened.
