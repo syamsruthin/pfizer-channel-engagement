@@ -2279,3 +2279,18 @@ Read all of `artifacts/`: both notes (full and short), `03_controls_validation_a
 - Left out: `artifacts.zip` (a 17 Nov bundle of the artifacts, untracked, a generated copy). `demo_prep/` stays gitignored.
 - Not done: the branch is not merged into `main`; no pull request opened.
 - *Same day, user: "Merge into main".* Fast-forwarded `main` from `ba7cd78` to `5af12c5` (no merge commit, no conflicts) and pushed `main` to `origin`. The branch `deck-charts-and-notes-2026-11-24` is kept on `origin`.
+
+## 24 Nov 2026 — User: "now do the notes charts" (D373–D375)
+- Read the four online notes' outlines. Both architecture notes already embed the graph as a drawn widget (the full one also the AWS diagram), so they need no chart; my earlier analysis ("the graph is ASCII") was true only of the `.md` copies.
+- Ran `discovery/11_return_drivers.py` read-only for unrounded rates and line counts. Built a dumbbell widget in both discovery notes, above the return-rate table; looked at each render (no overlaps).
+- Full PDF went to 10 pages. Short PDF went to 4; asked the user: drop the short note's table (chosen). Still 4 pages because the chart would not fit at the foot of page 2; shortened the chart (400 → 284 px): still 4. Asked again: user chose to trim words to 3 pages. Laid 7 suggestion cards (D375).
+- Verifier (fresh context, own csv/datetime code): every rate, line count, 1-dp label, gap and the 7.681 ratio match the raw CSVs to 4 dp; title not causal; "lines" = de-duplicated invoice lines. Risks found: +3.4 against printed 6.8 − 3.3; 7.7× against printed 5.6/0.7; caveat on another page; rates allocated pro rata. Also: Pending claims are about 2.5% of the numerator; the cap removed 2,482 packs; the caption cited an internal "notes/01 D1"; `artifacts.zip` holds stale 15 Nov PDFs.
+- Fixes: footnote on the chart, hover now gives invoice lines and ₹ cr supplied, captions cleaned, compact layout in both. Full PDF re-exported: 9 pages, chart on page 5, caption without the internal reference.
+- **Not done:** short PDF not re-exported (waits for the user's decision on the 7 cards); the fixes after the verifier were not re-verified; nothing committed.
+
+## 24–25 Nov 2026 — User: "Done reviewing", then "Accept all 7", "Compact chart + table as a sentence", "Accept it" (D376–D378)
+- The suggestions read showed all seven cards still open (the user had not pressed them on the page); asked; user: accept all 7. A `decide` cannot ride in a `batch` (refused `bad_request`, nothing landed); accepted one call each (rev 44 → 62).
+- Short PDF still 4 pages: the chart did not fit at the foot of page 2. Moved the chart below the bullets (rev 63): still 4, with "Open questions and limits" (about 110 pt) spilling. Asked; user chose a compact chart plus the problems table as sentences.
+- Compact chart (226 px): the renderer reported "15.6% (28 lines)" over "+2.2"; gap column moved right; looked again, clean; published. Table card laid; the export before accepting it showed only 2 lines spilling. User: accept. Re-exported: 3 pages (171,801 bytes), chart on page 3. Saved as `artifacts/01_discovery_note_short.pdf`.
+- `artifacts/01_discovery_note_short.md` brought in line with the online text (seven cuts, table as sentences, a pointer line where the chart sits).
+- Not done: the compact chart and the table sentences were not re-verified (same rows as the verified chart; the sentences carry the table's words); nothing committed.

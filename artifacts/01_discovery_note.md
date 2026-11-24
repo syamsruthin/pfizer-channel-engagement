@@ -32,6 +32,8 @@ One number looks forward: at past return rates about ₹8.5 cr of claims are sti
 
 Two things known on the invoice date predict a return: the shelf life left on the batch, and whether it was sold on a scheme. Stock sold on a scheme comes back two to five points more often at every level of shelf life. That is an association, not proof of cause.
 
+*In the online copy and the PDF this table has a chart above it: return rate by shelf life, off and on scheme, with the gap in points (source `discovery/11_return_drivers.py`; gaps and ratio from unrounded rates).*
+
 | Shelf life left at invoice | Returned, not on scheme | Returned, on scheme |
 | --- | --- | --- |
 | 6 to 9 months | 13.4% | 15.6% |
