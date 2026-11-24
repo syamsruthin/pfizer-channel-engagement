@@ -18,3 +18,6 @@ discovery/out/*.pkl
 node_modules/
 .vercel
 .env*
+
+# personal demo preparation (not a deliverable)
+demo_prep/

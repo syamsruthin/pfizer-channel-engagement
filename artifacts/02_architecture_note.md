@@ -148,7 +148,7 @@ The phases follow `production_plan/05_roadmap_and_backlog.md`, which was written
 | 1. Foundation | Database, single sign-on, roles, audit log, infrastructure as code, staging, deploy pipeline. The pilot's rules run against SQL, and every policy value carries an effective date. |
 | 2. Claims workplace | Queue, review screen, recorded decisions with reasons, second approval, the quantity reservation that stops double payment, and the 30-day clock. Two claims executives use it beside their current process. |
 | 3. Live data | Mailbox and ERP feeds, background reading, a credit-note request to the ERP, and drafted replies to stockists that a person sends. |
-| 4. Scheme planner and stock board | Circular drafts with approval, return rates predicted against actual, transfers between C&Fs, and alerts for lots nearing the 60-day block. If the client can supply secondary sales, the §4.5 stock-norm check and the stockist overstock list become possible. |
+| 4. Scheme planner and stock board | Circular drafts with approval, return rates predicted against actual, requests to return spare stock to the CDC so it can be sent on to a C&F at zero (the agreement allows no C&F-to-C&F transfers, SC-AGR-CF-003 §6.4 and Sch 2 §2.5), and alerts for lots nearing the 60-day block. If the client can supply secondary sales, the §4.5 stock-norm check and the stockist overstock list become possible. |
 | 5. Rollout | Penetration test, recovery drills, user acceptance by each owner, then one region before all. |
 
 What stays out of scope: automatic approval of any claim, a vector store, model fine-tuning and microservices.

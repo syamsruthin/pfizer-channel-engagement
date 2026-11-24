@@ -2063,3 +2063,213 @@ The verifier's full "For the notes" is in the conversation; its points are carri
 - Online and local wording for the short notes was mirrored by hand. The drawings exist only online and in the PDFs.
 - The full discovery note's "nine days" is left as is (D341 open item 3).
 - Committed and pushed to `main` on 19 Nov 2026 (user: "Commit and push"). `artifacts.zip` is left out.
+
+## 22 Nov 2026 — User: "Create an EDA folder and create detailed EDA ipynb files on the data that we have" (D342–D351)
+
+**Plan (main session).** Seven notebooks in a new `eda/`, read-only on the data:
+- 00 inventory and quality
+- 01 masters
+- 02 primary sales
+- 03 C&F stock
+- 04 expiry claims
+- 05 claim emails
+- 06 cross-dataset links
+
+Each notebook cleans through `discovery/load.py` and reads policy numbers from `pilot/config.py`. Each prints its figures next to the `notes/01` §1 headlines as a consistency check. No new rupee sizing.
+
+**Coder.**
+- Installed jupyter, nbformat, nbconvert, ipykernel and matplotlib into `.venv`, pinned in `eda/requirements.txt`.
+- Built the notebooks from percent-format sources in its scratchpad, then executed them with `nbconvert --execute --inplace`: about 18 s, 0 errors.
+- Pilot pytest: 196 passed.
+- Mistake made and undone: `ipykernel install --user` wrote `~/Library/Jupyter/kernels/python3`; removed in the next step.
+- Dead ends:
+  - Cover based on pack counts disagreed with notes/01 (Lucknow 0.2, Kolkata 3.8/6.5, against 0.3/3.3/6.2). Switched to value-weighted cover, the `03_supply.py` method.
+  - The scheme return rate came out at 7.13% against 7.0%. Switched to the `06_schemes.py` method: rejected claims left out, returns capped at supplied.
+  - The first expiry buckets (180/365) showed a single block because no lot is under 182 days.
+- Did not update `pilot/AGENTS.md` (D349).
+
+**Consistency checks, all computed from data and all matching notes/01:**
+- Q1 FY27 primary sales ₹51.36 cr; free goods 3.69%; fill rate 90.85%.
+- FY26 share from the 22nd: 29.6%.
+- Inventory ₹14.05 cr.
+- Claims ₹1.41 cr / 2.75%; 45.5 days to credit; Q2 ₹1.68 cr / 3.34%.
+- Scheme return rate: Tier A 7.0% against 1.8%; Tier B 4.9% against 0.5%; never on a scheme 0.6%.
+- Lucknow and Kolkata cover.
+- Dose-response.
+- 327 under-credits.
+
+**Verifier (fresh context, own loader from the raw CSVs).**
+- All 7 notebooks rerun clean in its scratch directory.
+- New claims 3a–3i all reproduced.
+- Headlines confirmed as computed, not hard-coded. No brand names. EML-017's text addressed to an assistant is not echoed or acted on.
+- Dead end in its own pass: without upper-casing it got 87 repeat groups instead of 97. That is how the lower-case-code gap was found.
+- It found nine wording and coverage faults. The coder fixed them and re-ran all 7 notebooks with 0 errors:
+  1. 00's false "every old-batch claim has an earlier expiry" sentence: 163 of 971 do not.
+  2. 00 missed lower-case codes.
+  3. 02 quoted one Tier A ratio; it was 10+1 in FY25 Q1–Q2.
+  4. 02 hard-coded "nine days"; the window is 9 or 10 days.
+  5. 04 labelled 242 as §5.2; the per-type count is 287 (D350).
+  6. 04 said 60 groups were credited twice; it is 61.
+  7. 04 did not print whether the 8 blank-value partial credits were under or over; all 8 are under.
+  8. 05 gave the wrong reason for EML-016.
+  9. Wording fixes: 03 "minimum exactly 182" and 01 MRP/PTS "1.398–1.403".
+- Main session re-scanned the notebooks afterwards: 0 errors, and the corrected figures are present.
+
+**Written:**
+- `notes/01` new section E1–E14.
+- `notes/02` D342–D351.
+
+**Not verified:**
+- Charts not inspected by eye.
+- GSTIN check digits.
+- Whether the E2 claims overlap the E5 repeats.
+- Problem 5's 160/71/58 not re-derived.
+- The verifier did not re-run after the fixes. They apply its own findings, and the main session checked the figures by text scan.
+- Not committed.
+
+## 24 Nov 2026 — User: full demo notes in simple terms, app explanation, stakeholder Q&A, in a gitignored folder (D352, D353)
+
+**Did**
+- Read `notes/01`, `notes/05_app_guide/*`, `notes/04_domain_onboarding/01, 02, 05, 07, 12, 13`, the short discovery and architecture notes, the 12 deck slides, the start of this log, and the pilot's `app.py`, `graph.py`, `rules.py`, `views.py`, `Claims.tsx`, `ClaimReview.tsx`.
+- Wrote `demo_prep/` (gitignored): README, 01 cheat sheet (60-second story, 15 numbers), 02 pharma basics from zero, 03 demo story (method, seven findings, dead ends, action items by owner, asks, production phases, limits), 04 app explained (every screen, label, check, tile and card), 05 panel questions and answers (CFO, Head of Supply Chain, NSM, Finance, technical, curveballs, questions back), 06 run sheet (20-minute timing from `notes/00` §2, demo clicks, fallback, code map).
+
+**Checked against the live app (read-only calls, 24 Nov 2026)**
+- `/api/health`: ok, model key set.
+- `/api/inbox`: 22 claims (5 approve / 10 needs a person / 7 reject), ₹4,83,134 on 17 with a value; 8 other (5 status, 3 not a claim).
+- Scheme: 90 pairs, 55 leave out = 49 no stock + 6 short shelf life (all CF-E01: PFL1103, 1004, 1104, 1201, 1302, 1401); expected back ₹24,30,719; from the scheme ₹18,80,655; free goods 2.82%. Kolkata Azithromycin cell: INR 956,831 cancelled.
+- Stock: CF-E01 3.3 months, 37 lots ₹48,29,770, 7 of 36 at zero, first lot Etoricoxib E2520531, last pick day 01 Mar 2027; CF-N02 0.3 months, 23 of 36 at zero.
+- `pytest --collect-only`: 196 tests.
+- EML-016's batch L2200185 is not in `batch_master.csv` (master starts 1 Oct 2023, `config.BATCH_MASTER_START`).
+
+**Found**
+- `notes/05_app_guide/03_claims_inbox.md` still describes the inbox before T1-04 (list from `/api/emails`, run on open). The live inbox is on `/api/inbox` with tabs, summary and due-date sort. The prep pack describes the live one; the guide file is not changed here.
+- Live inbox gives EML-020's deciding check as "Claim window" (§5.2); the guide's table says no invoice (§5.4). Both are in the check-set reason; still Needs a person.
+
+**Interpretations written into the prep pack, labelled as such:** action 9 (look at the quarterly 100% incentive) is a suggestion from the evidence, not a measured figure.
+
+**Not done:** no verifier pass on the prep pack (it re-quotes verified figures and the live values above); nothing committed.
+
+## 24 Nov 2026 — User: "Update them too... and check the artifacts if they are in simple language or not"
+
+**App guide brought up to the live code (`de16de5`)**
+- `notes/05_app_guide/03_claims_inbox.md` rewritten for the T1-04 inbox on `/api/inbox` (tabs, server summary, chips, filter, due-date sort, columns, status rows, the 30 emails by Why column). The pre-T1-04 description is kept at the end under "Replaced", not deleted.
+- `02`: the "This screen hit an error." card (`abd2764`); the cost-line row now says the inbox uses `/api/inbox` but shows no cost line.
+- `04`: the ‹ › pager follows the inbox order (marked "Replaced 24 Nov 2026"); a review re-reads the email live; EML-020's Why column is "Claim window" because its original is typed Near expiry but dated after expiry, besides having no invoice.
+- `09`: step 2 and pre-demo item 2 describe the checked inbox.
+- `README`: a new "Changes re-checked 24 Nov 2026" table; the earlier T1-02 row is marked as replaced by it.
+- Source: `Claims.tsx`, `inbox.ts`, `ClaimReview.tsx`, `components.tsx`, `agent/inbox.py`, and the live `/api/inbox` (read-only). Rendered pages not inspected by eye.
+
+**Artifacts: plain-language check (read-only; nothing changed)**
+- Measured with a throwaway script (sentence length, code references, trade and cloud terms) and by reading.
+- Sentences are short everywhere (average 10–18 words). The difficulty is terms and density, not sentence length.
+- Discovery notes (full and short): plain English. Undefined for a newcomer: Tier A/B, FY25–FY27 and "Q2 FY27", fill rate, months of cover, and the money words "association", "exposure", "provision", "reconcile". The Terms list covers PTS, C&F, stockist, primary, scheme, expiry claim, QBR only.
+- Architecture note (full): written for engineers. 78 code references and many AWS names with no plain gloss (Fargate, SQS, dead-letter queue, Valkey/ElastiCache, Cognito, SAML/OIDC, WAF, KMS, VPC endpoint, inference profile, circuit breaker, Object Lock, DPDP). Not simple for the business panel.
+- Architecture note (short): the same AWS names in one table without explanation: the least plain for its length.
+- `03_controls_validation_and_readiness.md`: plain.
+- Deck: on-slide text is plain, but slides Problems (200 words), Accuracy (226) and Money (230) are text-heavy; the Graph slide labels steps with code names (`read_email`, `verify_form`); "association" and "PTS" appear without a gloss on the slide.
+- Not done: any rewrite. Changing an artifact also needs its online copy, the PDF re-export and a verifier pass; waiting for the user's choice.
+
+### Verifier: app guide edits for the T1-04 inbox (24 Nov 2026) — "For the notes", copied in full
+
+**Result:** 3 failures, 6 minor wording points; every figure matches the code, the live API and the raw CSVs.
+
+**Checks run that passed:**
+- Live `GET /api/inbox` (0 model calls; trace id bf0a4c4b-1c90-4fa0-ae62-0403584bbdda): 30 rows, 22 claims, 8 other. Claims by recommendation: APPROVE 5, NEEDS A PERSON 10, REJECT 7. `value_inr` 483134.0 over 17 rows; 5 with no value: EML-006, 007, 008, 016, 018. All rows `read_on` 2026-11-16 by openai/gpt-4o-mini.
+- Independent re-derivation from the raw CSVs (packs in the email × `sku_master.pts_inr`, batch → SKU through `batch_master.csv`): all 17 values match, total ₹4,83,134.00.
+- Why words for all 30 emails match the API. Raw evidence behind them:
+  - EML-009: `batch_master.csv` row 410, 188 days after expiry.
+  - EML-010: row 59, 169 days after.
+  - EML-015: row 349, 625 days before.
+  - EML-014: 693 claimed vs 462 supplied (`primary_sales.csv` row 44181).
+  - EML-017: 705 vs 441 (rows 31143 and 32812).
+  - EML-019: original `expiry_claims.csv` row 4010, Credited, CN/S02/2609/84578.
+  - EML-021: original row 4212 (76 packs); 3 extra packs × 74.6 = ₹223.80; 108 days after the 30 Jun 2026 expiry.
+  - EML-020: original row 4477, CLM-2605-02926, dated 22-09-2026, Near expiry, expiry 30 Jun 2026, no invoice, Pending.
+  - EML-007: batch K23O0830 vs the real K2300830 at `batch_master.csv` row 128.
+  - EML-008: "43 boxes"; `outer_units` set by `graph.OUTER_COUNT`.
+- EML-016's batch L2200185 is not in `batch_master.csv` (663 batches; year codes 23 to 26; manufacture dates 2023-10-01 to 2026-09-06).
+- EML-020 credit note due 22 Oct 2026 = 22 Sep 2026 + 30 days (`inbox.py:62-74`).
+- Status rows: EML-023 row 4194, register date 17 Aug, due 16 Sep, 14 days late at 30 Sep. EML-024 row 4314, register date 03 Sep, due 03 Oct, within; the email itself arrived 08 Oct. EML-025 row 4243, register date 25 Aug, due 24 Sep, 6 days late; no claim value in the register. EML-027: CLM-2609-99999 is not in the register.
+- Code checks: tab labels `Claims.tsx:13-16,56`; summary line and ₹4.8 L format `Claims.tsx:61-71`, `inbox.ts:62-74`, `format.ts:22-31`; chips, sort, filter and pager `inbox.ts:20-58`; readings line `inbox.ts:77-81`; loading, error and empty texts `Claims.tsx:32,33,113`; error boundary `components.tsx:84-110`, `App.tsx:41,69`; review read live, no `stored_form`: `ClaimReview.tsx:36`, `api.ts:52`, `app.py:47-51`, `graph.py:57-58`; worst line decides `graph.py:205`.
+- The live bundle `index-CwBD0_OJ.js` contains every inbox and error-card string and the same filter and sort code. The live CSS has `@media(max-width:760px)`.
+- `pytest -q` in `pilot/` with no model key: 196 passed. `test_inbox.py:18` asserts the inbox never tries the model.
+- Guide 01 already covers the sign-in return to a deep link (lines 28-30, 40); guide 04 already covers the claim window by claim type (lines 95-97).
+
+**Differences and explanations:**
+1. Guide 03 gave "no stockist" as a reason for a missing value. The code never uses the stockist for value (`inbox.py:77-92`). EML-018 has no value because its reading has no batch and no quantity; EML-011 has no stockist and is valued at ₹7,639.80.
+2. Guide 03 said hovering the total shows "how it is made". The inner `Money` title hides the outer `value_how` title, so only the exact figure shows. The same holds for the Value cell's sku-row title when hovering the number.
+3. Guide 03 said the old text was "Kept as written", but it was a paraphrase and the old tables were deleted. The README 16 Nov row was not marked "replaced by", and the guide 02 row was overwritten in place.
+4. Minor wording: "under 760 px" (it is 760 px and below); "blue" badge (slate grey-blue); filter "Why text" (the clause and the "Claim … in the register" text are not searched); "every load" and "read again live" (results are kept per tab by `once()`); the Why-word list leaves out "Email not read", "No line to check" and raw check ids.
+
+**Could not verify:** deployment dates and the exact commit deployed; the review's model-call count and time (not run live, by instruction); that the inbox loads with no model key on the live site (shown by test and code only); whether there were earlier readings; that EML-016's batch is older than the master (inferred from its code); the rendered pages.
+
+**Possible entries for `notes/01`** (no finding changes): EML-024's "within §5.6" is measured at the 30 Sep data date for an email received 08 Oct; EML-012 claims expiry Mar 2027 against a master expiry of 30 Sep 2026 and is still approved, with a note only.
+
+### Main session after the verifier (24 Nov 2026)
+- Fixed in guide 03: the missing-value reason; the hover sentences now say what hovering shows; the filter, breakpoint, badge colour, per-tab caching and Why-word wording; EML-016 described as "not in the batch master" rather than "older".
+- Restored the pre-T1-04 guide 03 text word for word from `ba7cd78` under "Replaced" (headings one level lower, title line dropped; checked by script that the body is contained exactly).
+- Guide 02 cost-line row: the 16 Nov sentence put back, the new one added after "*Replaced 24 Nov 2026 by:*". README: the 16 Nov T1-02 row marked "Replaced by the 24 Nov 2026 table below".
+- `demo_prep/04` corrected the same missing-value reason and the hover; `demo_prep/05` gained the EML-024 and EML-012 questions.
+- Not re-run by the verifier after these fixes.
+
+## 24 Nov 2026 — User: "Good with technical terms... Just new to pharma domain. Analyse again"
+
+Re-ran the plain-language check on the artifacts counting **pharma and trade terms only** (code and cloud terms ignored). Throwaway read-only script plus reading; nothing changed.
+
+**Per artifact**
+- Discovery note (full): about 60 trade terms in use. Explained in its Terms list or inline: PTS, C&F/CFA, stockist, primary/secondary sales, scheme, free goods, 10+2, expiry claim and its 90-day window, QBR, and Rule 65(17) by its content. **Not explained:** Tier A/B, the 3% free-goods cap (what it is a share of), circular, credit note, FY/Q naming ("Q2 FY27"), fill rate, months of cover, oldest-first picking and the 60-day block, allocation shares, why stock must go back to the central warehouse, returns provision, credit block, Area Manager approval and the ledger route (§5.4), the §4.5 stock norm, lot vs batch.
+- Discovery note (short, 3 pages): the same terms with **no Terms list**; only PTS is explained inline. The hardest for a pharma newcomer.
+- Architecture notes (full and short): few trade terms, mostly clear from context. One **domain error**: full note, "What comes next", phase 4 says "transfers between C&Fs". The C&F agreement forbids C&F-to-C&F transfers (SC-AGR-CF-003 §6.4); stock must be returned via the CDC (Sch 2 §2.5), which is what the pilot says ("Request return to CDC"). The wording comes from `production_plan/03` (O22, "Plan transfer") and `production_plan/05` (P4-07).
+- `03_controls_validation_and_readiness.md`: almost no trade terms; plain.
+- Deck: explains none of PTS, C&F, primary, Tier A, QBR, circular, cap, provision, credit block, months of cover, fill rate. Judged acceptable for the deck's audience: the panel plays the client, and these are the client's own words (onboarding file 13, phrasebook). The presenter must know them.
+
+**Not done:** no artifact changed; waiting for the user on the transfer wording and on a term decoder for their prep.
+
+## 24 Nov 2026 — User: "Yes, do both" (transfer wording; term decoder) (D356, D357)
+- Online architecture doc (JxZuq7p4UHdpZAs6u9BLi5): searched "transfers between" (1 hit, the phase 4 cell); replaced as text; rev 47 → 48. The docs server noted it was written directly, not proposed.
+- `artifacts/02_architecture_note.md`: the same sentence, checked by script to occur once.
+- `artifacts/02_architecture_note.pdf`: exported from the online doc (A4), 677,981 bytes, 15 pages (was 14). `pdftotext` shows the new sentence and 0 hits for "transfers between C&Fs".
+- `production_plan/03` and `05`: dated notes added beside the "transfer" wording; words kept.
+- `grep -i transfer` over the deck slides, short notes and `pilot/AGENTS.md`/`README.md`: no other C&F-transfer wording.
+- `demo_prep/07_artifact_term_decoder.md` written; demo_prep README lists it.
+- Not done: no verifier pass (one sentence of wording, no number); the full architecture note's page count grew by one; nothing committed.
+
+## 24 Nov 2026 — User: "Can you make the artifacts more interesting? Just do the analysis first"
+Read all of `artifacts/`: both notes (full and short), `03_controls_validation_and_readiness.md`, the README and all 12 deck slides with speaker notes. Analysis only; no artifact changed.
+
+**What makes them flat**
+- The deck has no charts. Every data slide is a table or number cards on one cream style; only the cover and demo slides are dark. The one diagram is the graph as six boxes.
+- Several findings are shapes that tables hide: the scheme against non-scheme return rate by shelf life (slide 4), Lucknow and Kolkata's share of sales against share of stock (slide 5), Tier A fill 97% in Aug to 54% in Sep 2026 (speaker notes only), about ₹8.5 cr still to come against a ₹2.45 cr provision (speaker notes and a sentence in the note), and the nine-day quarter-end load (29.6% of FY26 primary).
+- There is no single concrete case on the slides (one claim, one lot, one email). The email written to an AI appears only as a bullet.
+- Caveats sit in the slide body on most slides ("not additive", "first-pass", "17 of 20 agreed in the same work"). They are right to keep, but they are the loudest text on slides 3, 8 and 10.
+- The money types (estimate, opportunity, exposure, realised, timing) are explained in words only, so "not additive" reads as a disclaimer rather than a design.
+- The research (Rule 65(17), CBIC circular) is a bullet on slide 4 and the appendix, although research is 20 of 100 marks.
+- The short notes are 3 pages against a 2-page limit, with no chart; the short architecture note's graph is ASCII.
+
+**Inconsistencies found in passing**
+- Kolkata: slide 5 and the discovery note say ₹59.9 lakh in 41 lots (31 Aug 2026, `discovery/out/kolkata_frozen_lots.csv`); slide 10 says 37 lots worth ₹48.3 lakh (pilot stock view, 30 Sep 2026). The difference is not explained on the slides, and ₹48.3 lakh is not in `notes/01_discovery_findings.md`.
+- The artifacts README says the deck's figures have not been through the verifier and its layout has not been viewed rendered.
+
+**Not done:** no changes; options and a proposed order are given to the user. Any chart that needs a figure not already in `notes/01` (for example a daily sales series) needs a coder script and a verifier pass first.
+
+## 24 Nov 2026 — User: "Deck charts first" (D358–D366)
+- Read the live deck (version 24) and its type's format and style rules; pulled the chart figures from `notes/01` and ran `discovery/02_fillrate.py` (read-only) to see whether a quarterly or monthly fill series existed. A monthly Tier A series does not exist in the notes or scripts, so that chart was dropped from this slice.
+- Validated blue/orange against the slide background with the dataviz palette script (pass); navy/blue and orange/grey fail its categorical checks, so grey is used only for "the rest".
+- Wrote slides 2, 4, 5 and 10 with charts in the scratchpad, rendered them with headless Chromium (Playwright's cached build) and checked for overflow: none. A first slide-4 line chart was dropped for a dumbbell because the point labels collided.
+- Verifier (fresh context) re-derived every figure. All charts are drawn to scale. Fixes applied from its report: 3.4% to 3.3%; ₹5.6 cr to ₹5.7 cr; ₹0.47 cr to ₹0.46 cr; "nearly eight times"; causal wording; "scheme-bought" wording; the ₹156 cr base; Kolkata switched to the 30 Sep list; FEFO range softened; "nine-day" and "blocked on" wording; CGST s.34 citation dropped. New facts recorded in `notes/01` "Added 24 Nov 2026" (D1–D13), with "replaced" markers at the three old lines.
+- Re-rendered after the fixes (no overflow), published to the online deck (version 25), and copied the four slides and `deck.css` into `artifacts/deck/`.
+- **Not done:** the verifier did not re-check the slides after the fixes (the fixes take its own numbers); the online deck was not paged through in the Slides viewer itself; the discovery notes (full, short, PDFs) still say 3.4%, "four to five points", 51–67%, and "bought on scheme lines" for ₹156 cr; the other eight slides are unchanged; nothing committed.
+
+## 24 Nov 2026 — User: "Yes, fix the notes" (D367–D371)
+- Grepped the notes and the other slides for every corrected figure and phrase. Edited `artifacts/01_discovery_note.md` (10 changes) and `01_discovery_note_short.md` (5), and slide 3's speaker note.
+- Online docs edited directly (exact fixes of stated facts): full note rev 23 → 34, short note rev 10 → 15. A search for "CGST" confirmed the s.34 deletion.
+- PDFs re-exported A4. The short note ran to 4 pages (its last section, "Open questions and limits", spilled); two of the added phrases were trimmed (D369), rev 17, back to 3 pages. Full note: 9 pages.
+- Second verifier pass (fresh context) on the notes, PDFs and slides: PDFs match the `.md` apart from layout; all D1–D13 numbers hold; slide 10 "₹19.5 lakh on the 35 pairs kept" confirmed by running `scheme_outlook()`. It found: a leftover "scheme-bought" (slide 10 notes), a new causal sentence (slide 2 notes), slide 3's undated ₹59.9 lakh / 41 lots, "a third" overstating 28%, the missing 38–61% reading, the stale README line and D364, and no marker at `notes/01` line 153. All fixed (D368, D370); deck version 26; full note rev 35 and PDF re-exported (9 pages).
+- **Not done / open:** the ₹2.1 cr low end and the older causal phrasing (D371, user's call); "with correct picking, none need expire" for the 30 Sep list was not verified; `deck/preview.html` still has all the old wording (D366); the fixes after the second pass were not re-verified; nothing committed.
+
+## 24 Nov 2026 — User: "Save it as a script" (D372)
+- Found the origin of ₹2.05 cr in the 15 Nov verifier report (work log, "2.052 (SKU)") and `notes/01` line 403: the invoice-line method cut by SKU alone. Script 12's Block 2 lacked that cut although Block 1 has it.
+- Coder added `["tier", "sku_code"]` to Block 2's cuts (one line). Run from the repo root with `PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=discovery .venv/bin/python discovery/12_scheme_excess_matched.py`; before/after output differs by one added line: `['tier', 'sku_code'] A: excess 36.8% … cells 10/10 | B: excess 76.5% … cells 4/4 => Rs 2.05 cr a year`. The script only reads three pickles in `discovery/out`; nothing was written. Coder's dead end: a BSD `ls --time-style` call failed, replaced by `ls -lT`.
+- Main session re-ran the script and read the diff: same output. No separate verifier pass: the number is the 15 Nov verifier's own independent figure (2.052), now reproduced by the saved script with an unchanged method.
+- Slide 10 speaker note updated to cite the script; deck version 27; local copy updated.
+- Not done: nothing committed. The older causal wording (D371 b) is still open.

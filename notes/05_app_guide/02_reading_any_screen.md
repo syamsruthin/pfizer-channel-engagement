@@ -85,7 +85,7 @@ Shape (the figures here are illustrative, not from a run): *"Closing note: model
 | **Closing note: model** | The model wrote the closing note and it passed the code checks |
 | **Closing note: template (model note rejected: …)** | The model's note was thrown away because it used a number not in the facts, contradicted the recommendation, or said a decision was made (words listed). A fixed template wrote the note instead |
 | **Closing note: template (model unavailable: …)** | The model could not be reached (no key, timeout). The recommendation is unaffected: it never came from the model |
-| **Closing note: template (asked for, no model call)** | Only from `GET /api/inbox` (T1-02), which re-checks all 30 emails without the model. No screen shows it yet |
+| **Closing note: template (asked for, no model call)** | Only from `GET /api/inbox` (T1-02), which re-checks all 30 emails without the model. No screen shows it yet. *Replaced 24 Nov 2026 by:* the inbox screen uses that API (since T1-04) but shows no cost line per row, so this wording is still not seen on a screen |
 | **Closing note: template (no model needed)** | Scheme and stock: their notes are all numbers, so a template says them exactly at no cost |
 | **model calls** | 0, 1 (reading the email) or 2 (reading and explaining) |
 | **tokens** | Model tokens used by this run |
@@ -97,3 +97,6 @@ Shape (the figures here are illustrative, not from a run): *"Closing note: model
 - A red box: **"The server returned an error: …"** (the server answered with an error) or **"Could not reach the server."**
   (no answer). Under it, always what did not happen: *"Nothing was checked and nothing was decided."*
 - A failed request is forgotten, so revisiting the screen tries again.
+- Added 24 Nov 2026 (commit `abd2764`, live since 16 Nov): if a screen itself breaks while drawing, a red card says
+  **"This screen hit an error."** with the message and **Go to your start page** or **Reload**, instead of a blank page.
+  The top bar keeps working, and moving to another screen clears the card.

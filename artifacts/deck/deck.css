@@ -42,3 +42,21 @@ h3 { font-size: 34px; line-height: 1.2; font-weight: 600; }
 .ds { font-size: 24px; line-height: 1.3; color: #4A5568; }
 .arr { width: 36px; height: 20px; background: #6B7280; }
 .quote { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 44px; line-height: 1.25; font-weight: 600; }
+/* Charts, added 24 Nov 2026. Orange marks the scheme (or the leak); blue the baseline; grey the rest. */
+.rise { animation: rise 500ms ease-out both; }
+.d1 { animation-delay: 150ms; }
+.d2 { animation-delay: 300ms; }
+.d3 { animation-delay: 450ms; }
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } }
+.chart { display: flex; flex-direction: column; gap: 10px; }
+.ctitle { font-size: 28px; font-weight: 600; line-height: 1.3; color: #14213D; }
+.clbl { font-size: 24px; line-height: 1.3; color: #4A5568; }
+.cval { font-size: 24px; font-weight: 600; line-height: 1.2; color: #14213D; }
+.sbar { display: flex; gap: 4px; height: 64px; }
+.seg { border-radius: 6px; }
+.seg.scheme { background: #A8480C; }
+.seg.rest { background: #A3ABB8; }
+.srow { display: flex; justify-content: space-between; gap: 24px; }
+.key { display: flex; gap: 32px; align-items: center; }
+.sw { width: 28px; height: 8px; border-radius: 4px; }
+.hero { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 60px; font-weight: 600; line-height: 1; color: #A8480C; }

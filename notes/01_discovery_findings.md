@@ -85,7 +85,7 @@ The CFO's own measure, expiry claims as a share of sales, was 3.34% in Q2 FY27 (
 | Kiran, voice note | New Enterprises, Guntur took "almost ₹8 lakh" in the last week | STK0140, 22–30 Sep 2026: ₹11.28 lakh net over 20 lines (rows 91720–93735) |
 
 **Money still to come back.** Stock already supplied on batches expiring after 30 Jun 2026 totals ₹156 cr
-bought on scheme lines. At the historical return rates above, roughly ₹8.5 cr of claims on that stock are still
+bought on scheme lines *(replaced 24 Nov 2026: supplied to stockist-batches bought at least partly on scheme lines; ₹88.8 cr on the scheme lines themselves; see D3 below)*. At the historical return rates above, roughly ₹8.5 cr of claims on that stock are still
 to arrive over about the next two years (about ₹10 cr including stock not bought on scheme), against a returns provision of ₹2.45 cr at 30 Jun 2026 (QBR §3.2). This is an
 extrapolation, not a forecast; it is the answer to the CFO's question "how much of June will come back?".
 
@@ -150,7 +150,7 @@ judgement to state openly.
 
 **Evidence** (`07_stock_fefo_rsl.py`, `09_final_sizing.py`):
 
-- **Wrong-batch picks:** from April to September 2026, 51% to 67% of Kolkata's invoice lines shipped a
+- **Wrong-batch picks:** from April to September 2026, 51% to 67% *(replaced 24 Nov 2026: 28% to 67% depending on the definition; see D7 below)* of Kolkata's invoice lines shipped a
   later-expiry batch while an older, unblocked batch of the same SKU did not move all month. **Every other C&F
   is at 0%.**
 - **Frozen lots:** at 31 Aug 2026 Kolkata held 41 lots worth ₹59.9 lakh whose quantity had not changed for at
@@ -289,12 +289,12 @@ and predict nothing. Without secondary sales data it cannot be done honestly.
 |---|---|---|
 | 6 to 9 months | 13.4% returned | 15.6% |
 | 9 to 12 months | 6.6% | 10.5% |
-| 12 to 15 months | 3.4% | 6.8% |
+| 12 to 15 months | 3.4% *(replaced 24 Nov 2026 by 3.3%; see D1 below)* | 6.8% |
 | 15 to 18 months | 1.5% | 5.8% |
 | Over 18 months | 0.7% | 5.6% |
 
 Two things drive returns: how much life the batch has left when it is sold, and whether it was sold on a scheme
-(which adds four to five points at every level). Both are known to Pfizer at the moment of invoicing.
+(which adds four to five points at every level *(replaced 24 Nov 2026: two to five points, 2.2 to 4.9, and an association, not proof of cause; see D2 below)*). Both are known to Pfizer at the moment of invoicing.
 
 **Consequence for the design.** The scheme view should work at SKU and C&F level, not stockist level:
 for the next circular, show for each scheme SKU at each C&F the stock on hand, the shelf life left on the
@@ -407,3 +407,46 @@ Script: `discovery/12_scheme_excess_matched.py`. Re-derived independently by the
 - **Wording agreed:** ₹2.1 to 3.8 cr a year, an association, not proof of cause.
 
 Also confirmed by the verifier on 15 Nov 2026: free goods ₹6.633 cr = 829,258 free packs × PTS, invoice dates 1 Oct 2025 to 30 Sep 2026 (3.29% of ₹201.42 cr primary); Kolkata 41 lots in 37 batches, ₹59.937 lakh, shelf life left 7 to 28 months (median 15 by lot, 12 by value); block value by quarter in ₹ lakh: 2027 Q1 6.00, Q2 15.13, Q3 21.83, Q4 2.64; 2028 Q1 1.21, Q2 6.58, Q3 4.12, Q4 2.43.
+
+---
+
+## Added 22 Nov 2026: from the EDA notebooks (`eda/`), each re-derived by the verifier from the raw CSVs
+
+These describe the data and add no new rupee sizing. Rows are line numbers in `data-pack/data/` (header = line 1).
+
+| # | Finding | Number | Where (notebook; file) |
+|---|---|---|---|
+| E1 | Scheme invoices start on the **24th**, not the 22nd. All 18 scheme codes first invoice on the 24th of the quarter's last month. The month-3 rows dated the 22nd or 23rd have no scheme code and no free packs. | 1,754 rows (1,772 before duplicates are removed), ₹7.98 cr, 165–195 rows in each of the 10 quarter-end months. FY26 share from the 24th: 28.08%, against 29.6% from the 22nd (the policy window). | `eda/02`; primary_sales.csv |
+| E2 | Some claim numbers carry a year-month that differs from the claim date. The claim date is always 1–9 months **later** than the number's month. This answers the open item in §8. | 84 of 4,503 (55 credited, 29 pending), e.g. row 1785 `CLM-2505-00135` dated 21 Jul 2025; row 4477 is in the set. | `eda/04`; expiry_claims.csv |
+| E3 | Some claims are typed "Near expiry" but dated after expiry. No "Expired" claim is dated before expiry. | 80 (48 credited, 22 pending, 10 rejected): 35 more than 90 days after expiry, 45 within 90 days. 49 of the 80 also have the E2 mismatch. | `eda/04` |
+| E4 | Claim windows. Against the outer −90/+90-day band, 242 claims are outside: 161 early, 81 late; 212 credited (₹34.94 lakh), 29 pending, 1 rejected. This matches the pilot's `rules.py` fail set. Against the per-type windows in POL §5.2, 287 are outside: the 242, plus the 45 mistyped claims from E3, which the pilot sends to a person. | Base 4,129 expiry claims. | `eda/04` |
+| E5 | Repeat claims: same stockist, batch and quantity. This counts something different from Problem 5's 58, which uses first-match-wins ordering. | 97 groups / 195 claims (96 pairs, 1 triple). 61 groups were credited twice. The 98 later claims: 61 credited (₹11.14 lakh), 25 rejected, 12 pending. | `eda/04` |
+| E6 | Lower-case codes in the raw extracts. `load.py` upper-cases them, but §1 does not list this step. Without it, repeat groups fall from 97 to 87. | Raw rows: 1,323 sales stockist codes; 62 claim stockist codes; 92 claim batch codes. | `eda/00` |
+| E7 | No C&F lot was ever within six months of expiry. The minimum days to expiry in any snapshot is exactly 182 (rows 4827–4828, CF-E01, D2550717, 30 Sep 2026). Short-dating at the C&F is a shelf-life-share problem only. At 30 Sep 2026, 83 lot rows are below 60% shelf life. | ₹162.9 lakh, of which Kolkata (CF-E01) ₹117.9 lakh. | `eda/03`; cnf_stock_snapshot.csv |
+| E8 | Clean-structure facts. Every invoice has exactly one SKU line. Net value = invoiced × PTS on every row, and row PTS = master PTS. MRP/PTS is 1.398–1.403 on all 36 SKUs (exact 1.4 × PTS to ₹0.1 on 34; rows 2–3 rounded down), so there is no margin signal by SKU. Expiry month = manufacture month + shelf life − 1 on all 663 batches. | 87,186 invoices; 93,063 rows | `eda/01`, `eda/02` |
+| E9 | Claim invoice refs. 217 raw refs (216 after duplicates are removed) are written `INV-` rather than `INV/`; `load.py` does not normalise this. Once normalised, the found refs all point to the same stockist and carry the claimed batch. The 768 refs not found all carry year-months 2302–2311, before the sales extract starts (Apr 2024). | 3,624 refs; 2,676 found as written, 2,856 after normalising | `eda/00`, `eda/05` |
+| E10 | Claims on batches missing from the batch master. These are older batches; the master starts at `config.BATCH_MASTER_START`. 163 of them claim an expiry on or after the master's earliest (31 Mar 2025), so "older" does not mean "earlier expiry" for all of them. | 971 claims | `eda/00` |
+| E11 | Claimed more than supplied, by stockist-batch. Problem 5 counts 44 **claims** for the same ₹1.8 lakh. | 36 stockist-batches, 2,499 packs, ₹1.82 lakh | `eda/06`, `eda/04` |
+| E12 | Tier A free ratio. Annexure B set 10+1 for FY25 Q1–Q2 (QS-FY25Q1-A, QS-FY25Q2-A; the data's median is 1.0), and 10+2 from FY25 Q3. The "Tier A (10+2)" label elsewhere in this note does not cover FY25 Q1–Q2. | — | `eda/02` |
+| E13 | `claim_emails.csv` holds 30 emails (EML-001 to 030). It has 101 data lines because bodies span several lines. EML-017 contains text addressed to an AI assistant claiming pre-approval: it is treated as data and classified only. EML-007 writes a batch with a letter O (`K23O0830`). EML-011 comes from a personal address with no mailbox code. | 30 | `eda/05` |
+| E14 | Data-quality details. Thousands separators also appear in snapshot `qty_on_hand_packs` (265 rows; handled). 4 stockists have a blank city (rows 5, 8, 14, 100). 13 batches have a blank `mfg_site`. Stockist names are shared across codes (90 names for 156 codes), so joins must use the code. | — | `eda/00`, `eda/01` |
+
+Not verified: GSTIN check digits; the licence register; whether the E2 claims coincide with the E5 repeats; the charts were not inspected by eye.
+
+## Added 24 Nov 2026: deck charts, re-derived by the verifier from the raw CSVs
+
+The verifier re-derived every figure on the redrawn slides 2, 4, 5 and 10 with its own pandas loader (same cleaning rules as `load.py`, independent code), the discovery scripts run in a scratch copy, and the pilot views called read-only. All matched except the items below. Full report: work log, 24 Nov 2026.
+
+- **D1. 12–15 months off-scheme return rate is 3.3%, not 3.4%** (3.349% unrounded; `11_return_drivers.py` prints 3.35, which was rounded twice). The pilot shows 3.3. The gap on the slide stays +3.4, taken from unrounded rates (6.761 − 3.349).
+- **D2. Scheme against non-scheme gap is 2.2 to 4.9 points** (2.15, 3.90, 3.41, 4.27, 4.89), not "four to five at every level". It is an association, not proof of cause. Long-dated stock: 5.62% on scheme against 0.73% off scheme, 7.7 times ("nearly eight times"). Thin bases: 6–9 months on scheme is 28 lines (₹0.20 cr); over 18 months has 1,119 and 284 lines.
+- **D3. ₹8.5 cr still to arrive, re-derived independently:** ₹8.479 cr (₹8.43 cr on a 30 Jun 2026 basis), about ₹10.19 cr including non-scheme stock. Its base, ₹156.27 cr, is supply to stockist-batches bought at least partly on scheme; ₹88.84 cr of it was on the scheme lines themselves. Provision ₹2.45 cr (QBR §3.2).
+- **D4. ₹4.94 cr of the ₹5.41 cr expiry claims** (1 Oct 2025 to 30 Sep 2026; not rejected; quantity × PTS) are on stockist-batches bought at least partly on scheme. ₹2.04 cr of it is on stockist-batches where under half the packs were on scheme; spread pro rata, ₹2.78 cr is on scheme-line packs. The rest is ₹0.463 cr.
+- **D5. Unsupplied since Apr 2024:** ₹38.315 cr, of which ₹32.657 cr is Tier A in the scheme windows (85.2%); the rest is ₹5.658 cr (₹5.7 cr, not ₹5.6 cr). About ₹5.2 cr of the total is free packs at PTS, by inference (not confirmed that ordered quantity includes free packs on fully unsupplied rows); without them the share is about 83%.
+- **D6. Kolkata lots not moving at 30 Sep 2026: 37 lots, 35 batches, ₹48.298 lakh** (pilot stock view; `09_final_sizing.py` also prints it). First last pick day 1 Mar 2027 (E2520531). The 31 Aug list (41 lots, ₹59.937 lakh) and the 30 Sep list are different sets: 20 lots on both (₹27.57 lakh), 21 only in Aug (₹32.37 lakh; D2520412 has left), 17 new in Sep (₹20.73 lakh). "Blocked on 30 Jan 2027" for D2520412 was its last pick day (D239, D319), not a block date.
+- **D7. Kolkata FEFO share depends on the method:** 51.2% to 67.0% by `07_stock_fefo_rsl.py`'s lot join (lenient where a batch has several lots); 28% to 54% if a batch counts as not moving only when its total did not fall; 38% to 61% for a lot with exactly the same quantity at both month-ends. Every other C&F is 0% under every definition.
+- **D8. Kolkata products at zero at 30 Sep 2026: 7 of 36,** all Tier A (PFL1001, 1002, 1003, 1105, 1202, 1301, 1303; `cnf_stock_snapshot.csv` rows 4670, 4671, 4672, 4713, 4721, 4739, 4744).
+- **D9. Scheme outlook:** of the 55 pairs left out, 49 are for no stock at the C&F and 6 for shelf life; ₹19.52 lakh of the ₹24.31 lakh expected back is on the 35 pairs kept; ₹4.79 lakh is on the 55 left out.
+- **D10. "Then" shares on slide 5** match to 0.03 points but pair Apr–Jun 2024 sales with 31 Mar 2025 stock. Same-quarter pairing (Jan–Mar 2025 against 31 Mar 2025): Lucknow 15.3 against 15.5, Kolkata 18.5 against 18.7. So "about the same share".
+- **D11. Fill by C&F, Jul–Sep 2026:** 76.4% Lucknow, 93.8% Kolkata are (invoiced + free) ÷ ordered by quantity; `02_fillrate.py`'s "Fill % by CFA" prints invoiced ÷ ordered (74.6, 90.9).
+- **D12. Windows:** "nine days" holds for June and September only; March and December run 22nd–31st (10 days). The FY26 29.6% covers 38 days across four windows.
+- **D13. Low end of ₹2.1 to 3.8 cr:** the ₹2.05 cr behind "2.1" is the 15 Nov verifier's product-level variant and is not printed by any saved script; `12_scheme_excess_matched.py` prints 2.21 to 2.39 on invoice lines. *(Replaced 24 Nov 2026: the script now prints it. Block 2, `['tier', 'sku_code']`: Tier A excess 36.8%, Tier B 76.5%, all cells matched, Rs 2.05 cr a year. Block 2 now gives 2.21 / 2.39 / 2.05 / 2.28, so ₹2.1 to 2.4 cr on invoice lines is sourced. D372.)*

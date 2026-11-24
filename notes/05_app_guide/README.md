@@ -82,7 +82,20 @@ Not covered: how the code is built or deployed (see `pilot/AGENTS.md`, `pilot/RE
 | Stock: the 60-day clauses beside the date; expiry in the evidence (D260) | Yes: Stock, classic | 06, 08 |
 | Claims: boxes, cartons or cases count as "not in packs" only when a number is written before them ("43 boxes"), not "the cartons are sealed" (T1-02, `graph.OUTER_COUNT`) | Yes: claim review | 04, "Supplied to this stockist" |
 | Claims: the Value check's evidence carries the value as a number (`value inr`), and each result carries line and email totals (T1-02) | Only the drawer's extra "value inr" line | 04, "Value" |
-| New `GET /api/inbox`: all 30 emails re-checked from stored model readings (`pilot/data/email_readings.json`), no model call, one trace; each row with recommendation, deciding check, claimed value, credit-note due date, and for a status query found in the register a status answer instead of a recommendation (T1-02, `pilot/agent/inbox.py`) | **No.** The inbox screen still lists emails from `/api/emails` and runs each one live when opened | Not described screen by screen until a screen uses it; the backend is summarised in 03, "Coming next" |
+| New `GET /api/inbox`: all 30 emails re-checked from stored model readings (`pilot/data/email_readings.json`), no model call, one trace; each row with recommendation, deciding check, claimed value, credit-note due date, and for a status query found in the register a status answer instead of a recommendation (T1-02, `pilot/agent/inbox.py`) | **No.** The inbox screen still lists emails from `/api/emails` and runs each one live when opened. *Replaced by the 24 Nov 2026 table below: T1-04 put the inbox on `/api/inbox`* | Not described screen by screen until a screen uses it; the backend is summarised in 03, "Coming next" |
 | New closing-note source "template (asked for, no model call)" | No (only `/api/inbox` uses it) | 02, cost line |
 
 Nothing else under `pilot/web/src` changed, so 01, 05 and 07 stand as written.
+
+## Changes re-checked 24 Nov 2026 (against `de16de5`, the latest pilot code, live on Vercel)
+
+| Change | On a screen today? | Where the guide covers it |
+|---|---|---|
+| T1-04 (`e4d5293`): the Claims inbox runs on `GET /api/inbox`: tabs "Claims 22" / "Status queries and other 8", a server-side summary, recommendation chips, a filter that no longer searches email bodies, sort by credit note due, columns Value, Recommended, Why, Credit note due; cards on a phone. **Replaces the row above** that said no screen used `/api/inbox` | Yes: Claims inbox | 03, rewritten; the old description kept under "Replaced" |
+| The review's ‹ › pager follows the inbox order (T1-04) | Yes: claim review | 04 |
+| Screen error boundary: "This screen hit an error." card instead of a blank page (`abd2764`) | Only if a screen breaks | 02 |
+| Sign-in returns to a deep-linked screen; Switch user starts clean (`4aa65ce`) | Yes | 01 already says so |
+| Claim window by claim type (D320–D329, `de16de5`) | Yes: claim review | 04 already covers it; 04 now also notes EML-020's Why column |
+| Light theme only (D312) | Yes | Not a content change |
+
+Not checked: the rendered pages were read from the code and the live API, not inspected by eye on 24 Nov 2026.

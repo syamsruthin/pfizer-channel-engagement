@@ -59,4 +59,4 @@ s["band"] = pd.cut(s.months_left, BANDS)
 s = s[s.sku_code.isin(s[s.on_scheme].sku_code.unique())].copy()
 s["tier"] = s.sku_code.isin(TIER_A).map({True: "A", False: "B"}); s["v"] = s.val; s["bk"] = s.back_val
 print("\nBLOCK 2 - invoice-line level (matured batches, SKUs that ever had a scheme line; biased low, see docstring)")
-report(s, "on_scheme", [["tier"], ["tier", "band"], ["tier", "sku_code", "band"]])
+report(s, "on_scheme", [["tier"], ["tier", "band"], ["tier", "sku_code"], ["tier", "sku_code", "band"]])

@@ -27,3 +27,4 @@ Written 15 Nov 2026. Local copies of the three documents created as Claude artif
 - `deck/preview.html` is an approximation: arrows and table rules are drawn by the page's own styles, not by the slide viewer. Present and export from the online copy.
 - The `.md` files were written from the same text as the online copies. If you edit one, the other does not follow.
 - The figures added or changed in the 15 Nov revision of the two notes went through the verifier (work log, same date). The deck's figures have not.
+- **24 Nov 2026:** slides 2, 4, 5 and 10 redrawn with charts (D358–D366), with every figure on them re-derived by the verifier; online deck version 25. The other eight slides' figures are still not verified. ~~The discovery notes still carry four figures the verifier corrected~~ Replaced the same day: both discovery notes (.md, online copies and PDFs) now carry the corrections (D367–D369).

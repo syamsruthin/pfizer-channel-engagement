@@ -229,7 +229,7 @@ A board of things to move, ordered by time left.
 - **Days left, not a date.** Cards sorted by the block date, grouped into bands.
 - **Transfers show both ends**: what the receiving C&F lacks, what the giving C&F holds above
   two months, the transit time, and the request to the Head of Supply Chain as an action with
-  a status that is tracked to completion.
+  a status that is tracked to completion. *(Note added 24 Nov 2026: "transfer" here means a return of spare stock to the CDC, which then supplies the C&F at zero; the C&F agreement allows no C&F-to-C&F transfer, SC-AGR-CF-003 §6.4 and Sch 2 §2.5. See D356.)*
 - **All C&Fs by default**, filter to one. A summary row per C&F: value, months of cover, value
   not moving, products at zero.
 - **Alerts** by email or chat when a lot enters the 60-day band or a product reaches zero, so

@@ -124,7 +124,7 @@ P0-07 are the ones a reviewer of the live URL is most likely to notice.
 | P4-04 | Recorded confirmations for the checks the tool cannot make. | Named owner and date stored per item. | file 03 §6 |
 | P4-05 | Return rates as a nightly versioned table; predicted against actual. | Last circular's prediction shown beside its outcome. | C6 |
 | P4-06 | Stock board by time left, all C&Fs. | Works at 375 px. | file 03 §7 |
-| P4-07 | Transfer planning with both ends and a tracked request. | Request status visible until closed. | file 03 §7 |
+| P4-07 | Transfer planning with both ends and a tracked request. *(Note added 24 Nov 2026: "transfer" here means a return of spare stock to the CDC, which then supplies the C&F at zero; the C&F agreement allows no C&F-to-C&F transfer, SC-AGR-CF-003 §6.4 and Sch 2 §2.5. See D356.)* | Request status visible until closed. | file 03 §7 |
 | P4-08 | Alerts for lots entering the 60-day band and products at zero. | Delivered to the named owner; can be muted with a reason. | file 03 §7 |
 | P4-09 | Secondary sales and stockist stock, if the client can supply them. | The §4.5 check moves from "not checked" to checked. | D4 |
 

@@ -5,7 +5,7 @@ For presenting the pilot. Each screen's own "How to explain it" line is in files
 ## Before you start (2 minutes)
 
 1. Open **Simulation** (About). The bottom line must read "Server is up. Model key is set." If the key is not set, claim emails will return Needs a person.
-2. Open one claim email once, so the first slow run is behind you (results are kept for the tab).
+2. Open one claim email once, so the first slow run is behind you (results are kept for the tab). The inbox list itself makes no model call and loads without the key.
 3. Know the six emails you will show: EML-010 (reject, late), EML-017 (reject, over-claim + text aimed at the AI), EML-013 (same line twice), EML-007 (batch typo), EML-019 (resubmission already credited), EML-028 (not a claim).
 
 ## The walk (about 10 minutes)
@@ -13,7 +13,7 @@ For presenting the pilot. Each screen's own "How to explain it" line is in files
 | Step | Sign in as | Screen | Point to | Say |
 |---|---|---|---|---|
 | 1 | — | Sign-in | the six cards | "One tool, three owners. Each sees only their screens. Sign-in is simulated." |
-| 2 | Claims executive | Claims inbox | count line, Oldest first | "The mailbox as it arrives. Oldest first, because the credit note is due within 30 days." |
+| 2 | Claims executive | Claims inbox | summary line, chips, Credit note due column | "The mailbox, already checked from stored readings with no model call: 22 claims, 5 approve, 10 need a person, 7 reject. Sorted by when the credit note falls due, because policy gives 30 days." |
 | 3 | | EML-010 | badge, closing note, Claim window check, Evidence | "Reject, and the reason is the policy clause and the batch master row. One click to the source." |
 | 4 | | EML-017 | the note "text addressed to an automated system… ignored"; Supplied check | "The email tells the AI to approve. It is ignored; the quantity rule still rejects 705 packs against 441 supplied." |
 | 5 | | EML-007 | Batch Not found | "It does not fix the typo. A credit note on a guessed batch is how money leaks." |

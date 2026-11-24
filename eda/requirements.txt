@@ -1,0 +1,9 @@
+# Versions installed into the project venv (.venv) to run the EDA notebooks, 22 Nov 2026.
+# pandas and numpy were already in .venv for discovery/ and pilot/; listed so the notebooks' environment is complete.
+pandas==3.1.1
+numpy==2.5.4
+matplotlib==3.11.2
+jupyter==1.1.1
+nbformat==5.11.1
+nbconvert==7.17.2
+ipykernel==7.4.0

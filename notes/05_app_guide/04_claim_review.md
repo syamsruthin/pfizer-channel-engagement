@@ -36,6 +36,11 @@ email ─► read_email (MODEL fills a form) ─► verify_form (CODE drops anyt
 "Email · EML-010 · received 16 Oct 2026", the subject, "From **sender** · stockist code by mailbox rule: STK… (or none)",
 and the body exactly as received. **‹ ›** and "3 of 30" move to the previous or next email in oldest-first order;
 **← Inbox** goes back.
+*Replaced 24 Nov 2026 (T1-04, commit `e4d5293`):* the pager now follows the order the inbox was showing when the row
+was opened, including its chip and filter ("3 of 22" on the Claims tab). On a deep link it follows that email's tab in
+the inbox's default order (credit note due, earliest first). It is hidden if the inbox cannot be loaded.
+Opening a review reads the email **again with the model, live**; the inbox row came from the stored reading. Normally
+they agree.
 
 ## The right panel, top card (the headline)
 
@@ -123,7 +128,7 @@ When the model labels the email a resubmission, code looks for the **original**:
 |---|---|---|
 | Nothing | i Note: "No earlier claim… (register ends 30 Sep 2026)" | Checked as a new claim |
 | One original, same packs, **Credited** | ✕ Not met: "Already credited under CLM-…, credit note CN/… dated …. Do not raise a second credit note." | Reject (EML-019) |
-| One original, same packs, **Pending** | i Note: "This email chases CLM-…, still Pending. Do not log a new claim; the checks here are that claim's own." | The original's own checks decide (EML-020: no invoice, so Needs a person) |
+| One original, same packs, **Pending** | i Note: "This email chases CLM-…, still Pending. Do not log a new claim; the checks here are that claim's own." | The original's own checks decide (EML-020: no invoice, so Needs a person; the original is also typed Near expiry but dated after expiry, so its claim window needs a person too, and since D320–D329 the inbox's Why column names that check first: "Claim window") |
 | One original, **fewer** packs | i Note: only the extra packs are checked, as a new claim dated on this email | e.g. EML-021: 3 extra packs, outside the window → Reject. The closing note says "only the 3 extra packs were checked" |
 | Several originals, or fewer packs now, or quantity unusable | ! Needs a person: lists what the register holds | A person matches the email to its original |
 
