@@ -2278,3 +2278,4 @@ Read all of `artifacts/`: both notes (full and short), `03_controls_validation_a
 - Created branch `deck-charts-and-notes-2026-11-24` from `main` (the session's rule is to branch before committing on the default branch) and committed everything outstanding as one commit, `dec9507`, because the notes files mix entries from several slices (D342–D372). Pushed to `origin`.
 - Left out: `artifacts.zip` (a 17 Nov bundle of the artifacts, untracked, a generated copy). `demo_prep/` stays gitignored.
 - Not done: the branch is not merged into `main`; no pull request opened.
+- *Same day, user: "Merge into main".* Fast-forwarded `main` from `ba7cd78` to `5af12c5` (no merge commit, no conflicts) and pushed `main` to `origin`. The branch `deck-charts-and-notes-2026-11-24` is kept on `origin`.
