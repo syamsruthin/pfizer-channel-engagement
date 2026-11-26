@@ -2323,3 +2323,4 @@ Read all of `artifacts/`: both notes (full and short), `03_controls_validation_a
 ## 26 Nov 2026 — User: "commit and push the code"
 - Created branch `deck-verify-diagrams-91pct-2026-11-26` from `main` (branch before committing on the default branch, as on 24 Nov) and committed everything outstanding as one commit, because the notes files mix entries from three pieces of work: slide verification fixes (D379–D383), Excalidraw drawings in the local architecture notes (D384–D387) and the 91% wording (D388). Includes the new `artifacts/diagrams/`. Pushed to `origin`. `demo_prep/` is git-ignored, so its 26 Nov edits are not in the commit.
 - Not done: the branch is not merged into `main`; no pull request opened.
+- *Same day, user: "push to main".* Fast-forwarded `main` from `a28045c` to the branch (no merge commit, no conflicts), added this line, and pushed `main` to `origin`. The branch `deck-verify-diagrams-91pct-2026-11-26` is kept on `origin`.
