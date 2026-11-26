@@ -2,7 +2,7 @@
 
 15 Nov 2026
 
-The money is lost in how stock is sold and where it is sent, not in the forecast: stock bought on quarter-end schemes comes back at ₹2.1 to 3.8 cr a year above the normal rate, and ₹5.2 cr a year of orders go unsupplied outside scheme windows while Kolkata holds 3.3 months of cover. Both are estimates from the extracts; what kind of money each one is, and how far it can be trusted, is stated beside it.
+The money is lost in how stock is sold and where it is sent, not in the forecast: stock bought on quarter-end schemes comes back at ₹2.1 to 3.8 cr a year above the normal rate, and ₹5.15 cr a year of orders go unsupplied outside scheme windows while Kolkata holds 3.3 months of cover. Both are estimates from the extracts; what kind of money each one is, and how far it can be trusted, is stated beside it.
 
 ## Ranked problems
 
@@ -46,15 +46,15 @@ Measured on batches that expired by 30 Jun 2026, so their claim window has close
 
 - **The scheme asks for a load.** Annexure B gives 10+2 on Tier A from the 22nd of the quarter's last month, with a minimum order of 1.5 times the stockist's monthly average. FY26 saw 29.6% of primary invoiced in those windows (the 22nd to month-end: 9 days in June and September, 10 in March and December). Primary did not grow: ₹205.0 cr in FY25, ₹204.1 cr in FY26, while free goods rose from ₹6.45 cr to ₹7.72 cr.
 - **What is loaded must come back.** A stockist may not sell or stock a drug past expiry, and may hold it only while arranging withdrawal or reimbursement with the manufacturer ([Drugs Rules 1945, Rule 65(17)](https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2022/drug_rules/Drugs%20Rules,%201945.pdf)). Unsold scheme stock therefore returns as a claim.
-- **Each return is a tax document.** The return is settled by a credit note against the original supply ([CBIC Circular 72/46/2018-GST](https://gstcouncil.gov.in/sites/default/files/2024-06/circular-no-72_new.pdf)). A credit note on the wrong batch, or with no invoice, is wrong on paper as well as in cash.
+- **Each return is a tax document.** GST lets the return be treated as a fresh supply with its own invoice or settled by a credit note against the original supply ([CBIC Circular 72/46/2018-GST](https://gstcouncil.gov.in/sites/default/files/2024-06/circular-no-72_new.pdf), para 3); Pfizer’s policy uses the credit note (CO-POL-014 §5.6–5.7). A credit note on the wrong batch, or with no invoice, is wrong on paper as well as in cash.
 - **Allocation was not revisited.** Lucknow's share of national primary rose from 15.5% to 18.8% while its share of C&F stock fell from 15.5% to 3.4%. The Head of Supply Chain says the FY26 review of shares was rolled forward.
 - **No one sees past the stockist.** There is no secondary sales data, so the policy's stock-norm test (§4.5) is done by asking the stockist.
 
 ## Our view on the CFO's ask
 
-A demand-forecasting tool would recover little of this money. "Short and long at the same time" is true, but the cause is where stock is sent and how it is sold.
+A demand-forecasting tool would recover little of this money. "Short and long at the same time" is true, but the money is in where stock is sent and how it is sold.
 
-- **The fill-rate fall is a scheme effect.** ₹32.7 cr of the ₹38.3 cr unsupplied since April 2024 is on the ten Tier A products inside the quarter-end scheme windows. Tier A fill was 97% in August 2026 and 54% in September (by quantity, free packs counted as supplied).
+- **The fill-rate fall sits in the scheme windows.** ₹32.7 cr of the ₹38.3 cr unsupplied since April 2024 is on the ten Tier A products inside the quarter-end scheme windows. Tier A fill was 97% in August 2026 and 54% in September (by quantity, free packs counted as supplied).
 - **The rest is allocation.** A better national forecast does not change the split between Lucknow and Kolkata.
 - **National stock is adequate.** With oldest-first picking, no stock at any C&F is projected to expire unsold at current sales.
 - **Returns follow scheme purchases.** 91% of the year's expiry claims (₹4.94 cr of ₹5.41 cr) are on batches the stockist bought at least partly on a scheme line.
@@ -78,7 +78,7 @@ Left out, with the reason:
 
 - **The forecasting tool:** see above.
 - **The stockist overstock list the National Sales Manager asked for.** We tested it on 1,736 past scheme purchases (₹22.0 cr). Stock estimated from primary sales does not predict returns: the rate stays between 12% and 17% whatever the estimate. Without secondary sales it would look precise and predict nothing, so the scheme view works by product and C&F.
-- **Breakage:** ₹8 lakh in 30 months.
+- **Breakage recovery:** ₹8 lakh in 30 months. The claim check still applies the 7-day transit rule to breakage claims; recovering the money is not pursued.
 
 ## Open questions
 
@@ -103,7 +103,7 @@ Limits of these figures:
 - **Data:** the seven extracts in `data-pack/data/`, to 30 Sep 2026. Row numbers are line numbers in the raw CSV, header as line 1. Every figure is printed by a script in `discovery/`; the method for each is in `notes/01_discovery_findings.md`. File paths are from the root of the project repository.
 - **Client documents:** Trade Terms, Schemes and Returns Policy CO-POL-014 v4.2; C&F Agency Agreement SC-AGR-CF-003; QBR finance pack; stakeholder interviews; the inbox export and six voice notes.
 - **Drugs Rules 1945, Rule 65(17):** consolidated text on the [CDSCO website](https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2022/drug_rules/Drugs%20Rules,%201945.pdf), read 15 Nov 2026.
-- **CBIC Circular No. 72/46/2018-GST of 26 Oct 2018**, on the return of time-expired medicines: [GST Council copy](https://gstcouncil.gov.in/sites/default/files/2024-06/circular-no-72_new.pdf), read 15 Nov 2026.
+- **CBIC Circular No. 72/46/2018-GST of 26 Oct 2018**, on the return of time-expired medicines: [GST Council copy](https://gstcouncil.gov.in/sites/default/files/2024-06/circular-no-72_new.pdf), read 15 Nov 2026; para 3 re-read 26 Nov 2026.
 
 ## Terms
 

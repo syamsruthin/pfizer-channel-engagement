@@ -1,0 +1,34 @@
+<section id="solution" data-transition="fade">
+<div class="eb"><p class="badge">03</p><p class="ebl">SOLUTION</p></div>
+<h2>Who uses it, and how it works</h2>
+<div style="background:#F5F5F8;border-radius:8px;padding:22px 28px;display:flex;gap:24px;align-items:center" class="rise">
+<x-icon name="Users" style="color:#6D3FC9;width:56px;height:56px"></x-icon>
+<p style="font-size:30px;line-height:1.3;color:#1F2933"><b>The Commercial Finance claims executive</b> uses it to decide whether to approve, reject or refer each claim before a credit note is raised: about 150 claims a month.</p>
+</div>
+<div style="position:relative;width:1728px;height:430px" class="rise d1">
+<div class="nd input" style="left:0;top:140px"><p class="nm">Input</p><p class="ds">email or register claim</p></div>
+<div class="nd code" style="left:252px;top:140px"><p class="nm">route</p><p class="ds">picks the view</p></div>
+<div class="nd model" style="left:504px;top:0"><p class="nm">read_email</p><p class="ds">fills a fixed form</p></div>
+<div class="nd code" style="left:504px;top:280px"><p class="nm">stored form</p><p class="ds">inbox rows: no model call</p></div>
+<div class="nd code" style="left:756px;top:140px"><p class="nm">verify_form</p><p class="ds">drops what the email lacks</p></div>
+<div class="nd code" style="left:1008px;top:140px"><p class="nm">rules</p><p class="ds">every policy number; decides</p></div>
+<div class="nd model" style="left:1260px;top:140px"><p class="nm">explain</p><p class="ds">a note; code checks it</p></div>
+<div class="nd person" style="left:1516px;top:140px"><p class="nm">Person</p><p class="ds">executive decides</p></div>
+<x-connector x1="212" y1="215" x2="252" y2="215" head="end"></x-connector>
+<x-connector x1="464" y1="200" x2="504" y2="75" head="end" route="hv"></x-connector>
+<x-connector x1="464" y1="230" x2="504" y2="355" head="end" route="hv"></x-connector>
+<x-connector x1="716" y1="75" x2="756" y2="200" head="end" route="hv"></x-connector>
+<x-connector x1="716" y1="355" x2="756" y2="230" head="end" route="hv"></x-connector>
+<x-connector x1="968" y1="215" x2="1008" y2="215" head="end"></x-connector>
+<x-connector x1="1220" y1="215" x2="1260" y2="215" head="end"></x-connector>
+<x-connector x1="1472" y1="215" x2="1516" y2="215" head="end"></x-connector>
+</div>
+<div style="display:flex;gap:44px;align-items:center">
+<div class="key"><div class="sw" style="background:#EEE8FA;border:2px solid #6D3FC9"></div><p class="small">Model call</p></div>
+<div class="key"><div class="sw" style="background:#FFFFFF;border:2px solid #131C3A"></div><p class="small">Code</p></div>
+<div class="key"><div class="sw" style="background:#E8F0EA;border:2px solid #2E8B5A"></div><p class="small">Person</p></div>
+<p class="small">No tool loop: every lookup is known in advance. Scheme and stock views run in code only.</p>
+</div>
+<div class="foot"><p class="ft">pilot/agent/graph.py: 10 nodes, 3 routing functions, at most 2 model calls. 4,503 claims in 30 months</p><p class="ft">6</p></div>
+<aside>Walk it left to right. route picks the view: an email, a register claim, the scheme outlook or stock at risk. For a new email the model reads it into a fixed form; an inbox row reuses its stored reading with no model call. verify_form throws away anything the model wrote that is not in the email: a batch, invoice or claim number must appear in the text, and a quantity must sit on its batch’s line. The rules step is code: the 90-day window, the 7-day transit limit, packs supplied against packs claimed, earlier claims; inside it the function rules.decide gives approve, reject or needs a person. explain writes a two-sentence note; code replaces it with a template if it adds a number, contradicts the result or says the claim was decided. A named person decides; recording that decision is not built yet. Why this split: decisions that move money are made in code and every policy number lives in one config file with its clause, none in a prompt. The model only does what a formula cannot: read a messy email, write a note. The drawing simplifies: the rules box stands for check_lines and claim_status, and a failed read goes straight to needs a person. Two other users get views from the same data with no model: the National Sales Manager’s scheme outlook before each quarter-end circular, and the Head of Supply Chain’s stock at risk, monthly.</aside>
+</section>

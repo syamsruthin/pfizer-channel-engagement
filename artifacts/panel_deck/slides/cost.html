@@ -1,0 +1,29 @@
+<section id="cost" data-transition="fade">
+<div class="eb"><p class="badge">05</p><p class="ebl">COST, GUARDRAILS AND SCALE</p></div>
+<h2>Cost, guardrails and scale</h2>
+<div class="row" style="flex:1">
+<div class="ccard rise">
+<p class="cap" style="color:#6D3FC9">COST</p>
+<p class="big">~12 paise</p>
+<p class="lbl">per claim email on average, 18 at most · 2 model calls · about 2,100 tokens</p>
+<p class="lbl"><b>Under ₹20 a month</b> at about 150 claims</p>
+<p class="sub">Kept low by two short calls on a small model, no tool loop, no extract in the prompt beyond the 36-line product list, and no model in the inbox, scheme or stock views.</p>
+</div>
+<div class="ccard rise d1">
+<p class="cap" style="color:#6D3FC9">GUARDRAILS</p>
+<p class="big">9 cases</p>
+<p class="lbl">where something goes wrong, each ending in a person or “not found”</p>
+<p class="sub"><b style="color:#1F2933">Prompt injection:</b> EML-017, a real mailbox email, is flagged by the model and a code pattern, then ignored; every rule still runs.</p>
+<p class="sub"><b style="color:#1F2933">Missing data:</b> never guessed. A model note that adds a number is replaced by a template.</p>
+</div>
+<div class="ccard rise d2">
+<p class="cap" style="color:#6D3FC9">AT 10× VOLUME</p>
+<p class="big" style="font-size:52px">Data in memory</p>
+<p class="lbl">breaks first: the pilot loads seven extracts into one server function and writes nothing</p>
+<p class="sub"><b style="color:#1F2933">Fix, designed:</b> a database with nightly feeds and queue-fed workers on AWS Mumbai. At the pilot’s model price, under ₹200 a month; the AWS model is not yet priced.</p>
+<p class="sub"><b style="color:#1F2933">Users:</b> the demo sign-in becomes single sign-on with roles.</p>
+</div>
+</div>
+<div class="foot"><p class="ft">Measured on 30 mailbox emails, 14 Nov 2026; gpt-4o-mini at output rate, ₹90/$. Scale not load-tested</p><p class="ft">8</p></div>
+<aside>Cost, measured: all 30 mailbox emails were run on 14 Nov 2026; a claim email is two model calls, 2,131 tokens on average and 3,312 at most. Priced on openai/gpt-4o-mini through OpenRouter at $0.15 per million input and $0.60 per million output, read 25 Nov 2026. The run recorded total tokens only, so every token is priced at the output rate: an upper bound. At an assumed ₹90 to the dollar that is about 11.5 paise on average; the largest email, EML-002 at 3,312 tokens, is 17.9 paise, and the 22 claim emails average 12.1 paise. One Azure listing is $0.165 and $0.66. 4,503 claims in 30 months is about 150 a month, so under ₹20 a month; ten times that is under ₹200 at this price. The production design uses a Claude model on Bedrock, which is not priced yet. Cost is not the constraint; accuracy is. Guardrails: the nine cases are the failure table in the architecture note: the model cannot read the email; it writes a value not in the email; the email is unclear or contradicts itself; the note adds a number or contradicts the result; the model is down when the note is due; a record is not in the extracts; text addressed to an AI; a name matching two stockists or an invoice from another C&amp;F; a quantity in boxes. Only the injection case is shown here on a real record that is also in the check set. Scale: not load-tested. The production design, not built, is CloudFront and WAF, Cognito single sign-on, a FastAPI service and LangGraph workers on ECS Fargate fed by SQS with a dead-letter queue to a person, Aurora PostgreSQL for cases, decisions and an insert-only audit log, and Bedrock over a private endpoint, all in India (Mumbai, with Hyderabad for the India-only model routing and backups).</aside>
+</section>

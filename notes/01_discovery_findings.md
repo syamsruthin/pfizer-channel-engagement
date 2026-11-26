@@ -465,3 +465,10 @@ Own pandas code (same cleaning as `load.py`: 93,063 sales rows, 4,503 claims), a
 - **F8. Pilot:** 10 nodes, 3 routing functions; pytest 196 passed, Vitest 54 passed; inbox 22 claims (5 approve, 10 needs a person, 7 reject), ₹4,83,134 over 17 with a value; only EML-017 flagged as addressed to an AI. The scheme screen has no control to drop C&Fs; pairs with no stock carry ₹0 expected return.
 - **F9. Check set:** six more answers re-agreed independently from raw rows (EML-009, EML-010, EML-015, EML-017 REJECT; CLM-2607-02627 APPROVE; CLM-2605-04488 NEEDS A PERSON). With EML-019/020/021, 9 of 20 are independently agreed.
 - **F10. Interview:** the Controller's words are "We do not have time to check each claim against the billing history" (04 interviews p.2), not "against policy".
+
+
+## Added 26 Nov 2026 (verifier, panel deck check)
+- **Latest quarter, Jul–Sep 2026 (Q2 FY27):** expiry claims 3.34% of primary sales (Q1 FY27 2.75%; Q2 FY25 0.64%); fill (invoiced + free) ÷ ordered 84.78% (Q1 FY27 90.85%; Q1 FY26 99.52%). Method: verifier's own csv loader on `primary_sales.csv` and `expiry_claims.csv` with `load.py`'s cleaning rules. Not yet in a saved script.
+- **CBIC Circular 72/46/2018-GST, para 3** (re-read at source 26 Nov 2026): a return of time-expired medicines may be treated as a fresh supply with an invoice, or settled by a credit note under s.34. Pfizer's policy uses the credit note (CO-POL-014 §5.6–5.7). Replaces the shorter "each return is settled by a credit note" wording used earlier (still in both discovery notes and the steering deck, D399).
+- **Check set:** 10 of 20 hand answers now independently agreed (EML-007 re-agreed by the verifier: K23O0830 not in `batch_master.csv`; the likely K2300830 was supplied to STK0148 at sales rows 459, 3891, 7211).
+- **Voice notes:** six recordings, four WhatsApp voice messages and two call recordings; languages include Punjabi (AUD-20261001-WA0004).

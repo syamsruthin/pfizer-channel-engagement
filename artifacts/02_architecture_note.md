@@ -87,11 +87,11 @@ Known limits, stated in the README: a pack size written like a quantity ("10 str
 ## Accuracy: what has been measured
 
 - **Automated tests:** 196 on the rules, the graph and the API, with the model replaced by a fake, so they need no key; 54 on the interface (17 Nov 2026, deployed commit `de16de5`).
-- **Check set:** 20 case records, 18 emails from the case's claims mailbox and 2 claims from the register. The expected answers are 6 REJECT, 9 NEEDS A PERSON, 1 NOT FOUND, 3 NOT A CLAIM and 1 APPROVE. Each answer was agreed by hand from the source rows and is in `pilot/checks/check_set.csv` with its reason; 3 of the 20 have been re-agreed by an independent check.
+- **Check set:** 20 case records, 18 emails from the case's claims mailbox and 2 claims from the register. The expected answers are 6 REJECT, 9 NEEDS A PERSON, 1 NOT FOUND, 3 NOT A CLAIM and 1 APPROVE. Each answer was agreed by hand from the source rows and is in `pilot/checks/check_set.csv` with its reason; 10 of the 20 have been agreed independently (the latest, EML-007, on 26 Nov 2026).
 - **Result:** 20 of 20 with the model on 15 and 16 Nov 2026, with no wrong approval. "Matched" means the final recommendation equals the hand answer; it does not score each field the model read. The model was `openai/gpt-4o-mini` at temperature 0; that name is not a dated version, so the provider can change what it serves. Those runs came before the stored-reading change; on the code as deployed, the check set gives 20 of 20 with no model call: the 18 emails from their stored readings, the 2 register claims from the register (17 Nov 2026, commit `de16de5`).
 - **File and row evidence** on every figure, so a person can check any result.
 
-What this does not show. Twenty records are a pilot check, not a reliability figure. The same records were used while the rules were built, 17 of the hand answers were agreed in that same work, the set holds one approval, and awkward records were chosen on purpose, so it says little about the ordinary claim. The other 12 mailbox emails have no hand answer. A larger labelled set, field-level scoring, and wrong approvals counted apart from wrong rejections and referrals are proposed, not done; the plan is in `artifacts/03_controls_validation_and_readiness.md`.
+What this does not show. Twenty records are a pilot check, not a reliability figure. The same records were used while the rules were built, 10 of the hand answers were agreed only in that same work, the set holds one approval, and awkward records were chosen on purpose, so it says little about the ordinary claim. The other 12 mailbox emails have no hand answer. A larger labelled set, field-level scoring, and wrong approvals counted apart from wrong rejections and referrals are proposed, not done; the plan is in `artifacts/03_controls_validation_and_readiness.md`.
 
 ## Cost per run
 
@@ -102,7 +102,7 @@ What this does not show. Twenty records are a pilot check, not a reliability fig
 | Scheme outlook, all six C&Fs | 0 | 0 | 0.8 s | Nil |
 | Stock at risk, one C&F | 0 | 0 | 0.5 s | Nil |
 
-- **Basis:** all 30 mailbox emails, run on 14 Nov 2026; scheme and stock timed locally on 15 Nov 2026. Model `openai/gpt-4o-mini` through OpenRouter at $0.15 per million input tokens and $0.60 per million output ([listing](https://openrouter.ai/openai/gpt-4o-mini), read 15 Nov 2026).
+- **Basis:** all 30 mailbox emails, run on 14 Nov 2026; scheme and stock timed locally on 15 Nov 2026. Model `openai/gpt-4o-mini` through OpenRouter at $0.15 per million input tokens and $0.60 per million output ([listing](https://openrouter.ai/openai/gpt-4o-mini), read 25 Nov 2026).
 - **The cost column is an upper bound:** it prices every token at the output rate, because the run recorded total tokens only. At an assumed ₹90 to the dollar the mean is under 12 paise a claim.
 - **At about 150 claims a month** (4,503 claims in 30 months) the model bill is under ₹20 a month. Cost is not a constraint on this design; the constraint is accuracy.
 - **What these figures are not:** the cost is the model bill alone, not the cost of running the application, and the times are single runs on the pilot's data, local or on the pilot host, not a service level.

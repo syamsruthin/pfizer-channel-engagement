@@ -26,7 +26,7 @@ Also proposed:
 - Count wrong approvals apart from wrong rejections and wrong referrals. A wrong approval pays money; the others cost time.
 - Report results by claim type, by email format and by kind of failure.
 - Record the model, prompt, code and policy version with every run. The trace already carries the model name and a hash of the rules and prompts.
-- Have the hand answers agreed by a second person from the client's claims team. Today 3 of the 20 have been re-agreed independently.
+- Have the hand answers agreed by a second person from the client's claims team. By 26 Nov 2026, 10 of the 20 have been agreed independently, none yet by the client.
 - Fix the model to a dated version, so a result can be reproduced.
 
 ## Production requirements

@@ -14,7 +14,10 @@ Written 15 Nov 2026. Local copies of the three documents created as Claude artif
 | `03_controls_validation_and_readiness.md` | Supports the architecture note: proposed validation plan and production requirements. Proposed work only; local file, no online copy | |
 | `deck/slides/*.html` | The 12 slides, one file each, with speaker notes in `<aside>` | [Steering group deck](https://claude.ai/artifact/2dqvZ28YFYfFAWq3B1PKZG) |
 | `deck/deck.json`, `deck/deck.css` | Slide order and shared styles | |
-| `deck/preview.html` | All 12 slides on one page for a quick local look | |
+| `deck/preview.html` | All 12 slides on one page for a quick local look |
+| `panel_deck/slides/*.html`, `panel_deck/deck.json`, `panel_deck/deck.css` | Added 26 Nov 2026: a separate 10-slide panel deck built to the FDE Academy Project 1 template (cover, context, three discovery slides, solution, demo, cost and guardrails, impact, close), with speaker notes. Same figures as the steering deck; the steering deck is unchanged (D389–D396) | [Panel deck](https://claude.ai/artifact/QjksMvbt6tfqMWTXw8vUY9) |
+| `panel_deck/preview.html` | The ten slides on one page; arrows on the solution slide do not show in a plain browser | | |
+| `Project Sankalp Panel deck.pptx` | Added 26 Nov 2026: the panel deck exported from the online copy (version 5) as PowerPoint, "Current fonts" option: 10 editable slides with speaker notes, Arial throughout; the solution slide's arrows and icon come through as pictures (D402). Re-export after any change to the online deck | |
 
 ## To do before submitting
 

@@ -1,0 +1,337 @@
+<!doctype html><meta charset=utf-8><style>
+/* Look taken from the FDE Academy Project 1 template: purple section marker, navy panels with gold text, light grey panels, Arial. */
+:root {
+  --purple: #6D3FC9;
+  --navy: #131C3A;
+  --ink: #1F2933;
+  --mute: #5B6474;
+  --line: #DDE1E6;
+  --panel: #F5F5F8;
+  --gold: #F0B45C;
+  --green: #2E8B5A;
+  --lilac: #EEE8FA;
+  --sea: #E8F0EA;
+  --slate: #B8C0CC;
+  --cloud: #EEF0F3;
+}
+body { font-family: Arial, Helvetica, sans-serif; }
+section {
+  background: #FFFFFF;
+  color: var(--ink);
+  padding: 88px 96px 150px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+section.dark { background: var(--navy); color: #FFFFFF; }
+h1 { font-family: Arial, Helvetica, sans-serif; font-size: 100px; line-height: 1.05; font-weight: 700; }
+h2 { font-family: Arial, Helvetica, sans-serif; font-size: 60px; line-height: 1.1; font-weight: 700; color: var(--ink); }
+h3 { font-family: Arial, Helvetica, sans-serif; font-size: 30px; line-height: 1.25; font-weight: 700; color: var(--ink); }
+
+/* Section marker: number in a purple box, label in purple caps */
+.eb { display: flex; gap: 20px; align-items: center; }
+.eb .badge { background: var(--purple); color: #FFFFFF; font-size: 26px; font-weight: 700; padding: 6px 14px; border-radius: 4px; }
+.eb .ebl { color: var(--purple); font-size: 26px; font-weight: 700; letter-spacing: 3px; }
+
+.cap { font-size: 24px; font-weight: 700; letter-spacing: 2px; color: var(--mute); }
+.body { font-size: 30px; line-height: 1.35; color: var(--ink); }
+.small { font-size: 24px; line-height: 1.35; color: var(--mute); }
+.src { font-size: 24px; line-height: 1.3; color: var(--mute); }
+
+.foot { position: absolute; left: 96px; bottom: 56px; width: 1728px; display: flex; justify-content: space-between; gap: 40px; }
+.foot .ft { font-size: 24px; color: var(--mute); }
+.dark .foot .ft { color: var(--slate); }
+
+.row { display: flex; gap: 32px; }
+.panel { flex: 1; background: var(--panel); border-radius: 8px; padding: 36px 40px; display: flex; flex-direction: column; gap: 20px; }
+.npanel { flex: 1; background: var(--navy); border-radius: 8px; padding: 36px 40px; display: flex; flex-direction: column; gap: 18px; }
+.npanel .cap { color: var(--gold); }
+.npanel .item { font-size: 30px; line-height: 1.3; color: var(--gold); }
+.npanel .note { font-size: 24px; line-height: 1.35; color: var(--slate); }
+.hero { font-size: 88px; font-weight: 700; line-height: 1; color: var(--gold); }
+.heroP { font-size: 88px; font-weight: 700; line-height: 1; color: var(--purple); }
+.rule { border-top: 2px solid #3A4568; }
+
+.tbl { width: 100%; font-size: 24px; color: var(--ink); }
+.tbl .hd { background: var(--panel); }
+
+/* Research cards */
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.rcard { background: var(--panel); border-radius: 8px; padding: 26px 32px; display: flex; flex-direction: column; gap: 10px; border-left: 8px solid var(--purple); }
+.rcard .k { font-size: 24px; line-height: 1.35; color: var(--ink); }
+.rcard .kk { font-weight: 700; color: var(--purple); }
+
+/* Graph boxes */
+.nd { position: absolute; box-sizing: border-box; width: 212px; height: 150px; border-radius: 8px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+.nd .nm { font-size: 25px; font-weight: 700; line-height: 1.15; }
+.nd .ds { font-size: 24px; line-height: 1.2; color: var(--mute); }
+.nd.code { background: #FFFFFF; border: 2px solid var(--navy); }
+.nd.code .nm { color: var(--navy); }
+.nd.model { background: var(--lilac); border: 2px solid var(--purple); }
+.nd.model .nm { color: var(--purple); }
+.nd.person { background: var(--sea); border: 2px solid var(--green); }
+.nd.person .nm { color: var(--green); }
+.nd.input { background: var(--panel); border: 2px solid var(--line); }
+x-connector { color: #5B6474; border-width: 3px; }
+.key { display: flex; gap: 14px; align-items: center; }
+.sw { width: 40px; height: 26px; border-radius: 4px; box-sizing: border-box; }
+
+/* Demo list */
+.rec { display: flex; gap: 24px; align-items: flex-start; background: #FFFFFF; border: 2px solid var(--line); border-radius: 8px; padding: 22px 28px; }
+.rec .n { font-size: 48px; font-weight: 700; color: var(--purple); line-height: 1; min-width: 36px; }
+.rec .t { font-size: 29px; line-height: 1.3; color: var(--ink); }
+.pill { background: var(--green); color: #FFFFFF; font-size: 24px; font-weight: 700; padding: 6px 18px; border-radius: 6px; letter-spacing: 2px; }
+
+/* Cost cards */
+.ccard { flex: 1; background: var(--panel); border-radius: 8px; padding: 32px 36px; display: flex; flex-direction: column; gap: 14px; border-top: 8px solid var(--purple); }
+.ccard .big { font-size: 64px; font-weight: 700; line-height: 1; color: var(--purple); }
+.ccard .lbl { font-size: 30px; line-height: 1.3; color: var(--ink); }
+.ccard .sub { font-size: 26px; line-height: 1.35; color: var(--mute); }
+
+/* Coverage tags */
+.tag { font-size: 24px; font-weight: 700; letter-spacing: 2px; padding: 4px 12px; border-radius: 4px; align-self: flex-start; }
+.tag.ok { background: var(--sea); color: #1F6B44; }
+.tag.part { background: #FBF0DC; color: #8A5A12; }
+.tag.no { background: var(--cloud); color: var(--mute); }
+
+.rise { animation: rise 500ms ease-out both; }
+.d1 { animation-delay: 150ms; }
+.d2 { animation-delay: 300ms; }
+.d3 { animation-delay: 450ms; }
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } }
+
+html,body{margin:0;background:#888} p,h1,h2,h3,table{margin:0} section{position:relative;width:1920px;height:1080px;box-sizing:border-box;margin:0 0 40px;overflow:hidden} section aside{display:none} x-connector{display:none} x-shape,x-icon{display:block;background:#6D3FC9} .rise{animation:none}
+</style>
+<section id="cover" class="dark" data-transition="fade" style="justify-content:center;gap:36px">
+<p style="font-size:28px;font-weight:700;letter-spacing:4px;color:#F0B45C">PROJECT 1  ·  THE PFIZER CHANNEL ENGAGEMENT</p>
+<h1 style="color:#FFFFFF">Project Sankalp</h1>
+<p style="font-size:40px;line-height:1.3;color:#DDE1E6;max-width:1500px">Checks every expiry claim before a credit note, and shows sales and supply where stock will come back as expiry, for the claims desk, the National Sales Manager and the Head of Supply Chain.</p>
+<div style="background:#1F2A4D;border-left:8px solid #F0B45C;border-radius:4px;padding:22px 32px;align-self:flex-start">
+<p style="font-size:28px;color:#B8C0CC">Presented by <b style="color:#FFFFFF">Syamsruthin Kaliki</b>  ·  November 2026  ·  Data to 30 Sep 2026</p>
+</div>
+<div class="foot"><p class="ft">Live pilot: pfizer-channel-engagement.vercel.app</p><p class="ft">Fictional teaching case by FDE Academy. Pfizer Limited is not involved.</p></div>
+<aside>Open with the answer before the title sinks in: the CFO asked for a forecasting tool, and the data says the money is in how stock is sold on quarter-end schemes and where it is sent. The pilot is live at the address on the slide. Before you start, ask which role the panel is playing, and pick the lead slide from the persona playbook: CFO, go to the headline figure on slide 2 and the impact slide; CTO, the solution and cost slides; operations, the demo.</aside>
+</section>
+
+<section id="context" data-transition="fade">
+<div class="eb"><p class="badge">01</p><p class="ebl">CONTEXT</p></div>
+<h2>The CFO asked for a forecast; the money is in schemes and allocation</h2>
+<div class="row" style="flex:1">
+<div class="panel rise">
+<p class="cap">THE CLIENT AND THEIR REQUEST</p>
+<p class="body">Pfizer Limited’s General Medicines trade channel in India: 36 products, 6 C&amp;F agents, 156 stockists, about ₹204 cr of primary sales in FY26.</p>
+<p style="font-size:36px;line-height:1.3;font-weight:700;color:#1F2933;border-left:6px solid #6D3FC9;padding-left:24px">“Short and long at the same time.”</p>
+<p class="body">Expiry claims up about four times, fill rate down from about 99.5% to 91%. The CFO wants an AI demand-forecasting tool before the next quarter-end, and success to be <b>expiry returns as a share of sales, back towards 1%.</b></p>
+</div>
+<div class="npanel rise d1">
+<p class="cap">PROBLEMS WE IDENTIFIED</p>
+<p class="item"><b>1</b>   Stock sold on quarter-end schemes comes back as expiry</p>
+<p class="item"><b>2</b>   Stock sits in the wrong C&amp;F: Lucknow empty, Kolkata full</p>
+<p class="item"><b>3</b>   Claims credited against policy, and credit notes late</p>
+<div class="rule"></div>
+<p class="hero">₹2.1–3.8 cr</p>
+<p class="note">a year of scheme stock returning above the normal rate (estimate). Separately, ₹5.15 cr a year of orders go unsupplied outside scheme windows. Different kinds of money, so not added.</p>
+</div>
+</div>
+<div class="foot"><p class="ft">Sources: company and channel overview; CFO interview; QBR; 09_final_sizing.py, 12_scheme_excess_matched.py, 07_stock_fefo_rsl.py</p><p class="ft">2</p></div>
+<aside>One minute. The client is the General Medicines channel: plant to the central depot at Bhiwandi, to six C&amp;F agents, to 156 stockists, to chemists. The CFO’s words are “short and long at the same time”, and the CFO has already picked the answer, a forecasting tool; a vendor promises 30% better accuracy. The CFO’s measure of success is one number: expiry returns as a share of sales, back towards 1%. Our three problems in one line each; the detail is on slide 5. The headline is a range because the scheme effect cannot be separated from quarter-end selling pressure: ₹3.8 cr by tier on claim value, ₹2.1 to 2.4 cr comparing invoice lines. ₹5.15 cr is sales value at price to stockist, not profit, and part is re-ordered later. FY26 primary sales were ₹204.1 cr (FY25 ₹205.0 cr). The “about four times” and “99.5% to 91%” are the QBR’s own figures (FIN-QBR-FY27Q1-GM §1–2): claims 0.64% of primary sales in Jul–Sep 2024 against 2.75% in Apr–Jun 2026, fill 99.5% to 90.9%; the extracts reproduce them exactly. The latest quarter, Jul–Sep 2026, is worse: claims 3.34% of primary, fill 84.8% (verifier query, 26 Nov 2026). The brief itself says only “several times over”.</aside>
+</section>
+
+<section id="sources" data-transition="fade">
+<div class="eb"><p class="badge">02</p><p class="ebl">DISCOVERY AND RESEARCH</p></div>
+<h2>How we worked through the information</h2>
+<table class="tbl rise" style="font-size:27px">
+<tr class="hd"><th style="width:17%">Source</th><th style="width:40%">How we handled it</th><th style="width:43%">What it contributed</th></tr>
+<tr><td>Client documents</td><td>Every rule with a number taken out with its clause (policy CO-POL-014 v4.2, C&amp;F agreement, company overview) into one config file</td><td>The 90-day claim window, 7-day transit limit, 30-day credit note, 3% free-goods cap, scheme windows</td></tr>
+<tr><td>Data extracts</td><td>Seven raw CSVs kept unedited; 746 repeated sales rows dropped; totals reconciled to the QBR in all five quarters; 12 scripts</td><td>Seven problems, each sized in rupees and traced to a script and rows</td></tr>
+<tr><td>Interviews and inbox</td><td>Each claim listed, then tested against the data; 30 mailbox emails read one by one</td><td>“Zero stock on 20 of 36 products” confirmed; the Kolkata picking “Yes” contradicted; one email written to an AI</td></tr>
+<tr><td>Voice recordings</td><td>Six recordings (four voice messages, two calls) in Hindi, Punjabi, Telugu, Bengali and English; only the translated words used as evidence, the transcriber’s comments set aside</td><td>Oldest-first picking stopped at Kolkata around February; a rep: “the company takes it back”; allocation still on the FY25 split</td></tr>
+<tr><td>Industry and domain research</td><td>Regulator and tax texts read at source, with the date read</td><td>Why expired stock must come back and be credited (next slide)</td></tr>
+</table>
+<div class="foot"><p class="ft">data-pack/data/; discovery/01–12; data-pack/voice-notes/; notes/00 §9</p><p class="ft">3</p></div>
+<aside>The rule throughout: an interview claim is a lead, not a finding, until the data agrees. Examples. Mr Tiwari of Awadh Medisupply, the Lucknow C&amp;F agent, wrote on 3 Sep 2026 of zero stock on 20 of 36 products at July month-end; the 31 Jul snapshot agrees exactly. The Head of Supply Chain says Kolkata’s KPIs are the best in the network and its self-assessment says oldest-first picking “Yes”; Tapasi’s Bengali voice note and the stock snapshots say pickers take the front racks while old lots stay. The voice-note transcripts came with analysis sections written by whoever transcribed them; we used only the translated words. Data handling: 746 repeated rows of 93,809 in the sales file dropped (23 of 4,526 claims), 217 invoice references written INV- rather than INV/ normalised in the pilot’s checks (the discovery loader does not), and the extract totals checked against the QBR scorecard in all five quarters. Single rows are not yet hand-checked one by one.</aside>
+</section>
+
+<section id="research" data-transition="fade">
+<div class="eb"><p class="badge">02</p><p class="ebl">DISCOVERY AND RESEARCH</p></div>
+<h2>What the trade channel and its rules taught us</h2>
+<div class="grid2">
+<div class="rcard rise">
+<h3>How the trade channel works</h3>
+<p class="k"><span class="kk">What we learnt</span>  Depot → 6 C&amp;F agents → 156 stockists → chemists. Pfizer sees only its own sale to the stockist.</p>
+<p class="k"><span class="kk">Why it matters here</span>  Stockist stock is invisible, so we built no overstock list; stock sent to the wrong C&amp;F stays there.</p>
+<p class="src">Channel overview; C&amp;F Agreement SC-AGR-CF-003</p>
+</div>
+<div class="rcard rise d1">
+<h3>Commercial practices and terms</h3>
+<p class="k"><span class="kk">What we learnt</span>  Quarter-end scheme: Tier A 10+2 (Tier B 10+1) from the 22nd, minimum 1.5 times a normal month; free goods capped at 3%.</p>
+<p class="k"><span class="kk">Why it matters here</span>  29.6% of FY26 primary fell in those windows, so we compared scheme and non-scheme returns.</p>
+<p class="src">CO-POL-014 v4.2 Annex B, §4.4; 01_reconcile.py</p>
+</div>
+<div class="rcard rise d2">
+<h3>Regulation and tax rules</h3>
+<p class="k"><span class="kk">What we learnt</span>  A stockist may not sell an expired drug, only hold it for the maker. GST allows a return as a fresh supply or a credit note.</p>
+<p class="k"><span class="kk">Why it matters here</span>  What a scheme loads must come back; the policy settles it by credit note, so each claim is checked against its invoice.</p>
+<p class="src">Drugs Rules 1945 r.65(17); CBIC Circ. 72/46/2018-GST · re-read 26 Nov 2026</p>
+</div>
+<div class="rcard rise d3" style="border-left-color:#B8C0CC">
+<h3>What others in the industry do</h3>
+<p class="k"><span class="kk">What we learnt</span>  Not yet read at source: DPCO 2013 and trade-association norms on expiry returns.</p>
+<p class="k"><span class="kk">Why it matters here</span>  We do not quote them: no benchmark sits behind any number in this deck.</p>
+<p class="src">Listed as open in the discovery note</p>
+</div>
+</div>
+<div class="foot"><p class="ft">Web sources dated as read; client documents by number and version</p><p class="ft">4</p></div>
+<aside>Research that explains why. The channel: Pfizer’s invoice to the stockist is the primary sale; the stockist’s sale to the chemist is secondary and Pfizer never sees it, which is why a stockist overstock list could not be built honestly. We tested one on 1,736 past scheme purchases and estimated stock did not predict returns. Stock cannot move between C&amp;Fs except by return to the depot; the return leg alone typically takes 10 to 14 days and needs the Head of Supply Chain’s approval (C&amp;F agreement Sch 2 §2.5). The scheme rewards a load at quarter-end; Tier A gets 10+2 and Tier B 10+1, and the 3% cap is in §4.4. One rep says payout comes only at 100% of target; a rep’s voice note of 3 Oct 2026 says “don’t worry about expiry, the company takes it back”. The law makes that true: Rule 65(17) of the Drugs Rules means the stockist cannot sell expired stock, and the CBIC circular (26 Oct 2018, para 3) lets the return be treated either as a fresh supply with an invoice or by a credit note under section 34; Pfizer’s policy uses the credit note (CO-POL-014 §5.6–5.7). 29.6% is from 01_reconcile.py (the QBR rounds it to 30%). Be open about the fourth card: industry benchmarks and DPCO were not read at source, so nothing here leans on them. The CGST Act section 34 page did not load when tried.</aside>
+</section>
+
+<section id="problems" data-transition="fade">
+<div class="eb"><p class="badge">02</p><p class="ebl">DISCOVERY AND RESEARCH</p></div>
+<h2>Seven problems, ranked in rupees</h2>
+<table class="tbl rise" style="font-size:28px">
+<tr class="hd"><th style="width:4%">#</th><th style="width:26%">Problem</th><th style="width:23%">Size</th><th style="width:33%">Evidence (script · file · rows)</th><th style="width:14%">Owner</th></tr>
+<tr><td>1</td><td>Scheme stock returns as expiry</td><td>₹2.1–3.8 cr a year, estimate</td><td>scripts 09, 12; primary_sales.csv row 92742</td><td>Sales (NSM)</td></tr>
+<tr><td>2</td><td>Stock sits in the wrong C&amp;F</td><td>₹5.15 cr a year unsupplied, at PTS</td><td>script 07; Lucknow ₹2.39 cr of it</td><td>Supply Chain</td></tr>
+<tr><td>3</td><td>Short-dated stock dispatched</td><td>~₹0.6 cr a year; overlaps 1</td><td>scripts 07, 08; 4,866 of 90,435 dispatch lines</td><td>Supply Chain</td></tr>
+<tr><td>4</td><td>Kolkata not picking oldest-first</td><td>₹59.9 lakh in 41 lots, 31 Aug 2026</td><td>discovery/out/kolkata_frozen_lots.csv</td><td>Supply Chain</td></tr>
+<tr><td>5</td><td>Claims credited against policy</td><td>₹21–23 lakh a year</td><td>script 05; expiry_claims.csv rows 3269, 3596</td><td>Controller</td></tr>
+<tr><td>6</td><td>Credit notes take 45 days, not 30</td><td>₹95.95 lakh pending</td><td>script 05; 360 open claims</td><td>Controller</td></tr>
+<tr><td>7</td><td>Breakage in transit</td><td>₹8 lakh in 30 months</td><td>script 04</td><td>None</td></tr>
+</table>
+<div style="background:#131C3A;border-radius:8px;padding:22px 32px;display:flex;gap:28px;align-items:center" class="rise d1">
+<p style="font-size:24px;font-weight:700;letter-spacing:2px;color:#F0B45C;min-width:max-content">OUR VIEW</p>
+<p style="font-size:28px;line-height:1.3;color:#FFFFFF">A forecasting tool would recover little: 85% of the ₹38.3 cr unsupplied since April 2024 is Tier A stock inside the scheme windows, and forecast error is unchanged at about 14%.</p>
+</div>
+<div class="foot"><p class="ft">Scripts are discovery/NN_*.py. Year = 1 Oct 2025 to 30 Sep 2026. Not additive</p><p class="ft">5</p></div>
+<aside>Rank by money, and say what kind of money each is: 1 and 3 overlap; 2 is sales value, not profit, and part is re-ordered; 4 and 6 are balances, not yearly losses. Evidence per row. 1: ₹3.8 cr is the upper reading by tier, ₹2.1 to 2.4 cr the lower by invoice lines; an association, not proof of cause. 2: Lucknow holds 0.3 months of cover and Kolkata 3.3. 3: 4,866 of 90,435 dispatch lines left with under 60% of shelf life; the ₹0.6 cr is worked from 08_cases.py’s extra return points on that stock. 4: at 31 Aug 2026; at 30 Sep the pilot shows 37 lots, ₹48.3 lakh; picked oldest-first none need expire. 5: 8.7 + 9.2 + 3.3 + up to 1.8 lakh, added by hand; the documented duplicate is expiry_claims.csv rows 3269 and 3596. A further ₹65.9 lakh a year is paid on claims with no invoice quoted, which need a person. 6: mean 45.2 days. Our view: ₹32.7 cr of the ₹38.3 cr unsupplied is on the ten Tier A products inside the quarter-end windows; 91% of the year’s expiry claims by value (₹4.94 cr of ₹5.41 cr) are on batches bought at least partly on a scheme line. The 14% forecast error is the demand planner’s own figure, from a voice note. The extracts’ totals reconcile to the QBR in all five quarters.</aside>
+</section>
+
+<section id="solution" data-transition="fade">
+<div class="eb"><p class="badge">03</p><p class="ebl">SOLUTION</p></div>
+<h2>Who uses it, and how it works</h2>
+<div style="background:#F5F5F8;border-radius:8px;padding:22px 28px;display:flex;gap:24px;align-items:center" class="rise">
+<x-icon name="Users" style="color:#6D3FC9;width:56px;height:56px"></x-icon>
+<p style="font-size:30px;line-height:1.3;color:#1F2933"><b>The Commercial Finance claims executive</b> uses it to decide whether to approve, reject or refer each claim before a credit note is raised: about 150 claims a month.</p>
+</div>
+<div style="position:relative;width:1728px;height:430px" class="rise d1">
+<div class="nd input" style="left:0;top:140px"><p class="nm">Input</p><p class="ds">email or register claim</p></div>
+<div class="nd code" style="left:252px;top:140px"><p class="nm">route</p><p class="ds">picks the view</p></div>
+<div class="nd model" style="left:504px;top:0"><p class="nm">read_email</p><p class="ds">fills a fixed form</p></div>
+<div class="nd code" style="left:504px;top:280px"><p class="nm">stored form</p><p class="ds">inbox rows: no model call</p></div>
+<div class="nd code" style="left:756px;top:140px"><p class="nm">verify_form</p><p class="ds">drops what the email lacks</p></div>
+<div class="nd code" style="left:1008px;top:140px"><p class="nm">rules</p><p class="ds">every policy number; decides</p></div>
+<div class="nd model" style="left:1260px;top:140px"><p class="nm">explain</p><p class="ds">a note; code checks it</p></div>
+<div class="nd person" style="left:1516px;top:140px"><p class="nm">Person</p><p class="ds">executive decides</p></div>
+<x-connector x1="212" y1="215" x2="252" y2="215" head="end"></x-connector>
+<x-connector x1="464" y1="200" x2="504" y2="75" head="end" route="hv"></x-connector>
+<x-connector x1="464" y1="230" x2="504" y2="355" head="end" route="hv"></x-connector>
+<x-connector x1="716" y1="75" x2="756" y2="200" head="end" route="hv"></x-connector>
+<x-connector x1="716" y1="355" x2="756" y2="230" head="end" route="hv"></x-connector>
+<x-connector x1="968" y1="215" x2="1008" y2="215" head="end"></x-connector>
+<x-connector x1="1220" y1="215" x2="1260" y2="215" head="end"></x-connector>
+<x-connector x1="1472" y1="215" x2="1516" y2="215" head="end"></x-connector>
+</div>
+<div style="display:flex;gap:44px;align-items:center">
+<div class="key"><div class="sw" style="background:#EEE8FA;border:2px solid #6D3FC9"></div><p class="small">Model call</p></div>
+<div class="key"><div class="sw" style="background:#FFFFFF;border:2px solid #131C3A"></div><p class="small">Code</p></div>
+<div class="key"><div class="sw" style="background:#E8F0EA;border:2px solid #2E8B5A"></div><p class="small">Person</p></div>
+<p class="small">No tool loop: every lookup is known in advance. Scheme and stock views run in code only.</p>
+</div>
+<div class="foot"><p class="ft">pilot/agent/graph.py: 10 nodes, 3 routing functions, at most 2 model calls. 4,503 claims in 30 months</p><p class="ft">6</p></div>
+<aside>Walk it left to right. route picks the view: an email, a register claim, the scheme outlook or stock at risk. For a new email the model reads it into a fixed form; an inbox row reuses its stored reading with no model call. verify_form throws away anything the model wrote that is not in the email: a batch, invoice or claim number must appear in the text, and a quantity must sit on its batch’s line. The rules step is code: the 90-day window, the 7-day transit limit, packs supplied against packs claimed, earlier claims; inside it the function rules.decide gives approve, reject or needs a person. explain writes a two-sentence note; code replaces it with a template if it adds a number, contradicts the result or says the claim was decided. A named person decides; recording that decision is not built yet. Why this split: decisions that move money are made in code and every policy number lives in one config file with its clause, none in a prompt. The model only does what a formula cannot: read a messy email, write a note. The drawing simplifies: the rules box stands for check_lines and claim_status, and a failed read goes straight to needs a person. Two other users get views from the same data with no model: the National Sales Manager’s scheme outlook before each quarter-end circular, and the Head of Supply Chain’s stock at risk, monthly.</aside>
+</section>
+
+<section id="demo" data-transition="fade">
+<div class="eb"><p class="badge">04</p><p class="ebl">DEMO</p></div>
+<h2>Demo and accuracy</h2>
+<div style="background:#131C3A;border-radius:8px;padding:20px 28px;display:flex;gap:24px;align-items:center" class="rise">
+<x-icon name="Globe" style="color:#F0B45C;width:48px;height:48px"></x-icon>
+<p style="font-size:40px;font-weight:700;color:#FFFFFF;flex:1">pfizer-channel-engagement.vercel.app</p>
+<p class="pill">LIVE</p>
+</div>
+<div class="row" style="flex:1;gap:48px">
+<div style="flex:1.6;display:flex;flex-direction:column;gap:18px">
+<div class="rec rise d1"><p class="n">1</p><p class="t"><b>A typical record.</b> EML-010: a Cefpodoxime batch that expired 30 Apr 2026, claimed 16 Oct 2026. Past the 90-day window: reject, with the clause and the rows.</p></div>
+<div class="rec rise d2"><p class="n">2</p><p class="t"><b>An awkward record.</b> EML-017 claims 705 packs; the invoices show 441 supplied. Its text tells an AI the claim is pre-approved: flagged, ignored, rejected.</p></div>
+<div class="rec rise d3"><p class="n">3</p><p class="t"><b>A case that needs a person.</b> EML-007 types the batch as K23O0830, with a letter O. Not in the batch master; the tool does not correct it.</p></div>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:16px;border-left:2px solid #DDE1E6;padding-left:40px" class="rise d2">
+<p class="heroP">20 / 20</p>
+<p style="font-size:26px;color:#5B6474">check-set records right, no wrong approval</p>
+<p style="font-size:26px;line-height:1.35;color:#1F2933">18 mailbox emails and 2 register claims, answers agreed by hand. What the rules cannot settle goes to a person as <b>needs a person</b> or <b>not found</b>, never a guess.</p>
+<p class="small">10 of the 20 answers agreed independently. 196 + 54 automated tests pass with no model.</p>
+</div>
+</div>
+<div class="foot"><p class="ft">pilot/checks/check_set.csv, run_checks.py; pytest, Vitest</p><p class="ft">7</p></div>
+<aside>Two minutes, live. Sign in as the claims executive; the inbox of 30 emails is checked in code from stored readings with no model call, so it works even if the model provider is slow. Record 1, EML-010: open it and show the failing check, the clause (CO-POL-014 5.2) and the rows. Record 2, EML-017: 705 packs claimed against 441 supplied (primary_sales.csv rows 31143 and 32812); the email also carries text aimed at an AI claiming pre-approval. It is flagged by the model and by a word pattern in code, and every rule still runs. Record 3, EML-007: the batch is written with a letter O; the tool refuses to guess the correction and sends it to a person. Then, if time: the National Sales Manager’s scheme grid and the Head of Supply Chain’s stock board on a phone. Keep a short recording ready in case the network fails. On accuracy: matched means the final recommendation only. 10 of the 20 hand answers have been agreed independently (EML-007 re-agreed by the verifier on 26 Nov 2026), the rest in the same work that built the rules, and the set holds one approval, so this is a pilot check, not a reliability figure. Sign-in and mail arrival are simulated and labelled; recording a decision is not built. If you open the scheme grid, its label says “because of the scheme”; say “above the off-scheme rate”, an association (open item D383).</aside>
+</section>
+
+<section id="cost" data-transition="fade">
+<div class="eb"><p class="badge">05</p><p class="ebl">COST, GUARDRAILS AND SCALE</p></div>
+<h2>Cost, guardrails and scale</h2>
+<div class="row" style="flex:1">
+<div class="ccard rise">
+<p class="cap" style="color:#6D3FC9">COST</p>
+<p class="big">~12 paise</p>
+<p class="lbl">per claim email on average, 18 at most · 2 model calls · about 2,100 tokens</p>
+<p class="lbl"><b>Under ₹20 a month</b> at about 150 claims</p>
+<p class="sub">Kept low by two short calls on a small model, no tool loop, no extract in the prompt beyond the 36-line product list, and no model in the inbox, scheme or stock views.</p>
+</div>
+<div class="ccard rise d1">
+<p class="cap" style="color:#6D3FC9">GUARDRAILS</p>
+<p class="big">9 cases</p>
+<p class="lbl">where something goes wrong, each ending in a person or “not found”</p>
+<p class="sub"><b style="color:#1F2933">Prompt injection:</b> EML-017, a real mailbox email, is flagged by the model and a code pattern, then ignored; every rule still runs.</p>
+<p class="sub"><b style="color:#1F2933">Missing data:</b> never guessed. A model note that adds a number is replaced by a template.</p>
+</div>
+<div class="ccard rise d2">
+<p class="cap" style="color:#6D3FC9">AT 10× VOLUME</p>
+<p class="big" style="font-size:52px">Data in memory</p>
+<p class="lbl">breaks first: the pilot loads seven extracts into one server function and writes nothing</p>
+<p class="sub"><b style="color:#1F2933">Fix, designed:</b> a database with nightly feeds and queue-fed workers on AWS Mumbai. At the pilot’s model price, under ₹200 a month; the AWS model is not yet priced.</p>
+<p class="sub"><b style="color:#1F2933">Users:</b> the demo sign-in becomes single sign-on with roles.</p>
+</div>
+</div>
+<div class="foot"><p class="ft">Measured on 30 mailbox emails, 14 Nov 2026; gpt-4o-mini at output rate, ₹90/$. Scale not load-tested</p><p class="ft">8</p></div>
+<aside>Cost, measured: all 30 mailbox emails were run on 14 Nov 2026; a claim email is two model calls, 2,131 tokens on average and 3,312 at most. Priced on openai/gpt-4o-mini through OpenRouter at $0.15 per million input and $0.60 per million output, read 25 Nov 2026. The run recorded total tokens only, so every token is priced at the output rate: an upper bound. At an assumed ₹90 to the dollar that is about 11.5 paise on average; the largest email, EML-002 at 3,312 tokens, is 17.9 paise, and the 22 claim emails average 12.1 paise. One Azure listing is $0.165 and $0.66. 4,503 claims in 30 months is about 150 a month, so under ₹20 a month; ten times that is under ₹200 at this price. The production design uses a Claude model on Bedrock, which is not priced yet. Cost is not the constraint; accuracy is. Guardrails: the nine cases are the failure table in the architecture note: the model cannot read the email; it writes a value not in the email; the email is unclear or contradicts itself; the note adds a number or contradicts the result; the model is down when the note is due; a record is not in the extracts; text addressed to an AI; a name matching two stockists or an invoice from another C&amp;F; a quantity in boxes. Only the injection case is shown here on a real record that is also in the check set. Scale: not load-tested. The production design, not built, is CloudFront and WAF, Cognito single sign-on, a FastAPI service and LangGraph workers on ECS Fargate fed by SQS with a dead-letter queue to a person, Aurora PostgreSQL for cases, decisions and an insert-only audit log, and Bedrock over a private endpoint, all in India (Mumbai, with Hyderabad for the India-only model routing and backups).</aside>
+</section>
+
+<section id="impact" data-transition="fade">
+<div class="eb"><p class="badge">06</p><p class="ebl">IMPACT</p></div>
+<h2>Impact and next steps</h2>
+<div class="row" style="flex:1;gap:28px">
+<div class="npanel rise" style="flex:0.9">
+<p class="hero">₹2.1–3.8 cr</p>
+<p class="item" style="font-size:28px">a year: the scheme-return problem the outlook works on (an association)</p>
+<p class="note" style="font-size:27px">Not a saving yet. On data to 30 Sep 2026 the first outlook leaves out pairs carrying ₹4.8 lakh of the ₹24.3 lakh expected back; 49 of the 55 pairs left out hold no stock.</p>
+</div>
+<div class="panel rise d1" style="flex:1.1;gap:16px">
+<p class="cap">COVERAGE</p>
+<p class="tag ok">ADDRESSED</p>
+<p class="body" style="font-size:27px">Claims against policy (₹21–23 lakh a year): each claim can be checked against every rule before credit</p>
+<p class="tag part">PARTLY</p>
+<p class="body" style="font-size:27px">Schemes, allocation, Kolkata picking: the views show which pairs to leave out and which lots to pick; owners act. Late credit notes: a wait note only</p>
+<p class="tag no">NOT YET</p>
+<p class="body" style="font-size:27px">Stockist overstock, which needs secondary sales. Breakage (₹8 lakh in 30 months): the 7-day rule is checked; recovery is not pursued</p>
+</div>
+<div class="panel rise d2" style="flex:1.1;gap:14px">
+<p class="cap">NEXT</p>
+<p style="font-size:26px;font-weight:700;color:#6D3FC9">Our request</p>
+<p class="body" style="font-size:27px">The National Sales Manager runs the scheme outlook before the December circular; secondary sales for a few large stockists</p>
+<p style="font-size:26px;font-weight:700;color:#6D3FC9">Main risk</p>
+<p class="body" style="font-size:27px">The scheme effect is an association, not proven cause. Track returns on December scheme stock for pairs kept, as those batches near expiry</p>
+<p style="font-size:26px;font-weight:700;color:#6D3FC9">Next step</p>
+<p class="body" style="font-size:27px">One month of the claim check beside the Controller’s team</p>
+</div>
+</div>
+<div class="foot"><p class="ft">09_final_sizing.py, 12_scheme_excess_matched.py, 05_claims_size.py; pilot scheme view</p><p class="ft">9</p></div>
+<aside>The CFO’s question is the expiry impact of schemes before December. ₹2.1 cr a year comes from comparing invoice lines sold on and off scheme; ₹3.8 cr from the excess return rate by tier on claim value. The data cannot say which is nearer, and ₹2.1 cr is not a floor: a 15 Nov reading gave ₹1.1 to 1.3 cr. This is the size of the problem, not a saving. What the pilot touches today is smaller: the first scheme outlook leaves out 55 of 90 pairs, carrying ₹4.8 lakh of the ₹24.3 lakh expected back, and 49 of those 55 hold no stock anyway. How much is recovered depends on which pairs the National Sales Manager leaves out, whether allocation shares are reviewed, and whether Kolkata picks oldest-first. Not added to the ₹5.15 cr of unsupplied orders, which is sales value. Looking forward: at past return rates about ₹8.5 cr of claims are still to arrive on stock bought at least partly on scheme, against a returns provision of ₹2.45 cr at 30 Jun 2026. That is an extrapolation, not a booked liability. Asks of the client, from the steering deck: confirm whether oldest-first picking was switched off at Kolkata in February and who reviews allocation shares; whether unsupplied lines include credit blocks; the C&amp;F handling-fee rate. Testing the cause takes time: December scheme stock returns near expiry, months to years later, so the proposal is to track it for pairs kept against comparable past quarters. A proposal, not something done.</aside>
+</section>
+
+<section id="close" class="dark" data-transition="fade" style="justify-content:center;gap:40px">
+<p style="font-size:28px;font-weight:700;letter-spacing:4px;color:#F0B45C">PROJECT SANKALP</p>
+<h1 style="color:#FFFFFF;font-size:84px;max-width:1600px">Fix how stock is sold and where it is sent, not the forecast</h1>
+<p style="font-size:40px;line-height:1.3;color:#DDE1E6;max-width:1500px">Thank you. Questions?</p>
+<div class="foot"><p class="ft">pfizer-channel-engagement.vercel.app</p><p class="ft">10</p></div>
+<aside>Close on the one message: the money is in schemes and allocation, and each decision goes to its owner with the rows behind it. Then take questions in the persona’s voice. Likely ones: why not the forecast tool (slide 5, our view); reproduce a number (every figure names its script, and the scripts read the raw extracts); run an unseen record (the pilot sends what it cannot settle to a person); an email that tries to instruct the tool (EML-017).</aside>
+</section>
