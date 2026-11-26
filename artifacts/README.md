@@ -6,10 +6,11 @@ Written 15 Nov 2026. Local copies of the three documents created as Claude artif
 |---|---|---|
 | `01_discovery_note.md` | Discovery note, editable source | [Discovery note](https://claude.ai/artifact/JyFYw3hPvcgGZZiaDRyKcZ) |
 | `01_discovery_note.pdf` | The same, exported from the online copy (A4, 9 pages) | |
-| `02_architecture_note.md` | Architecture note, editable source; the graph is in text form | [Architecture note](https://claude.ai/artifact/JxZuq7p4UHdpZAs6u9BLi5) |
+| `02_architecture_note.md` | Architecture note, editable source. ~~The graph is in text form.~~ Since 25 Nov 2026 the graph and the AWS diagram are Excalidraw drawings from `diagrams/`, with the text version kept in a fold under each (D384) | [Architecture note](https://claude.ai/artifact/JxZuq7p4UHdpZAs6u9BLi5) |
 | `02_architecture_note.pdf` | The same, exported with the drawn graph (A4, 8 pages) | |
 | `01_discovery_note_short.md`, `.pdf` | Short version of the discovery note (3 pages as exported), added 19 Nov 2026. Same figures, no new ones | [Discovery note (short)](https://claude.ai/artifact/3WwiDvzrUzg69LSmtnBFct) |
 | `02_architecture_note_short.md`, `.pdf` | Short version of the architecture note (3 pages as exported), added 19 Nov 2026, with the graph and a one-table summary of the AWS design | [Architecture note (short)](https://claude.ai/artifact/RxSivJFqNyFdBcTe1eNABb) |
+| `diagrams/*.svg`, `diagrams/*.excalidraw` | Added 25 Nov 2026: the LangGraph graph and the AWS production diagram, drawn in Excalidraw, used by both local architecture notes. The `.svg` carries its font, so it renders anywhere; the `.excalidraw` opens at excalidraw.com for editing. The online copies and PDFs keep their own drawn diagrams (D385) | |
 | `03_controls_validation_and_readiness.md` | Supports the architecture note: proposed validation plan and production requirements. Proposed work only; local file, no online copy | |
 | `deck/slides/*.html` | The 12 slides, one file each, with speaker notes in `<aside>` | [Steering group deck](https://claude.ai/artifact/2dqvZ28YFYfFAWq3B1PKZG) |
 | `deck/deck.json`, `deck/deck.css` | Slide order and shared styles | |

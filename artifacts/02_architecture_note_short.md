@@ -8,6 +8,10 @@ One LangGraph graph serves three users. Code works out every recommendation and 
 
 Drawn from `pilot/agent/graph.py`: 10 nodes and 3 routing functions, all code.
 
+![LangGraph workflow: 10 nodes, 3 routing functions, at most 2 model calls](diagrams/langgraph_graph.svg)
+
+<details><summary>Text version of the graph</summary>
+
 ```
 START -(route)-+-> read_email (MODEL) -------+-(after_read)-+-> reader_failed ------------------------------+
                +-> use_stored_form (code) ---+              +-> verify_form -(after_form)-+-> check_lines --+
@@ -15,6 +19,8 @@ START -(route)-+-> read_email (MODEL) -------+-(after_read)-+-> reader_failed --
                |                                                                          +-> not_a_claim --+
                +-> claim_status, scheme, stock, not_a_claim (code) -----------------------------------------+-> explain -> END
 ```
+
+</details>
 
 - **`route`** picks the view: an email, a register claim, scheme or stock. An inbox row takes its stored reading instead of a model call.
 - **`verify_form`** uses nothing the model wrote unless it is found in the email. A batch, invoice or claim number must appear in the text, and a quantity must sit on its batch's line.

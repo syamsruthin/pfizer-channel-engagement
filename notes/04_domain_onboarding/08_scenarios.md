@@ -331,7 +331,7 @@ vendor offers "up to 30%" uplift and a 12-month pilot [IB-22].
 | Did forecast quality get worse? | No: MAPE ~14% "same band as always" | FACT (spoken) VN5 |
 | Is national stock short? | No: "national stock is sufficient" | FACT D6 §2, §5 |
 | Where is unsupplied demand? | ₹32.7 cr of ₹38.3 cr unsupplied is on ten Tier A SKUs inside the nine-day scheme windows | DATA F01 §3 |
-| What drives returns? | 91% of last-year claims on scheme-bought stock | DATA F01 §3 |
+| What drives returns? | 91% of last-year claims on batches bought at least partly on a scheme | DATA F01 §3 |
 | What predicts a return? | Shelf life left at invoice + whether sold on scheme — both known at invoicing | DATA F01 §6 |
 | Can the vendor deliver by January? | 12-month pilot | FACT IB-22 |
 

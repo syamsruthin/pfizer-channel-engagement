@@ -226,7 +226,7 @@ A demand-forecasting tool would recover very little of this money.
   forecast does not change the split.
 - **National stock is adequate.** With correct picking, nothing at any C&F is projected to expire unsold.
 - **Returns follow scheme purchases, not forecast error.** 91% of the last year's expiry claims are on
-  scheme-bought stock.
+  scheme-bought stock *(replaced 26 Nov 2026: on batches the stockist bought at least partly on a scheme line, ₹4.94 cr of ₹5.41 cr; spread pro rata, about ₹2.78 cr is on the scheme-line packs themselves; see D4 below and D388)*.
 - **Forecast accuracy did not change** (about 14%, per the planner) while both measures got worse.
 
 "Short and long at the same time" is true, but the cause is where stock is sent and how it is sold.
@@ -450,3 +450,18 @@ The verifier re-derived every figure on the redrawn slides 2, 4, 5 and 10 with i
 - **D11. Fill by C&F, Jul–Sep 2026:** 76.4% Lucknow, 93.8% Kolkata are (invoiced + free) ÷ ordered by quantity; `02_fillrate.py`'s "Fill % by CFA" prints invoiced ÷ ordered (74.6, 90.9).
 - **D12. Windows:** "nine days" holds for June and September only; March and December run 22nd–31st (10 days). The FY26 29.6% covers 38 days across four windows.
 - **D13. Low end of ₹2.1 to 3.8 cr:** the ₹2.05 cr behind "2.1" is the 15 Nov verifier's product-level variant and is not printed by any saved script; `12_scheme_excess_matched.py` prints 2.21 to 2.39 on invoice lines. *(Replaced 24 Nov 2026: the script now prints it. Block 2, `['tier', 'sku_code']`: Tier A excess 36.8%, Tier B 76.5%, all cells matched, Rs 2.05 cr a year. Block 2 now gives 2.21 / 2.39 / 2.05 / 2.28, so ₹2.1 to 2.4 cr on invoice lines is sourced. D372.)*
+
+## Added 25 Nov 2026: deck slides 1, 3, 6–9, 11, 12, re-derived by the verifier
+
+Own pandas code (same cleaning as `load.py`: 93,063 sales rows, 4,503 claims), all 12 discovery scripts run in a scratch copy, pytest and Vitest with keys empty, the pilot inbox and graph in-process with no model call, pdftotext on the six PDFs, one web read. Full report: work log, 25 Nov 2026.
+
+- **F1. Unsupplied outside scheme windows:** ₹5.1485 cr, so ₹5.15 cr (₹5.1 cr at one decimal, not ₹5.2 cr). Printed by `07_stock_fefo_rsl.py` (H3 block), not `03_supply.py`; Lucknow ₹2.388 cr. The leads of both discovery notes and §2 above say "₹5.2 cr".
+- **F2. Short-dated dispatch:** 4,866 of 90,435 lines (₹23.88 cr; none under 60 days to expiry), printed by 07. The ~₹0.6 cr a year is worked from `08_cases.py`: ₹33.7 cr short-dated supply, extra return points 3.8 and 4.6, about ₹1.47 cr on matured batches over about 2.5 years. The yearly basis was not written down before.
+- **F3. Kolkata at 30 Sep 2026:** 37 lots, 35 batches, ₹48.30 lakh; first last pick day 1 Mar 2027. At 31 Aug: 41 lots, 37 batches, ₹59.94 lakh; D2520412 (snapshot row 4295) last pick day 30 Jan 2027. Kolkata cover 3.31 months at 30 Sep (6.24 at 31 Jul).
+- **F4. Claims:** pending 360, ₹95.948 lakh at quantity × PTS (`05` prints ₹95.9 lakh as written); mean 45.18 days, median 42, 75.8% over 30. Breakage 182 claims, ₹7.94 lakh at PTS (₹7.41 lakh credited). ₹21–23 lakh: script rows 8.7 + 9.2 + 3.3 + up to 1.8; counting repeats the E5 way gives about ₹21.8–23.7 lakh. About 150 claims a month (4,503 ÷ 30).
+- **F5. QBR settlement days** match exactly only by credit-note quarter (47.3, 45.6, 44.0, 45.2, 45.7 against 47/46/44/45/46); `01_reconcile.py` groups by claim quarter (45.47 for Q1 FY27 against 46).
+- **F6. Q2 FY27 window:** free goods 2.817% (₹1.416 cr of ₹50.279 cr); Tier A and B order lines unsupplied 22–30 Sep 2026 ₹9,77,64,464, of which ₹9.51 cr on scheme-coded lines. No saved script prints the ₹9.78 cr.
+- **F7. Tokens:** 63,923 tokens ÷ 30 emails = 2,130.8 (14 Nov run, older code); the 22 claim emails average 2,239.7, about 12.09 paise at the all-output-rate upper bound. OpenRouter gpt-4o-mini $0.15/M in, $0.60/M out, read 25 Nov 2026. The 15 Nov price came from LangSmith's table, not openrouter.ai.
+- **F8. Pilot:** 10 nodes, 3 routing functions; pytest 196 passed, Vitest 54 passed; inbox 22 claims (5 approve, 10 needs a person, 7 reject), ₹4,83,134 over 17 with a value; only EML-017 flagged as addressed to an AI. The scheme screen has no control to drop C&Fs; pairs with no stock carry ₹0 expected return.
+- **F9. Check set:** six more answers re-agreed independently from raw rows (EML-009, EML-010, EML-015, EML-017 REJECT; CLM-2607-02627 APPROVE; CLM-2605-04488 NEEDS A PERSON). With EML-019/020/021, 9 of 20 are independently agreed.
+- **F10. Interview:** the Controller's words are "We do not have time to check each claim against the billing history" (04 interviews p.2), not "against policy".

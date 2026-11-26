@@ -6,7 +6,11 @@ One LangGraph graph serves three users. Code works out every recommendation and 
 
 ## The graph
 
-Drawn from `pilot/agent/graph.py` as it stands. Names in brackets on an arrow are the conditional edges.
+Drawn from `pilot/agent/graph.py` as it stands. The words on the arrows are the conditional edges; the diamonds are the routing functions.
+
+![LangGraph workflow: 10 nodes, 3 routing functions, at most 2 model calls](diagrams/langgraph_graph.svg)
+
+<details><summary>Text version of the graph (names in brackets on an arrow are the conditional edges)</summary>
 
 ```
 START -(route)-+-> read_email (MODEL) -------+-(after_read)-+-> reader_failed (code) ------------------------------+
@@ -21,6 +25,8 @@ START -(route)-+-> read_email (MODEL) -------+-(after_read)-+-> reader_failed (c
 explain:  claim and email results (every outcome) -> MODEL writes the note; code checks it and falls back to a template
           scheme, stock and inbox-row results      -> template only; the model is never called
 ```
+
+</details>
 
 - **Ten nodes:** `read_email`, `use_stored_form`, `verify_form`, `check_lines`, `claim_status`, `not_a_claim`, `reader_failed`, `scheme`, `stock`, `explain`.
 - **`use_stored_form`** takes the model's earlier reading of an email, stored once in `pilot/data/email_readings.json`, in place of `read_email`. The same checks follow, so the inbox re-checks all 30 emails in code with no model call.
@@ -155,6 +161,10 @@ What stays out of scope: automatic approval of any claim, a vector store, model 
 
 ### Production architecture on AWS
 
+![Production on AWS: one region in India, designed and not built](diagrams/aws_production.svg)
+
+<details><summary>Text version of the AWS diagram</summary>
+
 ```
                       +------------------- AWS Mumbai (ap-south-1) . private VPC . 3 Availability Zones -------------------+
  People  ------------>| CloudFront + WAF --> Load balancer (ALB) --> API: ECS Fargate (FastAPI) --> Amazon Cognito         |
@@ -172,6 +182,8 @@ What stays out of scope: automatic approval of any claim, a vector store, model 
                       +----------------------------------------------------------------------------------------------------+
                         DR: Hyderabad (ap-south-2, opt-in): Aurora backup copies; infrastructure rebuilt from code
 ```
+
+</details>
 
 | Layer | AWS service | What it does here | Why this choice |
 | --- | --- | --- | --- |

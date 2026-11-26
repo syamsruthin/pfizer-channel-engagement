@@ -46,7 +46,7 @@ table D); the pack-based rows did not need changing.
 | B2 | Fill rate fell 99.5% → ~91% | FACT + DATA | D6 §1; F01 §1 (90.85%) | Reinforce | 01 §3 |
 | B3 | Data reconciles to QBR on 7 measures, all 5 quarters | DATA | F01 §1; decision D18 | — | 04 |
 | B4 | Scheme-bought stock returns ~4× (Tier A 7.0% vs 1.8%) | DATA | F01 Problem 1 | Reinforced by D6 §2, IB-25, VN2, VN3 | 08 S1 |
-| B5 | 91% of last-year claims on scheme-bought stock | DATA | F01 §3 | — | 08 S10 |
+| B5 | 91% of last-year claims on batches bought at least partly on a scheme | DATA | F01 §3 | — | 08 S10 |
 | B6 | Free goods above cap 7 of last 8 quarters; FY27 Q2 2.817% | DATA | F01 §7.1 | Reinforces D6 §2, IB-12; corrects IB-11 reading (4.1% was a forecast) | 06 IB-11 |
 | B7 | ~₹8.5 cr still to come back on scheme stock (extrapolation): a possible exposure, not a booked liability | DATA | F01 Problem 1; decisions D25, D210 | Adds to D6 §5 Item 1 ("Nobody had an estimate") | 05 §1 |
 | B8 | Lucknow 20 of 36 SKUs at zero, 31 Jul 2026 | FACT + DATA | IB-16; F01 Problem 2 | Exact match | 06 IB-16 |
