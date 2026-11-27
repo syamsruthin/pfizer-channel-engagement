@@ -42,7 +42,7 @@ Values below are the pilot's output on the extracts to 30 Sep 2026, checked by t
 - Free packs × PTS ÷ net primary sales value, whole portfolio, **Jul–Sep 2026** (₹1,41,64,302 ÷ ₹50,27,91,448). The dates come from the API (`free_goods_window_from` / `_to`), not typed in.
 - **The cap is national.** Policy §4.4: "3% of the quarter's primary sales value of the portfolio". Above 3% needs the CFO's approval (§4.3).
 - **The bar (changed 27 Nov 2026, D440):** it runs from 0 to 4.5% (1.5 × the cap), with a dark mark at 3%. 2.82% fills about 63% of the bar and stops just short of the mark. Before 27 Nov the bar ran 0–3% and showed "2.82 of 3 ≈ 94%". It was changed so that this bar and the by-C&F bars below use one scale.
-- "By C&F below" points to the card further down.
+- Under the bar: *"Line = 3% cap · bar runs to 4.5% · By C&F below"* (caption added 27 Nov 2026, D447; both numbers come from `cap_pct`). "By C&F below" points to the card further down.
 - Say: "Last quarter free goods were 2.82% against a 3% cap, just under the line, so there is little room for a bigger scheme without the CFO."
 
 ## The grid: "By product and C&F"
@@ -104,7 +104,7 @@ The screen shows these figures in short form (₹9.3 cr, ₹28.5 L and so on); h
 - **Marker "above 3% on its own":** shown when the C&F's rounded % is strictly above `config.SCHEME_CAP_PCT`. It uses a neutral grey-blue badge, deliberately not amber or red: it is not a breach and asks no one to act.
 - **Bar:** the same scale as the KPI (0–4.5%, dark mark at 3%).
 - **Rows (two drawers per C&F):** "Rows with free goods" (for example 139 rows for Gurugram) and "All rows in the window" (1,554 for Gurugram), both in `primary_sales.csv`. All India says "All six C&Fs together".
-- Line under the table: *"The 3% cap applies to the whole portfolio (CO-POL-014 §4.4), not to each C&F. A C&F above it is not a breach; this shows where the free goods went."*
+- Line under the table: *"Line = 3% cap · bar runs to 4.5%. The 3% cap applies to the whole portfolio (CO-POL-014 §4.4), not to each C&F. A C&F above it is not a breach; this shows where the free goods went."*
 - **Facts behind it:** every free-goods row in the quarter is on the September scheme (QS-FY27Q2-A or B), dated 24–30 Sep 2026.
 - **Likely questions:**
   - *"Is Kolkata breaking the rule?"* No. The rule is one national budget. Kolkata simply got more than its share.

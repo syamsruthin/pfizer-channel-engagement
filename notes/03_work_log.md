@@ -2617,3 +2617,23 @@ Fixes made by the main session the same day: (1)–(15), (17), (18) on the slide
 - The cap-mark caption was not added, by the user's choice. The bar's dark line stays unlabelled on screen and is explained in the app guide.
 - Committed on `main`, not pushed and not deployed. The commit holds the free-goods-by-C&F slice (D417–D446) and the notes from 26–27 Nov that were already uncommitted (D407–D416, the notebook and pooling work-log entries).
 - `demo_prep/` is git-ignored, so the `04_app_explained.md` fix is saved on disk but not in the commit.
+
+## 27 Nov 2026 — User: "add the caption and commit" (D447)
+- The coder added `meterCaption(cap)` in `Schemes.tsx`, giving "Line = 3% cap · bar runs to 4.5%".
+  - It is joined into two existing muted lines: the KPI line ("… · By C&F below") and the start of the line under the card table. It is not shown per row.
+  - No new CSS; the aria-label is unchanged.
+- Gates: Vitest 60 (was 59), with a new caption test at cap 3 and cap 2 and the caption added to the forbidden-word check; pytest 198; typecheck and build pass.
+- Assets: `index-CnyJt8JH.js` replaces `index-DjKrEmRo.js`; the CSS is unchanged.
+- Browser check at desktop and 375 px: both captions show; no sideways scroll.
+- Coder notes:
+  - `cap * 1.5` matches `barWidth`, so the caption cannot drift from the bars.
+  - No number formatting is applied: a cap whose 1.5× is not exact in floating point could print a long decimal, but no such cap exists.
+- Main session updated the app guide (KPI §3 and the card's line under the table).
+- Verifier check of D447: PASS.
+  - The caption is true to the bar (`cap × 1.5` = `barWidth` scale; mark at 66.67%) and built from `cap_pct`; it appears once in each place.
+  - The diff touches only `Schemes.tsx`, `screens.test.ts`, `index.html`, the new asset and the notes.
+  - Gates: pytest 198, typecheck, Vitest 60. Scratch rebuild byte-identical.
+  - Optional wording "Dark line = 3% cap" not taken.
+  - Known small gap: `cap × 1.5` would print float noise for caps such as 2.2 (fine for 3).
+  - Not verified: the browser look (coder checked it).
+- Committed on `main`, not pushed, not deployed.

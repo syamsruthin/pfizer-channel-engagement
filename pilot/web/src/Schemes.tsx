@@ -28,6 +28,8 @@ export const capNote = (cap: number) =>
 export const windowText = (from: string, to: string) => `${dateText(from)} – ${dateText(to)}`;
 // The drawer label for each evidence item the API sends with a C&F, in the same order.
 export const FREE_GOODS_EVIDENCE = ['Rows with free goods', 'All rows in the window'];
+// The caption under the bars: '3' -> 'Line = 3% cap · bar runs to 4.5%'.
+export const meterCaption = (cap: number) => `Line = ${cap}% cap · bar runs to ${cap * 1.5}%`;
 // The bar's full width is 1.5 times the cap, so the cap mark sits two thirds along and a C&F above it still fits.
 export const barWidth = (pct: number, cap: number) => Math.min(100, (100 * pct) / (cap * 1.5));
 
@@ -79,7 +81,7 @@ export default function Schemes() {
           <span className="kpi-num num">{sm.free_goods_pct}%</span>
           <span>free goods as a share of primary, {when}, cap {sm.cap_pct}% (CO-POL-014 §4.4)</span>
           <CapMeter pct={sm.free_goods_pct} cap={sm.cap_pct} />
-          <span className="muted small">By C&amp;F below</span>
+          <span className="muted small">{meterCaption(sm.cap_pct)} · By C&amp;F below</span>
         </div>
       </div>
 
@@ -149,7 +151,7 @@ export default function Schemes() {
             ))}
           </tbody>
         </table>
-        <p className="muted small">{capNote(sm.cap_pct)}</p>
+        <p className="muted small">{meterCaption(sm.cap_pct)}. {capNote(sm.cap_pct)}</p>
       </div>
 
       <div className="card">

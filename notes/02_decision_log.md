@@ -1018,3 +1018,9 @@ D417–D424 above were proposals; the user said "Yes, send to coder", so they ar
 | D444 | The card lists C&Fs in the grid's `CNFS` order. **Closes D429** (by-code order). | The same city order on one page. The user had left D429 open; the verifier recommended `CNFS`; the change is one line and easy to undo. | `Schemes.tsx` | Inferred (main session chose for the user; tell the user) |
 | D445 | Tests added for the gaps the verifier found: the flag boundary (3.00 not marked, 3.01 marked) through a small pure function; the flag reads `config.SCHEME_CAP_PCT` (monkeypatch the cap and the flags change); the evidence rows equal exactly that C&F's free-goods rows and all its rows in the window; the window dates. | The mutation test showed these could break unseen. | `tests/test_graph.py`, `screens.test.ts` | Recorded |
 | D446 | AGENTS.md: "its primary_sales rows" → "its primary_sales rows with free goods, and all its rows in the window". Trimming "Earlier tasks" is left for a separate pass before submission. The `q0` January/February weakness is left as is (it exists already; DATA_AS_OF is 30 Sep). | Keep AGENTS.md true now; trimming is a separate job. | `pilot/AGENTS.md`, `views.py` | Recorded |
+
+### 27 Nov 2026: caption for the cap mark (user: "add the caption and commit")
+
+| ID | Decision | Why | Where | Reason |
+| --- | --- | --- | --- | --- |
+| D447 | A short visible caption explains the bar: the dark line is the cap, and the bar runs to 1.5 × cap. Both numbers come from `cap_pct` (for example "Line = 3% cap · bar runs to 4.5%"). It appears once under the KPI meter and once under the card's table, not on every row. | The verifier found the cap mark had no visible legend, so a reader used to the old bar could read "two-thirds full" as "two-thirds of the cap used". Once per place keeps the table uncluttered. | `pilot/web/src/Schemes.tsx` | Recorded (user asked; placement is the main session's choice) |

@@ -1,7 +1,7 @@
 // The pure helpers inside the screens. No rendering, no DOM.
 import { describe, expect, it } from 'vitest';
 import { splitChecks } from './ClaimReview';
-import { aboveCapText, barWidth, capNote, FREE_GOODS_EVIDENCE, freeGoodsLines, toGrid, windowText } from './Schemes';
+import { aboveCapText, barWidth, capNote, meterCaption, FREE_GOODS_EVIDENCE, freeGoodsLines, toGrid, windowText } from './Schemes';
 import { lotsByLastPickDay } from './Stock';
 import type { Check, SchemeResult, SchemeRow, StockResult } from './types';
 import { checkName, recTone, recWord } from './words';
@@ -65,7 +65,7 @@ describe('free goods by C&F', () => {
   });
   it('says the cap is on the whole portfolio, and never calls a C&F over the cap', () => {
     expect(capNote(3)).toContain('The 3% cap applies to the whole portfolio (CO-POL-014 §4.4), not to each C&F.');
-    const words = [capNote(3), ...lines.map((l) => l.marker ?? ''), ...FREE_GOODS_EVIDENCE, 'All six C&Fs together', 'By C&F below',
+    const words = [capNote(3), ...lines.map((l) => l.marker ?? ''), ...FREE_GOODS_EVIDENCE, meterCaption(3), 'All six C&Fs together', 'By C&F below',
                    windowText('2026-07-01', '2026-09-30')].join(' ').toLowerCase();
     expect(words).not.toMatch(/over the cap|exceed|violation/);
     expect(words.replace('is not a breach', '')).not.toContain('breach');
@@ -74,6 +74,10 @@ describe('free goods by C&F', () => {
     expect(barWidth(3, 3)).toBeCloseTo(66.67, 1);
     expect(barWidth(4.5, 3)).toBe(100);
     expect(barWidth(9, 3)).toBe(100);
+  });
+  it('captions the bar from the cap: the line is the cap, the bar runs to 1.5 x cap', () => {
+    expect(meterCaption(3)).toBe('Line = 3% cap · bar runs to 4.5%');
+    expect(meterCaption(2)).toBe('Line = 2% cap · bar runs to 3%');
   });
   it('names the window from the API dates', () => {
     expect(windowText('2026-07-01', '2026-09-30')).toBe('01 Jul 2026 – 30 Sep 2026');
