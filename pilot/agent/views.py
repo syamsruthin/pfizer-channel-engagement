@@ -46,6 +46,11 @@ def _latest_stock() -> pd.DataFrame:
     return sn[sn.snapshot_date == sn.snapshot_date.max()]
 
 
+def above_cap(pct: float, cap: float) -> bool:
+    """A C&F's free goods share is marked only when strictly above the cap (POL 4.4); at the cap it is not."""
+    return pct > cap
+
+
 def scheme_outlook(cnf_code: str | None = None) -> dict:
     """For each scheme SKU at each C&F: is there stock to fill a scheme, how much life is left on what would ship,
     and what share is expected back. Recommendation per SKU and C&F, plus free goods against the cap."""
@@ -96,6 +101,16 @@ def scheme_outlook(cnf_code: str | None = None) -> dict:
     q0 = pd.Timestamp(C.DATA_AS_OF.year, C.DATA_AS_OF.month - 2, 1)
     q = sales[sales.invoice_date >= q0]
     foc, primary = float((q.free_qty * q.pts_inr).sum()), float(q.net_value_inr.sum())
+    # the same quarter split by C&F, for information: the cap is on the whole portfolio, so a C&F above it is not a breach.
+    # Always every C&F, even when one C&F is asked for.
+    by_cnf = []
+    for cnf, c in q.groupby("cnf_code"):                            # sorted by code
+        c_foc, c_primary = float((c.free_qty * c.pts_inr).sum()), float(c.net_value_inr.sum())
+        pct = round(100 * c_foc / c_primary, 2)
+        by_cnf.append({"cnf_code": cnf, "primary_inr": round(c_primary), "free_goods_inr": round(c_foc), "free_goods_pct": pct,
+                       "above_cap_rate": above_cap(pct, C.SCHEME_CAP_PCT),
+                       "evidence": [D.ev("primary_sales", c[c.free_qty > 0].src_row, free_goods_inr=round(c_foc)),      # the lines with free goods
+                                    D.ev("primary_sales", c.src_row, primary_inr=round(c_primary))]})                # every line in the window
     out = [r for r in rows if r["recommendation"] == "LEAVE OUT"]
     # two scheme rules this view cannot test, each for its own reason
     not_checked = [{"test": f"A scheme must not be offered to a stockist whose closing stock of the product is above {C.SCHEME_STOCK_NORM_MONTHS} months of average secondary sales.",
@@ -108,7 +123,8 @@ def scheme_outlook(cnf_code: str | None = None) -> dict:
             "not_checked": not_checked,
             "summary": {"pairs": len(rows), "leave_out": len(out), "expected_return_inr": sum(r.get("expected_return_inr", 0) for r in rows),
                         "extra_from_scheme_inr": sum(r.get("extra_from_scheme_inr", 0) for r in rows),
-                        "free_goods_last_quarter_inr": round(foc), "primary_last_quarter_inr": round(primary), "free_goods_pct": round(100 * foc / primary, 2), "cap_pct": C.SCHEME_CAP_PCT},
+                        "free_goods_last_quarter_inr": round(foc), "primary_last_quarter_inr": round(primary), "free_goods_pct": round(100 * foc / primary, 2), "cap_pct": C.SCHEME_CAP_PCT,
+                        "free_goods_window_from": str(q0.date()), "free_goods_window_to": str(q.invoice_date.max().date()), "free_goods_by_cnf": by_cnf},
             "rate_table": [{"months_left": b, "on_scheme": sch, "return_pct": round(float(100 * v["rate"]), 1), "invoice_lines": v["lines"]} for (b, sch), v in sorted(return_rates().items(), key=lambda kv: (BAND_LABELS.index(kv[0][0]), kv[0][1]))],
             "rate_source": f"primary_sales.csv and expiry_claims.csv, batches with expiry up to {MATURED:%d %b %Y}", "rows": rows}
 

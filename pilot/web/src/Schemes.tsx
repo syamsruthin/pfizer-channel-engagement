@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { errorText, runScheme } from './api';
 import { ErrorBox, EvidenceDrawer, Loading, Money, RecBadge } from './components';
 import { count, dateText } from './format';
-import type { SchemeResult, SchemeRow } from './types';
+import type { Evidence, SchemeResult, SchemeRow } from './types';
 import { cityOf, CNFS, recTone, recWord, TONE_ICON } from './words';
 
 type Load = { state: 'loading' } | { state: 'ok'; data: SchemeResult } | { state: 'error'; message: string };
@@ -18,6 +18,32 @@ export function toGrid(rows: SchemeRow[]): { sku: string; product: string; tier:
   return out;
 }
 
+// Free goods by C&F: one line per C&F in the order the API lists them, then All India. Information only: the cap
+// (CO-POL-014 §4.4) is on the whole portfolio, so a C&F above it is marked in plain words, as information only.
+export type FreeGoodsLine = { key: string; name: string; code: string; primary: number; free: number; pct: number; marker: string | null; evidence: Evidence[] };
+export const aboveCapText = (cap: number) => `above ${cap}% on its own`;
+export const capNote = (cap: number) =>
+  `The ${cap}% cap applies to the whole portfolio (CO-POL-014 §4.4), not to each C&F. A C&F above it is not a breach; this shows where the free goods went.`;
+// '01 Jul 2026 – 30 Sep 2026', from the API's window dates.
+export const windowText = (from: string, to: string) => `${dateText(from)} – ${dateText(to)}`;
+// The drawer label for each evidence item the API sends with a C&F, in the same order.
+export const FREE_GOODS_EVIDENCE = ['Rows with free goods', 'All rows in the window'];
+// The bar's full width is 1.5 times the cap, so the cap mark sits two thirds along and a C&F above it still fits.
+export const barWidth = (pct: number, cap: number) => Math.min(100, (100 * pct) / (cap * 1.5));
+
+export function freeGoodsLines(sm: SchemeResult['summary']): FreeGoodsLine[] {
+  const cap = sm.cap_pct;
+  // the grid's column order (CNFS); a code not in CNFS goes last
+  const at = (code: string) => { const i = CNFS.findIndex((c) => c.code === code); return i < 0 ? CNFS.length : i; };
+  const lines = [...sm.free_goods_by_cnf].sort((a, b) => at(a.cnf_code) - at(b.cnf_code)).map((c) => ({
+    key: c.cnf_code, name: cityOf(c.cnf_code), code: c.cnf_code, primary: c.primary_inr, free: c.free_goods_inr, pct: c.free_goods_pct,
+    marker: c.above_cap_rate ? aboveCapText(cap) : null, evidence: c.evidence,
+  }));
+  lines.push({ key: 'all', name: 'All India', code: '', primary: sm.primary_last_quarter_inr, free: sm.free_goods_last_quarter_inr,
+               pct: sm.free_goods_pct, marker: null, evidence: [] });
+  return lines;
+}
+
 export default function Schemes() {
   const [s, setS] = useState<Load>({ state: 'loading' });
   const [picked, setPicked] = useState<SchemeRow | null>(null);
@@ -31,7 +57,7 @@ export default function Schemes() {
 
   const d = s.data, sm = d.summary;
   const grid = toGrid(d.rows);
-  const capShare = Math.min(100, (100 * sm.free_goods_pct) / sm.cap_pct);
+  const when = windowText(sm.free_goods_window_from, sm.free_goods_window_to);
   return (
     <section>
       <div className="page-head">
@@ -51,10 +77,9 @@ export default function Schemes() {
         </div>
         <div className="kpi">
           <span className="kpi-num num">{sm.free_goods_pct}%</span>
-          <span>free goods as a share of primary last quarter, cap {sm.cap_pct}% (CO-POL-014 §4.4)</span>
-          <span className="meter" role="img" aria-label={`${sm.free_goods_pct}% of a ${sm.cap_pct}% cap`}>
-            <span style={{ width: `${capShare}%` }} />
-          </span>
+          <span>free goods as a share of primary, {when}, cap {sm.cap_pct}% (CO-POL-014 §4.4)</span>
+          <CapMeter pct={sm.free_goods_pct} cap={sm.cap_pct} />
+          <span className="muted small">By C&amp;F below</span>
         </div>
       </div>
 
@@ -97,6 +122,37 @@ export default function Schemes() {
       {picked && <CellDetail r={picked} onClose={() => setPicked(null)} />}
 
       <div className="card">
+        <h2>Free goods by C&amp;F, {when}</h2>
+        <table className="inbox-table">
+          <caption className="sr-only">Free goods at PTS as a share of primary sales, by C&amp;F</caption>
+          <thead>
+            <tr><th scope="col">C&amp;F</th><th scope="col" className="r">Primary</th><th scope="col" className="r">Free goods</th>
+                <th scope="col" className="r">%</th><th scope="col">Against the {sm.cap_pct}% cap</th><th scope="col">Evidence</th></tr>
+          </thead>
+          <tbody>
+            {freeGoodsLines(sm).map((l) => (
+              <tr key={l.key}>
+                <td data-label="C&F"><div>{l.code ? <>{l.name} <span className="muted small">{l.code}</span></> : <b>{l.name}</b>}</div></td>
+                <td data-label="Primary" className="r"><Money value={l.primary} /></td>
+                <td data-label="Free goods" className="r"><Money value={l.free} /></td>
+                <td data-label="%" className="r num">{l.pct.toFixed(2)}%</td>
+                <td data-label={`Against the ${sm.cap_pct}% cap`}><div>
+                  <CapMeter pct={l.pct} cap={sm.cap_pct} />
+                  {l.marker && <span className="badge info">{l.marker}</span>}
+                </div></td>
+                <td data-label="Evidence"><div>
+                  {l.evidence.length
+                    ? l.evidence.map((e, i) => <EvidenceDrawer key={i} items={[e]} label={FREE_GOODS_EVIDENCE[i] ?? 'Rows'} />)
+                    : <span className="muted small">All six C&amp;Fs together</span>}
+                </div></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p className="muted small">{capNote(sm.cap_pct)}</p>
+      </div>
+
+      <div className="card">
         <h2>Not checked by this tool</h2>
         <ul className="plain">
           {d.not_checked.map((n) => (
@@ -121,6 +177,15 @@ export default function Schemes() {
         </table>
       </div>
     </section>
+  );
+}
+
+// One scale for every free-goods bar on the page: 0 to 1.5 x cap, with the cap marked.
+function CapMeter({ pct, cap }: { pct: number; cap: number }) {
+  return (
+    <span className="meter" role="img" aria-label={`${pct}% on a bar to ${cap * 1.5}%, cap marked at ${cap}%`}>
+      <span style={{ width: `${barWidth(pct, cap)}%` }} /><i style={{ left: `${barWidth(cap, cap)}%` }} />
+    </span>
   );
 }
 

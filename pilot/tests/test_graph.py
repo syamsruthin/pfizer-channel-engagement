@@ -257,6 +257,46 @@ def test_scheme_view_claims_only_what_it_checked(monkeypatch):
     assert "secondary" not in moq["why"]                          # the minimum order is on primary purchases
 
 
+def test_scheme_free_goods_by_cnf_splits_the_national_figure(monkeypatch):
+    """POL 4.4 caps the whole portfolio; the split by C&F is information only and changes nothing else in the view."""
+    use(monkeypatch, fake_reader([]))
+    s = g.run(view="scheme")["summary"]
+    by = s["free_goods_by_cnf"]
+    assert [c["cnf_code"] for c in by] == ["CF-E01", "CF-N01", "CF-N02", "CF-S01", "CF-S02", "CF-W01"]
+    # six rounded parts against one rounded total: at most 6 x 0.5 + 0.5 rupees apart
+    assert abs(sum(c["primary_inr"] for c in by) - s["primary_last_quarter_inr"]) <= 3
+    assert abs(sum(c["free_goods_inr"] for c in by) - s["free_goods_last_quarter_inr"]) <= 3
+    pct = {c["cnf_code"]: c["free_goods_pct"] for c in by}
+    assert pct == {"CF-E01": 3.50, "CF-N01": 3.06, "CF-N02": 2.40, "CF-S01": 2.59, "CF-S02": 1.98, "CF-W01": 3.40}
+    assert {c["cnf_code"] for c in by if c["above_cap_rate"]} == {"CF-E01", "CF-W01", "CF-N01"}
+    assert all(c["above_cap_rate"] == (c["free_goods_pct"] > C.SCHEME_CAP_PCT) for c in by)   # strictly above: 3.00 is not marked
+    # evidence: that C&F's lines with free goods, then all its lines in the window (the drawer lists the first 12 rows)
+    ps = D.table("primary_sales"); win = ps[(ps.invoice_date >= "2026-07-01") & (ps.invoice_date <= "2026-09-30")]
+    for c in by:
+        mine = win[win.cnf_code == c["cnf_code"]]
+        free_rows, all_rows = sorted(mine[mine.free_qty > 0].src_row), sorted(mine.src_row)
+        ev_free, ev_all = c["evidence"]
+        assert ev_free["file"] == ev_all["file"] == "primary_sales.csv"
+        assert (ev_free["row_count"], ev_free["rows"]) == (len(free_rows), free_rows[:12]) and ev_free["values"] == {"free_goods_inr": c["free_goods_inr"]}
+        assert (ev_all["row_count"], ev_all["rows"]) == (len(all_rows), all_rows[:12]) and ev_all["values"] == {"primary_inr": c["primary_inr"]}
+    assert (s["free_goods_window_from"], s["free_goods_window_to"]) == ("2026-07-01", "2026-09-30")
+    # the national figure, the pairs and the recommendations are as before this split was added
+    assert s["free_goods_pct"] == 2.82 and s["primary_last_quarter_inr"] == 502791448 and s["free_goods_last_quarter_inr"] == 14164302
+    assert (s["pairs"], s["leave_out"]) == (90, 55)
+    one = g.run(view="scheme", cnf_code="CF-E01")["summary"]
+    assert one["free_goods_by_cnf"] == by and (one["pairs"], one["leave_out"]) == (15, 13)   # the C&F filter does not apply here
+
+
+def test_free_goods_flag_is_strictly_above_the_cap_from_config(monkeypatch):
+    from agent import views as V
+    assert V.above_cap(3.00, 3.0) is False and V.above_cap(3.01, 3.0) is True and V.above_cap(2.99, 3.0) is False
+    flagged = lambda: {c["cnf_code"] for c in V.scheme_outlook()["summary"]["free_goods_by_cnf"] if c["above_cap_rate"]}
+    monkeypatch.setattr(C, "SCHEME_CAP_PCT", 3.1)
+    assert flagged() == {"CF-E01", "CF-W01"}                                  # Gurugram's 3.06 is no longer above
+    monkeypatch.setattr(C, "SCHEME_CAP_PCT", 2.5)
+    assert flagged() == {"CF-E01", "CF-N01", "CF-S01", "CF-W01"}              # Chennai's 2.59 now is
+
+
 def test_api_routes(monkeypatch):
     use(monkeypatch, fake_reader([LINE]))
     c = TestClient(app)

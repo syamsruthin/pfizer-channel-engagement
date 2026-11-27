@@ -51,6 +51,16 @@ export type SchemeRow = {
   evidence: Evidence[];
 };
 
+// One C&F's share of the quarter's free goods (information only: the POL 4.4 cap is on the whole portfolio).
+export type FreeGoodsByCnf = {
+  cnf_code: string;
+  primary_inr: number;
+  free_goods_inr: number;
+  free_goods_pct: number;
+  above_cap_rate: boolean;
+  evidence: Evidence[];
+};
+
 export type SchemeResult = RunCommon & {
   view: 'scheme';
   as_of: string;
@@ -59,8 +69,13 @@ export type SchemeResult = RunCommon & {
     leave_out: number;
     expected_return_inr: number;
     extra_from_scheme_inr: number;
+    free_goods_last_quarter_inr: number;
+    primary_last_quarter_inr: number;
     free_goods_pct: number;
     cap_pct: number;
+    free_goods_window_from: string;     // ISO date, first day of the quarter
+    free_goods_window_to: string;       // ISO date, last invoice date in it
+    free_goods_by_cnf: FreeGoodsByCnf[];
   };
   not_checked: { test: string; clause: string; why: string }[];
   rate_table: { months_left: string; on_scheme: boolean; return_pct: number; invoice_lines: number }[];

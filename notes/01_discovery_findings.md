@@ -472,3 +472,42 @@ Own pandas code (same cleaning as `load.py`: 93,063 sales rows, 4,503 claims), a
 - **CBIC Circular 72/46/2018-GST, para 3** (re-read at source 26 Nov 2026): a return of time-expired medicines may be treated as a fresh supply with an invoice, or settled by a credit note under s.34. Pfizer's policy uses the credit note (CO-POL-014 §5.6–5.7). Replaces the shorter "each return is settled by a credit note" wording used earlier (still in both discovery notes and the steering deck, D399).
 - **Check set:** 10 of 20 hand answers now independently agreed (EML-007 re-agreed by the verifier: K23O0830 not in `batch_master.csv`; the likely K2300830 was supplied to STK0148 at sales rows 459, 3891, 7211).
 - **Voice notes:** six recordings, four WhatsApp voice messages and two call recordings; languages include Punjabi (AUD-20261001-WA0004).
+
+## Added 27 Nov 2026: return rates by product (verifier, pooling check)
+Question from the user: the Scheme outlook's "Expected back" uses return rates pooled over all SKUs (`views.return_rates()` groups by shelf-life band × scheme only). Does per-SKU history differ?
+- **Baseline reproduced exactly:** all 10 band × scheme cells match `views.return_rates()` (rates and line counts); base 25,135 matured lines, none under 6 months. Expected back ₹24,30,719 and because of scheme ₹18,80,655 reproduced.
+- **Tier A on scheme: pooling is sound.** Ratio of actual to pooled-expected (controls for band mix) 0.94–1.06 per SKU, each on 205–400 stockist-batches.
+- **Tier B on scheme is thin** (78–116 stockist-batches): PFL1302 1.30× and PFL1004 1.24× are within noise; PFL1401 0.59× (90% interval 0.43–0.79) is genuinely low.
+- **Off-scheme baseline is diluted by the 10 non-scheme SKUs** (the one real pooling effect). 7 of 10 return below 0.67× pooled (PFL1204 0.16, PFL1404 0.17, PFL1402 0.24, PFL1403 0.26, PFL1203 0.34, PFL1507 0.34, PFL1205 0.66), intervals exclude 1. They are 12.9% / 37.3% / 50.6% of off-scheme value in the 12–15 / 15–18 / >18 bands. Off-scheme rate for scheme SKUs alone: 12–15 3.67% (pooled 3.3%), 15–18 2.04% (pooled 1.5%), >18 0.74% (pooled 0.7%). Effect: "because of the scheme" overstated by about ₹54k (2.9%).
+- **Per-SKU rates where a cell has ≥30 lines and ≥10 stockist-batches, pooled otherwise:** expected back ₹25,04,045 (+3.0%), because of scheme ₹19,74,031 (+5.0%). Driven by PFL1004 >18 on scheme (9.2% on 57 lines; interval 4.5–16.4% overlaps pooled 5.6%, 4.1–7.3%), so not shown to be real.
+- **Scheme-SKU-only pooling:** expected back unchanged; because of scheme ₹18,27,044 (−₹53,611).
+- **Rates with no product history behind them:** PFL1201 has no matured batch (earliest expiry 31 Oct 2026); its ₹2,38,481 expected back is pooled rates only. PFL1401 (about ₹7.0 lakh of ₹24.3 lakh) has no on-scheme lines in the >18 band, so uses pooled 5.6%; its overall on-scheme ratio of 0.59 suggests an overstatement that cannot be sized.
+- **Recommendations unchanged:** leave-out / no-objection uses only stock and the 60% rule (CO-POL-014 §7.1); still 49 no stock, 6 short shelf life, 35 no objection. Only reason-text rate that would move: PFL1103 at CF-E01, 10.5% → 10.6%.
+- Source: `primary_sales.csv`, `expiry_claims.csv`, `batch_master.csv` via the pilot's cleaned `D.table`. Method as `views.return_rates()`; stockist-batch cluster bootstrap, 2,000 resamples, seed 7, 5th–95th percentiles. Scripts: throwaway, session scratchpad (`pooling.py`, `pooling2.py`), not saved to the project. Not computed: per-SKU rates with a scheme-SKU-only fallback.
+
+## Added 27 Nov 2026: free goods by C&F, Jul–Sep 2026 (verifier, re-derived from the raw CSV)
+
+The policy cap (CO-POL-014 §4.4, PDF p.2) is national: "3% of the quarter's primary sales value of the portfolio". A C&F above 3% on its own breaks no rule; the split shows where the free goods went.
+
+| C&F | Primary ₹ | Free goods ₹ | % | Rows with free goods | Rows in window |
+|---|---|---|---|---|---|
+| CF-E01 Kolkata | 7,48,89,525 | 26,19,617 | 3.4980 | 174 | 1,515 |
+| CF-N01 Gurugram | 9,31,61,911 | 28,47,308 | 3.0563 | 139 | 1,554 |
+| CF-N02 Lucknow | 9,43,81,798 | 22,62,646 | 2.3973 | 124 | 1,844 |
+| CF-S01 Chennai | 8,73,85,320 | 22,65,076 | 2.5921 | 126 | 1,479 |
+| CF-S02 Hyderabad | 7,28,32,567 | 14,41,363 | 1.9790 | 129 | 1,561 |
+| CF-W01 Bhiwandi | 8,01,40,327 | 27,28,293 | 3.4044 | 168 | 1,581 |
+| National | 50,27,91,448 | 1,41,64,302 | 2.8171 | 860 | 9,534 |
+
+- **Method:**
+  - Source: `data-pack/data/primary_sales.csv`, lines 84211–93810, invoice dates 1 Jul – 30 Sep 2026.
+  - Formula: Σ free_qty × pts_inr ÷ Σ net_value_inr.
+  - Exact repeated rows removed: 66 in the window, 9,600 → 9,534.
+  - Three day-first date formats; commas removed from 468 net values in the window.
+  - Verifier's own pandas code, matching the pilot to the rupee.
+- **Three C&Fs are above 3% on their own** (Kolkata, Bhiwandi, Gurugram). Without removing repeats the figures are E01 3.48, N01 3.09, N02 2.40, S01 2.59, S02 2.00, W01 3.43, national 2.83; the same three are above.
+- **When the free goods were given:** all 860 free-goods rows carry QS-FY27Q2-A or QS-FY27Q2-B (430 each) and are dated 24–30 Sep 2026.
+- **Cancelled lines:** 960 rows in the window have net value 0. All are cancelled lines (no batch, 0 invoiced).
+- **Duplicate count:** the verifier's exact-text count is 745, the pilot's 746. The extra is line 25052, a twin of 25051 that differs only in scheme_code "-" against blank. It is dated 23-12-2024, outside the window.
+- **Context:** the national figure was 3.19% (Jan–Mar 2026) and 3.69% (Apr–Jun 2026), above the cap (§7.1 above).
+- Script: verifier scratch `fg.py` (session scratchpad, not saved to `discovery/`).

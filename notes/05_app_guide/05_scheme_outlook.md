@@ -11,7 +11,7 @@ Before the next quarter-end scheme circular, it answers three questions for the 
 C&Fs (90 product–C&F pairs):
 1. **Which pairs should be left out of the scheme?** No stock to fill it, or the stock that would ship is too short-dated.
 2. **How much is expected to come back as expiry claims**, and how much of that is because of the scheme?
-3. **Are free goods inside the 3% cap?**
+3. **Are free goods inside the 3% cap?** The cap is national; a card further down shows how the free goods split by C&F.
 
 Green ✓ = no objection on stock or shelf life. Red ✕ = leave out. Click a cell for the reason and its rows.
 
@@ -37,11 +37,13 @@ Values below are the pilot's output on the extracts to 30 Sep 2026, checked by t
 - **"Because of the scheme"** = the same shipment priced at the on-scheme return rate minus the no-scheme rate. It is the extra return the scheme itself causes.
 - Assumption to state if asked: each pair ships last window's volume (minimum 1 pack), oldest expiry first.
 
-### 3. "2.82% free goods as a share of primary last quarter, cap 3% (CO-POL-014 §4.4)", with a bar
+### 3. "2.82% free goods as a share of primary, 01 Jul 2026 – 30 Sep 2026, cap 3% (CO-POL-014 §4.4)", with a bar
 
-- Free packs × PTS ÷ net primary sales value, whole portfolio, **Jul–Sep 2026** (₹1,41,64,302 ÷ ₹50,27,91,448).
-- The bar shows how full the cap is: 2.82 of 3 ≈ 94%. Above 3% needs the CFO's approval.
-- Say: "Last quarter used 94% of the free-goods cap, so there is little room for a bigger scheme without the CFO."
+- Free packs × PTS ÷ net primary sales value, whole portfolio, **Jul–Sep 2026** (₹1,41,64,302 ÷ ₹50,27,91,448). The dates come from the API (`free_goods_window_from` / `_to`), not typed in.
+- **The cap is national.** Policy §4.4: "3% of the quarter's primary sales value of the portfolio". Above 3% needs the CFO's approval (§4.3).
+- **The bar (changed 27 Nov 2026, D440):** it runs from 0 to 4.5% (1.5 × the cap), with a dark mark at 3%. 2.82% fills about 63% of the bar and stops just short of the mark. Before 27 Nov the bar ran 0–3% and showed "2.82 of 3 ≈ 94%". It was changed so that this bar and the by-C&F bars below use one scale.
+- "By C&F below" points to the card further down.
+- Say: "Last quarter free goods were 2.82% against a 3% cap, just under the line, so there is little room for a bigger scheme without the CFO."
 
 ## The grid: "By product and C&F"
 
@@ -81,6 +83,34 @@ The two kinds of reason you will read:
 - No stock: *"No stock at this C&F on 30 Sep 2026. In the last scheme window orders worth INR 956,831 were cancelled unsupplied."* (Kolkata, Azithromycin; INR 956,831 = ₹9,56,831, see the note on server sentences in 02). The cancelled value is the sales lost last time for lack of stock.
 - Short-dated: *"The batch that ships first (H2500465) has 10.0 months left, 42% of shelf life. Below 60% a stockist may refuse it, and stock sold this short-dated on a scheme has come back at 10.5%."* (Kolkata, Cefpodoxime; 10.5% is the 9–12 months, on-scheme rate in the table below)
 - No objection: *"Stock on hand, first batch has 13.0 months left (72% of shelf life). Expected back: 6.2% of what ships."* (Kolkata, Vitamin B-complex with zinc: 42,557 packs on hand, 33,991 in the last window.)
+
+## "Free goods by C&F, 01 Jul 2026 – 30 Sep 2026" (added 27 Nov 2026, D417–D446)
+
+**What it is:** the national 2.82% split across the six C&Fs, for information only. The cap is national, so this card gives no ✓/✕ and changes no recommendation. It shows **where** the free goods went.
+
+| C&F (grid order) | Primary | Free goods | % | Marker |
+|---|---|---|---|---|
+| Gurugram CF-N01 | ₹9,31,61,911 | ₹28,47,308 | 3.06% | above 3% on its own |
+| Lucknow CF-N02 | ₹9,43,81,798 | ₹22,62,646 | 2.40% | |
+| Kolkata CF-E01 | ₹7,48,89,525 | ₹26,19,617 | 3.50% | above 3% on its own |
+| Bhiwandi CF-W01 | ₹8,01,40,327 | ₹27,28,293 | 3.40% | above 3% on its own |
+| Chennai CF-S01 | ₹8,73,85,320 | ₹22,65,076 | 2.59% | |
+| Hyderabad CF-S02 | ₹7,28,32,567 | ₹14,41,363 | 1.98% | |
+| All India | ₹50,27,91,448 | ₹1,41,64,302 | 2.82% | (never marked) |
+
+The screen shows these figures in short form (₹9.3 cr, ₹28.5 L and so on); hover for the exact value. The verifier re-derived them from the raw CSV on 27 Nov 2026 (`notes/01`, "Added 27 Nov 2026: free goods by C&F").
+
+- **Same formula and window as the national figure**, so the six C&Fs add up to All India. Free goods are within ₹1 of the national total, because of rounding.
+- **Marker "above 3% on its own":** shown when the C&F's rounded % is strictly above `config.SCHEME_CAP_PCT`. It uses a neutral grey-blue badge, deliberately not amber or red: it is not a breach and asks no one to act.
+- **Bar:** the same scale as the KPI (0–4.5%, dark mark at 3%).
+- **Rows (two drawers per C&F):** "Rows with free goods" (for example 139 rows for Gurugram) and "All rows in the window" (1,554 for Gurugram), both in `primary_sales.csv`. All India says "All six C&Fs together".
+- Line under the table: *"The 3% cap applies to the whole portfolio (CO-POL-014 §4.4), not to each C&F. A C&F above it is not a breach; this shows where the free goods went."*
+- **Facts behind it:** every free-goods row in the quarter is on the September scheme (QS-FY27Q2-A or B), dated 24–30 Sep 2026.
+- **Likely questions:**
+  - *"Is Kolkata breaking the rule?"* No. The rule is one national budget. Kolkata simply got more than its share.
+  - *"So what?"* Kolkata also holds the stock that is not moving (Stock at risk tab). Free goods concentrated there are worth a look. But we have **not** shown that a C&F's share of free goods predicts its returns, so we do not claim it (D38).
+  - *"Why was the quarter under 3% when the draft circular planned ~4.1%?"* Most scheme orders could not be filled (₹9.78 cr of Tier A/B lines cancelled 22–30 Sep), so their free packs never shipped. This is our reading, not a measured cause.
+  - *"What if the cap were 2.5%?"* Chennai would also be above it on its own; at 3.1%, Gurugram would drop off (from the test that changes the cap).
 
 ## "Not checked by this tool"
 
@@ -128,5 +158,6 @@ Limits to know (verifier, 16 Nov 2026):
 
 > "Before you sign the circular: 55 of the 90 product–C&F pairs should not be on it, 49 because the C&F has no stock and
 > 6 because what would ship is too short-dated. If the remaining stock ships like last quarter, about ₹24 lakh is expected
-> back as expiry claims, ₹19 lakh of it because of the scheme. Free goods are at 2.82% against a 3% cap. Two scheme rules
+> back as expiry claims, ₹19 lakh of it because of the scheme. Free goods are at 2.82% against a 3% cap. The cap is
+> national, but three C&Fs — Kolkata, Bhiwandi and Gurugram — are above 3% on their own. Two scheme rules
 > we cannot check from these extracts are listed on the screen."

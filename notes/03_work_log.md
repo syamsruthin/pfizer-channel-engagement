@@ -2384,3 +2384,236 @@ Fixes made by the main session the same day: (1)–(15), (17), (18) on the slide
 
 ## 26 Nov 2026 — User: "commit and push to main"
 - Created branch `panel-deck-2026-11-26` from `main` (branch before committing on the default branch, as on 24 and 26 Nov) and committed everything outstanding as one commit, because the notes files mix entries from several pieces of work: the panel deck from the FDE template (D389–D396), the verifier's fixes to it (D397–D399), the same fixes carried into the notes and steering deck (D400–D401), the .pptx export (D402) and the alignment of the notes with the deck (D403–D406). Includes the new `artifacts/panel_deck/` and `artifacts/Project Sankalp Panel deck.pptx`. Also includes the earlier work-log entry on the 91% derivation walk-through, which was uncommitted at the start of this session. Then fast-forwarded `main` to the branch and pushed both to `origin`. `demo_prep/` is git-ignored, so its 26 Nov edits are not in the commit.
+
+## 26 Nov 2026 — User: "If the actual return number is greater than the whole scheme quantity how it is handled? Are we having any cap?"
+- Read the code: the only cap is at **all packs supplied to that stockist of that batch** (scheme + normal, free packs included): `06_schemes.py` line 24 (`min(claimed, supplied)`, feeds the return-rate table and Block 1) and `12_scheme_excess_matched.py` line 57 (`claimed.clip(upper=tot)`, Block 2). There is **no cap at the scheme quantity**, and the 12-month claim base behind the 91% and the ₹ conversion (`09_final_sizing.py`, `12` lines 14–16) is not capped at all.
+- Throwaway query (not saved, not verified), matured Tier A/B stockist-batches bought on scheme: 3,386, of which 1,540 have a claim; 41 have claims above the scheme packs (claims there ₹0.59 cr), 26 of them above all packs supplied (₹1.79 lakh removed by the cap; ₹1.81 lakh across all 32 matured over-claimed stockist-batches). In the 12-month base (₹4.943 cr), 17 claims carry the R5 over-quantity flag, with ₹0.69 lakh above packs supplied, about 0.14% of the base.
+- Decision not taken: whether to cap the 12-month base at supply. Effect under ₹1 lakh, so the published figures do not move at the precision quoted; recorded here as a known gap, not changed.
+
+## 26 Nov 2026 — User: "create one ipynb file in demo_prep … how each and every number is derived … cheatsheet and demo_story … simple examples" (D407–D412)
+- Main session planned the work and the coder built `demo_prep/08_how_every_number_is_derived.ipynb`. It ran top to bottom with `jupyter nbconvert --execute --inplace` without errors in about 7 s, and the outputs are saved in the file. `pilot/` and `discovery/` were not changed.
+- Result over 128 numbers: 109 reproduce, 16 come from documents, 3 do not match.
+  - (1) "Matches the QBR in all five quarters": 4 of 5 match exactly. Q1 FY27 fill is 90.848%, which rounds to 90.8, while the QBR prints 90.9. All 5 match within 0.1 point, so the story's "90.85% against 90.9%" holds.
+  - (2) Key table, 12–15 months not on scheme: the data gives 3.349%, so 3.3%, not the 3.4% stated (D1).
+  - (3) "Scheme adds 4–5 points at every level": the gaps are 2.2, 3.9, 3.4, 4.3 and 4.9 points (D2).
+  - Items (2) and (3) were already corrected in the notes, but `demo_prep/03_demo_story.md` Part 4 still had the old wording.
+- New figures shown along the way:
+  - ₹8.5 cr re-derived: ₹8.479 cr on a base of ₹156.27 cr, of which ₹88.84 cr is on scheme lines. Including stock not bought on scheme, it is ₹10.19 cr.
+  - Gurpreet's monthly packs, Oct 2025 to Sep 2026: 0, 686, 403, 418, 608, 1,070, 226, 550, 1,064, 459, 551, 1,148.
+  - Back-test bands: before stock 12.3/15.8/12.5/16.1/0% (the 0% band is one purchase); after stock 13.0/17.2/13.9/12.5/16.2/12.6%; by amount bought 13.4/14.8/14.3/11.5/18.4%.
+  - Fill gap from not removing free packs: about 1 point in FY25 Q1–Q2, 4.0–4.2 from FY25 Q3 to FY26 Q1, 2.2–3.3 later.
+  - Kolkata frozen lots by therapy area (₹ lakh): Gastro 18.0, Cardio-metabolic 17.4, Pain and inflammation 16.9, Respiratory 3.0, Anti-infectives 2.4, CNS 2.2.
+  - No matured line has under 6 months of shelf life left, so the key table has five bands.
+- Found: `discovery/10_scheme_backtest.py` fails on a fresh checkout until `04` and `05` have written `discovery/out/claims_checked.pkl`. This is a run-order issue, not a bug, and was not changed.
+- Dead ends, all in the coder's first runs and corrected:
+  - Gurpreet's range was first checked over all months except September (0–1,070).
+  - The back-test was first checked including the months-bought cut (0–18.4%).
+  - The key table was first built with six bands.
+  - The therapy area was first matched on "Pain" instead of the master's "Pain and inflammation".
+- Build aid, not kept: a generator script in the session scratchpad (nbformat).
+- **Verifier check of the notebook** (read-only). It used its own loader and re-derived about 40 figures from the raw files. It re-ran the notebook into a scratch copy and got the same outputs. It checked 12 document citations against the PDFs and transcripts, and ran the pilot with sockets blocked (0 network attempts, 0 model calls, 20 of 20). It confirmed the coder's 3 mismatches.
+  - New findings:
+    - Kolkata FEFO is 28.0–53.6% when counted by batch. The story still said 51–67%, which D7/D368 had replaced.
+    - Action row 4 paired the 37 lots on the 30 Sep list with the ₹59.9 lakh of the 31 Aug list. The Sep list starts on 1 Mar 2027.
+    - Tapasi names cardio and pain only.
+    - "100%-or-nothing" comes from Kiran's voice note AUD-20261003-WA0011 line 13, not from the QBR.
+    - §5.6 is a check for an earlier claim, not a ban on repeat claims.
+    - The model note is "two or three sentences".
+    - The ₹0.6 cr basis is weak; plausible range ₹0.3–1.0 cr.
+    - The strict ₹21–23 lakh is ₹21.2–21.9 lakh.
+    - Four notebook checks always passed.
+    - Several notebook text slips: 0.64% vs 1.18%, "four windows", "seven measures", and two toy examples.
+    - About 15 document claims were missing from the summary table.
+  - Not verified: the voice-note transcripts against the audio; 16 of the 20 check-set answers were not re-agreed by hand.
+- The main session applied the already-decided corrections to `demo_prep/` md files (D413) and left D414 open for the user. Notebook fixes for items 1–14 of the verifier's list were sent back to the coder.
+- **Coder applied the verifier's 14 notebook fixes (D415).** The re-run gives 113 ✓, 27 document, 4 ✗. The four ✗ are: QBR exact 4 of 5; 3.4% against 3.349%; "4–5 points"; the replaced "51–67%". All four are fixed in the md files (D413).
+- New figures:
+  - Kolkata FEFO by batch total, Apr–Sep 2026: 43.8, 28.9, 28.0, 53.6, 44.4, 35.4%. Every other C&F is 0%.
+  - Average days to credit note by credit-note quarter, FY25 Q1 to FY27 Q2: 35.3, 38.7, 44.7, 44.1, 47.3, 45.6, 44.0, 45.2, 45.7, 47.6. The policy is never met.
+  - Amox-Clav at Lucknow, Sep 2026: 22,651 shipped including 1,741 free.
+  - Back-test purchases by window: 1,083, 483, 170, 0.
+  - The 30 Sep Kolkata list starts 1 Mar 2027 (E2520531).
+- Dead end: the ₹21–23 lakh note was first hard-coded as "21.2–21.9". It was replaced by values computed in the cell (21.84 unrounded).
+- No second verifier pass on these fixes: they apply the verifier's own findings and add no new headline figure.
+
+## 27 Nov 2026 — User: "Give me excalidraw for langgraph that we have in here in this application"
+- No new drawing made: `artifacts/diagrams/langgraph_graph.excalidraw` (and `.svg`) already exist from 26 Nov (D384, commit f8fade5).
+- Checked it is still current. The last change to `pilot/agent/graph.py` (bfae226) is older than the diagram commit. Rendered the SVG and compared it edge by edge with `graph.py`. It shows 10 nodes and 3 routing functions (`route`, `after_read`, `after_form`); `route` has 6 targets (email → `read_email`, stored reading → `use_stored_form`, claim number → `claim_status`, `scheme`, `stock`, no known view → `not_a_claim`); `after_read` goes to `verify_form` or `reader_failed`; `after_form` goes to `check_lines`, `claim_status` or `not_a_claim`; six nodes go into `explain`, then END. The dashed (template-only) lines from `scheme` and `stock` match `explain`. Everything matches.
+- Nothing changed in `pilot/`, `discovery/` or `artifacts/`.
+
+## 27 Nov 2026 — User: how the Scheme outlook works without stockist stock; how "expected back" is computed; pooled or per-SKU?
+- Explained from `notes/05_app_guide/05_scheme_outlook.md` and `pilot/agent/views.py`: the screen checks Pfizer's side (C&F stock, shelf life of what ships first, expected expiry returns, free-goods cap); the stockist 2.5-month stock norm (CO-POL-014 §4.5) is listed as not checked. Expected back = packs that would ship (last scheme window, oldest batch first) × PTS × return rate for the batch's band; "because of the scheme" = on-scheme minus no-scheme rate on the same packs.
+- Found: return rates are pooled over all SKUs (band × scheme only). Reason for not splitting by SKU is not in the decision log (D73 records only why band and scheme). Logged as D416, open.
+- **Verifier, pooling check** (read-only, throwaway scripts in the session scratchpad):
+  - PASS: rebuilt all 10 rate cells and the ₹24,30,719 / ₹18,80,655 totals exactly.
+  - Per-SKU rates (≥30 lines and ≥10 stockist-batches, else pooled): ₹25,04,045 (+3.0%) / ₹19,74,031 (+5.0%), mostly PFL1004 >18 on scheme, within noise.
+  - Real effect: non-scheme SKUs dilute the off-scheme baseline; scheme-SKU-only pooling gives because of scheme ₹18,27,044 (−₹53,611).
+  - Recommendations unchanged (49 / 6 / 35).
+  - Side findings: PFL1201 has no matured history (₹2,38,481 on pooled rates only); PFL1401 >18 on scheme uses pooled 5.6% though its on-scheme ratio is 0.59; CF-E01 PFL1201 leave-out reason calls a 21.0-month batch "this short-dated" (wording); the headline includes the 6 shelf-life leave-outs (₹4,78,714) — already by design and stated on screen and in `notes/05_app_guide/05`.
+  - Not verified: per-SKU rates combined with a scheme-SKU-only fallback.
+- Full figures in `notes/01_discovery_findings.md`, "Added 27 Nov 2026". Nothing changed in `pilot/` or `discovery/`.
+
+## 27 Nov 2026 — User: "Give me clear flow to read here" → "Show me step wise run and outputs at each step here for a sample"
+- Explained the graph flow in chat, node by node, from `pilot/agent/graph.py`.
+- Ran a throwaway, read-only script (session scratchpad, not saved to `pilot/`). It calls `graph.stream(stream_mode="updates")` with tracing off on EML-009, using its saved reading from `data/email_readings.json` and `template_only=True`, the same settings as the inbox. No model call.
+- Looked at four candidate emails first: EML-002 APPROVE (3 lines, ₹38,966.80); EML-009 REJECT (lines APPROVE + REJECT, ₹79,412.80); EML-013 NEEDS A PERSON (APPROVE + PERSON, ₹4,684.80); EML-003 NEEDS A PERSON (2 × PERSON, ₹57,089.00). Picked EML-009 because it shows that the worst line sets the email's answer.
+- EML-009 path: `route` → `use_stored_form` → `after_read` → `verify_form` (nothing dropped, `outer_units` false) → `after_form` → `check_lines` → `explain` (template) → END.
+  - Line 1 (Glimepiride 2, M2350688, 529 packs) is APPROVE at ₹33,221.20.
+  - Line 2 (Panto 40, D2440121, 468 packs) is REJECT. The claim date of 05 Oct 2026 is 188 days after the 31 Mar 2026 expiry, and the window closed 29 Jun 2026 (CO-POL-014 §5.2).
+  - The email total is ₹79,412.80.
+- Not run: the live model path (`read_email` and the model note in `explain`). It needs an API key and would send the email to the model provider.
+
+## 27 Nov 2026 — User: "No stock at this C&F on 30 Sep 2026. In the last scheme window orders worth INR 2,362,632 were cancelled unsupplied. What does this mean in scheme page?"
+- The sentence is built in `pilot/agent/views.py` `scheme_outlook` (no-stock branch, clause SC-AGR-CF-003 Sch 2 §2.4).
+- Found the cell with a read-only query: CF-N01 Gurugram × PFL1103 Methylcobalamin 1500 mcg tablets (Tier A).
+  - Stock on 30 Sep 2026: 0 packs (cnf_stock_snapshot row 4604). Month-end stock was 0, 0, 1,461, 0 for Jun to Sep.
+  - Cancelled lines from 22 Sep 2026: 21 lines (blank batch, 0 invoiced) from 16 stockists, 24,257 packs at PTS ₹97.40 = ₹23,62,631.80. Rows 91672–93582.
+  - 16 of the 21 lines carry scheme code QS-FY27Q2-A; 5 have none (1,494 packs, ₹1,45,515.60). The code counts every cancelled line dated in the window, not only scheme-coded ones.
+  - One line in the window was supplied: row 93577, 659 packs, batch F2610306, no scheme code.
+- Explained in chat. No change to code or notes beyond this entry.
+
+## 27 Nov 2026 — User: "explain me cap 3% rule"
+- Explained in chat from existing sources only; no new query and no new numbers:
+  - the rule: CO-POL-014 §4.4, with §4.3 for approval (summarised in `notes/00` §6);
+  - the setting: `pilot/config.py` `SCHEME_CAP_PCT = 3.0`;
+  - the calculation: `pilot/agent/views.py` `scheme_outlook`;
+  - the quarter history: `notes/01` §7.1 and F6;
+  - the emails: `notes/00` §8 (21 Aug draft at ~4.1%; 25 Aug "Approved, last time").
+- Worked example given in chat, my own arithmetic: under a 10+2 scheme the free goods are 20% of that line's billed value, so staying within 3% allows at most 15% of a quarter's primary to be sold on 10+2.
+- Inference, not verified: FY27 Q2 came in at 2.817%, under the cap, although the draft expected ~4.1%. Likely cause: ₹9.78 cr of Tier A/B order lines went unsupplied on 22–30 Sep (F6), so their free packs never shipped. No script splits planned from actual free goods by cause.
+
+## 27 Nov 2026 — User: "How can the cap works without knowledge of stockist secondary sales?"
+- Explained in chat from existing notes; no new query and no new numbers.
+  - The 3% cap (§4.4) is measured on primary sales and free goods at PTS. Both are Pfizer's own invoices (`primary_sales.csv`), so it needs no secondary sales.
+  - The rule that does need secondary sales is the §4.5 stock norm (2.5 months of average secondary). It cannot be enforced as written, because there are no secondary sales statements (`notes/00` §6, item 7 of §13). The pilot lists it under "not checked" (D87).
+  - Estimating stockist stock from primary sales was tried and dropped: the back-test of 1,736 scheme purchases was flat at 12–17% (D38).
+  - What the cap cannot see: whether free goods sell through to chemists. Expiry claims arrive months later as the signal; the pilot's per-C&F return-rate lookup is the stand-in.
+
+## 27 Nov 2026 — User: "In 3 months Pfizer sells about ₹50 crore … is this at C&F level?"
+- Answer: no. The ₹50.28 cr and 2.82% cover all six C&Fs together, as the cap does (whole portfolio, by quarter).
+- New read-only query with the pilot loader (`D.table("primary_sales")`), invoices dated Jul–Sep 2026, net_value_inr and free_qty × pts_inr by C&F:
+
+  | C&F | Primary ₹ cr | Free goods ₹ lakh | % |
+  |---|---|---|---|
+  | Kolkata E01 | 7.49 | 26.20 | 3.50 |
+  | Gurugram N01 | 9.32 | 28.47 | 3.06 |
+  | Lucknow N02 | 9.44 | 22.63 | 2.40 |
+  | Chennai S01 | 8.74 | 22.65 | 2.59 |
+  | Hyderabad S02 | 7.28 | 14.41 | 1.98 |
+  | Bhiwandi W01 | 8.01 | 27.28 | 3.40 |
+  | Total | 50.28 | 141.64 | 2.817 |
+
+- The total matches the scheme screen (₹50,27,91,448). Three C&Fs are above 3% on their own; the cap is not applied per C&F.
+- **Not verified by the verifier.** The by-C&F split is new and must be checked before it goes into a note, the deck or the pilot.
+
+## 27 Nov 2026 — User: "So cap is at country level and this can go to any C&Fs which is not a check currently?"
+- Re-read the policy PDF (`data-pack/02_trade_terms_and_returns_policy.pdf`, CO-POL-014 v4.2, p.2):
+  - §4.4: "The value of free goods issued under all schemes in a quarter, at PTS, must not exceed 3% of the quarter's primary sales value of the portfolio."
+  - §4.3: Sales proposes; Commercial Finance checks the cost accrual; the NSM approves; above the cap also needs the CFO.
+- This closes the item in `notes/01` §7.1, "Not verified: the 3% cap was taken from `pilot/config.py`; the clause was not re-read in the PDF". The clause matches `SCHEME_CAP_PCT = 3.0`.
+- Answer given:
+  - Yes, the cap is one national budget across all schemes. The policy sets no limit by C&F, region, product or stockist, so Kolkata at 3.50% on its own is not a breach.
+  - No one checks how free goods are spread, neither the policy's process nor the pilot. The pilot shows last quarter's national % with a bar; it is not a pass/fail and has no split by C&F.
+- Open idea, not decided: show free goods % by C&F on the scheme page. It would need coder, verifier and a decision-log entry. It is not a policy rule, and D38 warns against claiming that spread predicts returns.
+
+## 27 Nov 2026 — User: "Yes, plan it" (free goods by C&F on the scheme page)
+- Read `pilot/agent/views.py` `scheme_outlook`, `web/src/Schemes.tsx`, `web/src/types.ts`, `public/app.js` (classic page) and `pilot/AGENTS.md`.
+- Wrote the slice plan (D417–D424 in the decision log, marked as proposals). Shown to the user in chat; waiting for the go-ahead to send it to the coder.
+- Nothing changed in `pilot/`.
+- 27 Nov 2026, user: "Yes, send to coder". The plan (D417–D424) was handed to the coder with the six expected figures, tests and the definition of done. No commit, no deploy, no edits to `notes/`. Waiting for its report; the verifier runs after.
+
+## 27 Nov 2026 — Coder report: free goods by C&F (D417–D438)
+- Changed:
+  - `pilot/agent/views.py` (`summary.free_goods_by_cnf`)
+  - `tests/test_graph.py` (`test_scheme_free_goods_by_cnf_splits_the_national_figure`)
+  - `web/src/types.ts`, `Schemes.tsx`, `screens.test.ts`, `styles.css`
+  - `public/app/` rebuilt: new untracked assets `index-gmtCgP4d.js` and `index-DmzXKiTN.css` replace `index-CwBD0_OJ.js` and `index-NIveV3gV.css`
+  - `README.md`, `AGENTS.md`
+- Gates: pytest 197 passed (was 196); Vitest 58 passed (was 54); typecheck and build pass; `checks/run_checks.py` 20 of 20. Browser check at 375 px: no sideways scroll; the % cells read 3.50, 3.06, 2.40, 2.59, 1.98, 3.40 and 2.82.
+- Figures the code produces, Jul–Sep 2026 (primary / free goods / %):
+  - E01 74,889,525 / 2,619,617 / 3.50
+  - N01 93,161,911 / 2,847,308 / 3.06
+  - N02 94,381,798 / 2,262,646 / 2.40
+  - S01 87,385,320 / 2,265,076 / 2.59
+  - S02 72,832,567 / 1,441,363 / 1.98
+  - W01 80,140,327 / 2,728,293 / 3.40
+  - National 502,791,448 / 14,164,302 / 2.82
+  - The rounded free-goods parts sum to 14,164,303 (1 rupee rounding); primary sums exactly.
+- Baselines unchanged: pairs 90 / leave_out 55 (all C&Fs); 15 / 13 (CF-E01).
+- Finding: `graph.explain` returns the template for scheme and stock before `_facts` is built, so the new list never reaches the model.
+- Dead ends and corrections:
+  - The first screenshot showed "3.5%" from a cached old bundle; after a reload it showed 3.50%.
+  - A code comment saying "never as a breach" was reworded to "as information only".
+  - An Edit briefly dropped a space (`out =[r`); it was fixed and pytest re-run.
+  - **The coder ran the paid check set twice by accident.** The second run spent model tokens; its cost was not captured. The OpenRouter key came from `pilot/.env`.
+- Not tested: actual DOM rendering in Vitest (no jsdom in the repo). The card was checked by hand in the browser only.
+- Sent to the verifier for an independent re-derivation from `data-pack/data/primary_sales.csv` and a diff review.
+
+## 27 Nov 2026 — Verifier check of free goods by C&F
+- **Passed:**
+  - All six figures, the national figure and the free-goods row counts, re-derived from raw `data-pack` CSV and matching to the rupee (findings `notes/01`, "Added 27 Nov 2026: free goods by C&F").
+  - §4.4 text and the C&F cities match the PDFs.
+  - The window equals the national figure's.
+  - Output is identical to HEAD apart from the new field (no C&F, CF-E01, CF-S02).
+  - `graph.py`, `config.py`, `rules.py` and `public/app.js` are unchanged.
+  - The bundle rebuilds byte-identical.
+  - Gates: pytest 197, typecheck clean, Vitest 58.
+- **Weak points found** (by panel risk):
+  1. The KPI meter (0–3%) and the card bars (0–4.5% with the cap mark at 66.7%) show 2.82% at 94% and 62.7%.
+  2. All India says "sum of the C&Fs above", but the short figures shown do not add up (₹50.2 cr against ₹50.3 cr); free goods mixes lakh and crore.
+  3. The evidence cites only free-goods rows, while `primary_inr` covers every row of that C&F.
+  4. "Last quarter" has no dates.
+  5. The badge is `warn` amber, the same as NEEDS A PERSON; D420 said neutral.
+  6. The card's order (by code) differs from the grid's (CNFS).
+- **Test gaps:** mutation testing showed the new pytest misses ≥ vs >, an unrounded flag, a typed-in 3.0, and wrong evidence rows. Vitest has no DOM, so no markup is tested.
+- **Other:**
+  - D418's "add up exactly" holds only to ₹1 for free goods (14,164,303 against 14,164,302).
+  - AGENTS.md says "its primary_sales rows" (should say "with free goods") and is growing (110 → 118 lines).
+  - Existing weakness: `q0 = month-2` would break if DATA_AS_OF were in January or February.
+- **Not verified:** run_checks 20/20 (not run, as asked); the screen in a browser; the live URL (no deploy).
+- Main session decided a fix round inside the same slice before commit (D439–D446) and sent it to the coder.
+
+## 27 Nov 2026 — Coder fix round: free goods by C&F (D439–D446)
+- Changed:
+  - `views.py`: new `above_cap(pct, cap)`; two evidence items per C&F (rows with free goods; all rows in the window); `free_goods_window_from` / `free_goods_window_to`
+  - `Schemes.tsx`: `CapMeter` used for the KPI and every card row, scale 0 to 1.5 × cap with the mark at 66.67%; `badge info`; "All six C&Fs together"; two labelled evidence drawers; dates from `windowText`, "01 Jul 2026 – 30 Sep 2026"; CNFS order in `freeGoodsLines`
+  - `types.ts`, `test_graph.py`, `screens.test.ts`, `AGENTS.md` (one sentence), `README.md`
+  - Build: `index-DjKrEmRo.js` (new) and `index-DmzXKiTN.css`; old `index-CwBD0_OJ.js` and `index-NIveV3gV.css` removed
+- Gates: pytest 198 (was 197); Vitest 59 (was 58); typecheck and build pass; `run_checks` not run (claim path untouched). Browser check at desktop and 375 px: KPI and All India bars identical at 2.82% (62.67% wide), three neutral badges, dates shown, grid order, no sideways scroll.
+- Rows with free goods / all rows in the window: N01 139/1,554; N02 124/1,844; E01 174/1,515; W01 168/1,581; S01 126/1,479; S02 129/1,561.
+- Cap sensitivity from the new test: at 3.1 the flagged set is {E01, W01}; at 2.5 it is {E01, N01, S01, W01}.
+- Coder's choices:
+  - API order stays by code; the page reorders.
+  - One drawer per evidence item, labelled by position. A single drawer would double-count rows.
+  - The window end is the last invoice date, not a computed quarter end.
+  - The unused `bar` field was removed.
+- Limitation: JSX literals are checked in Vitest as copies, not rendered (no DOM).
+- Sent to the verifier for a focused re-check.
+- Main session updated `notes/05_app_guide/05_scheme_outlook.md`:
+  - question 3 in "How to read it" now says the cap is national;
+  - KPI §3 now has the dates and the new bar scale, and records the old 94% reading as replaced (D440);
+  - new section "Free goods by C&F" with the verified figures, the marker, the bar, the two evidence drawers and likely panel questions;
+  - "How to explain it" gains one sentence on the three C&Fs above 3% on their own.
+- Searched the repo for the old "2.82 of 3 ≈ 94%" wording: no other copy outside the `.claude/worktrees/` copy. Not checked: screenshots of the scheme page inside the deck or `demo_prep/`, which would show the old bar.
+
+## 27 Nov 2026 — Verifier re-check of the fix round (D439–D446): PASS
+- All six fixes confirmed in code:
+  - `badge info` is grey-blue, the same tone as Note and Not a claim;
+  - one `CapMeter`, with 2.82% at 62.67% and the mark at 66.67% in both places;
+  - "All six C&Fs together";
+  - both evidence sets match the verifier's own raw-CSV rows (174/139/124/126/129/168 and 1,515/1,554/1,844/1,479/1,561/1,581, first 12 identical); the window edge is right (raw line 84210 is 30 Jun, 84211 is 1 Jul);
+  - dates come from code; CNFS order.
+- Output is identical to HEAD apart from the three new keys. Gates: pytest 198, typecheck, Vitest 59. The bundle rebuilds byte-identical; old assets are removed.
+- Mutation re-run, now caught: ≥ for >; a typed-in 3.0; wrong evidence rows; all-rows evidence that drops cancelled lines. Still survive (low risk on this data): the flag on the unrounded % (no C&F is within 0.005 of 3%; N01 is 3.0563%), and typed-in window dates.
+- Open:
+  - the cap mark has no visible legend (suggested caption "line = 3% cap; bar to 4.5%");
+  - the evidence drawer prints raw numbers (existing behaviour);
+  - no DOM tests;
+  - `demo_prep/04_app_explained.md:252` still said "bar ~94% full".
+- Not verified: the browser look (code read only); the live URL (no deploy).
+- Main session fixed `demo_prep/04_app_explained.md` (scheme tile row): new bar wording, dates, national cap, and the three C&Fs above 3% on their own, which is not a breach.
+
+## 27 Nov 2026 — User: "Commit as is"
+- The cap-mark caption was not added, by the user's choice. The bar's dark line stays unlabelled on screen and is explained in the app guide.
+- Committed on `main`, not pushed and not deployed. The commit holds the free-goods-by-C&F slice (D417–D446) and the notes from 26–27 Nov that were already uncommitted (D407–D416, the notebook and pooling work-log entries).
+- `demo_prep/` is git-ignored, so the `04_app_explained.md` fix is saved on disk but not in the commit.

@@ -179,8 +179,10 @@ details > summary { cursor: pointer; color: var(--accent); font-size: 14px; }
 .kpis { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin-bottom: 12px; }
 .kpi { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px var(--gap); display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
 .kpi-num { font-size: 1.5rem; font-weight: 700; }
-.meter { display: block; height: 8px; background: var(--bg); border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+.meter { display: block; height: 8px; background: var(--bg); border: 1px solid var(--line); border-radius: 999px; overflow: hidden; position: relative; }
 .meter span { display: block; height: 100%; background: var(--accent); }
+.meter i { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--ink); }   /* the cap mark */
+.meter + .badge { margin-top: 4px; }
 
 /* Scheme matrix: a grid on desktop, a card per product on a phone */
 .legend { display: flex; flex-wrap: wrap; gap: 4px 16px; }
