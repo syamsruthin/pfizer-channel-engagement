@@ -2637,3 +2637,14 @@ Fixes made by the main session the same day: (1)–(15), (17), (18) on the slide
   - Known small gap: `cap × 1.5` would print float noise for caps such as 2.2 (fine for 3).
   - Not verified: the browser look (coder checked it).
 - Committed on `main`, not pushed, not deployed.
+
+## 27 Nov 2026 — User: "Push and deploy"
+- Pushed `main` (`edbd858..f6e45cb`, the two commits e2d0a7c and f6e45cb). The push started the Vercel production deploy; the live `/app/` served the new bundle `index-CnyJt8JH.js` within about 60 s.
+- Live check of https://pfizer-channel-engagement.vercel.app:
+  - `POST /api/run {view: "scheme"}` returns pairs 90, leave_out 55, free goods 2.82% against a 3.0 cap, window 2026-07-01 to 2026-09-30.
+  - By C&F: E01 3.5 (above), N01 3.06 (above), N02 2.4, S01 2.59, S02 1.98, W01 3.4 (above). Evidence row counts are 174/1,515, 139/1,554, 124/1,844, 126/1,479, 129/1,561 and 168/1,581. All match the verifier's figures.
+- In the browser pane, signed in as the simulated NSM (Arjun Sethi):
+  - the KPI shows the dates and the caption "Line = 3% cap · bar runs to 4.5% · By C&F below";
+  - the card "Free goods by C&F, 01 Jul 2026 – 30 Sep 2026" is in grid order, with three neutral "above 3% on its own" badges, both evidence links per row, and All India at ₹50.3 cr / ₹1.4 cr / 2.82%, "All six C&Fs together".
+- Not checked live: the 375 px layout (the coder checked it locally); the other screens (no change to them in these commits).
+- This push is not committed separately: this entry goes in with the next commit.
