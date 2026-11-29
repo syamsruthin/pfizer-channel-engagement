@@ -5,7 +5,7 @@ import pandas as pd
 import pytest
 
 import config as C
-from agent import rules as R
+from agent import data as D, rules as R
 
 EXP = date(2026, 9, 30)
 
@@ -116,6 +116,41 @@ def test_invoice_format_is_normalised_but_digits_never_change():
     assert R.normalise_invoice("inv-s02-2510-053444") == "INV/S02/2510/053444"
     assert R.normalise_invoice(" INV/N01/2412/022066 ") == "INV/N01/2412/022066"
     assert R.normalise_invoice(None) == ""
+
+
+@pytest.mark.parametrize("written, sales_row", [          # the register's mixed form, one per region (expiry_claims.csv lines 1243, 572, 359, 1131)
+    ("INV-N02/2405/003265", 4844), ("INV-S02/2410/018699", 20267), ("INV-E01/2409/014615", 15047), ("INV-W01/2405/004097", 4539)])
+def test_mixed_dash_and_slash_invoice_ref_is_normalised_to_the_slash_form(written, sales_row):
+    ref = R.normalise_invoice(written)
+    assert ref == written.replace("-", "/")
+    assert list(D.invoice_lines(ref).src_row) == [sales_row]
+
+
+def test_invoice_normalising_changes_separators_and_case_only():
+    assert R.normalise_invoice("inv-s01/2502/029606") == "INV/S01/2502/029606"
+    assert R.normalise_invoice("INV/S01-2502-029606") == "INV/S01/2502/029606"     # either separator in any position
+    assert R.normalise_invoice("INV-S01/2502/29606") == "INV/S01/2502/29606"       # a missing digit is never padded back
+    assert R.normalise_invoice("INV-S1/2502/029606") == "INV-S1/2502/029606"       # not the invoice pattern: left as written
+    res = R.check_invoice("INV-S01/2502/29606", "STK0102", "G2420385", date(2026, 8, 20))
+    assert res["status"] == "not_found" and "INV/S01/2502/29606" in res["message"]
+
+
+def test_register_claim_with_mixed_invoice_ref_finds_its_invoice():
+    # CLM-2608-02250 (expiry_claims.csv line 4212) quotes INV-S01/2502/029606; primary_sales.csv line 30072 is INV/S01/2502/029606,
+    # STK0102, batch G2420385, 533 packs. Before the fix the invoice check said "not in the sales extract" and the claim needed a person.
+    line = R.register_claim_line("CLM-2608-02250")
+    assert line["register"]["rows"] == [4212] and line["invoice_ref"] == "INV-S01/2502/029606"
+    res = R.check_claim_line(line)
+    inv = next(c for c in res["checks"] if c["check"] == "invoice")
+    assert inv["status"] == "pass" and inv["evidence"][0]["rows"] == [30072] and inv["evidence"][0]["values"]["packs"] == 533
+    assert res["recommendation"] == "APPROVE"
+
+
+def test_transit_claim_with_mixed_invoice_ref_is_dated_against_its_invoice():
+    # CLM-2507-04182 (line 1698), Short supply, quotes INV-.../... : claimed exactly 7 days after the invoice of 28 Jun 2025.
+    res = R.check_claim_line(R.register_claim_line("CLM-2507-04182"))
+    w = next(c for c in res["checks"] if c["check"] == "window")
+    assert w["status"] == "pass" and "7 day(s) after the invoice of 28 Jun 2025" in w["message"]
 
 
 def test_unknown_batch_is_not_found_never_guessed():

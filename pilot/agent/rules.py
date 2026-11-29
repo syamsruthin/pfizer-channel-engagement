@@ -23,9 +23,10 @@ def _r(check, status, message, evidence=None, clause=None) -> dict:
 
 
 def normalise_invoice(ref: str | None) -> str:
-    """'inv-s02-2510-053444' -> 'INV/S02/2510/053444'. Format only; never changes digits."""
+    """'inv-s02-2510-053444' -> 'INV/S02/2510/053444'. Format only; never changes digits.
+    Each of the three separators may be a dash or a slash: the register writes 217 refs as 'INV-S01/2502/029606'."""
     ref = (ref or "").strip().upper()
-    return ref.replace("-", "/") if re.fullmatch(r"INV-[A-Z]\d{2}-\d{4}-\d+", ref) else ref
+    return ref.replace("-", "/") if re.fullmatch(r"INV[-/][A-Z]\d{2}[-/]\d{4}[-/]\d+", ref) else ref
 
 
 def check_stockist(stockist_code: str | None) -> dict:

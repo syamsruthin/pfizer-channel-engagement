@@ -1089,3 +1089,28 @@ D417–D424 above were proposals; the user said "Yes, send to coder", so they ar
 | D470 | Minor items: slide 2 notes "38.32" → "38.31", "about ₹5.2 cr" → "about ₹5.3 cr" (verifier's inference 5.34), "before the next quarter-end" → "before the Q4 scheme cycle starts in January" (CFO note); slide 3 eyebrow "RANKED IN RUPEES" → "SIZED IN RUPEES" (rows are not in size order), notes "as written" → "(rounded)"; slide 6 "about 150 a month" → "about 150 a month (193 in the last year)"; full discovery note: "₹9.78 cr of scheme orders" → "of Tier A and B orders", "re-run … on 15 Nov" → "re-derived … on 15 Nov 2026, and again on 24 and 29 Nov", "printed by a script" → "printed by, or worked from, a script", "Every rupee value here is packs × PTS" → stock, sales and claims at PTS, paid amounts as credited; full architecture note "Status on 17 Nov" and "Build status on 17 Nov" → 29 Nov (content still true). | Verifier part A minor list. | slides, notes, online docs | Recorded (user) |
 | D471 | Test count 198 → 218 on slide 8, both architecture notes and `SUBMISSION.md`, after the test slice (D461). The full architecture note no longer names a commit for the test run, because 218 is on uncommitted tests. | One count everywhere. | `accuracy.html` (online v34), notes, index | Recorded |
 | D472 | Not changed: the ₹2.1 cr low end is not a floor (₹1.13–1.32 cr on scheme-line packs), and the full discovery note line 28 says the invoice-line method "understates". Not in the groups offered; open for the user. | Needs a wording choice by the user. | `01_discovery_note.md:28`, slide 3 notes | Not decided (user) |
+
+### 29 Nov 2026: invoice-form fix and two policy tests, plan (user: "Fix it now, then submit" and "Test the 2 policy rules")
+
+| ID | Decision | Why | Where | Reason |
+| --- | --- | --- | --- | --- |
+| D473 | Commit the reviewed test slice and today's wording fixes as one local commit (`f799c53`) before the fix slice; push only after the fix, so the site is deployed once. | The user chose "commit the test slice first, then this as its own commit". The notes files mix entries from both pieces of work. | git | Recorded (user) |
+| D474 | Coder slice: `normalise_invoice` also maps the mixed form `INV-X99/9999/n` to the slash form, with separators and case only and digits never changed (D68). Tests cover four regions, the old forms, the unchanged digits and CLM-2608-02250. Stop and report if the inbox or check set changes, since those figures are on the deck. | Verifier C finding (h): 181 register claims wrongly say their invoice is missing. | `pilot/agent/rules.py`, tests | Recorded (user) |
+| D475 | Same slice: tests pinning `SCHEME_WINDOW_START_DAY` (the 22nd) and `TIER_A`/`TIER_B` membership against Annexure B. AGENTS.md line 32 reworded to "every policy rule in config.py has a pytest test", with method choices documented rather than all boundary-tested. | Verifier C: these mutations survive the suite; the line is not true as written. | `pilot/tests/`, `pilot/AGENTS.md` | Recorded (user) |
+
+### 29 Nov 2026: invoice-form fix and policy tests, choices the coder made (same slice as D474–D475)
+
+| ID | Decision | Why | Where | Reason |
+| --- | --- | --- | --- | --- |
+| D476 | `normalise_invoice` accepts a dash or a slash at each of its three separators (`INV[-/][A-Z]\d{2}[-/]\d{4}[-/]\d+`) and rewrites dashes to slashes. Alternative dropped: a second regex for the exact `INV-X99/9999/n` form. | One pattern is simpler to explain and still format-only; keeps D68. | `pilot/agent/rules.py` | Recorded (coder) |
+| D477 | No padding or digit repair: a ref one digit short stays not found; a ref that does not fit the pattern is returned as written. Both pinned by tests. | D68: "not found" over a guess. | `tests/test_rules.py` | Recorded (coder) |
+| D478 | The scheme-window boundary (21st out, 22nd in) is tested on two rows added by monkeypatching `D.table`, because real scheme invoices fall on the 24th–31st only. A second test monkeypatches the day to 25 against raw sums. | No real row sits at the boundary. | `tests/test_views.py` | Recorded (coder) |
+| D479 | `TIER_A`/`TIER_B` pinned in order to CO-POL-014 Annexure B (Tier A: the QS-FY25Q1-A list, 10 SKUs; Tier B: the QS-FY25Q3-B list, 5 SKUs; later circulars say "As …" through QS-FY27Q2). The test also checks the view's 90 rows and tier labels. | A swapped code must fail a test. | `tests/test_views.py` | Recorded (coder) |
+| D480 | AGENTS.md Rules line: every policy rule the code applies from `config.py` has a pytest test; `VERIFY_WORKING_DAYS` is recorded but used by no rule; method choices are documented, not all boundary-tested. Replaces the plan's wording in D475. | `VERIFY_WORKING_DAYS` is unused, so "every policy rule in config.py" would be false. | `pilot/AGENTS.md` | Recorded (coder) |
+
+### 29 Nov 2026: test count after the invoice-form slice
+
+| ID | Decision | Why | Where | Reason |
+| --- | --- | --- | --- | --- |
+| D481 | Test count 218 → 228 on slide 8 (online v35), both architecture notes (online short rev 14, full rev 63; `.md`; PDFs re-exported, word diff shows only this change) and `SUBMISSION.md`. Replaces D471's count. | pytest 228 after D474–D480 (verifier part D). | `accuracy.html`, notes, index | Recorded |
+| D482 | Not changed before submission: the discovery late-transit row (finding (i): 219 → about 232 claims, clear-cut total about ₹30.5 lakh) and R7c's accidental exclusion. The "₹21–23 lakh a year" range very likely holds (+₹0.23 lakh). | Needs a coder re-run of discovery 04/05 and a note change; the verifier could not re-run it read-only. Open for the user. | `discovery/04_claims.py`, `notes/01` | Not decided (user) |

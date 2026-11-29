@@ -151,3 +151,47 @@ def test_kolkata_not_moving_lots_are_unchanged_by_the_constant(monkeypatch):
     assert (s["frozen_lots"], s["frozen_value_inr"]) == (37, 4829770)
     monkeypatch.setattr(C, "FROZEN_MIN_UNCHANGED_MONTH_ENDS", 4)    # 17 of the 37 are unchanged at exactly 3 month-ends
     assert stock_risk("CF-E01")["summary"]["frozen_lots"] == 37 - 17
+
+
+# --- Scheme window (POL Annexure B): each circular runs from the 22nd of the quarter's last month to month-end.
+# The data's last scheme invoices fall on 24-30 Sep 2026, so the 21st/22nd boundary is tested on two added rows.
+def _with_sales(monkeypatch, extra: list[dict]):
+    real = D.table
+    sales = real("primary_sales")
+    rows = [{**sales.iloc[0].to_dict(), "src_row": 900000 + i, "cnf_code": "CF-E01", "sku_code": "PFL1002", "batch_no": "TEST1",
+             "free_qty": 0, "scheme_code": "QS-FY27Q2-A", **r} for i, r in enumerate(extra)]
+    both = pd.concat([sales, pd.DataFrame(rows).astype(sales.dtypes.to_dict())], ignore_index=True)
+    monkeypatch.setattr(D, "table", lambda name: both if name == "primary_sales" else real(name))
+
+
+def _scheme_packs(cnf: str, sku: str) -> int:
+    return next(r for r in V.scheme_outlook(cnf)["rows"] if r["sku_code"] == sku)["last_scheme_packs"]
+
+
+def test_scheme_window_starts_on_the_22nd_not_the_21st(monkeypatch):
+    assert C.SCHEME_WINDOW_START_DAY == 22
+    before = _scheme_packs("CF-E01", "PFL1002")
+    _with_sales(monkeypatch, [{"invoice_date": pd.Timestamp("2026-09-21"), "invoiced_qty": 1000},    # outside: the day before
+                              {"invoice_date": pd.Timestamp("2026-09-22"), "invoiced_qty": 7}])      # inside: the first day
+    assert _scheme_packs("CF-E01", "PFL1002") == before + 7
+
+
+def test_scheme_window_start_day_is_read_from_config(monkeypatch):
+    sales = D.table("primary_sales")
+    def raw(day):                                   # scheme packs for CF-E01 PFL1002 from that day of Sep 2026, straight from the table
+        w = sales[(sales.invoice_date >= pd.Timestamp(2026, 9, day)) & sales.scheme_code.notna()
+                  & (sales.cnf_code == "CF-E01") & (sales.sku_code == "PFL1002")]
+        return int(w.invoiced_qty.sum() + w.free_qty.sum())
+    assert _scheme_packs("CF-E01", "PFL1002") == raw(22) > raw(25) > 0
+    monkeypatch.setattr(C, "SCHEME_WINDOW_START_DAY", 25)
+    assert _scheme_packs("CF-E01", "PFL1002") == raw(25)
+
+
+# --- Scheme tiers (POL Annexure B, circular register): Tier A as QS-FY25Q1-A, Tier B as QS-FY25Q3-B, unchanged to QS-FY27Q2.
+def test_scheme_tiers_match_annexure_b():
+    assert C.TIER_A == ("PFL1001", "PFL1002", "PFL1003", "PFL1101", "PFL1102", "PFL1103", "PFL1105", "PFL1202", "PFL1301", "PFL1303")
+    assert C.TIER_B == ("PFL1004", "PFL1104", "PFL1201", "PFL1302", "PFL1401")
+    rows = V.scheme_outlook()["rows"]
+    assert len(rows) == 6 * 15
+    assert {r["sku_code"] for r in rows if r["tier"] == "A"} == set(C.TIER_A)
+    assert {r["sku_code"] for r in rows if r["tier"] == "B"} == set(C.TIER_B)

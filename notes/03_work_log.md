@@ -2852,3 +2852,64 @@ Verifier's "For the notes", copied in full:
 - `checks/run_checks.py` live (needs a key; not asked).
 
 Other minor items reported: `views.py:174` writes "two months" into text and `views.py:171` formats `TOP_UP_MONTHS` with `:.0f` (1.5 would print "2-month norm"); a LangSmith background flush can print a connection error after tests pass (from `test_trace.py`, harmless).
+
+## 29 Nov 2026 — Commit and fix slice (user chose: fix the invoice bug now; test the two policy rules)
+- Committed locally `f799c53` (test slice D461–D466f, wording fixes D456–D472, verifier notes); not pushed (D473).
+- Coder slice sent (D474–D475). Next: verifier review, commit, push (deploys), live check, rebuild the repo snapshot and zip.
+
+## 29 Nov 2026 — Coder invoice-form fix and policy tests back (D476–D480)
+- pytest 218 → 228; Vitest 60; tsc clean. Not committed.
+- Register claims before → after (4,503, key empty): APPROVE 2,230 → 2,379; REJECT 508 → 521; NEEDS A PERSON 1,765 → 1,603. 180 claims changed: 149 NAP → APPROVE, 13 NAP → REJECT, 18 check-level only. Invoice check not_found → pass: 180. Transit window person → fail 13, person → pass 6.
+- Of the 217 mixed refs (N 70, S 67, E 52, W 28; 132 Near expiry, 66 Expired, 11 Short supply, 8 Breakage): 181 rows in sales, all now pass the invoice check (149 APPROVE, 26 REJECT, 6 NEEDS A PERSON after); 36 not in sales, unchanged (no invoice check runs).
+- CLM-2608-02250 (line 4212 → sales line 30072): NEEDS A PERSON → APPROVE. CLM-2507-04182 (line 1698): transit window passes at exactly 7 days.
+- Unchanged: inbox (every row), check set 20/20, scheme 55 of 90 / ₹24,30,719 / 2.82%, CF-E01 37 lots / ₹48,29,770. The email path (`graph._resolve_stockist`) also uses `normalise_invoice`; no email has a mixed ref.
+- Findings: CLM-2603-01003 is on two register lines (4347, 4348) with the same ref, so lookup by claim number sees one. `VERIFY_WORKING_DAYS` unused; stock-norm and minimum-order numbers appear only in "not checked" (tests check wording); `BATCH_MASTER_START` untested (data limit in a message).
+- Mutation checks: window day 21 or 23, a literal 22, PFL1003/PFL1004 swapped between tiers each fail a test. First run had one failure in the coder's own test (evidence `packs` under `values`), fixed in the test.
+- Verifier part D (review) started. The test count on slide 8 and both architecture notes will change 218 → 228 after it passes.
+
+## 29 Nov 2026 — Verifier part D: review of the invoice-form fix (interrupted once by a network error, resumed)
+Verdict: PASS on all five items; nothing must be fixed before commit.
+
+Verifier's "For the notes", copied in full:
+
+**Work log entry (verifier, 29 Nov 2026, review of the invoice-ref slice before commit):**
+- Extracted a HEAD (f799c53) copy of `pilot/` with `git archive` into scratch `verifyD/head/`. `pilot/data/*` is identical in HEAD and the working tree. `pilot/data` differs from `data-pack/data` because `prepare_data.py` cleans it; claim_emails is identical.
+- **Register run:** all 4,503 register claims through `check_claim_line`, both trees.
+  - HEAD: APPROVE 2,230 / REJECT 508 / NEEDS A PERSON 1,765.
+  - Work: 2,379 / 521 / 1,603.
+  - 180 claims changed: 149 NAP→APPROVE, 13 NAP→REJECT, 12 REJECT→REJECT and 6 NAP→NAP (check-level only, the invoice check now passes). Coder claim MATCHES.
+- **Raw profile of `original_invoice_ref`** in data-pack `expiry_claims.csv` (4,526 data lines): 3,425 all slash, 884 blank, 217 `INV-X99/9999/n`, 0 all dash.
+  - 181 of the 217 exist in `primary_sales.csv` once dashes become slashes.
+  - CLM-2603-01003 (an exact duplicate row, a REJECT) is counted twice in the raw lines, so the deduplicated register holds 216 mixed-ref claims, 180 of them in sales.
+  - Every changed claim is one of the 180. None of the 36 not in sales changed: all are NAP on batch not in master, with refs dated 2302–2310, before the sales extract.
+- **Independent re-derivation** from raw CSVs (own script, not pilot code; batch master, sales, claims with exact duplicates dropped, earlier non-rejected claims by date then line): all 180 outcomes agree with the pilot.
+  - The first run showed 6 differences. All six were my script not removing the dash in SKU codes written `PFL-1303`; after fixing that, 0 differences.
+- **Hand checks of new APPROVEs from raw lines:**
+  - CLM-2608-02250 (line 4212): Expired, 51 days after expiry 30-06-2026; sales line 30072 (stk0102 lower case in raw, G2420385, 533 packs); claims 76, no earlier claim.
+  - CLM-2602-01836 (2992): 67 days after expiry; 1,714 supplied; claims 227.
+  - CLM-2507-04238 (1790): Breakage, invoice 17-07-2025 (line 47481), claimed 21-07, 4 days; claims 18 of 4,940 supplied.
+  - CLM-2505-00341 (1443): 47 days after expiry; claims 48 of 852.
+  - CLM-2506-00750 (1626): 54 days after expiry; 2,666 supplied, 541 claimed earlier (lines 1436, 1519), plus 273 = 814; repeat is a note only (different quantities).
+  - CLM-2603-02436 (3185): 66 days after expiry; 6,980 supplied, including line 28052 whose stockist code has a trailing space; claims 926; CLM-2603-02430 is later, so not counted as earlier.
+  - CLM-2505-00906 (1439): 45 days before expiry; 13,770 supplied; the other claims on that batch are later.
+  - CLM-2608-02741 (4218): 10 days before expiry; claims 38 of 611.
+  - CLM-2505-00353 (1449): 13 days before expiry; claims 41 of 270.
+  - CLM-2604-02451 (3498): 58 days after expiry; claims 44 of 1,709.
+  - All 10 are correct APPROVEs.
+- **All 13 new REJECTs** are transit claims more than 7 days after the invoice (POL §5.2). Claim line / sales line / days: 359/15047/9; 572/20267/8; 1237/33000/18; 1163/31858/19; 1571/40940/23; 2141/52041/16; 3250/70501/16; 3368/72186/16; 3394/74006/10; 3938/82939/11; 4271/88170/14; 4155/85860/21; 4318/88250/19. In the register, 10 of them are Credited (₹40,428.70 in total) and 3 are Pending (CLM-2608-04240, CLM-2608-04381, CLM-2609-04169; ₹11,811.60 claimed).
+- **False matches:** none. All 180 normalised refs carry the claim's own stockist and batch. Every sales `invoice_no` (87,186 distinct) has one shape.
+- **Email path:** all 15 invoice refs in `claim_emails.csv` and 15 in `email_readings.json` normalise the same under the old and new regex, so `_resolve_stockist` and `check_invoice` behave as before on the mailbox.
+- **Offline outputs:** inbox, check set, scheme (all + 6 C&F), stock risk (6 C&F) and return rates are byte-identical HEAD vs work. Inbox 22 claims, 5/10/7, INR 4,83,134; check set 20/20 on stored readings with template_only; scheme 55 of 90, 2.82%; CF-E01 37 lots, INR 48,29,770.
+- **Tests:** pytest HEAD copy 218, working tree 228, all passing. Vitest 60/60; tsc clean. The 7 new invoice tests fail against HEAD's regex. A mutant with `SCHEME_WINDOW_START_DAY = 21` fails the 22nd test. The raw lines cited in the tests are right: claims 1243/572/359/1131 match sales 4844/20267/15047/4539, and CLM-2507-04182 is 7 days after its invoice (sales 45386).
+- **Policy PDF** (`02_trade_terms_and_returns_policy.pdf`): Annexure B: Tier A (10 SKUs) as QS-FY25Q1-A, Tier B (PFL1004, 1104, 1201, 1302, 1401) as QS-FY25Q3-B, unchanged to QS-FY27Q2. Each circular runs from the 22nd of the quarter's last month to month-end. §5.2: 90 days before / 90 after / 7 days of invoice. `config.py` matches on all of these.
+- **AGENTS.md Rules line:** true. `VERIFY_WORKING_DAYS` is used in no code; every other config constant the code uses appears in a test. Grep-level check only.
+- **Stale-figure search:** No deliverable quotes the register recommendation counts. CLM-2608-02250 appears only in EML-021 contexts (`notes/04_domain_onboarding/06_emails_explained.md` line 308, `notes/05_app_guide/03_claims_inbox.md` line 39, `check_set.csv` line 14), which are unaffected. Test count 218 appears in slide 8, both architecture notes and their PDFs, and the bundle copies.
+
+**Decision log:** no new decision from the verifier. D474/D476 confirmed as implemented; D68 kept.
+
+**Could not verify:** the exact discovery re-run (it writes `discovery/out/claims_checked.pkl`); per-boundary coverage beyond this slice (grep-level only); the live URL and `run_checks.py` against the model (not run, by instruction).
+
+Minor: AGENTS.md and the docstring say "217 register refs" (true of the raw file; the deduplicated register holds 216); the AGENTS.md Rules line grew from 1 line to 3. Gaps: scheme-window end (month-end) has no test of its own; claims whose batch is not in the master never reach `check_invoice` (existing behaviour).
+
+## 29 Nov 2026 — Test count 228 everywhere; commit and push
+- Online docs and deck updated (D481); both architecture PDFs re-exported (word diff: only 218 → 228); deck PDF re-rendered ("228 automated" present); bundle copies refreshed.
