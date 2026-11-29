@@ -3352,3 +3352,7 @@ Scratch outputs: `scratchpad/offline_checks.py`, `demo_claims.py`, `deckcmp.py`,
 - Full architecture note line 90 now 11 of 20 (latest EML-027, 29 Nov), local and online (rev 69); PDF re-exported, 15 pages, text checked ("11 of the 20 have been agreed independently", "9 of the hand answers were agreed only"). Onboarding 10 R-G3, 08 S3, 09 and 10 row 4 updated. demo_prep 03, 04, 05, 06 small fixes. Sweep: no "10 of the 20 … independently" left outside the superseded panel deck.
 - Not changed: root `README.md` (learner pack), 3-page short notes (D449). Private GitHub repo: flagged to the user.
 - Committed `fc4284f` and pushed; health ok, model key set. Bundle rebuilt from `fc4284f` (zip 15.1 MB): bundled full architecture PDF byte-identical to `artifacts/`; `SUBMISSION.md` line 4 now reads "checked on 29 Nov 2026: health ok, model key set, /app/ serves index-34yrOmvE.js"; repo snapshot `pfizer-channel-engagement_fc4284f.zip`. The final verifier's one blocking item is fixed; its verdict was "YES once that line is fixed and the bundle rebuilt".
+
+## 29 Nov 2026 — Root README date; panel deck out of the bundle (D514)
+- Root `README.md`: revised submission date added under the 22 Nov line. `artifacts/README.md`: panel deck rows marked "left out of the submission bundle".
+- Bundle script: the repo snapshot now leaves out `artifacts/panel_deck/` and `Project Sankalp Panel deck.pptx` (as well as `Project_Sankalp_share.zip`). `SUBMISSION.md` template says the panel deck is superseded and left out.

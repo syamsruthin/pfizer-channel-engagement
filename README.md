@@ -4,6 +4,8 @@ Start with `01_readers_guide.pdf`, then read `02_project_brief.pdf`.
 
 **Submissions open on Fri 20 Nov. The deadline is Sun 22 Nov, end of day. Projects submitted after the deadline will not be considered for evaluation.**
 
+*Revised submission date: 29 Nov 2026 (last modified 29 Nov 2026).*
+
 | File | What it is |
 |---|---|
 | `01_readers_guide.pdf` | What is in the pack, what is missing on purpose, and how to work through it |
