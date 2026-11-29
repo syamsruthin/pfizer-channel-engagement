@@ -129,7 +129,11 @@ The architecture notes carry neither figure and were not changed.
 - Each new assertion fails when its fix is reverted (verifier, scratch copy).
 - Discovery scripts 04–14 run, exit 0. They have no automated tests.
 
-### 2.3 Deployment (checked 29 Nov 2026, live site at commit `8f1f064`, before these changes)
+### 2.3 Deployment
+
+**After deploy (commit `6e8ccff`, 29 Nov 2026):** `/` 307 → `/app/`; `/app/`, `/classic.html` and the bundle `index-BTAdCNrT.js` 200 (bundle contains `rate_method`); `/api/health` ok, model key set; inbox 22 claims, 5/10/7, ₹4,83,134; scheme 90 pairs, 55 leave out, ₹24,30,719 / ₹18,80,655, 2.82%; national free goods 14164302.5 = sum of C&Fs, primary 502791448.3 = sum; `rate_method` served; 6 reasons with the new wording, 0 with the old; Kolkata 37 lots ₹48,29,770; CLM-2607-02627 APPROVE, CLM-2608-02250 APPROVE, CLM-2605-04488 NEEDS A PERSON.
+
+**Before (commit `8f1f064`):**
 
 `/` → 307 to `/app/`; `/app/` 200; bundle 200; `/api/health` ok, model key set; `/classic` 307 to `/classic.html` 200.
 Inbox, scheme view, Kolkata stock view and two register claims return the expected figures. **The fixes in `pilot/` are not
@@ -138,7 +142,7 @@ and the scheme view's national free goods should read 14164302.5.
 
 ### 2.4 Remaining risks
 
-1. **Not yet committed or deployed.** The commit must include the new bundle `pilot/public/app/assets/index-BTAdCNrT.js` and the deletion of `index-34yrOmvE.js`, or `/app/` breaks. `SUBMISSION.md` line 3 still says `COMMIT`, and the zip is not yet rebuilt.
+1. ~~**Not yet committed or deployed.** The commit must include the new bundle `pilot/public/app/assets/index-BTAdCNrT.js` and the deletion of `index-34yrOmvE.js`, or `/app/` breaks. `SUBMISSION.md` line 3 still says `COMMIT`, and the zip is not yet rebuilt.~~ **Resolved 29 Nov 2026: committed `6e8ccff` (new bundle included), pushed, deployed in about 60 s; SUBMISSION.md names `6e8ccff`; zip rebuilt.**
 2. ~~**Stale files in the public repository:** `artifacts/panel_deck/`, `artifacts/Project Sankalp Panel deck.pptx` and `artifacts/deck/preview.html` still show old figures (₹2.1–3.8 cr, ~₹0.6 cr, ₹21–23 lakh). They are marked superseded in `artifacts/README.md` but will be visible once the repo is public.~~ **Resolved 29 Nov 2026 (D526): deleted from the repository at the user's request.**
 3. **Online deck not updated** (publish refused by the permission check): it still shows ~₹0.6 cr and ₹21–23 lakh. It is no longer linked from the submission.
 4. **Repository privacy:** the learner pack's README and `pilot/README.md` say "keep this repository private", and the repo holds the client data pack. Making it public goes against that line; your call.

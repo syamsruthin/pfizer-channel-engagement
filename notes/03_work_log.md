@@ -3382,3 +3382,7 @@ User brief: fix D482; validate ₹21–23 lakh; review ₹0.6 cr (directional if
 - **Online deck: not updated.** Publishing the three slides to the Slides artifact was refused by the permission check ("Unsanctioned Communication"); not retried. It is no longer linked from the submission; `artifacts/README.md` says it is stale.
 - **Reports:** `notes/07_final_reconciliation_and_qa.md` (new; line added to CLAUDE.md's notes list).
 - **Not done (needs the user):** commit and push (deploys), live re-check, fill `COMMIT` in `SUBMISSION.md`, rebuild `Project_Sankalp_submission.zip`; decide on the stale panel deck and preview in the soon-public repo.
+- **User, 29 Nov 2026: "yes, remove panel deck and preview, then commit and push and deploy".** `git rm` of `artifacts/panel_deck/` (13 files), the panel `.pptx` and `artifacts/deck/preview.html` (D526); `artifacts/README.md` rows marked removed. Nothing in code or tests referred to them.
+- Committed `6e8ccff` (49 files; the bundle staged as a rename `index-34yrOmvE.js` → `index-BTAdCNrT.js`; no secret files) and pushed `c9a0bd3..6e8ccff`. Live served `index-BTAdCNrT.js` after about 60 s. Live checks after deploy: all pass (figures in `notes/07` §2.3).
+- `SUBMISSION.md` now names `6e8ccff` and the post-deploy check; `.DS_Store` files removed; `Project_Sankalp_submission.zip` rebuilt (5 PDFs + SUBMISSION.md, 1.98 MB uncompressed).
+- This notes entry is committed separately (notes only; no app change).
