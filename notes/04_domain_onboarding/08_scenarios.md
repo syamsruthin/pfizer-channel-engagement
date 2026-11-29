@@ -16,7 +16,7 @@ The grouping is **INTERP**; every fact inside it is sourced. Money figures are f
 |---|---|---|---|
 | S1 | Quarter-end scheme push that returns as expiry | ₹3.6 cr/yr of expiry claims above the normal rate, about ₹10 per ₹100 supplied on scheme (estimate, an association; decision D483, replaces ₹2.1–3.8 cr) + ₹6.6 cr/yr free goods at PTS value (decision D230) | NSM |
 | S2 | Lucknow starved, Kolkata overfull (stale allocation) | ₹5.15 cr/yr unsupplied outside scheme windows (an opportunity, not a confirmed loss; decision D211) | Head SC, Demand Planning |
-| S3 | Kolkata picks the wrong batch; old lots stranded | ₹59.9 lakh frozen (exposure at full PTS, decision D212); first write-offs Jan 2027 | Head SC, RDM East |
+| S3 | Kolkata picks the wrong batch; old lots stranded | ₹59.9 lakh frozen at 31 Aug 2026 (37 lots, ₹48.3 lakh at 30 Sep in the app; exposure at full PTS, decision D212); first write-offs Jan 2027 | Head SC, RDM East |
 | S4 | Duplicate and resubmitted claims | part of ₹21–23 lakh/yr clear-cut leakage | Controller |
 | S5 | Claims with no invoice reference | ₹66 lakh/yr "needs a person" | Controller |
 | S6 | Short-dated stock dispatched to stockists | ~₹0.6 cr/yr (approx., overlaps S1) | Head SC, C&Fs |

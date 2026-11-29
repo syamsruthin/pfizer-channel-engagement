@@ -3303,3 +3303,51 @@ Scratch outputs: `scratchpad/live_scheme.json`, `live_stock.json`, `live_inbox.j
 - Changed: accuracy slide "11 of the 20 … the other 9" (local; online v46); full architecture note "9 of the hand answers were agreed only in that same work" and short note "9 … and 11 independently" (local and online; PDFs re-exported, 15 and 3 pages, text checked); `03_controls…` "By 29 Nov 2026, 11 of the 20"; onboarding 12 G17 and 11 R-G1–R-G3; demo_prep 04 and 05; `SUBMISSION.tmpl`. Deck PDF re-rendered (12 pages, shows "11 of the 20 hand answers").
 - Sweep: no other "10 of 20" independence count in the slides, notes, guides, pilot docs or notebook.
 - Committed `f3ac531` and pushed; health ok, model key set (no app change). Bundle rebuilt from `f3ac531`: `SUBMISSION.md` says "11 were agreed independently", the deck PDF shows "11 of the 20"; zip 15.1 MB.
+
+## 29 Nov 2026 — Final pre-submission audit started (user: "run the verifier once more on all docs and let me know if we are good to submit")
+- One read-only verifier pass at HEAD 9c695aa: the submission bundle (contents, SUBMISSION.md, byte-identical PDFs, deck PDF vs slides, repo zip), number sync across every doc and demo_prep, the live app (no model call), tests and the offline check set, dates, and the run sheet against the slides. Result to follow.
+
+## 29 Nov 2026 — Verifier: final pre-submission audit at HEAD 9c695aa, bundle built from f3ac531 (read-only; copied from its "For the notes")
+Verdict: not yet; one blocking line (full architecture note "10 of the 20"), otherwise good to submit.
+
+Checks run, with results:
+- **Bundle contents:** discovery note (short 3 pages, full 10), architecture note (short 3, full 15, two SVGs), repo zip, deck PDF (12 pages) with speaker notes and slide source, and `SUBMISSION.md` with the live URL. This covers the five deliverables in `notes/00` §2.
+- **Note PDFs and SVGs:** byte-identical to `artifacts/`. `artifacts/` has not changed between f3ac531 and HEAD.
+- **Outer zip:** unzipped into the scratchpad; identical to `submission/Project_Sankalp_submission/`.
+- **Repo zip `pfizer-channel-engagement_f3ac531.zip`:** zip comment is f3ac531cfc30…; 238 files, the same list and content as `git archive f3ac531` without `Project_Sankalp_share.zip`. Only `pilot/.env.example` and `starter/.env.example`, both with placeholder values. No `demo_prep/`, no real key pattern. The one regex hit was a work-log line that sets keys to empty.
+- **Deck PDF:** text per page compared with each slide's HTML in `deck.json` order; no word missing or extra on any of the 12 pages. Cover "29 Nov 2026"; slide 8 "11 of the 20". All 12 `<aside>` notes are contained in full in `Speaker_notes.md`. `source_html` equals `artifacts/deck`, minus `preview.html`.
+- **Note PDFs vs .md:** numeric tokens compared. The only content difference is the short discovery note's shelf-life table, which the PDF shows as a chart; the .md says so.
+- **Script 13** (read-only, about 6 s): 6,981 stockist-batches; ₹116.90 cr supplied; Tier A 2.12% + 9.86, Tier B 0.53% + 9.60; bootstrap 8.67–10.98; bars 1.8 / 4.3 / 6.8 / 7.1 / 10.1; last year ₹5.406 cr; extra ₹3.62 cr (A 3.107, B 0.517) = 67%; range ₹3.37–3.86 cr; ₹0.65 cr pending; within cells 9.74 / 9.04 / 10.78; grouped bars ₹3.85 cr; per product 4.76–13.78, all 14 positive; still to come ₹2.47 + ₹8.70 − ₹1.34 = ₹9.82 cr; ₹156.27 cr supply and ₹88.84 cr on scheme lines; expiry Jul 2026 – Jun 2029; ₹4.943 cr; 48.8% of supply / 87.4% of claims. All match the deck and notes.
+- **Own raw query, pending claims:** `expiry_claims.csv` 4,526 data rows; removing 23 exact duplicates leaves 4,503 (credited 4,112, pending 360, rejected 31). Pending value at quantity × PTS ₹95.95 lakh. Dead end: without normalising SKU codes, 10 pending rows found no PTS and the total came to ₹93.52 lakh.
+- **Live API, 29 Nov about 21:33 IST, no model call:** health ok, model key set; inbox 22 claims, 5 / 10 / 7, ₹4,83,134 on 17, 5 without a value, other 8 (5 status, 3 not a claim), 0 model calls; scheme 90 pairs, 55 left out (49 no stock, 6 shelf life, all CF-E01), 35 kept, expected back 24,30,719 in total, 19,52,005 on kept pairs, 4,78,714 on the 6 short-dated, 18,80,655 above the off-scheme rate, 2.82%, free goods by C&F E01 3.50, N01 3.06, N02 2.40, S01 2.59, S02 1.98, W01 3.40; stock CF-E01 ₹3,90,77,520, 3.3 months, 7 of 36 at zero, 37 lots ₹48,29,770, first last-pick day 2027-03-01 (lot E2520531).
+- **Live bundle:** `/app/` `index.html`, `index-34yrOmvE.js`, `index-DmzXKiTN.css` byte-identical to `pilot/public/app`; `/classic` (redirects to `/classic.html`) and `/app.js` identical to `pilot/public`. Web source and bundle last changed in the same commit, acf0a4f.
+- **Tests:** `pytest -q` 229 passed in 40.9 s with empty keys; `npx vitest run` 63 passed (6 files); `tsc --noEmit` clean; working tree unchanged by the runs.
+- **Check set, offline:** stored readings, `template_only=True`, model functions raise: 20/20, 0 model calls, 0 wrong approvals; mix REJECT 6, NEEDS A PERSON 9, NOT FOUND 1, NOT A CLAIM 3, APPROVE 1.
+- **Demo claims offline:** EML-010 REJECT ("16 Oct 2026 is 169 days after expiry (30 Apr 2026)"); EML-017 REJECT ("705 packs claimed, but only 441 were supplied").
+- **Old-story sweep** across slides, notes, guides, onboarding, `notes/06`, production plan, pilot docs, demo_prep and `SUBMISSION.md`: every hit is history or a different figure, except two "10 of the 20" lines.
+- **Headline-variant sweep:** ₹24.3 / ₹18.8 / ₹19.5 lakh used consistently, with the explanation in place; no stray variants of the other headline figures.
+- **Dates:** "last modified 29 Nov 2026" on all four note headers, `03_controls…` and `artifacts/README.md`; deck cover 29 Nov 2026. 22 Nov appears only with the revised date, in history (`production_plan/07:248`, `notes/01:415`), or in the learner pack's own README.
+- **Notebook 08:** no error outputs; 131 ✓, 27 document, the same 4 deliberate ✗.
+- **Run sheet vs slides:** slides 1–11 lines agree with the slide text.
+
+Differences:
+- **Blocking:** `artifacts/02_architecture_note.md:90` (page 5 of the bundled full-appendix PDF) "10 of the 20 have been agreed independently (the latest, EML-007, on 26 Nov 2026)"; D512 changed line 94 but not line 90; the online full note likely the same.
+- `notes/04_domain_onboarding/10_problems_requirements_and_solution.md:62` (R-G3) "10 of the 20 … by 26 Nov 2026", not marked as replaced.
+- `SUBMISSION.md:10` garbled: "checked on 29 Nov 2026: 29 Nov 2026 after f3ac531: …".
+- demo_prep "20 real records" (06:47, 05:303, 04:368); D233 says "case records".
+- Run sheet 06:32 "9-day scheme windows" (9 days in June and September, 10 in March and December).
+- demo_prep/05:46 "₹21 lakh … ₹66 lakh" vs slides ₹21–23 lakh and ₹65.9 lakh.
+- "two or more month-ends" (`01_discovery_note.md:16`) vs "at least three month-ends" (`demo_prep/03:147`): same rule counted two ways.
+- Onboarding 08:19, 09:82, 10:32 give ₹59.9 lakh without "at 31 Aug 2026"; 09:82 calls it "now".
+- Short notes are 3 pages against the 2-page guide (D449, disclosed in `SUBMISSION.md`).
+- Root `README.md:5` (learner pack, commit 89e0f94) still gives the 22 Nov deadline; not the project's own claim.
+- 9c695aa and 3 uncommitted lines touch only `notes/03_work_log.md`; no effect on the bundle.
+- GitHub repo is private ("access on request"); graders' access not checked.
+
+Could not verify: the online deck and four online notes (no Docs tool; relied on exported PDFs); the model path (no live email read, `run_checks.py` not run, LangSmith not checked); the live UI in a browser; graders' access to the private repo; the basis for 11 of 20 not re-derived (relied on D512 and the work log).
+
+Scratch outputs: `scratchpad/offline_checks.py`, `demo_claims.py`, `deckcmp.py`, `live_*.json`, unzipped `outer1/`, `repo1/`, `gitarch/`.
+
+## 29 Nov 2026 — Final-audit fixes (D513), commit, bundle rebuilt
+- Full architecture note line 90 now 11 of 20 (latest EML-027, 29 Nov), local and online (rev 69); PDF re-exported, 15 pages, text checked ("11 of the 20 have been agreed independently", "9 of the hand answers were agreed only"). Onboarding 10 R-G3, 08 S3, 09 and 10 row 4 updated. demo_prep 03, 04, 05, 06 small fixes. Sweep: no "10 of the 20 … independently" left outside the superseded panel deck.
+- Not changed: root `README.md` (learner pack), 3-page short notes (D449). Private GitHub repo: flagged to the user.

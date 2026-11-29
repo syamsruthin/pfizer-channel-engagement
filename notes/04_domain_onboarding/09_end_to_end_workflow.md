@@ -79,7 +79,7 @@ The rows are different kinds of money and must not be added together (decision D
 | Scheme stock returning above the normal rate | 7–10 | ₹3.6 cr / yr, about ₹10 per ₹100 supplied on scheme; an estimate and an association (decision D483, replaces ₹2.1–3.8 cr) (+ ₹6.6 cr / yr free goods at PTS value, decision D230) |
 | Orders unsupplied outside scheme windows | 7 | ₹5.15 cr / yr (sales value at PTS, not profit; some re-ordered; an opportunity, not a confirmed loss, decision D211) |
 | Short-dated dispatch, extra returns | 7 | ~₹0.6 cr / yr (approximate; overlaps the first row) |
-| Kolkata frozen lots | 6, 15 | ₹59.9 lakh now, an exposure at full PTS (decision D212); first lots' last pick day 30 Jan 2027 (decision D239) |
+| Kolkata frozen lots | 6, 15 | ₹59.9 lakh at 31 Aug 2026 (37 lots, ₹48.3 lakh at 30 Sep in the app; replaces "now", D513), an exposure at full PTS (decision D212); first lots' last pick day 30 Jan 2027 (decision D239) |
 | Claims credited against policy, clear-cut | 11–13 | ₹21–23 lakh / yr |
 | No-invoice claims (needs a person, not leakage) | 11–13 | ₹66 lakh / yr credited |
 | Pending CNs (cash) | 13–14 | ₹95.95 lakh |
