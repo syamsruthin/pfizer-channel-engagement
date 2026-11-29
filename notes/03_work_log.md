@@ -3356,3 +3356,4 @@ Scratch outputs: `scratchpad/offline_checks.py`, `demo_claims.py`, `deckcmp.py`,
 ## 29 Nov 2026 — Root README date; panel deck out of the bundle (D514)
 - Root `README.md`: revised submission date added under the 22 Nov line. `artifacts/README.md`: panel deck rows marked "left out of the submission bundle".
 - Bundle script: the repo snapshot now leaves out `artifacts/panel_deck/` and `Project Sankalp Panel deck.pptx` (as well as `Project_Sankalp_share.zip`). `SUBMISSION.md` template says the panel deck is superseded and left out.
+- Committed `c70f69c` and pushed; health ok. Bundle rebuilt from `c70f69c` (zip 15.0 MB): repo snapshot `pfizer-channel-engagement_c70f69c.zip` has 0 panel-deck files (258 entries); its `README.md` shows the revised date; the outer zip has no panel-deck file; `SUBMISSION.md` line 24 says the panel deck is left out.
