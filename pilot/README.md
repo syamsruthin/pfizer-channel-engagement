@@ -28,7 +28,7 @@ scripts/read_emails.py  reads the 30 emails with the model once and stores the r
 public/                 classic.html, app.js, style.css (the earlier plain page, at /classic)
 public/app/             the React build (committed), served at /app/; / redirects there
 web/                    React + TypeScript + Vite source for public/app/
-tests/                  test_rules.py, test_graph.py, test_inbox.py, test_web.py, test_trace.py (no API key needed)
+tests/                  test_rules.py, test_views.py, test_graph.py, test_inbox.py, test_web.py, test_trace.py (no API key needed)
 checks/                 check_set.csv, run_checks.py, run_emails.py
 ```
 

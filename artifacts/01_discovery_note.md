@@ -45,7 +45,7 @@ Two things known on the invoice date predict a return: the shelf life left on th
 Measured on batches that expired by 30 Jun 2026, so their claim window has closed (`discovery/11_return_drivers.py`).
 
 - **The scheme asks for a load.** Annexure B gives 10+2 on Tier A from the 22nd of the quarter's last month, with a minimum order of 1.5 times the stockist's monthly average. FY26 saw 29.6% of primary invoiced in those windows (the 22nd to month-end: 9 days in June and September, 10 in March and December). Primary did not grow: ₹205.0 cr in FY25, ₹204.1 cr in FY26, while free goods rose from ₹6.45 cr to ₹7.72 cr.
-- **What is loaded must come back.** A stockist may not sell or stock a drug past expiry, and may hold it only while arranging withdrawal or reimbursement with the manufacturer ([Drugs Rules 1945, Rule 65(17)](https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2022/drug_rules/Drugs%20Rules,%201945.pdf)). Unsold scheme stock therefore returns as a claim.
+- **Unsold stock can only come back.** A stockist may not sell or stock a drug past expiry, and may hold it only while arranging withdrawal or reimbursement with the manufacturer ([Drugs Rules 1945, Rule 65(17)](https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2022/drug_rules/Drugs%20Rules,%201945.pdf)). Unsold scheme stock therefore returns as a claim.
 - **Each return is a tax document.** GST lets the return be treated as a fresh supply with its own invoice or settled by a credit note against the original supply ([CBIC Circular 72/46/2018-GST](https://gstcouncil.gov.in/sites/default/files/2024-06/circular-no-72_new.pdf), para 3); Pfizer’s policy uses the credit note (CO-POL-014 §5.6–5.7). A credit note on the wrong batch, or with no invoice, is wrong on paper as well as in cash.
 - **Allocation was not revisited.** Lucknow's share of national primary rose from 15.5% to 18.8% while its share of C&F stock fell from 15.5% to 3.4%. The Head of Supply Chain says the FY26 review of shares was rolled forward.
 - **No one sees past the stockist.** There is no secondary sales data, so the policy's stock-norm test (§4.5) is done by asking the stockist.
@@ -55,12 +55,12 @@ Measured on batches that expired by 30 Jun 2026, so their claim window has close
 A demand-forecasting tool would recover little of this money. "Short and long at the same time" is true, but the money is in where stock is sent and how it is sold.
 
 - **The fill-rate fall sits in the scheme windows.** ₹32.7 cr of the ₹38.3 cr unsupplied since April 2024 is on the ten Tier A products inside the quarter-end scheme windows. Tier A fill was 97% in August 2026 and 54% in September (by quantity, free packs counted as supplied).
-- **The rest is allocation.** A better national forecast does not change the split between Lucknow and Kolkata.
+- **The rest is largely allocation.** A better national forecast does not change the split between Lucknow and Kolkata.
 - **National stock is adequate.** With oldest-first picking, no stock at any C&F is projected to expire unsold at current sales.
-- **Returns follow scheme purchases.** 91% of the year's expiry claims (₹4.94 cr of ₹5.41 cr) are on batches the stockist bought at least partly on a scheme line.
+- **Returns sit on scheme purchases.** 91% of the year's expiry claims (₹4.94 cr of ₹5.41 cr) are on batches the stockist bought at least partly on a scheme line.
 - **Forecast accuracy did not move** (about 14% error, per the demand planner) while both measures worsened.
 
-The CFO asked to see the expiry impact of schemes before December. The answer is the table above and the ₹8.5 cr still to come. One caution for the room: free goods were 2.82% of primary in Q2 FY27, under the 3% cap for the first time in eight quarters, but in that same window ₹9.78 cr of scheme orders went unsupplied.
+The CFO asked to see the expiry impact of schemes before December. The answer is the table above and the ₹8.5 cr still to come. One caution for the room: free goods were 2.82% of primary in Q2 FY27, under the 3% cap for the first time in eight quarters, but in that same window ₹9.78 cr of Tier A and B orders went unsupplied.
 
 ## Problems and users chosen
 
@@ -94,20 +94,20 @@ For the client:
 
 Limits of these figures:
 
-- Sizes are first-pass. Two checks have been made: the totals reconcile to the QBR, and each figure was re-run from the raw files on 15 Nov 2026. Neither checks single rows; the rows behind the headline numbers have not been hand-checked one by one.
+- Sizes are first-pass. Two checks have been made: the totals reconcile to the QBR, and each figure was re-derived from the raw files on 15 Nov 2026, and again on 24 and 29 Nov. Neither checks single rows; the rows behind the headline numbers have not been hand-checked one by one.
 - The scheme estimate is an association with a range. Product, shelf life, stockist and C&F do not explain it; quarter-end timing and stockist stock could not be separated from it.
 - 971 expiry claims (₹85.4 lakh credited) are on batches made before October 2023, which are missing from the batch master and cannot be checked.
 
 ## Sources
 
-- **Data:** the seven extracts in `data-pack/data/`, to 30 Sep 2026. Row numbers are line numbers in the raw CSV, header as line 1. Every figure is printed by a script in `discovery/`; the method for each is in `notes/01_discovery_findings.md`. File paths are from the root of the project repository.
+- **Data:** the seven extracts in `data-pack/data/`, to 30 Sep 2026. Row numbers are line numbers in the raw CSV, header as line 1. Every figure is printed by, or worked from, a script in `discovery/`; the method for each is in `notes/01_discovery_findings.md`. File paths are from the root of the project repository.
 - **Client documents:** Trade Terms, Schemes and Returns Policy CO-POL-014 v4.2; C&F Agency Agreement SC-AGR-CF-003; QBR finance pack; stakeholder interviews; the inbox export and six voice notes.
 - **Drugs Rules 1945, Rule 65(17):** consolidated text on the [CDSCO website](https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2022/drug_rules/Drugs%20Rules,%201945.pdf), read 15 Nov 2026.
 - **CBIC Circular No. 72/46/2018-GST of 26 Oct 2018**, on the return of time-expired medicines: [GST Council copy](https://gstcouncil.gov.in/sites/default/files/2024-06/circular-no-72_new.pdf), read 15 Nov 2026; para 3 re-read 26 Nov 2026.
 
 ## Terms
 
-- **PTS:** price to stockist, the price the company invoices a stockist. Every rupee value here is packs multiplied by PTS.
+- **PTS:** price to stockist, the price the company invoices a stockist. Rupee values of stock, sales and claims are packs multiplied by PTS; amounts paid on claims are the register's credited values.
 - **C&F:** carrying and forwarding agent, the contracted regional warehouse (CFA in the client's documents) that holds the company's stock, dispatches it to stockists on the company's invoice and receives their claims. There are six.
 - **Stockist:** the distributor that buys from the company through a C&F and sells on to retailers and sub-stockists.
 - **Primary sales:** company to stockist. Secondary sales, stockist to retailer, are not in the data.

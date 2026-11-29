@@ -1,6 +1,9 @@
 """One test per rule, at, just inside and just outside each limit. No model, no API key."""
 from datetime import date, timedelta
 
+import pandas as pd
+import pytest
+
 import config as C
 from agent import rules as R
 
@@ -261,3 +264,74 @@ def test_value_at_pts_gives_the_number_it_prints_with_its_sku_master_row():
     e = v["evidence"][0]
     assert e["file"] == "sku_master.csv" and e["rows"] == [2] and e["values"]["value_inr"] == 214.2
     assert v["status"] == "note" and v["message"] == "3 packs x PTS 71.4 = INR 214.20."
+
+
+# POL 5.2: breakage in transit and short supply within 7 days of the invoice (C.TRANSIT_CLAIM_DAYS). Day 7 passes, day 8 fails.
+INVOICE = "INV/N01/2412/022066"                 # dated 30 Dec 2024 (primary_sales.csv line 26739)
+INVOICED = date(2024, 12, 30)
+
+
+def test_transit_claim_on_day_7_passes_and_day_8_fails():
+    on_time = R.check_transit(INVOICE, INVOICED + timedelta(days=C.TRANSIT_CLAIM_DAYS))
+    late = R.check_transit(INVOICE, INVOICED + timedelta(days=C.TRANSIT_CLAIM_DAYS + 1))
+    assert on_time["status"] == "pass" and on_time["clause"] == "CO-POL-014 §5.2"
+    assert late["status"] == "fail" and "8 days after the invoice of 30 Dec 2024. The limit is 7 days." in late["message"]
+    assert late["evidence"][0]["file"] == "primary_sales.csv" and late["evidence"][0]["rows"] == [26739]
+
+
+def test_transit_without_an_invoice_on_file_needs_a_person():
+    assert R.check_transit(None, INVOICED)["status"] == "person"
+    assert R.check_transit("INV/N01/2412/999999", INVOICED)["status"] == "person"     # not in primary_sales
+
+
+def test_transit_limit_is_read_from_config(monkeypatch):
+    monkeypatch.setattr(C, "TRANSIT_CLAIM_DAYS", 3)
+    assert R.check_transit(INVOICE, INVOICED + timedelta(days=3))["status"] == "pass"
+    late = R.check_transit(INVOICE, INVOICED + timedelta(days=4))
+    assert late["status"] == "fail" and "The limit is 3 days." in late["message"]
+
+
+@pytest.mark.parametrize("claim_no, claim_type, days, status, recommendation", [
+    ("CLM-2404-04177", "Breakage in transit", 3, "pass", "APPROVE"),     # expiry_claims.csv line 2
+    ("CLM-2501-04375", "Breakage in transit", 7, "pass", "APPROVE"),     # line 925
+    ("CLM-2404-04257", "Breakage in transit", 8, "fail", "REJECT"),      # line 6
+    ("CLM-2411-04276", "Short supply", 7, "pass", "APPROVE"),            # line 660
+    ("CLM-2411-04035", "Short supply", 8, "fail", "REJECT"),             # line 644
+])
+def test_register_transit_claims_use_the_7_day_rule_for_both_types(claim_no, claim_type, days, status, recommendation):
+    line = R.register_claim_line(claim_no)
+    assert line["claim_type"] == claim_type
+    res = R.check_claim_line(line)
+    w = next(c for c in res["checks"] if c["check"] == "window")
+    assert w["status"] == status and f"{days} day" in w["message"] and "invoice" in w["message"]
+    assert res["recommendation"] == recommendation
+
+
+def test_transit_type_on_a_claim_line_uses_the_transit_rule_not_the_expiry_window():
+    base = {"stockist_code": "STK0025", "sku_code": "PFL1401", "batch_no": "F2440122", "qty": 1, "invoice_ref": INVOICE}
+    for kind in ("Breakage in transit", "Short supply"):
+        late = R.check_claim_line({**base, "claim_type": kind, "claim_date": INVOICED + timedelta(days=C.TRANSIT_CLAIM_DAYS + 1)})
+        w = next(c for c in late["checks"] if c["check"] == "window")
+        assert w["status"] == "fail" and "after the invoice" in w["message"]
+        none = R.check_claim_line({**base, "claim_type": kind, "invoice_ref": None, "claim_date": INVOICED})
+        assert next(c for c in none["checks"] if c["check"] == "window")["status"] == "person"
+
+
+# POL 5.5 with the data limit: primary_sales.csv starts on C.SALES_EXTRACT_START, so a batch made before it may have been
+# supplied earlier, out of sight. No invoice found: made before that date -> a person; made on or after it -> fail.
+def _unsupplied_batch(mfg: date) -> dict:
+    return {"batch_no": "TEST-NEVER-SOLD", "mfg_date": pd.Timestamp(mfg)}       # not in primary_sales, so no supply is found
+
+
+def test_quantity_with_no_supply_needs_a_person_only_for_a_batch_made_before_the_sales_extract():
+    day = timedelta(days=1)
+    before = R.check_quantity("STK0025", _unsupplied_batch(C.SALES_EXTRACT_START - day), 10)
+    assert before["status"] == "person" and "made before the sales extract starts" in before["message"]
+    assert R.check_quantity("STK0025", _unsupplied_batch(C.SALES_EXTRACT_START), 10)["status"] == "fail"
+    assert R.check_quantity("STK0025", _unsupplied_batch(C.SALES_EXTRACT_START + day), 10)["status"] == "fail"
+
+
+def test_quantity_extract_start_is_read_from_config(monkeypatch):
+    monkeypatch.setattr(C, "SALES_EXTRACT_START", date(2025, 1, 1))
+    assert R.check_quantity("STK0025", _unsupplied_batch(date(2024, 12, 31)), 10)["status"] == "person"
+    assert R.check_quantity("STK0025", _unsupplied_batch(date(2025, 1, 1)), 10)["status"] == "fail"

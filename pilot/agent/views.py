@@ -136,7 +136,7 @@ def stock_risk(cnf_code: str) -> dict:
     here = sn[(sn.cnf_code == cnf_code) & (sn.snapshot_date == as_of)]
     if here.empty:
         return {"view": "stock", "found": False, "message": f"No C&F with code {cnf_code} in cnf_stock_snapshot.csv."}
-    # 1. lots whose quantity has not changed over the last two or more month-ends: not being picked
+    # 1. lots with the same quantity at the last FROZEN_MIN_UNCHANGED_MONTH_ENDS or more month-ends: not being picked
     frozen = []
     for r in here[here.batch_no != ""].itertuples():
         same, n = [r.src_row], 0
@@ -145,7 +145,7 @@ def stock_risk(cnf_code: str) -> dict:
             if prev.empty:
                 break
             n += 1; same.append(prev.src_row.iloc[0])
-        if n >= 2:
+        if n + 1 >= C.FROZEN_MIN_UNCHANGED_MONTH_ENDS:         # n earlier month-ends + this one
             newer = D.table("primary_sales"); newer = newer[(newer.cnf_code == cnf_code) & (newer.sku_code == r.sku_code) & (newer.invoice_date > dates[-3]) & (newer.batch_no != "") & (newer.batch_no != r.batch_no)]
             last_pick = r.expiry_date - pd.Timedelta(days=C.BLOCK_DAYS_TO_EXPIRY)
             frozen.append({"sku_code": r.sku_code, "product": sk.loc[r.sku_code].product_description, "batch_no": r.batch_no, "packs": int(r.qty_on_hand_packs),

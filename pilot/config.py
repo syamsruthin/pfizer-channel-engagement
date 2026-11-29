@@ -28,6 +28,8 @@ MIN_RSL_SHARE = 0.60              # POL 7.1: at least 60% of shelf life left on 
 BLOCK_DAYS_TO_EXPIRY = 60         # POL 7.1 / AGR Sch 2 2.3: under 60 days to expiry is blocked, then destroyed (POL 7.2)
 TOP_UP_MONTHS = 2.0               # AGR Sch 2 2.2: C&F stock topped up to two months of allocated volume
 RETURN_TO_CDC_DAYS = 14           # AGR Sch 2 2.5: a return to the CDC takes 10 to 14 days
+FROZEN_MIN_UNCHANGED_MONTH_ENDS = 3  # method choice, not a policy clause: a lot with the same quantity at 3 or more
+                                     # month-end snapshots in a row is listed as not moving (stock view)
 
 # --- Data limits (data-pack/01 section 5)
 SALES_EXTRACT_START = date(2024, 4, 1)   # primary_sales.csv starts here; supplies before it cannot be seen

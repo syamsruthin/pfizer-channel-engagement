@@ -2,7 +2,7 @@
 
 15 Nov 2026; graph and build status updated 17 Nov 2026; future scope and production architecture added 19 Nov 2026
 
-One LangGraph graph serves three users. Code works out every recommendation and carries the evidence; the model does two jobs, reading an email and writing a note, and code checks both. A named person makes the decision. A claim from an email uses about 2,100 tokens, under 12 paise of model cost on average.
+One LangGraph graph serves three users. Code works out every recommendation and carries the evidence; the model does two jobs, reading an email and writing a note, and code checks both. A named person makes the decision. An email uses about 2,100 tokens on average; a claim email costs about 12 paise of model cost.
 
 ## The graph
 
@@ -86,7 +86,7 @@ Known limits, stated in the README: a pack size written like a quantity ("10 str
 
 ## Accuracy: what has been measured
 
-- **Automated tests:** 196 on the rules, the graph and the API, with the model replaced by a fake, so they need no key; 54 on the interface (17 Nov 2026, deployed commit `de16de5`).
+- **Automated tests:** 218 on the rules, the graph and the API, with the model replaced by a fake, so they need no key; 60 on the interface (run 29 Nov 2026).
 - **Check set:** 20 case records, 18 emails from the case's claims mailbox and 2 claims from the register. The expected answers are 6 REJECT, 9 NEEDS A PERSON, 1 NOT FOUND, 3 NOT A CLAIM and 1 APPROVE. Each answer was agreed by hand from the source rows and is in `pilot/checks/check_set.csv` with its reason; 10 of the 20 have been agreed independently (the latest, EML-007, on 26 Nov 2026).
 - **Result:** 20 of 20 with the model on 15 and 16 Nov 2026, with no wrong approval. "Matched" means the final recommendation equals the hand answer; it does not score each field the model read. The model was `openai/gpt-4o-mini` at temperature 0; that name is not a dated version, so the provider can change what it serves. Those runs came before the stored-reading change; on the code as deployed, the check set gives 20 of 20 with no model call: the 18 emails from their stored readings, the 2 register claims from the register (17 Nov 2026, commit `de16de5`).
 - **File and row evidence** on every figure, so a person can check any result.
@@ -97,14 +97,14 @@ What this does not show. Twenty records are a pilot check, not a reliability fig
 
 | Run | Model calls | Tokens | Time | Model cost |
 | --- | --- | --- | --- | --- |
-| Claim from an email | 2 | 2,131 mean, 3,312 largest | 3.3 s mean | Under $0.0013 mean, under $0.0020 largest |
+| Email, all 30 (22 claims) | 2 | 2,131 mean, 3,312 largest | 3.3 s mean | Under $0.0013 mean, under $0.0020 largest |
 | Claim from the register | 1 | Fewer; one note only | Not measured separately | Lower than an email |
 | Scheme outlook, all six C&Fs | 0 | 0 | 0.8 s | Nil |
 | Stock at risk, one C&F | 0 | 0 | 0.5 s | Nil |
 
 - **Basis:** all 30 mailbox emails, run on 14 Nov 2026; scheme and stock timed locally on 15 Nov 2026. Model `openai/gpt-4o-mini` through OpenRouter at $0.15 per million input tokens and $0.60 per million output ([listing](https://openrouter.ai/openai/gpt-4o-mini), read 25 Nov 2026).
-- **The cost column is an upper bound:** it prices every token at the output rate, because the run recorded total tokens only. At an assumed ₹90 to the dollar the mean is under 12 paise a claim.
-- **At about 150 claims a month** (4,503 claims in 30 months) the model bill is under ₹20 a month. Cost is not a constraint on this design; the constraint is accuracy.
+- **The cost column is an upper bound:** it prices every token at the output rate, because the run recorded total tokens only. At an assumed ₹90 to the dollar the mean is about 11.5 paise an email and about 12 paise a claim email (2,240 tokens on average).
+- **At about 150 claims a month** (4,503 claims in 30 months) the model bill is about ₹18 a month, and about ₹23 at the last year's 193 claims a month. Cost is not a constraint on this design; the constraint is accuracy.
 - **What these figures are not:** the cost is the model bill alone, not the cost of running the application, and the times are single runs on the pilot's data, local or on the pilot host, not a service level.
 - **Why it is cheap:** two short calls on a small model, no tool loop, no document in the prompt beyond the 36-line product list, and no model at all in two of the three views.
 
@@ -112,7 +112,7 @@ What this does not show. Twenty records are a pilot check, not a reliability fig
 
 The pilot is presented as a simulated working day so the panel sees a user at work, not a form. The rules, evidence and graph are real; the parts a client system would supply are simulated and labelled.
 
-| Part | What it is | Status on 17 Nov 2026 |
+| Part | What it is | Status on 29 Nov 2026 |
 | --- | --- | --- |
 | Interface | React pages built into static files, served beside the FastAPI function on Vercel (Mumbai). Claims inbox, claim review, scheme grid, stock board. | Built, tested and live |
 | Sign-in | A list of demo users from the case, one tap, no password. Each lands on their own screen. | Live as a simulation; it is not access control |
@@ -120,7 +120,7 @@ The pilot is presented as a simulated working day so the panel sees a user at wo
 | Decisions | The screen shows the recommendation and the decision owner. Recording approve, reject or refer, a reason on any override, and a decision log for the Controller are designed. | Not built |
 | Tracing | LangSmith records every run: a run per node, both model calls with tokens, and the demo user. Production would self-host it (Enterprise) or mask email bodies before sending. | Built; on only when a key is set |
 
-**Build status on 17 Nov 2026:** the graph, rules, tests, check set, React interface, demo sign-in, the inbox on stored readings and tracing are built and live at https://pfizer-channel-engagement.vercel.app. Recording a decision and the decision log are designed and not built. No database, no real sign-in and no write to any client system exist.
+**Build status on 29 Nov 2026:** the graph, rules, tests, check set, React interface, demo sign-in, the inbox on stored readings and tracing are built and live at https://pfizer-channel-engagement.vercel.app. Recording a decision and the decision log are designed and not built. No database, no real sign-in and no write to any client system exist.
 
 ## Who decides, and what is recorded
 

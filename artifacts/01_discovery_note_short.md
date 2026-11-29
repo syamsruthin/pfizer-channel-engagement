@@ -34,12 +34,12 @@ Two things known on the invoice date predict a return: the shelf life left, and 
 | Returned, on scheme | 15.6% | 10.5% | 6.8% | 5.8% | 5.6% |
 
 - **The scheme asks for a load.** Tier A gets 10+2 from the 22nd of the quarter's last month. In FY26, 29.6% of primary sales were invoiced in those windows. Primary did not grow, but free goods rose from ₹6.45 cr to ₹7.72 cr.
-- **What is loaded must come back.** A stockist may not sell a drug past expiry (Drugs Rules 1945, Rule 65(17)). Pfizer settles each return by credit note, one of two GST routes (CBIC Circular 72/46/2018-GST).
+- **Unsold stock can only come back.** A stockist may not sell a drug past expiry (Drugs Rules 1945, Rule 65(17)). Pfizer settles each return by credit note, one of two GST routes (CBIC Circular 72/46/2018-GST).
 - **Allocation was not revisited.** Lucknow's share of primary sales rose to 18.8%, while its share of C&F stock fell to 3.4%.
 
 ## Our view on the CFO's ask
 
-A demand-forecasting tool would recover little of this money. ₹32.7 cr of the ₹38.3 cr unsupplied since April 2024 is on Tier A products inside the scheme windows. The rest is allocation, which a national forecast does not change. 91% of the year's expiry claims (₹4.94 cr of ₹5.41 cr) are on batches bought at least partly on scheme, while forecast error stayed at about 14% (demand planner).
+A demand-forecasting tool would recover little of this money. ₹32.7 cr of the ₹38.3 cr unsupplied since April 2024 is on Tier A products inside the scheme windows. The rest is largely allocation, which a national forecast does not change. 91% of the year's expiry claims (₹4.94 cr of ₹5.41 cr) are on batches bought at least partly on scheme, while forecast error stayed at about 14% (demand planner).
 
 ## Problems and users chosen
 

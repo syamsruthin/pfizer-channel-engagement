@@ -2666,3 +2666,189 @@ Fixes made by the main session the same day: (1)–(15), (17), (18) on the slide
 - Built a print page in the scratchpad: the preview's page-size rules (lines 1–7), the current `deck.css`, the 12 slide files in `deck.json` order, and the `.rise` animations turned off. Printed it to PDF with headless Chrome: 12 pages, 1920×1080. All 12 pages were viewed as a contact sheet: they render, with no overflow seen and the charts drawn. The arrows on slide 7 are the preview's clip-path approximation, not the online viewer's.
 - Bundle `5_deck/` now holds `Project_Sankalp_Steering_deck.pdf`, `Speaker_notes.md` (taken from each slide's `<aside>`, 12 of 12 with notes) and `source_html/` (slides, `deck.json`, `deck.css`). `SUBMISSION.md` row 5 updated; zip rebuilt. D454 replaces D450.
 - Not done: the steering deck's figures were verified in part only (slides 2, 4, 5, 10 on 24 Nov; the D400 fixes on 26 Nov); no full verifier pass on all 12. The PDF is a local render, not an export from the online viewer.
+
+## 29 Nov 2026 — User: "correct the out-dated slides" / "corrected out-dated slides"
+- Read the online steering deck (version id 1795932527) and compared every file with `artifacts/deck/`: identical, so the user had not edited it; read as a request to correct.
+- Checked the slide figures against the pilot in-process with no model call: inbox summary 22 claims (5 APPROVE, 10 NEEDS A PERSON, 7 REJECT), ₹4,83,134 on 17; scheme 90 pairs, 55 leave out, ₹24,30,719 expected back, ₹18,80,655 extra, 2.82% vs 3.0; CF-E01 stock 3.3 months, 37 lots ₹48,29,770, 7 of 36 at zero; graph 10 nodes in `graph.py:322–324`. All match the slides.
+- Outdated and fixed (D456–D458): slide 8 test counts (pytest 198, Vitest 60 run today); slide 10 breakage wording (D405 had not reached this deck); slide 11 free goods by C&F (27 Nov slice). City names checked in `cnf_stock_snapshot.csv` (E01 Kolkata, N01 Gurugram, W01 Bhiwandi).
+- Rendered the three slides before publishing: they fit; slide 10's note is now two lines, clear of the footer. Published to the online deck: version 32. Copied the three files into `artifacts/deck/slides/`.
+- Bundle: steering PDF re-rendered (12 pages, new wording found by pdftotext), `Speaker_notes.md` and `source_html/slides/` refreshed, zip rebuilt. The repo snapshot in the bundle is still `07ede6d`, so its `artifacts/deck/` has the old three slides until it is rebuilt after a commit.
+- Not verified by the verifier agent: the new sentence on slide 11 uses figures it re-derived on 27 Nov; the test counts were run by the main session today.
+- Open: the architecture notes still say 196 and 54 tests (D459).
+
+## 29 Nov 2026 — User: "meanwhile fix the architecture notes test counts"
+- Searched both architecture notes and `03_controls_validation_and_readiness.md` for old counts: only `02_architecture_note_short.md:39` and `02_architecture_note.md:89`.
+- Online docs edited with the Docs connector by find-and-replace: short note rev 10, full note rev 53. Local `.md` files edited to match.
+- PDFs re-exported from the online docs (A4). pdftotext diff against the old PDFs: the short note differs only in the Tests line (3 pages). The full note differs in the Tests line and page breaks only (now 14 pages, not 15), with the same images listed.
+- Replaced `artifacts/02_architecture_note*.pdf` and the bundle copies; `SUBMISSION.md` now says 14 pages; zip rebuilt. D460.
+- Done while two verifier passes (parts A and B) were running; part A was reading these files, so its finding on the old counts is expected and already fixed.
+
+## 29 Nov 2026 — Verifier part B (bundle, repo, live pilot, accuracy bar), pre-submission (user: "Verify everything thoroughly once before I submit and give me go ahead")
+Verdict: all five items pass on the facts. Two must-fix findings: (1) five rules lack a test or a boundary test; (2) SUBMISSION.md's "built from 07ede6d" is not true of the deck and architecture PDFs, which come from the uncommitted working tree.
+
+Verifier's "For the notes", copied in full:
+
+**Checks run on 29 Nov 2026, from about 11:50, read-only, `.venv/bin/python -I`, keys empty:**
+1. Outer zip listed and extracted twice. The first extract (zip 11:41) had architecture notes saying 196/54 and a 15-page full note. The bundle was rebuilt at 11:58 during the check: Architecture_note.pdf and Architecture_note_full_appendix.pdf now say 198/60, the full note has 14 pages, and SUBMISSION.md says "14 pages". The rebuilt zip equals `submission/Project_Sankalp_submission/` byte for byte.
+2. Page counts (pdfinfo): discovery 3 and 9, architecture 3 and 14, deck 12 (1440×810). SVGs valid.
+3. Bundle PDFs equal `artifacts/01_*` and `02_*` and `artifacts/diagrams/*.svg`. Bundle deck HTML equals the working tree; accuracy, money and risks differ from 07ede6d; deck.css and deck.json equal 07ede6d. Deck PDF text carries the D456–D458 wording. All 12 slide asides are in Speaker_notes.md.
+4. Secrets and personal-data scan: no `.env` (only the two `.env.example` files with placeholders), no key patterns, no `demo_prep/`, `__MACOSX`, `.DS_Store`, `.git` or email addresses. Author name on the deck cover (and the panel-deck cover in the repo); GitHub handle in SUBMISSION.md and the architecture byline; Vercel account handle and team in `notes/03_work_log.md` lines 798 and 803.
+5. Repo snapshot: zip comment is the full sha 07ede6d92091…; contents equal `git archive 07ede6d` except `Project_Sankalp_share.zip` (236 files). `.claude/agents/*.md` and `launch.json` are included (no secrets).
+6. Working tree vs 07ede6d: `.gitignore`, `artifacts/02_architecture_note{,_short}.{md,pdf}`, `artifacts/README.md`, `artifacts/deck/slides/{accuracy,money,risks}.html`, `notes/02_decision_log.md`, `notes/03_work_log.md`. pilot/ unchanged. origin/main = HEAD = 27cc50f (07ede6d plus .gitignore and notes only).
+7. `gh repo view`: PRIVATE.
+8. pytest in a clean copy of the snapshot: 198 passed in 39.39 s. Vitest (node 20.10, node_modules symlinked from the project, no npm install): 60 passed in 6 files. `tsc --noEmit` exit 0. A fresh `vite build` of the snapshot's web/src reproduces the committed `public/app/` exactly.
+9. config.py checked against the CO-POL-014 v4.2 and SC-AGR-CF-003 PDFs: every value matches its clause.
+10. Rules mapped to tests. Untested: `check_transit` (7-day); `check_quantity` pre-extract "person" branch; 60% shelf-life leave-out boundary; zero-stock top-up and return-to-CDC branches; "not moving" threshold (n≥2, hard-coded); `return_rates`, bands, `MATURED`; `SCHEME_WINDOW_START_DAY` (indirect only); `VERIFY_WORKING_DAYS` (unused); `RETURN_TO_CDC_DAYS` (message only). Tested at their boundaries: the §5.2 windows (±90 and ±91, typed and untyped), §5.4 ledger date, §5.5 quantity (at the limit and +1), §5.6 repeat and settlement (30 and 31 days), §4.4 above-cap (3.00, 3.01, 2.99, plus config monkeypatch), resubmission matching (±1 pack), `decide` order, invoice normalisation, unknown batch and stockist, last pick day = expiry − 60.
+11. Manual boundary run of `check_transit`: 7 days passes, 8 days fails. 377 transit-type register claims: REJECT/fail 221, NEEDS A PERSON/person 64, APPROVE/pass 61, REJECT/person 31.
+12. Graph: 10 nodes, 3 routing functions (route, after_read, after_form), model only in read_email and explain. Matches the SVG and the deck ("10 nodes, 3 routing functions, at most 2 model calls").
+13. Check set: 20/20 on stored readings with `template_only=True` and claims via view="claim"; 0 wrong approvals; 0 model calls (model functions replaced by a function that raises).
+14. Hand-agreed before comparing: EML-010 REJECT (batch_master 59; primary_sales 22053, 23220), EML-017 REJECT (338; 31143 + 32812 = 441 < 705), CLM-2605-04488 NEEDS A PERSON (3596, 3269; supply 26739, 27473, 31110 = 2,457; no invoice), EML-027 NOT FOUND (no CLM-2609-99999), EML-007 NEEDS A PERSON (K23O0830 absent; K2300830 at line 128 not substituted), CLM-2607-02627 APPROVE (4060; 144; 413; 36316, 38219 = 2,455; ₹68,004.30). All match check_set.csv and the pilot. EML-027 is newly independent, so 11 of 20 are now independently agreed (was 10).
+15. Live: `/` 307 to `/app/`; `/app/` 200; `/api/health` ok; `x-vercel-id bom1::bom1`; fresh headless Chromium profile shows the simulated sign-in ("no password and no account"); live JS and CSS byte-identical to the snapshot build.
+16. Live vs local (excluding cost and trace): inbox IDENTICAL, scheme IDENTICAL, stock CF-E01 IDENTICAL. Only non-model endpoints were called (`/api/inbox`; `/api/run` scheme and stock; health).
+17. Independent derivation from raw, standard-library Python with my own cleaning: primary_sales 93,809 lines, 746 duplicates removed, 93,063 left. Q2 FY27 FOC ₹14,164,302.50 and primary ₹502,791,448.30 give 2.8171%. By C&F: E01 3.498, N01 3.056, N02 2.397, S01 2.592, S02 1.979, W01 3.404. Free-goods lines and all lines: 174/1515, 139/1554, 124/1844, 126/1479, 129/1561, 168/1581, equal to the pilot's row counts. All FOC is on scheme-coded lines. Without removing duplicates it would be 2.8256%. Scheme 90 pairs, 55 left out (49 no stock, 6 below 60% shelf life). Kolkata 37 lots, ₹48,29,770 rounded per lot (₹48,29,772.10 exact); unchanged month-ends range 3–7, with 17 lots at exactly 3.
+18. Inbox values: my recompute of packs × PTS from raw masters matches all 22 claim and resubmission rows; total ₹4,83,134 over 17 rows.
+19. `prepare_data.py` re-run in the scratch copy reproduces the committed pilot/data exactly (primary_sales 746 duplicates removed; expiry_claims 23).
+20. Cost: last_run_emails.json gives a mean of 2,131 tokens and 2 calls per email over 30 emails, about 11.5 paise at $0.60/M output and ₹90/$ (price not re-checked).
+21. Awkward records: 26 cases, results in the table above, no guessed approve.
+
+**Differences and explanations:**
+- My first Kolkata recompute gave 24 lots and ₹33.15 lakh. The cause was my script: it stored one row per (date, C&F, batch), but a batch can have several rows at one month-end (831 such keys). Matching on batch and quantity, as the pilot does, gives 37 and ₹48,29,770. Not a pilot error.
+- Bundle architecture PDFs changed from 196/54 to 198/60 (and 15 to 14 pages) between 11:41 and 11:58. The rebuilt bundle is consistent with SUBMISSION.md and the deck.
+- The repo snapshot and GitHub still carry 196/54 in `artifacts/02_architecture_note*` and the old wording on 3 slides, because those edits are uncommitted.
+
+**Findings for 01/02 (decisions are the user's):**
+- Five rules lack a test or a boundary test (list above); AGENTS.md line 32 is untrue as written.
+- SUBMISSION.md's commit statement needs a qualifier, or the edits need committing and the snapshot rebuilding.
+- Independently agreed check-set answers: 11 of 20 (EML-027 added).
+- Design risk: an email the model labels "other" goes to NOT A CLAIM with no person and no text check.
+- Uncited summary figures on screen (Kolkata card, national 2.82%, expected back, "All India", lot values without a sku_master row).
+- Policy wording outside config: "7-day" in rules.py:105, hard-coded clause strings, unused `VERIFY_WORKING_DAYS`.
+- README test list omits test_views.py.
+
+**Could not verify:** the claude.ai documents (links matched only); model-backed `run_checks.py`; live claim and email views; rendered Schemes and Stock screens after picking a user; the gpt-4o-mini token price; "44,722 tokens".
+
+Minor items also reported: README file list omits `tests/test_views.py`; AGENTS.md "Current task" describes a finished slice; first screen is a simulated user picker a panel could read as a log-in; deck PDF metadata title says "(local preview)"; short notes 3 pages (disclosed).
+
+## 29 Nov 2026 — Test slice sent to coder (user: "yes, send the test slice to coder")
+- Plan as D461–D463. Done means: all tests green with a new count, Vitest 60, tsc clean, scheme 55 of 90 / ₹24,30,719 / 2.82%, CF-E01 37 lots ₹48,29,770, inbox 22 / 5-10-7 / ₹4,83,134, check set 20/20 on stored readings, all with no model key. No commit, push or deploy. README test list gets `test_views.py`; AGENTS.md "Current task" updated.
+- Verifier part A was still running when this started.
+
+## 29 Nov 2026 — Verifier part A (steering deck and notes), pre-submission
+Verdict: every figure on the 12 slides (text and speaker notes) re-derived from raw CSVs and client PDFs with the verifier's own pandas code: all MATCH except two minor speaker-note items (free packs ₹5.34 cr vs "about ₹5.2 cr"; 38.31 vs "38.32"). Deck PDF and `Speaker_notes.md` identical to the HTML; note PDFs match their `.md`. Must fix: (1) slide 5 notes source the Tiwari quote to a voice note, but it is the 3 Sep 2026 email (`05_inbox_export.pdf` p.4), and "Mr" is a guessed title; (2) architecture notes say "under 12 paise on average" per claim, but claim emails average 12.09 paise (slide 7 says "about 12"); the full note's cost-table row "Claim from an email" uses the 30-email mean 2,131 (D383, still open). Should fix: "The rest is allocation" (both discovery notes) vs the deck's "largely allocation"; causal wording (slide 2 lead, "What is loaded must come back" on slide 4 and both discovery notes, "Returns follow scheme purchases" in the full note); ₹2.1 cr low end is not a floor (₹1.13–1.32 cr on scheme-line packs), while the full discovery note line 28 says the method "understates".
+
+Verifier's "For the notes", copied in full:
+
+**Work log, 29 Nov 2026, verifier part A (deck and short notes):**
+- Own loader in the scratchpad (`verifyA/myload.py`). Sales 93,809 → 93,063 rows (746 dropped); claims 4,526 → 4,503 (23 dropped).
+- Dead end: grouping split order lines by adjacency gave ₹60.2 cr unsupplied. Split lines sometimes repeat ordered_qty: 2,828 invoice + product groups have more than one ordered value, all equal. This contradicts the overview PDF §5.4 ("ordered_qty on the first row only"). Grouping by invoice + product with the maximum gives ₹38.3149 cr.
+- Every figure in the table above re-derived. All MATCH except the free-packs inference (5.34 against "about 5.2") and the 38.32 rounding.
+- QBR reconciles in all five quarters on primary, free-goods %, claims logged, fill (free counted as supplied) and C&F stock. Settlement days match by credit-note quarter.
+- Pilot in-process with the key empty: scheme 55/90 (49/6), ₹24.307 / ₹18.807 / ₹19.520 lakh, 2.82%, Kolkata 3.50, Gurugram 3.06, Bhiwandi 3.40 marked above the cap. Stock: Kolkata 37 lots, ₹48.30 lakh, 3.3 months, 7 at zero; Lucknow 0.3 months, 23 at zero. Inbox: 22 claims, 5/10/7, ₹4,83,134 over 17. Only EML-017 matches the AI-text pattern; it is flagged and still rejected.
+- Check set on stored readings: 20 of 20, 0 model calls.
+- pytest 198 passed; Vitest 60 passed. Pilot unchanged between 07ede6d and HEAD.
+- Rule 65(17) read at source (CDSCO consolidated PDF): sale or stocking after expiry is barred, except pending "withdrawal, reimbursement or disposal", stored apart and marked "Not for sale". CBIC Circular 72/46/2018-GST (26 Oct 2018) read at source: para 3 gives two procedures (A fresh supply, B credit note).
+- Deck PDF (12 pages) and `Speaker_notes.md`: text identical to the HTML. Bundle `source_html` identical to `artifacts/deck/slides`.
+- Note PDFs against `.md`: no figure differs. The short discovery note's chart image shows the same rates and gaps.
+- Found: the Tiwari quote is wrongly sourced to a voice note; the architecture-note cost wording conflicts with slide 7; plus the should-fix and minor items above.
+- While I worked, the main session edited both architecture notes and their PDFs (D460: 198/60). I verified the post-edit state.
+- My runs changed no project file. Vitest may have written its cache under `pilot/web/node_modules/.vite`, which git ignores.
+
+**Discovery findings (add):**
+- (a) The extracts repeat ordered_qty on split lines; group by invoice + product.
+- (b) The low reading of the scheme excess goes to ₹1.13–1.32 cr when the invoice-line shares are applied to the ₹2.775 cr spread to scheme-line packs (Tier A 2.506, Tier B 0.269). Confirms the 15 Nov "not a floor" finding; the full discovery note's "understates" (line 28) conflicts with it.
+- (c) Lucknow's September invoicing: PFL1002 20,910 packs, PFL1101 61,989, PFL1001 0.
+- (d) Claims ran at 193 a month in the last 12 months, against 150 over 30 months.
+- (e) The free-packs inference gives ₹5.34 cr (82.8% share without them).
+- (f) The Tiwari quote is from the 3 Sep 2026 email (05_inbox_export p.4), not a voice note.
+
+**Decision log (candidates, for the user to decide):**
+- Correct the Tiwari source and title on slide 5.
+- Fix the architecture-note cost wording.
+- "largely allocation" in both discovery notes.
+- Causal wording: slide 2 lead, "What is loaded must come back", "Returns follow".
+- Decide whether to state that ₹2.1 cr is not a floor.
+
+Minor items also reported: slide 2 notes "38.32" (38.31), "about ₹5.2 cr" free packs (5.34), "before the next quarter-end" (CFO said before the Q4 scheme cycle in January); slide 3 eyebrow "RANKED IN RUPEES" vs row order; slide 3 notes "05 prints ₹95.9 lakh as written"; slide 5 notes "17 froze in September" (they stopped by July); slide 6 "about 150 a month" (last 12 months 193); slide 12 sources row for slide 11 lacks the per-C&F source; full discovery note lines 63, 97, 103, 110 over-claim or stale; full architecture note "Status on 17 Nov" stale; `artifacts/README.md` "8 pages; 14 pages" wording. Could not verify: 10 of 20 independent (recorded only; part B makes it 11), model runs of 15–16 Nov, live URL (not called in part A), OpenRouter price, two appendix-only variants (₹3.0 cr timing-held, quartile 3.80); no `notes/research/` file for Rule 65(17) or CBIC (read at source today).
+
+## 29 Nov 2026 — Coder test slice back (D461–D466f)
+- pytest 198 → 218 passed; Vitest 60; tsc clean; scheme 55 of 90, ₹24,30,719, 2.82%; CF-E01 37 lots, ₹48,29,770; inbox 22 claims, 5/10/7, ₹4,83,134; check set 20/20 on stored readings, no model call. Mutation check: flipping each of 4 boundary comparisons made 9 new cases fail; files restored. Not committed.
+- Verifier review of the change (part C) started.
+
+Coder's "For the notes", copied in full:
+
+**Decision log**
+- **D-a: Test placement.** Rule tests (transit, quantity) go in `tests/test_rules.py`, which already holds one test per claim rule. View tests (RSL, zero stock, not moving) go in `tests/test_views.py`, which already tests `stock_risk` directly. I chose that over `test_graph.py`, which runs the whole graph with fakes and is slower and less direct. Reason recorded: match where each kind of rule is already tested.
+- **D-b: No helper extracted for the 60% rule.** The boundary is tested by setting `MIN_RSL_SHARE` to the exact share of a real pair (recomputed in the test with the same arithmetic) and to the next float above it. The alternative was a pure `short_shelf_life(share)` like `above_cap`; the brief said to extract only if it could not be tested otherwise. Risk: the test helper repeats the view's formula. If the formula changes, the test fails loudly rather than passing silently.
+- **D-c: New constant `FROZEN_MIN_UNCHANGED_MONTH_ENDS = 3` in `config.py`.** It is marked "method choice, not a policy clause". It counts month-ends including the current one, matching the shown `unchanged_month_ends`, and the condition is `n + 1 >= 3`, identical to the old `n >= 2`. The alternative was a value of 2 counting only earlier month-ends; dropped because it would differ from the number shown on screen. Kolkata stays at 37 lots / ₹48,29,770.
+- **D-d: Made-up snapshot for the stock-view boundaries.** Only `D.table("cnf_stock_snapshot")` is replaced via monkeypatch: C&F CF-T/CF-U/CF-V, real SKU codes, 4 month-ends. The alternative was to monkeypatch `TOP_UP_MONTHS` to a real C&F's exact cover, dropped because (qty/outward)×outward may not return exactly qty in floating point. Integers (100 a month, 200 vs 201 packs) give an exact boundary.
+- **D-e: Made-up batch dict for the quantity "person" branch** (batch not in primary_sales, mfg date set by the test). It lets the test hit the exact day before, on, and after `SALES_EXTRACT_START`; real batches do not fall on those days.
+- **D-f: Real register claims pin the transit boundary for both types:** CLM-2501-04375 / CLM-2404-04257 (Breakage, 7 / 8 days) and CLM-2411-04276 / CLM-2411-04035 (Short supply, 7 / 8 days), plus CLM-2404-04177 at 3 days.
+- **D-g: Chose not to fix** the transit claim dated before its invoice (passes today), the hard-coded "7-day" in the transit person message, or the `dates[-3]` literal in the not-moving window. Reason: tests-only slice. Reported for the main session to decide.
+- **D-h: README test list** now names `test_views.py`. AGENTS.md "Current task" updated, older tasks moved down as before.
+
+**Work log / findings**
+- **Transit claims in the register (Breakage in transit 182 + Short supply 192 = 374):**
+  - 280 match an invoice in primary_sales: days after invoice range 3 to 24, median 13
+  - 11 are at exactly 7 days, 15 at exactly 8
+  - none are dated before the invoice
+  - 94 have no matching invoice, so they go to a person
+- **Kolkata not-moving lots:** 17 of the 37 are unchanged at exactly 3 month-ends (constant at 4 gives 20).
+- **Mutation check:** flipping each of the 4 boundary comparisons made 9 new test cases fail; the files were restored.
+- **Dead end:** a first draft of a zero-stock test built a `pytest.MonkeyPatch()` by hand, which would not undo its patch after the test. I deleted it before running; the boundary test with the `monkeypatch` fixture replaces it.
+- **Results:** pytest 198 to 218 passed; Vitest 60; tsc clean; scheme 55 of 90, ₹24,30,719, 2.82%; CF-E01 37 lots, ₹48,29,770; inbox 22 claims, 5/10/7, ₹4,83,134; check set 20/20 on stored readings, no model call.
+- **rules_version** (hash of config.py) changes with this slice.
+
+Note: verifier part B counted 377 transit-type register claims; the coder counts 374 (182 + 192). Not reconciled yet (possibly duplicates or type spelling); no figure on any deliverable uses either count.
+
+## 29 Nov 2026 — Verifier part A wording fixes applied (user: all four groups)
+- Deck: six slides edited in the scratch copy with an exact-match script (each string once), five visibly changed slides rendered and checked for fit, published as online version 33; slide 8 test count 218 published as version 34. Copied into `artifacts/deck/slides/`.
+- Online docs edited by find-and-replace (direct edits, user-approved fact and wording fixes): discovery short rev 73, full rev 51; architecture short rev 13, full rev 62. **Slip:** in the full architecture note "198" was stored as split runs, so a find on "98 on the rules" gave "118"; corrected to "218" at once (rev 62). Local `.md` files edited with the same strings.
+- All four PDFs re-exported (A4). Word-level diff against the previous PDFs: only the intended changes, plus page headers that moved with the reflow. Full architecture note back to 15 pages; `SUBMISSION.md` and `artifacts/README.md` say 15.
+- Deck PDF re-rendered (12 pages, new wording present), `Speaker_notes.md` and `source_html` refreshed. Zip not yet rebuilt: waits for the commit and the snapshot rebuild.
+- D467–D472.
+
+## 29 Nov 2026 — Verifier part C: review of the tests-only slice
+Verdict: safe to commit; nothing in the slice needs fixing first. Found an older bug (invoice refs written half dash, half slash) and seven thresholds a mutation can change without any test failing.
+
+Verifier's "For the notes", copied in full:
+
+**Work log entry: verifier review of the tests-only slice (five rules plus `FROZEN_MIN_UNCHANGED_MONTH_ENDS`), 29 Nov 2026.**
+- Setup: HEAD copy made with `git archive HEAD pilot data-pack`; working-tree copy made with rsync; both in `/private/tmp/claude-501/-Users-syamsruthinkaliki-Work-FDE-pfizer-channel-engagement/9ea4568c-27f2-4fd6-aa7b-a481bd453baf/scratchpad/verifyC/`. Nothing was stashed or edited in the project. The rsync copied `pilot/.env` into scratch; every scratch copy of it was deleted, and later runs set `LANGSMITH_API_KEY` empty.
+- Check 1, behaviour: dumped the scheme view (all, six C&Fs, CF-XX9), the stock view (six, CF-XX9), the inbox, `check_claim_line` on all 4,503 register claims, and graph claim/scheme/stock views (template_only, 0 model calls). HEAD and working tree are byte-identical. PASS.
+- Headline figures re-derived from raw CSVs, all MATCH:
+  - Scheme: 90 pairs, 49 with no stock + 6 below 60% = 55 leave-outs.
+  - Kolkata (CF-E01): 37 not-moving lots, INR 4,829,770, 17 exactly at 3 month-ends; the other five C&Fs have 0 (every lot changes each month).
+  - Shelf-life shares: CF-E01 PFL1201 G2520153 (line 4720) 0.5831; PFL1101 E2610165 (line 4701) 0.7227; no real pair sits exactly at 60%.
+  - Dead end: my first Kolkata count was 27 because I keyed lots by batch_no. One batch can be several lots (J2540248 appears at 7 and at 3 month-ends). Recounted per row: 37.
+- Check 2, clauses:
+  - POL §5.2 "Within 7 days of the invoice" → day 7 passes.
+  - Overview §5: extracts start 01-Apr-2024 → a batch made on 1 Apr 2024 fails; one made 31 Mar 2024 needs a person.
+  - POL §7.1 "at least 60%" → exactly 60% is kept.
+  - AGR Sch 2 §2.2 "two months", §2.5 "in excess of its needs" → spare means strictly above two months of outward.
+  - Test rows re-derived from raw: INV/N01/2412/022066 dated 30-12-2024 at line 26739; claims lines 2/925/6/660/644 at 3/7/8/7/8 days. All MATCH.
+- Check 2, mutations, each caught by a new test:
+  - transit: `>`→`>=`; `>`→`> +1`; literal 7; no-invoice → fail
+  - quantity: `>=`→`>`; literal date
+  - shelf life: `<`→`<=`; literal 0.60
+  - zero stock: spare `>0`→`>=0`; outward `>0`→`>=0`; literal 2.0
+  - not moving: `n+1>=`→`>`; `n>=`; old `n>=2`; threshold−1
+- Check 3: monkeypatch only; all 218 pass reversed and under seeds 1, 2, 3, 42; the new files alone pass with -x and seeds 7, 8, 9. Done with a throwaway shuffle plugin because installing pytest-randomly was denied. Seeds 2 and 42 also print a LangSmith connection error to the fake local endpoint after passing. This comes from `test_trace.py`, is older than this slice, and is harmless.
+- Check 4: pytest HEAD 198, working tree 218; Vitest 60/60; `tsc --noEmit` clean; check set 20/20 worked out offline from the dump (stored email readings plus the register claim view). `run_checks.py` not run because it needs a key; outputs are byte-identical to HEAD, so its result cannot have changed.
+- Check 5: the README line and the AGENTS Current-task text are true. AGENTS line 32 ("each with a pytest test") is still not fully true. Seven full-suite mutations survive: `SCHEME_WINDOW_START_DAY`+1, TIER_B PFL1401→PFL1402, BANDS 6→7, MATURED 2026-03-31, `dates[-3]`→`[-4]`, `months_of_cover` rounding, `_earlier` tie-break reversed. Also `VERIFY_WORKING_DAYS` is unused in code.
+- Check 6, confirmed:
+  - (a) A transit claim dated before its invoice passes ("Claimed -10 day(s)"). No figure on screen today: register transit gaps run 3 to 24 days, and email claims have no `claim_type`.
+  - (b) "7-day" is written into `rules.py:105`. Shown on 94 register claims; correct today.
+  - (c) `dates[-3]` is tied to 3 and untested. A related live wording issue: the "meanwhile" count covers only invoices after 31 Jul 2026; 10 of the 20 Kolkata lots unchanged at more than 3 month-ends would show a different count over their whole run (L2500606: 4 vs 5).
+
+**New finding for `01_discovery_findings.md`: invoice refs written half dash, half slash.** (copied there)
+
+**Decision-log items to confirm with the user, reasons not recorded:**
+- `FROZEN_MIN_UNCHANGED_MONTH_ENDS = 3` is labelled a method choice, not a policy number. Why 3 is not recorded.
+- Zero stock: "excess of its needs" (§2.5) is read as strictly above `TOP_UP_MONTHS` × average monthly outward. The snapshot's rolling 3-month outward stands in for "allocated volume" (§2.2).
+- Shelf life is measured on the snapshot date as a stand-in for "on the invoice date" (§7.1). This is older than this slice.
+
+**Could not verify:**
+- Running the suite in random order with pytest-randomly (installation denied); covered instead by the scratch shuffle plugin.
+- `checks/run_checks.py` live (needs a key; not asked).
+
+Other minor items reported: `views.py:174` writes "two months" into text and `views.py:171` formats `TOP_UP_MONTHS` with `:.0f` (1.5 would print "2-month norm"); a LangSmith background flush can print a connection error after tests pass (from `test_trace.py`, harmless).

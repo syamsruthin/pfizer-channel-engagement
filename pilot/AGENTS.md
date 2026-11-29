@@ -56,6 +56,14 @@ uvicorn app:app --reload           # / redirects to the React app at /app/; old 
 cd web && npm ci && npm run typecheck && npm test -- --run && npm run build   # Node 20 or 22; rebuild after any change in web/src
 
 ## Current task
+Tests only: five rules that had no test at their boundary. No recommendation, figure or screen changes.
+§5.2 transit (7 days: 7 passes, 8 fails, no invoice needs a person, limit read from config); §5.5 quantity before the sales
+extract (batch made the day before `SALES_EXTRACT_START` needs a person, on or after it fails); §7.1 60% shelf life (a pair at
+the threshold is not left out, just below it is); AGR Sch 2 §2.2/§2.5 zero stock (spare above two months: return to CDC;
+none: needs a person); not-moving lots: the literal moves to `config.FROZEN_MIN_UNCHANGED_MONTH_ENDS` (3, a method choice).
+Done: pytest green; Vitest 60; typecheck clean; scheme 55 of 90 / 2.82%; Kolkata 37 lots; inbox 22 claims, 5/10/7; check set 20/20 offline.
+
+## Previous task
 Free goods % by C&F on the scheme page, information only (POL 4.4). `views.scheme_outlook` adds `summary.free_goods_by_cnf`:
 every C&F in the quarter's sales (all six even when one C&F is asked for), same window and formula as the national figure
 (free_qty x PTS / net value), each with `above_cap_rate` (> `SCHEME_CAP_PCT`) and its primary_sales rows with free goods, and all its rows in the window. The cap is on the
@@ -64,7 +72,7 @@ The Schemes screen shows a card after the grid: six C&F rows and All India, a ba
 Done: pytest pins the six figures (CF-E01 3.50, CF-S02 1.98), the sums, the three flagged C&Fs and the unchanged national
 2.82 and leave-out counts; Vitest covers the rows, the marker and the wording; typecheck and build pass; `public/app/` rebuilt.
 
-## Previous task
+## Earlier tasks
 Window by claim type (POL 5.2): `rules.check_window(expiry, claim_date, claim_type)`. Near expiry runs from 90 days before
 expiry to the expiry date; Expired from the expiry date to 90 days after. A register line typed Near expiry but dated after
 expiry (or Expired dated before it), still inside the other window, needs a person; outside both still fails. No claim type
@@ -73,7 +81,6 @@ claim keeps the Expired wording.
 Done: tests at expiry, expiry±1, ±90 and ±91 for both types; CLM-2607-02627 passes with 02 Jul 2026 to 30 Sep 2026;
 CLM-2604-01611 moves APPROVE to NEEDS A PERSON; CLM-2605-02499 (+90) needs a person; pytest passes; check set 20/20 offline.
 
-## Earlier tasks
 T1-04: the inbox screen `#/claims` on `GET /api/inbox` (one request). `agent/inbox.py` `summary()` adds the counts and
 the claimed total, so the browser computes no money. Two tabs (claims and resubmissions; status queries and the rest),
 summary line, chips by recommendation, text filter, sort (credit note due then value by default; received; value).
