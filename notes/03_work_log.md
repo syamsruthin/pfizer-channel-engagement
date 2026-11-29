@@ -3297,3 +3297,8 @@ Scratch outputs: `scratchpad/live_scheme.json`, `live_stock.json`, `live_inbox.j
 ## 29 Nov 2026 — Committed 2d40bee, pushed, live check, bundle rebuilt
 - Commit `2d40bee` (D510–D511, 15 files) pushed to `main`. Live: health ok, model key set; `/app/` still serves `index-34yrOmvE.js` (no app change in this commit).
 - Bundle rebuilt from `2d40bee` with the throwaway `scratchpad/build_bundle.py`; zip `submission/Project_Sankalp_submission.zip`, 15.1 MB. The bundled full discovery PDF is byte-identical to `artifacts/`; bundled money slide cites `07_stock_fefo_rsl.py`; the bundled deck PDF carries the new within-cell wording.
+
+## 29 Nov 2026 — 11 of 20 agreed independently, everywhere (user decision, D512)
+- User: "use 11 of 20 everywhere". Checked the basis first: work log verifier part B item 14 hand-agreed EML-027 NOT FOUND (no CLM-2609-99999 in the register); `check_set.csv` line 16 expects NOT FOUND.
+- Changed: accuracy slide "11 of the 20 … the other 9" (local; online v46); full architecture note "9 of the hand answers were agreed only in that same work" and short note "9 … and 11 independently" (local and online; PDFs re-exported, 15 and 3 pages, text checked); `03_controls…` "By 29 Nov 2026, 11 of the 20"; onboarding 12 G17 and 11 R-G1–R-G3; demo_prep 04 and 05; `SUBMISSION.tmpl`. Deck PDF re-rendered (12 pages, shows "11 of the 20 hand answers").
+- Sweep: no other "10 of 20" independence count in the slides, notes, guides, pilot docs or notebook.
