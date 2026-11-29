@@ -172,6 +172,7 @@ export default function Schemes() {
       <div className="card">
         <h2>Return rates used</h2>
         <p className="muted small">From {d.rate_source}.</p>
+        <p className="muted small">{d.rate_method}</p>
         <p className="muted small">{RATE_CAVEAT}</p>
         <table className="tight">
           <caption className="sr-only">Share of stock that came back, by shelf life left at invoice and scheme</caption>

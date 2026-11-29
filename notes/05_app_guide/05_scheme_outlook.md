@@ -41,7 +41,7 @@ Values below are the pilot's output on the extracts to 30 Sep 2026, checked by t
 
 ### 3. "2.82% free goods as a share of primary, 01 Jul 2026 – 30 Sep 2026, cap 3% (CO-POL-014 §4.4)", with a bar
 
-- Free packs × PTS ÷ net primary sales value, whole portfolio, **Jul–Sep 2026** (₹1,41,64,302 ÷ ₹50,27,91,448). The dates come from the API (`free_goods_window_from` / `_to`), not typed in.
+- Free packs × PTS ÷ net primary sales value, whole portfolio, **Jul–Sep 2026** (₹1,41,64,302.50 ÷ ₹50,27,91,448.30; shown to the paisa since 29 Nov 2026, D520, was ₹1,41,64,302 ÷ ₹50,27,91,448). The dates come from the API (`free_goods_window_from` / `_to`), not typed in.
 - **The cap is national.** Policy §4.4: "3% of the quarter's primary sales value of the portfolio". Above 3% needs the CFO's approval (§4.3).
 - **The bar (changed 27 Nov 2026, D440):** it runs from 0 to 4.5% (1.5 × the cap), with a dark mark at 3%. 2.82% fills about 63% of the bar and stops just short of the mark. Before 27 Nov the bar ran 0–3% and showed "2.82 of 3 ≈ 94%". It was changed so that this bar and the by-C&F bars below use one scale.
 - Under the bar: *"Line = 3% cap · bar runs to 4.5% · By C&F below"* (caption added 27 Nov 2026, D447; both numbers come from `cap_pct`). "By C&F below" points to the card further down.
@@ -83,7 +83,8 @@ Title "Product at City (SKU · C&F)", **Close** to hide it.
 
 The two kinds of reason you will read:
 - No stock: *"No stock at this C&F on 30 Sep 2026. In the last scheme window orders worth INR 956,831 were cancelled unsupplied."* (Kolkata, Azithromycin; INR 956,831 = ₹9,56,831, see the note on server sentences in 02). The cancelled value is the sales lost last time for lack of stock.
-- Short-dated: *"The batch that ships first (H2500465) has 10.0 months left, 42% of shelf life. Below 60% a stockist may refuse it, and stock sold this short-dated on a scheme has come back at 10.5%."* (Kolkata, Cefpodoxime; 10.5% is the 9–12 months, on-scheme rate in the table below)
+- Short-dated: *"The batch that ships first (H2500465) has 10.0 months left, 42% of shelf life. Below 60% a stockist may refuse it, and stock sold on a scheme with this much shelf life left has come back at 10.5%."* (Kolkata, Cefpodoxime; 10.5% is the 9–12 months, on-scheme rate in the table below)
+- *(Wording changed 29 Nov 2026, D522: "stock sold this short-dated on a scheme" became "stock sold on a scheme with this much shelf life left"; for a long-shelf-life product such as PFL1201 at Kolkata the first batch has 21.0 months left, so "short-dated" was wrong.)*
 - No objection: *"Stock on hand, first batch has 13.0 months left (72% of shelf life). Expected back: 6.2% of what ships."* (Kolkata, Vitamin B-complex with zinc: 42,557 packs on hand, 33,991 in the last window.)
 
 ## "Free goods by C&F, 01 Jul 2026 – 30 Sep 2026" (added 27 Nov 2026, D417–D446)
@@ -92,17 +93,20 @@ The two kinds of reason you will read:
 
 | C&F (grid order) | Primary | Free goods | % | Marker |
 |---|---|---|---|---|
-| Gurugram CF-N01 | ₹9,31,61,911 | ₹28,47,308 | 3.06% | above 3% on its own |
-| Lucknow CF-N02 | ₹9,43,81,798 | ₹22,62,646 | 2.40% | |
-| Kolkata CF-E01 | ₹7,48,89,525 | ₹26,19,617 | 3.50% | above 3% on its own |
-| Bhiwandi CF-W01 | ₹8,01,40,327 | ₹27,28,293 | 3.40% | above 3% on its own |
-| Chennai CF-S01 | ₹8,73,85,320 | ₹22,65,076 | 2.59% | |
-| Hyderabad CF-S02 | ₹7,28,32,567 | ₹14,41,363 | 1.98% | |
-| All India | ₹50,27,91,448 | ₹1,41,64,302 | 2.82% | (never marked) |
+| Gurugram CF-N01 | ₹9,31,61,910.60 | ₹28,47,307.70 | 3.06% | above 3% on its own |
+| Lucknow CF-N02 | ₹9,43,81,798.00 | ₹22,62,645.90 | 2.40% | |
+| Kolkata CF-E01 | ₹7,48,89,525.10 | ₹26,19,616.60 | 3.50% | above 3% on its own |
+| Bhiwandi CF-W01 | ₹8,01,40,327.20 | ₹27,28,293.20 | 3.40% | above 3% on its own |
+| Chennai CF-S01 | ₹8,73,85,320.50 | ₹22,65,076.20 | 2.59% | |
+| Hyderabad CF-S02 | ₹7,28,32,566.90 | ₹14,41,362.90 | 1.98% | |
+| All India | ₹50,27,91,448.30 | ₹1,41,64,302.50 | 2.82% | (never marked) |
+
+*(29 Nov 2026, D520: the card's exact values are now to the paisa. Before, they were whole rupees: ₹9,31,61,911 / ₹28,47,308, ₹9,43,81,798 / ₹22,62,646, ₹7,48,89,525 / ₹26,19,617, ₹8,01,40,327 / ₹27,28,293, ₹8,73,85,320 / ₹22,65,076, ₹7,28,32,567 / ₹14,41,363, All India ₹50,27,91,448 / ₹1,41,64,302.)*
 
 The screen shows these figures in short form (₹9.3 cr, ₹28.5 L and so on); hover for the exact value. The verifier re-derived them from the raw CSV on 27 Nov 2026 (`notes/01`, "Added 27 Nov 2026: free goods by C&F").
 
-- **Same formula and window as the national figure**, so the six C&Fs add up to All India. Free goods are within ₹1 of the national total, because of rounding.
+- **Same formula and window as the national figure**, so the six C&Fs add up to All India **exactly** (fixed 29 Nov 2026, D520). Before, the whole-rupee free goods were ₹1 apart: the exact total is ₹1,41,64,302.50, the computer's sum stored it a hair below .50 and it rounded down to ₹…302, while the six parts rounded to ₹…303. free goods are whole packs × PTS (one decimal) and net sales have at most two decimals, so every figure here is exact at paise: showing paise makes them add up by plain arithmetic, nothing forced. On screen the short form (₹28.5 L) is unchanged and is rounded, so the short forms need not add (free goods 141.7 L against ₹1.4 cr; primary ₹50.2 cr against ₹50.3 cr); hover shows the exact paise, which do add. If asked, hover the figures. The evidence drawer shows the raw number (e.g. 2619616.6).
+- If asked *"why not just round everything correctly?"*: rounded parts never have to add to a rounded total. Half-up rounding everywhere was tried and dropped: it moved the ₹1 to the primary column and changed Kolkata's ₹48,29,770 to ₹48,29,773.
 - **Marker "above 3% on its own":** shown when the C&F's rounded % is strictly above `config.SCHEME_CAP_PCT`. It uses a neutral grey-blue badge, deliberately not amber or red: it is not a breach and asks no one to act.
 - **Bar:** the same scale as the KPI (0–4.5%, dark mark at 3%).
 - **Rows (two drawers per C&F):** "Rows with free goods" (for example 139 rows for Gurugram) and "All rows in the window" (1,554 for Gurugram), both in `primary_sales.csv`. All India says "All six C&Fs together".
@@ -131,6 +135,16 @@ The lookup table behind "expected back", from `primary_sales.csv` + `expiry_clai
 30 Jun 2026 (their whole claim window is inside the data).
 
 Under the source line the card now says (added 29 Nov 2026, D503): *"These rates are by invoice line, which blurs the scheme gap: counted per stockist and batch, where returns are recorded, stock bought on a scheme comes back about ₹10 extra per ₹100 (discovery note). The pilot uses these rates only for the expected-back figures, which are therefore on the low side; no leave-out depends on them."* (The first version, "only to rank pairs", was not true — the pilot ranks nothing — and was replaced the same day, D506.) Rate = share of supplied value later claimed back as near-expiry or expired (rejected claims excluded).
+
+**How a rate is worked out — now on the card (added 29 Nov 2026, D521; from `views.RATE_METHOD`, also on `/classic`):** *"How each rate is worked out: every invoice line, all products, on a batch that expired by 30 Jun 2026 (so its whole claim window is in the data), valued at PTS with free packs counted. Near-expiry and expired claims that were not rejected are added up for each stockist and batch, capped at the packs supplied, and shared across that stockist's invoice lines of the batch in proportion to packs. Rate = value claimed back ÷ value supplied, for each band of months left at invoice (expiry date − invoice date, in months of 30.44 days) and for lines with and without a scheme code. The same rates are used for every product and C&F; "Invoice lines" shows how much history each rate rests on."*
+
+Worked through in plain words, for one rate:
+1. Take every sales line on a batch that expired by 30 Jun 2026 (2,628 lines with no batch number drop out; they are cancelled orders with 0 packs).
+2. Value it: (billed + free packs) × PTS.
+3. For that stockist and batch, add up the near-expiry and expired claims not rejected; cap at the packs supplied.
+4. Share those claimed packs across that stockist's lines of the batch, in proportion to packs.
+5. Put each line in a band by months between its invoice date and the batch expiry (days ÷ 30.44), and in "scheme" if it carries a scheme code.
+6. Rate for a cell = value claimed back ÷ value supplied, over all lines in that cell. One table for all 36 products and six C&Fs (pooled; D416).
 
 | Months left at invoice | On scheme | Came back | Invoice lines |
 |---|---|---|---|

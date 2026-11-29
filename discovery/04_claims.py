@@ -1,8 +1,21 @@
 """H1 claims leakage. Every policy rule in CO-POL-014 section 5 tested on every claim in the register."""
+import re
 import pandas as pd
 from load import claims, sales, batches, skus, stockists
 pd.set_option("display.width", 250); pd.set_option("display.max_columns", 40); pd.set_option("display.max_rows", 200)
+
+
+def normalise_invoice(ref):
+    """'INV-S01/2502/029606' -> 'INV/S01/2502/029606'. Same regex as pilot/agent/rules.normalise_invoice (D476).
+    Format only: separators become '/', digits are never changed (D68)."""
+    return ref.replace("-", "/") if re.fullmatch(r"INV[-/][A-Z]\d{2}[-/]\d{4}[-/]\d+", ref) else ref
+
+
 c, s, b, sk, stk = claims(), sales(), batches(), skus(), stockists()
+raw_ref = c.original_invoice_ref
+c["original_invoice_ref"] = raw_ref.map(normalise_invoice)
+c["ref_rewritten"] = c.original_invoice_ref != raw_ref        # kept so 05 can show what the fix added
+print("invoice refs rewritten dash -> slash:", int(c.ref_rewritten.sum()), "(217 in the raw file; 1 sits on an exact duplicate row load.py drops)")
 c = c.merge(sk[["sku_code", "pts_inr"]], how="left")
 c["value"] = c.qty_claimed * c.pts_inr                      # claim value at master PTS (overview 5.1)
 c["paid"] = c.credit_value_inr.where(c.status == "Credited", 0).fillna(0)

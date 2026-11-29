@@ -3,7 +3,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 import config as C
-from agent import data as D, graph as g, llm
+from agent import data as D, graph as g, llm, views as V
 from app import app
 
 EMAIL = {"email_id": "T-1", "received_date": "16-10-2026", "from_name": "Krishna Healthcare", "stockist_code_by_mailbox_rule": "STK0074",
@@ -246,6 +246,12 @@ def test_scheme_view_claims_only_what_it_checked(monkeypatch):
     """No pair is called fit to run: the stock norm and the minimum order cannot be tested on these extracts."""
     use(monkeypatch, fake_reader([]))
     out = g.run(view="scheme", cnf_code="CF-E01")
+    # the screen explains how the return rates are worked out, from the code's own constants
+    assert "expired by 30 Jun 2026" in out["rate_method"] and "months of 30.44 days" in out["rate_method"]
+    assert "capped at the packs supplied" in out["rate_method"] and out["rate_method"] == V.RATE_METHOD
+    # D522 (was D416(c)): a first batch can have over 18 months left (PFL1201 here), so the reason never says "short-dated"
+    left_out = [r["reason"] for r in out["rows"] if r["recommendation"] == "LEAVE OUT" and r.get("first_batch")]
+    assert left_out and all("on a scheme with this much shelf life left has come back at" in t and "short-dated" not in t for t in left_out)
     labels = {r["recommendation"] for r in out["rows"]}
     assert "CAN RUN" not in labels and labels <= {"LEAVE OUT", "NO OBJECTION ON STOCK OR SHELF LIFE"}
     assert "NO OBJECTION ON STOCK OR SHELF LIFE" in labels
@@ -265,9 +271,11 @@ def test_scheme_free_goods_by_cnf_splits_the_national_figure(monkeypatch):
     s = g.run(view="scheme")["summary"]
     by = s["free_goods_by_cnf"]
     assert [c["cnf_code"] for c in by] == ["CF-E01", "CF-N01", "CF-N02", "CF-S01", "CF-S02", "CF-W01"]
-    # six rounded parts against one rounded total: at most 6 x 0.5 + 0.5 rupees apart
-    assert abs(sum(c["primary_inr"] for c in by) - s["primary_last_quarter_inr"]) <= 3
-    assert abs(sum(c["free_goods_inr"] for c in by) - s["free_goods_last_quarter_inr"]) <= 3
+    # The card is to the paisa, not whole rupees: free goods are whole packs x PTS (one decimal) and net_value_inr has at
+    # most two decimals, so every figure is exact at paise and the six C&Fs add to All India exactly. Compared in whole paise, so float noise cannot hide a gap.
+    paise = lambda v: round(v * 100)
+    assert sum(paise(c["free_goods_inr"]) for c in by) == paise(s["free_goods_last_quarter_inr"]) == 14164302_50
+    assert sum(paise(c["primary_inr"]) for c in by) == paise(s["primary_last_quarter_inr"]) == 502791448_30
     pct = {c["cnf_code"]: c["free_goods_pct"] for c in by}
     assert pct == {"CF-E01": 3.50, "CF-N01": 3.06, "CF-N02": 2.40, "CF-S01": 2.59, "CF-S02": 1.98, "CF-W01": 3.40}
     assert {c["cnf_code"] for c in by if c["above_cap_rate"]} == {"CF-E01", "CF-W01", "CF-N01"}
@@ -283,7 +291,7 @@ def test_scheme_free_goods_by_cnf_splits_the_national_figure(monkeypatch):
         assert (ev_all["row_count"], ev_all["rows"]) == (len(all_rows), all_rows[:12]) and ev_all["values"] == {"primary_inr": c["primary_inr"]}
     assert (s["free_goods_window_from"], s["free_goods_window_to"]) == ("2026-07-01", "2026-09-30")
     # the national figure, the pairs and the recommendations are as before this split was added
-    assert s["free_goods_pct"] == 2.82 and s["primary_last_quarter_inr"] == 502791448 and s["free_goods_last_quarter_inr"] == 14164302
+    assert s["free_goods_pct"] == 2.82 and s["primary_last_quarter_inr"] == 502791448.30 and s["free_goods_last_quarter_inr"] == 14164302.50
     assert (s["pairs"], s["leave_out"]) == (90, 55)
     one = g.run(view="scheme", cnf_code="CF-E01")["summary"]
     assert one["free_goods_by_cnf"] == by and (one["pairs"], one["leave_out"]) == (15, 13)   # the C&F filter does not apply here

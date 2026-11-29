@@ -51,6 +51,7 @@ function renderScheme(d) {
     d.rows.map((r) => `<tr><td>${esc(r.cnf_code)}</td><td>${esc(r.sku_code)} ${esc(r.product)} (Tier ${r.tier})</td><td>${tag(r.recommendation)}</td><td>${esc(r.reason)}${evidence(r.evidence)}</td><td>${esc(r.clause)}</td></tr>`).join("") + "</table></div>" +
     `<h2>Return rates used</h2><p class="ev">${esc(d.rate_source)}</p><div class="wrap"><table><tr><th>Months of shelf life left at invoice</th><th>On scheme</th><th>Came back</th><th>Invoice lines</th></tr>` +
     d.rate_table.map((r) => `<tr><td>${esc(r.months_left)}</td><td>${r.on_scheme ? "yes" : "no"}</td><td>${r.return_pct}%</td><td>${r.invoice_lines.toLocaleString("en-IN")}</td></tr>`).join("") + "</table></div>" +
+    `<p class="ev">${esc(d.rate_method)}</p>` +
     `<p class="ev">The pilot uses these rates only for the expected-back figures, which are therefore on the low side; no leave-out depends on them.</p>`;
   return h;
 }

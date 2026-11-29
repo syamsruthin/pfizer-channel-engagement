@@ -46,9 +46,9 @@ from claim value are all *under*-credits (partial credits), not overpayments.
 |---|---|---|---|
 | 1 | Quarter-end schemes load stock that comes back as expiry | ₹3.8 cr a year of excess returns, on top of ₹6.6 cr a year of free goods *(Replaced 29 Nov 2026 by D483: ₹3.6 cr a year, about ₹10 per ₹100 supplied on scheme; see the 29 Nov sections below.)* | Arjun Sethi (NSM) |
 | 2 | Stock is in the wrong C&F: Lucknow empty, Kolkata full | ₹5.2 cr a year of orders unsupplied outside scheme windows | Kavita Rao, Vaishali Kapoor |
-| 3 | Short-dated stock dispatched to stockists | About ₹0.6 cr a year of extra returns (approximate) | Kavita Rao, C&F agents |
+| 3 | Short-dated stock dispatched to stockists | About ₹0.3–1.0 cr a year of extra returns (directional; was "about ₹0.6 cr", replaced 29 Nov 2026 by D519) | Kavita Rao, C&F agents |
 | 4 | Kolkata picks the wrong batch; old lots are stranded | ₹60 lakh frozen now, first write-offs from Jan 2027 | Kavita Rao, Subhajit Banerjee |
-| 5 | Claims credited against policy | ₹21 lakh a year clear-cut, ₹66 lakh a year needing a person | Neha Bansal (Controller) |
+| 5 | Claims credited against policy | ₹22 lakh a year clear-cut (was "₹21 lakh", replaced 29 Nov 2026 by D518), ₹66 lakh a year needing a person | Neha Bansal (Controller) |
 | 6 | Credit notes take 45 days | ₹96 lakh pending; cash withheld by stockists | Neha Bansal |
 | 7 | Breakage and transport | ₹8 lakh in 30 months | Not worth pursuing |
 
@@ -145,8 +145,22 @@ judgement to state openly.
 - **Annapurna's complaint is confirmed:** rows 81944–81945, invoice INV/E01/2606/076199. Batch E2540483 had
   43% of shelf life left, and the "fresh" batch J2540485 had 59.7%, also under the rule.
 
-**Sizing (approximate).** The extra four or so points of returns on ₹33.7 cr of short-dated supply is about
-₹1.5 cr over the matured batches, or roughly ₹0.6 cr a year. This overlaps with Problem 1.
+**Sizing (approximate).** ~~The extra four or so points of returns on ₹33.7 cr of short-dated supply is about
+₹1.5 cr over the matured batches, or roughly ₹0.6 cr a year.~~ *(Replaced 29 Nov 2026 by D519: the ₹1.47 cr was divided
+by 2.5 years, but the matured supply it rests on was invoiced over 17 months.)* This overlaps with Problem 1.
+
+**Sizing (29 Nov 2026, D519, `discovery/14_short_dated_sizing.py`): about ₹0.3–1.0 cr a year, directional.**
+- Base: matured stockist-batches (batches expiring by 30 Jun 2026), banded by the lowest shelf life left at any dispatch.
+  Under 60% returned 4.23% (no scheme) and 9.91% (scheme) against 0.43% and 5.29% in the 60–75% band: 3.795 and 4.621
+  extra points. On ₹10.00 cr and ₹23.69 cr of short-dated supply that is ₹1.474 cr.
+- That supply was invoiced 1 Apr 2024–31 Aug 2025, 17.0 months. Three readings of a year:
+  (a) whole short-dated stockist-batches, ₹1.474 cr over 17 months: **₹1.04 cr**;
+  (b) only the 3,414 short-dated lines themselves (₹15.81 cr), each at its group's extra points: **₹0.49 cr**;
+  (c) last year's short-dated dispatch (1 Oct 2025–30 Sep 2026, 1,171 lines, ₹6.28 cr) at the weighted 4.375 points: **₹0.27 cr**.
+- Old basis, kept for reference: ₹1.474 cr ÷ 2.5 years = ₹0.59 cr.
+- Assumptions: the 60–75% band is the comparison; the extra is an association (short-dated stock also went more often on
+  scheme, so it overlaps problem 1, and stockists are not assigned at random); (c) assumes last year's batches will return
+  like the matured ones. Hence a range, labelled directional.
 
 ### Problem 4. Kolkata is not picking oldest-first
 
@@ -183,10 +197,10 @@ pallet positions. ₹50 lakh of the August lots were still there at 30 Sep.
 | Rule broken (first match wins) | Claims | Credited, 30 months | Credited, last 12 months | Pending now |
 |---|---|---|---|---|
 | Repeat claim: same stockist, batch and quantity (§5.6) | 58 | ₹9.6 lakh | ₹8.7 lakh | 11 |
-| Claimed more than supplied (§5.5): excess part only | 44 | ₹1.8 lakh | under ₹1.8 lakh | 4 |
+| Claimed more than supplied (§5.5): excess part only | 44 | ₹1.8 lakh | ₹0.7 lakh (was "under ₹1.8 lakh") | 4 |
 | Expiry claim more than 90 days after expiry (§5.2) | 71 | ₹9.9 lakh | ₹9.2 lakh | 12 |
-| Breakage or short supply more than 7 days after invoice (§5.2) | 219 | ₹8.8 lakh | ₹3.3 lakh | 14 |
-| **Clear-cut total** | **392** | **₹30.1 lakh** | **about ₹21–23 lakh** | **41** |
+| Breakage or short supply more than 7 days after invoice (§5.2) | 232 (was 219) | ₹9.3 lakh (was ₹8.8 lakh) | ₹3.5 lakh (was ₹3.3 lakh) | 17 (was 14) |
+| **Clear-cut total** | **405** (was 392) | **₹30.5 lakh** (was ₹30.1 lakh) | **₹22.1 lakh** (was "about ₹21–23 lakh") | **44** (was 41) |
 | Claimed more than 90 days *before* expiry (§5.2) | 160 | ₹23.1 lakh | ₹11.2 lakh | 13 |
 | No invoice reference before §5.4 existed (pre 01 Apr 2025) | 211 | ₹16.6 lakh | 0 | 0 |
 
@@ -200,9 +214,10 @@ pallet positions. ₹50 lakh of the August lots were still there at 30 Sep.
   that are missing from the batch master.
 - **Repeat claims in general are normal:** 403 of 461 repeat claims are for a different quantity and stay
   within what was supplied.
-- **Spread, not concentrated:** 151 of 156 stockists have at least one failing claim, across all six verifiers.
+- **Corrected 29 Nov 2026 (D517, D518):** `04_claims.py` now normalises the 216 invoice refs written half dash, half slash (217 in the raw file; one is on a duplicate row that `load.py` drops), as the pilot does (D476). Late transit gains 13 claims (7 in the last 12 months, ₹0.23 lakh credited: CLM-2603-04151, CLM-2604-04281, CLM-2604-04364, CLM-2607-04314 credited; CLM-2608-04381, CLM-2608-04240, CLM-2609-04169 pending). `05_claims_size.py` now prints the clear-cut block, so the figure is no longer added by hand: 8.70 + 0.68 + 9.19 + 3.50 = ₹22.07 lakh for claims dated 1 Oct 2025–30 Sep 2026. The old "₹21–23 lakh" was 21.16 plus up to 1.79, the over-quantity excess over 30 months, not 12. The over-quantity whole claims (₹57.66 lakh over 30 months) stay out of the total: only the packs above what was supplied break §5.5. R7c and R7d stay 0.
+- **Spread, not concentrated:** 152 (was 151) of 156 stockists were credited on at least one claim that fails a rule (153 have at least one failing claim; STK0153's is still pending; 154 stockists appear in the register). Relabelled 29 Nov 2026 after the verifier: `05` counts stockists with credited hard-fail value. Across all six verifiers.
 
-**Sizing.** The clear-cut leakage is modest, about ₹21–23 lakh a year. The larger value of a claims check is
+**Sizing.** The clear-cut leakage is modest, about ₹22 lakh a year (₹22.07 lakh, 12 months to 30 Sep 2026; was "about ₹21–23 lakh", replaced by D518). The larger value of a claims check is
 control: ₹66 lakh a year goes out on an unrecorded "approved", and the 45-day delay (Problem 6) drives the resubmissions.
 
 ### Problem 6. Slow credit notes
@@ -458,9 +473,9 @@ The verifier re-derived every figure on the redrawn slides 2, 4, 5 and 10 with i
 Own pandas code (same cleaning as `load.py`: 93,063 sales rows, 4,503 claims), all 12 discovery scripts run in a scratch copy, pytest and Vitest with keys empty, the pilot inbox and graph in-process with no model call, pdftotext on the six PDFs, one web read. Full report: work log, 25 Nov 2026.
 
 - **F1. Unsupplied outside scheme windows:** ₹5.1485 cr, so ₹5.15 cr (₹5.1 cr at one decimal, not ₹5.2 cr). Printed by `07_stock_fefo_rsl.py` (H3 block), not `03_supply.py`; Lucknow ₹2.388 cr. The leads of both discovery notes and §2 above say "₹5.2 cr".
-- **F2. Short-dated dispatch:** 4,866 of 90,435 lines (₹23.88 cr; none under 60 days to expiry), printed by 07. The ~₹0.6 cr a year is worked from `08_cases.py`: ₹33.7 cr short-dated supply, extra return points 3.8 and 4.6, about ₹1.47 cr on matured batches over about 2.5 years. The yearly basis was not written down before.
+- **F2. Short-dated dispatch:** 4,866 of 90,435 lines (₹23.88 cr; none under 60 days to expiry), printed by 07. The ~₹0.6 cr a year is worked from `08_cases.py`: ₹33.7 cr short-dated supply, extra return points 3.8 and 4.6, about ₹1.47 cr on matured batches over about 2.5 years. The yearly basis was not written down before. *(29 Nov 2026: the ~₹0.6 cr and its 2.5-year basis are replaced by D519, ₹0.3–1.0 cr a year, directional, printed by `14_short_dated_sizing.py`; see Problem 3.)*
 - **F3. Kolkata at 30 Sep 2026:** 37 lots, 35 batches, ₹48.30 lakh; first last pick day 1 Mar 2027. At 31 Aug: 41 lots, 37 batches, ₹59.94 lakh; D2520412 (snapshot row 4295) last pick day 30 Jan 2027. Kolkata cover 3.31 months at 30 Sep (6.24 at 31 Jul).
-- **F4. Claims:** pending 360, ₹95.948 lakh at quantity × PTS (`05` prints ₹95.9 lakh as written); mean 45.18 days, median 42, 75.8% over 30. Breakage 182 claims, ₹7.94 lakh at PTS (₹7.41 lakh credited). ₹21–23 lakh: script rows 8.7 + 9.2 + 3.3 + up to 1.8; counting repeats the E5 way gives about ₹21.8–23.7 lakh. About 150 claims a month (4,503 ÷ 30).
+- **F4. Claims:** pending 360, ₹95.948 lakh at quantity × PTS (`05` prints ₹95.9 lakh as written); mean 45.18 days, median 42, 75.8% over 30. Breakage 182 claims, ₹7.94 lakh at PTS (₹7.41 lakh credited). ₹21–23 lakh: script rows 8.7 + 9.2 + 3.3 + up to 1.8; counting repeats the E5 way gives about ₹21.8–23.7 lakh. About 150 claims a month (4,503 ÷ 30). *(29 Nov 2026: the ₹21–23 lakh composition is replaced by D518, ₹22.07 lakh printed by `05_claims_size.py`; the "up to 1.8" was B's 30-month excess, its 12-month part is 0.68; see Problem 5.)*
 - **F5. QBR settlement days** match exactly only by credit-note quarter (47.3, 45.6, 44.0, 45.2, 45.7 against 47/46/44/45/46); `01_reconcile.py` groups by claim quarter (45.47 for Q1 FY27 against 46).
 - **F6. Q2 FY27 window:** free goods 2.817% (₹1.416 cr of ₹50.279 cr); Tier A and B order lines unsupplied 22–30 Sep 2026 ₹9,77,64,464, of which ₹9.51 cr on scheme-coded lines. No saved script prints the ₹9.78 cr.
 - **F7. Tokens:** 63,923 tokens ÷ 30 emails = 2,130.8 (14 Nov run, older code); the 22 claim emails average 2,239.7, about 12.09 paise at the all-output-rate upper bound. OpenRouter gpt-4o-mini $0.15/M in, $0.60/M out, read 25 Nov 2026. The 15 Nov price came from LangSmith's table, not openrouter.ai.
@@ -501,6 +516,8 @@ The policy cap (CO-POL-014 §4.4, PDF p.2) is national: "3% of the quarter's pri
 | CF-W01 Bhiwandi | 8,01,40,327 | 27,28,293 | 3.4044 | 168 | 1,581 |
 | National | 50,27,91,448 | 1,41,64,302 | 2.8171 | 860 | 9,534 |
 
+*(29 Nov 2026, D520: exact values are ₹50,27,91,448.30 primary and ₹1,41,64,302.50 free goods; the pilot now shows the card to the paisa, so the six C&Fs add up. In whole rupees the free goods total rounds to …302 or …303 depending on the rounding rule, which was the ₹1.)*
+
 - **Method:**
   - Source: `data-pack/data/primary_sales.csv`, lines 84211–93810, invoice dates 1 Jul – 30 Sep 2026.
   - Formula: Σ free_qty × pts_inr ÷ Σ net_value_inr.
@@ -524,7 +541,7 @@ The policy cap (CO-POL-014 §4.4, PDF p.2) is national: "3% of the quarter's pri
 - (g) Check-set answers agreed independently: 11 of 20 (verifier part B added EML-027).
 - (h) **Invoice refs written half dash, half slash (found by verifier part C, 29 Nov 2026).** In `expiry_claims.csv`, 217 refs use the form `INV-X99/9999/nnnnnn` (N 70, S 67, E 52, W 28); other forms: 3,425 all slash, 884 blank, 0 all dash. `rules.normalise_invoice` handles only the all-dash form, so these 217 are not normalised. 181 of them exist in `primary_sales.csv` once dashes become slashes, but the pilot says not found: 162 via `check_invoice` ("not in the sales extract"), 19 transit claims via `check_transit` ("No invoice found"). Result: 204 NEEDS A PERSON, 13 REJECT. Example: CLM-2608-02250 (claims line 4212, ref INV-S01/2502/029606) vs primary_sales line 30072 (INV/S01/2502/029606, STK0102, G2420385, 533 packs); every other check passes, so it would otherwise be APPROVE. Method: verifier's own regex count and match against raw sales. It errs toward a person, never toward an approval, but it breaks "nothing invented" on 181 register claims. Not yet fixed.
 - (h) update: **fixed in the pilot by D476** (29 Nov 2026; verifier part D: 180 claims changed, all agree with an independent raw-row derivation).
-- (i) **Problem 5 late-transit row is understated (verifier part D, 29 Nov 2026).** `discovery/04_claims.py` (rule R9) does not normalise mixed refs either. Current row: 219 claims, ₹8,84,803 credited, 14 pending (reproduced). With mixed refs normalised: 232 claims, 215 credited for ₹9,25,232, 17 pending (+13 claims, +₹40,429 credited, +3 pending). The 13 extra trigger no earlier first-match rule, so the clear-cut total would be about 405 claims, about ₹30.5 lakh, 44 pending. Last-12-month effect about +₹0.23 lakh (Oct 2025–Sep 2026: CLM-2603-04151, CLM-2604-04281, CLM-2604-04364, CLM-2607-04314), so the "₹21–23 lakh a year" range very likely still holds. Could not be re-run exactly (04/05 write `discovery/out/claims_checked.pkl`; read-only review). R7c (invoice not found) also leaves mixed refs out by accident: its period test compares `split("/")[2]`, which is "029606" for a mixed ref. Not fixed before submission; open.
+- (i) **Problem 5 late-transit row is understated (verifier part D, 29 Nov 2026).** `discovery/04_claims.py` (rule R9) does not normalise mixed refs either. Current row: 219 claims, ₹8,84,803 credited, 14 pending (reproduced). With mixed refs normalised: 232 claims, 215 credited for ₹9,25,232, 17 pending (+13 claims, +₹40,429 credited, +3 pending). The 13 extra trigger no earlier first-match rule, so the clear-cut total would be about 405 claims, about ₹30.5 lakh, 44 pending. Last-12-month effect about +₹0.23 lakh (Oct 2025–Sep 2026: CLM-2603-04151, CLM-2604-04281, CLM-2604-04364, CLM-2607-04314), so the "₹21–23 lakh a year" range very likely still holds. Could not be re-run exactly (04/05 write `discovery/out/claims_checked.pkl`; read-only review). R7c (invoice not found) also leaves mixed refs out by accident: its period test compares `split("/")[2]`, which is "029606" for a mixed ref. Not fixed before submission; open. **Update 29 Nov 2026: fixed (D517); figures above in Problem 5.** Measured: 216 refs rewritten, 219 → 232, ₹8,84,803 → ₹9,25,232 credited, 14 → 17 pending, as the verifier predicted.
 
 ## Added 29 Nov 2026: one method for the scheme return figure (dose-response at stockist-batch level)
 

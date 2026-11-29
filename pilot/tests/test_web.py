@@ -68,3 +68,6 @@ def test_no_shipped_screen_says_the_scheme_causes_returns():
     # The rates feed only the expected-back figures; no leave-out rests on them (D506).
     assert "no leave-out depends on them" in built and "no leave-out depends on them" in old_page
     assert "only to rank pairs" not in built
+    # Both pages show how the return rates are worked out. The words come from the API (views.RATE_METHOD, pinned in
+    # test_graph), so here the pages must read the field: the minified build keeps property names.
+    assert ".rate_method" in built and "esc(d.rate_method)" in old_page

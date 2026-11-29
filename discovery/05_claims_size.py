@@ -28,15 +28,34 @@ cats = [("A duplicate: repeat claim, same stockist+batch+qty", c.R6 & c.same_qty
         ("D outside window: >90 days before expiry", c.R3b),
         ("E no invoice ref before 5.4 existed", c.R7a),
         ("F breakage/short supply >7 days after invoice", c.R9)]
-taken = pd.Series(False, index=c.index); rows = []
+taken = pd.Series(False, index=c.index); rows = []; first = {}
 last12 = c.claim_date >= "2025-10-01"
 for name, m in cats:
-    m = m & ~taken; taken |= m
+    m = m & ~taken; taken |= m; first[name[0]] = m          # first[letter] = claims this category won
     cr = m & (c.status == "Credited"); pe = m & (c.status == "Pending")
     rows.append((name, int(m.sum()), round(c.paid[cr].sum() / 1e5, 1), round(c.paid[cr & last12].sum() / 1e5, 1), int(pe.sum()), round(c.value[pe].sum() / 1e5, 1)))
 t = pd.DataFrame(rows, columns=["category (first match wins)", "claims", "credited_lakh_30m", "credited_lakh_last12m", "pending_n", "pending_lakh"])
 print("\n", t.to_string(index=False)); print("TOTAL credited 30m lakh:", t.credited_lakh_30m.sum().round(1), "| last 12m:", t.credited_lakh_last12m.sum().round(1), "| pending lakh:", t.pending_lakh.sum().round(1))
 c["hard_fail"] = taken
+# Clear-cut leakage: A, B, C, F only, as in the notes' clear-cut figure (D and E stay in the hard-fail table above).
+# B counts only the EXCESS part (excess_qty x PTS: packs claimed beyond packs supplied), not the whole claim.
+# 12 months = claims dated 1 Oct 2025 - 30 Sep 2026 (the register ends 30 Sep 2026).
+print("\nClear-cut leakage, first match wins (A repeat same qty, B over-quantity excess part only, C >90 days after expiry, F late transit):")
+cr_all = c.status == "Credited"
+cc = []
+for k in "ABCF":
+    m = first[k]; cr = m & cr_all
+    val = c.excess_val if k == "B" else c.paid          # B: excess packs x PTS; others: credit actually paid
+    cc.append((k, int(m.sum()), val[cr].sum() / 1e5, val[cr & last12].sum() / 1e5, int((m & (c.status == "Pending")).sum())))
+    if k == "B":
+        print("  B whole-claim credited value (for reference, NOT in the total): 30m Rs lakh %.2f | 12m %.2f" % (c.paid[cr].sum() / 1e5, c.paid[cr & last12].sum() / 1e5))
+cc = pd.DataFrame(cc, columns=["category", "claims", "credited_lakh_30m", "credited_lakh_12m_to_30sep26", "pending_n"])
+print(cc.round(2).to_string(index=False))          # totals below are summed before rounding
+print("Clear-cut total (A + B excess + C + F): %d claims, Rs %.2f lakh credited over 30 months, Rs %.2f lakh in the 12 months to 30 Sep 2026, %d pending"
+      % (cc.claims.sum(), cc.credited_lakh_30m.sum(), cc.credited_lakh_12m_to_30sep26.sum(), cc.pending_n.sum()))
+new_f = first["F"] & c.ref_rewritten & last12          # late-transit claims found only because the dash ref now matches sales
+print("Late-transit claims dated 1 Oct 2025 - 30 Sep 2026 added by the invoice-ref fix:", int(new_f.sum()), "| credited Rs lakh %.2f" % (c.paid[new_f].sum() / 1e5))
+print(c[new_f][["src_row", "claim_no", "claim_date", "original_invoice_ref", "ref_date", "status", "paid"]].to_string())
 print("share of credited value failing a hard rule: %.1f%%" % (100 * c.paid[taken].sum() / c.paid.sum()), "| last 12m credited total lakh:", round(c.paid[last12].sum() / 1e5, 1))
 # soft: 5.4 route
 soft = c.R7b & ~taken

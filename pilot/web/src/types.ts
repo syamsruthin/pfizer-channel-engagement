@@ -80,6 +80,7 @@ export type SchemeResult = RunCommon & {
   not_checked: { test: string; clause: string; why: string }[];
   rate_table: { months_left: string; on_scheme: boolean; return_pct: number; invoice_lines: number }[];
   rate_source: string;
+  rate_method: string;                // how return_rates() works, written by the API from its own constants
   rows: SchemeRow[];
 };
 

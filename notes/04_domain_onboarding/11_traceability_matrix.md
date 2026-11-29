@@ -57,7 +57,7 @@ table D); the pack-based rows did not need changing.
 | B13 | Stockist-level overstock estimate does not predict returns | DATA | F01 §6; decision D38 | Contradicts the premise of Arjun's ask [D4 §3] | 05 §3 |
 | B14 | FEFO and 60% RSL rules can conflict | INTERP | D3 §6.3 vs D2 §7.1; N00 §13 item 11 | — | 02 §8 |
 | B15 | Confirmed duplicate CLM-2605-04488 (rows 3269, 3596) | FACT + DATA | IB-06, IB-07; F01 Problem 5 | Reinforce | 08 S4 |
-| B16 | Clear-cut leakage ₹21–23 lakh/yr; no-invoice ₹66 lakh/yr | DATA | F01 Problem 5 | Adds size to D4 §4, IB-15, IB-21 | 08 S4–S5 |
+| B16 | Clear-cut leakage ₹22 lakh/yr (was ₹21–23 lakh, replaced by D518); no-invoice ₹66 lakh/yr | DATA | F01 Problem 5 | Adds size to D4 §4, IB-15, IB-21 | 08 S4–S5 |
 | B17 | CN mean 45.2 days; 360 pending ₹95.95 lakh | DATA | F01 Problem 6, §7.4 | Reinforces D6 §1, D4 §4, IB-21 | 08 S7 |
 | B18 | Breakage ₹8 lakh in 30 months — not material | FACT + DATA | D6 §2; F01 Problem 7 | Contradicts D4 §4, D4 §5 emphasis | 08 S9 |
 | B19 | Forecast error flat ~14% | FACT (spoken) | VN5 | Contradicts D1 App. A diagnosis | 08 S10 |

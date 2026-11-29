@@ -58,17 +58,22 @@ uvicorn app:app --reload           # / redirects to the React app at /app/; old 
 cd web && npm ci && npm run typecheck && npm test -- --run && npm run build   # Node 20 or 22; rebuild after any change in web/src
 
 ## Current task
+Three final fixes in the scheme view. (1) The free-goods card is exact to the paisa (`round(x, 2)`), so the six C&Fs add to
+All India (free goods ₹1,41,64,302.50, primary ₹50,27,91,448.30); other money stays whole rupees. (2) `rate_method` explains the
+return rates on the "Return rates used" card and `/classic`. (3) The shelf-life leave-out reason no longer says "short-dated".
+Done: API dump differs from before only there; pytest 229, Vitest 63, typecheck clean; bundle rebuilt; check set 20/20 stored.
+
+## Previous task
 Wording only: the "Return rates used" caveat said the rates "rank pairs"; nothing is ranked. It now says the rates feed only
 the expected-back figures (on the low side) and no leave-out depends on them; same sentence under the /classic rate table.
 Done: Vitest pins "no leave-out depends on them" and no "rank"; pytest checks both shipped pages; bundle rebuilt, stale one gone.
 
-## Previous task
+## Earlier tasks
 Wording only, scheme outlook: the scheme part of expected back is an association, not a cause, and on the low side
 (D483–D502). Schemes KPI and the fallback note say "above the off-scheme rate (an association)", never "because of the scheme";
 the "Return rates used" card adds that line-level rates blur the scheme gap (about ₹10 extra per ₹100 per stockist and batch).
 Done: no number changes (55 of 90, ₹24,30,719 / ₹18,80,655, 2.82%); pytest, Vitest and typecheck green; `public/app/` rebuilt.
 
-## Earlier tasks
 Invoice refs written half dash, half slash, plus tests for the scheme window and tiers. `rules.normalise_invoice` accepts a dash
 or a slash at each of its three separators (`INV-S01/2502/029606` -> `INV/S01/2502/029606`; 217 register refs); separators and case
 only, digits never changed (D68). Tests: the mixed form per region, a missing digit stays not found, CLM-2608-02250 finds

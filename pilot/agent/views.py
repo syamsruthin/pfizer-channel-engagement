@@ -12,6 +12,7 @@ from agent import data as D
 BANDS = [0, 6, 9, 12, 15, 18, 1000]          # months of shelf life left on the invoice date
 BAND_LABELS = ["under 6", "6 to 9", "9 to 12", "12 to 15", "15 to 18", "over 18"]
 MATURED = pd.Timestamp("2026-06-30")         # batches expiring by this date: their whole claim window lies inside the data
+DAYS_PER_MONTH = 30.44                       # average month (365.25 / 12), to turn days of shelf life into months
 
 
 def _band(months: float) -> str:
@@ -25,7 +26,7 @@ def return_rates() -> dict:
     s = D.table("primary_sales"); s = s[s.batch_no != ""].merge(D.table("batch_master")[["batch_no", "expiry_date"]], on="batch_no")
     s = s[s.expiry_date <= MATURED].copy()
     s["packs"] = s.invoiced_qty + s.free_qty
-    s["band"] = pd.cut((s.expiry_date - s.invoice_date).dt.days / 30.44, BANDS, labels=BAND_LABELS)
+    s["band"] = pd.cut((s.expiry_date - s.invoice_date).dt.days / DAYS_PER_MONTH, BANDS, labels=BAND_LABELS)
     s["scheme"] = s.scheme_code.notna()
     c = D.table("expiry_claims"); c = c[c.claim_type.isin(["Near expiry", "Expired"]) & (c.status != "Rejected")]
     claimed = c.groupby(["stockist_code", "batch_no"]).qty_claimed.sum().rename("claimed")
@@ -35,6 +36,17 @@ def return_rates() -> dict:
     s["back"] = s.claimed.clip(upper=s.total) / s.total * s.val
     g = s.groupby(["band", "scheme"], observed=True).agg(lines=("val", "size"), supplied=("val", "sum"), back=("back", "sum"))
     return {(band, bool(sch)): {"rate": float(r.back / r.supplied), "lines": int(r.lines), "supplied_inr": round(r.supplied)} for (band, sch), r in g.iterrows()}
+
+
+# How return_rates() works, for the screen. The date and the month length are taken from the code; the rest is prose
+# that must be kept in step with return_rates() by hand.
+RATE_METHOD = (f"How each rate is worked out: every invoice line, all products, on a batch that expired by {MATURED:%d %b %Y} "
+               "(so its whole claim window is in the data), valued at PTS with free packs counted. Near-expiry and expired claims "
+               "that were not rejected are added up for each stockist and batch, capped at the packs supplied, and shared across "
+               "that stockist's invoice lines of the batch in proportion to packs. Rate = value claimed back ÷ value supplied, "
+               "for each band of months left at invoice (expiry date − invoice date, in months of "
+               f"{DAYS_PER_MONTH} days) and for lines with and without a scheme code. The same rates are used for every product "
+               'and C&F; "Invoice lines" shows how much history each rate rests on.')
 
 
 def _rate(months_left: float, scheme: bool) -> dict | None:
@@ -79,7 +91,7 @@ def scheme_outlook(cnf_code: str | None = None) -> dict:
             need, ship = max(vol, 1), []
             for b in held.itertuples():                      # oldest first, as the contract requires
                 take = min(b.qty_on_hand_packs, need); need -= take
-                months = (b.expiry_date - as_of).days / 30.44
+                months = (b.expiry_date - as_of).days / DAYS_PER_MONTH
                 ship.append((b.batch_no, take, months, months / s.shelf_life_months))
                 if need <= 0:
                     break
@@ -92,7 +104,7 @@ def scheme_outlook(cnf_code: str | None = None) -> dict:
                        extra_from_scheme_inr=round(exp_scheme - exp_plain))
             if oldest[3] < C.MIN_RSL_SHARE:
                 row.update(recommendation="LEAVE OUT", clause=C.CLAUSES["rsl"],
-                           reason=f"The batch that ships first ({oldest[0]}) has {oldest[2]:.1f} months left, {100 * oldest[3]:.0f}% of shelf life. Below {C.MIN_RSL_SHARE:.0%} a stockist may refuse it, and stock sold this short-dated on a scheme has come back at {100 * (_rate(oldest[2], True) or {'rate': 0})['rate']:.1f}%.")
+                           reason=f"The batch that ships first ({oldest[0]}) has {oldest[2]:.1f} months left, {100 * oldest[3]:.0f}% of shelf life. Below {C.MIN_RSL_SHARE:.0%} a stockist may refuse it, and stock sold on a scheme with this much shelf life left has come back at {100 * (_rate(oldest[2], True) or {'rate': 0})['rate']:.1f}%.")
             else:
                 row.update(recommendation="NO OBJECTION ON STOCK OR SHELF LIFE", clause=C.CLAUSES["rsl"],
                            reason=f"Stock on hand, first batch has {oldest[2]:.1f} months left ({100 * oldest[3]:.0f}% of shelf life). Expected back: {row['expected_return_pct']}% of what ships.")
@@ -102,15 +114,17 @@ def scheme_outlook(cnf_code: str | None = None) -> dict:
     q = sales[sales.invoice_date >= q0]
     foc, primary = float((q.free_qty * q.pts_inr).sum()), float(q.net_value_inr.sum())
     # the same quarter split by C&F, for information: the cap is on the whole portfolio, so a C&F above it is not a breach.
-    # Always every C&F, even when one C&F is asked for.
+    # Always every C&F, even when one C&F is asked for. These money figures are to the paisa, not whole rupees: free goods are
+    # whole packs x PTS (one decimal) and net_value_inr has at most two decimals, so each is exact at paise and the six
+    # C&Fs add up to All India exactly (D520).
     by_cnf = []
     for cnf, c in q.groupby("cnf_code"):                            # sorted by code
         c_foc, c_primary = float((c.free_qty * c.pts_inr).sum()), float(c.net_value_inr.sum())
         pct = round(100 * c_foc / c_primary, 2)
-        by_cnf.append({"cnf_code": cnf, "primary_inr": round(c_primary), "free_goods_inr": round(c_foc), "free_goods_pct": pct,
+        by_cnf.append({"cnf_code": cnf, "primary_inr": round(c_primary, 2), "free_goods_inr": round(c_foc, 2), "free_goods_pct": pct,
                        "above_cap_rate": above_cap(pct, C.SCHEME_CAP_PCT),
-                       "evidence": [D.ev("primary_sales", c[c.free_qty > 0].src_row, free_goods_inr=round(c_foc)),      # the lines with free goods
-                                    D.ev("primary_sales", c.src_row, primary_inr=round(c_primary))]})                # every line in the window
+                       "evidence": [D.ev("primary_sales", c[c.free_qty > 0].src_row, free_goods_inr=round(c_foc, 2)),      # the lines with free goods
+                                    D.ev("primary_sales", c.src_row, primary_inr=round(c_primary, 2))]})                # every line in the window
     out = [r for r in rows if r["recommendation"] == "LEAVE OUT"]
     # two scheme rules this view cannot test, each for its own reason
     not_checked = [{"test": f"A scheme must not be offered to a stockist whose closing stock of the product is above {C.SCHEME_STOCK_NORM_MONTHS} months of average secondary sales.",
@@ -123,10 +137,10 @@ def scheme_outlook(cnf_code: str | None = None) -> dict:
             "not_checked": not_checked,
             "summary": {"pairs": len(rows), "leave_out": len(out), "expected_return_inr": sum(r.get("expected_return_inr", 0) for r in rows),
                         "extra_from_scheme_inr": sum(r.get("extra_from_scheme_inr", 0) for r in rows),
-                        "free_goods_last_quarter_inr": round(foc), "primary_last_quarter_inr": round(primary), "free_goods_pct": round(100 * foc / primary, 2), "cap_pct": C.SCHEME_CAP_PCT,
+                        "free_goods_last_quarter_inr": round(foc, 2), "primary_last_quarter_inr": round(primary, 2), "free_goods_pct": round(100 * foc / primary, 2), "cap_pct": C.SCHEME_CAP_PCT,
                         "free_goods_window_from": str(q0.date()), "free_goods_window_to": str(q.invoice_date.max().date()), "free_goods_by_cnf": by_cnf},
             "rate_table": [{"months_left": b, "on_scheme": sch, "return_pct": round(float(100 * v["rate"]), 1), "invoice_lines": v["lines"]} for (b, sch), v in sorted(return_rates().items(), key=lambda kv: (BAND_LABELS.index(kv[0][0]), kv[0][1]))],
-            "rate_source": f"primary_sales.csv and expiry_claims.csv, batches with expiry up to {MATURED:%d %b %Y}", "rows": rows}
+            "rate_source": f"primary_sales.csv and expiry_claims.csv, batches with expiry up to {MATURED:%d %b %Y}", "rate_method": RATE_METHOD, "rows": rows}
 
 
 def stock_risk(cnf_code: str) -> dict:

@@ -9,6 +9,7 @@ describe('inrExact', () => {
   it('shows paise only when there are any, always two digits', () => {
     expect(inrExact(1234.5)).toBe('₹1,234.50');
     expect(inrExact(1234)).toBe('₹1,234');
+    expect(inrExact(14164302.5)).toBe('₹1,41,64,302.50');      // All India free goods on the scheme card, to the paisa
   });
   it('handles zero, negative zero and negatives', () => {
     expect(inrExact(0)).toBe('₹0');

@@ -12,9 +12,9 @@ The extracts reconcile to the QBR scorecard in all five quarters. Values are at 
 | --- | --- | --- | --- |
 | 1 | Quarter-end schemes load stock that comes back as expiry | **Estimate:** ₹3.6 cr a year (₹3.4 to 3.9 cr) of expiry claims above the normal rate, about two-thirds of the year's ₹5.41 cr. An association, not proof of cause. Free goods were ₹6.63 cr a year at PTS value, not their cost to the company. | Arjun Sethi (NSM); CFO for the cap |
 | 2 | Stock sits in the wrong C&F | **Opportunity:** ₹5.15 cr a year of order lines not supplied outside scheme windows, ₹2.39 cr of it at Lucknow. Lucknow holds 0.3 months of cover and Kolkata 3.3. | Kavita Rao, Head of Supply Chain |
-| 3 | Short-dated stock is dispatched | **Estimate:** about ₹0.6 cr a year of extra returns. It overlaps with 1. | Kavita Rao; C&F agents |
+| 3 | Short-dated stock is dispatched | **Directional:** ₹0.3–1.0 cr a year of extra returns. It overlaps with 1. | Kavita Rao; C&F agents |
 | 4 | Kolkata does not pick oldest-first | **Exposure:** ₹59.9 lakh in 41 lots not moving at 31 Aug 2026. ₹6.0 lakh of it reaches the 60-day block by March 2027. Picked oldest-first, none of it need be lost. | Kavita Rao; Kolkata C&F |
-| 5 | Claims credited against policy | **Realised:** ₹21 to 23 lakh a year credited on claims that fail a rule; each needs a person to confirm. A further ₹65.9 lakh a year was paid with no invoice quoted (a person, not a rule). | Neha Bansal, Controller |
+| 5 | Claims credited against policy | **Realised:** about ₹22 lakh a year credited on claims that fail a rule; each needs a person to confirm. A further ₹65.9 lakh a year was paid with no invoice quoted (a person, not a rule). | Neha Bansal, Controller |
 | 6 | Credit notes take 45 days against 30 | **Timing:** 360 claims pending at 30 Sep 2026, worth ₹95.95 lakh. Valid claims are still paid. | Neha Bansal |
 | 7 | Breakage in transit | **Realised:** ₹8 lakh in 30 months. Not pursued. | None |
 
