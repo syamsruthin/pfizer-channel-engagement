@@ -1,6 +1,6 @@
 # Project Sankalp: validation plan and production requirements
 
-15 Nov 2026
+15 Nov 2026 · last modified 29 Nov 2026
 
 This file supports the architecture note. Nothing in it is built or measured unless it says so. What has been measured is in the architecture note under "Accuracy: what has been measured".
 

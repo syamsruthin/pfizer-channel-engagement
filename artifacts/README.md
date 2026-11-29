@@ -1,6 +1,6 @@
 # Submission documents
 
-Written 15 Nov 2026. Local copies of the three documents created as Claude artifacts.
+Written 15 Nov 2026; last modified 29 Nov 2026 (revised submission date). Local copies of the three documents created as Claude artifacts.
 
 | File | What it is | Online copy |
 |---|---|---|

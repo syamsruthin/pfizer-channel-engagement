@@ -1,6 +1,6 @@
 # Project Sankalp: Architecture note (short version)
 
-15 Nov 2026; short version 19 Nov 2026. The full note, with the lookups, failure handling, cost basis and production design, is `artifacts/02_architecture_note.md`.
+15 Nov 2026; short version 19 Nov 2026 · last modified 29 Nov 2026. The full note, with the lookups, failure handling, cost basis and production design, is `artifacts/02_architecture_note.md`.
 
 One LangGraph graph serves three users. Code works out every recommendation and carries the evidence. The model does two jobs, reading an email and writing a note, and code checks both. A named person makes the decision. Live at https://pfizer-channel-engagement.vercel.app.
 

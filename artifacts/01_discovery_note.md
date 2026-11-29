@@ -1,6 +1,6 @@
 # Project Sankalp: Discovery note
 
-15 Nov 2026
+15 Nov 2026 · last modified 29 Nov 2026
 
 The money is lost in how stock is sold and where it is sent, not in the forecast: about ₹10 of every ₹100 of stock supplied on quarter-end schemes comes back as extra expiry, ₹3.6 cr of last year's claims, and ₹5.15 cr a year of orders go unsupplied outside scheme windows while Kolkata holds 3.3 months of cover. Both are estimates from the extracts; what kind of money each one is, and how far it can be trusted, is stated beside it.
 

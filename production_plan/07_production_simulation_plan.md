@@ -336,7 +336,7 @@ feeding decisions back into the rules, and prompts managed in Langfuse (they sta
 Keep the Langfuse project open in a second tab, already signed in. Pick the two claim emails
 in advance and confirm both are in the check set.
 
-## 10. Calendar to 22 Nov
+## 10. Calendar to 22 Nov (submission date revised to 29 Nov 2026)
 
 A proposal. Submission opens Fri 20 Nov and closes Sun 22 Nov. React and Langfuse add about a
 day to revision 1, taken from the slack that was there.

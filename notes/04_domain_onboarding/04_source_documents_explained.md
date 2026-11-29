@@ -30,7 +30,7 @@ team. **FACT** [D1 p.1]
 | App. A CFO note | p.5 | 12 Oct email asking for an AI forecasting tool (see file 06) | The request we must evaluate |
 
 **Timeline note (INTERP):** CFO note 12 Oct 2026 → inbox export 16 Oct → overview and charter 20 Oct →
-interviews 21–23 Oct. Our working date is 14 Nov 2026; submissions are due 20–22 Nov [PB p.1].
+interviews 21–23 Oct. Our working date is 14 Nov 2026; submissions are due 20–22 Nov [PB p.1] (revised submission date: 29 Nov 2026).
 
 ---
 

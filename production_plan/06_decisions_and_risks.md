@@ -10,7 +10,7 @@ Each has a recommendation. None has been made.
 
 | ID | Decision | Recommendation | Why | Needed by |
 |---|---|---|---|---|
-| P-01 | Is this plan for the case submission (22 Nov 2026) or for after it? | Phase 0 only before the deadline; the rest after. | Phases 1 onward break the pilot's stated rules (no database, plain HTML) that the submission describes. | Now |
+| P-01 | Is this plan for the case submission (22 Nov 2026; revised to 29 Nov 2026) or for after it? | Phase 0 only before the deadline; the rest after. | Phases 1 onward break the pilot's stated rules (no database, plain HTML) that the submission describes. | Now |
 | P-02 | Where is it hosted? | The client's cloud account, India region. | Stockist and financial data; the client's security team will ask for it. | Phase 1 |
 | P-03 | Frontend: stay with plain HTML or move to React and TypeScript? | Move. | The queue, split view, matrix and keyboard flow are not practical in string templates, and escaping by hand is a standing risk. | Phase 1 |
 | P-04 | Model provider. | Decide by evaluation (M-06) among providers that offer an enterprise agreement and a suitable region. | Today's route through an aggregator has no recorded data terms. | Phase 1 |

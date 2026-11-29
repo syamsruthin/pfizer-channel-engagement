@@ -117,7 +117,7 @@ recommends or drafts**; every figure shown must trace to source records; no pati
 
 Five deliverables: 2-page discovery note, 2-page architecture note, private repository (LangGraph, README,
 AGENTS.md, tests for every rule), a deployed pilot, a deck of at most 12 slides with a live demo. Deadline
-Sun 22 Nov 2026. Scoring: problem discovery 20, research and reasoning 20, design choices 15, money and
+Sun 22 Nov 2026 (revised submission date: 29 Nov 2026). Scoring: problem discovery 20, research and reasoning 20, design choices 15, money and
 coverage 15, working pilot 15, accuracy 15.
 
 **INTERP:** 40 of 100 marks are for understanding the business and the trade (discovery + research). That is why

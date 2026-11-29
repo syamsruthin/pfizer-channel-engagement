@@ -1,6 +1,6 @@
 # Project Sankalp: Architecture note
 
-15 Nov 2026; graph and build status updated 17 Nov 2026; future scope and production architecture added 19 Nov 2026
+15 Nov 2026; graph and build status updated 17 Nov 2026; future scope and production architecture added 19 Nov 2026 · last modified 29 Nov 2026
 
 One LangGraph graph serves three users. Code works out every recommendation and carries the evidence; the model does two jobs, reading an email and writing a note, and code checks both. A named person makes the decision. An email uses about 2,100 tokens on average; a claim email costs about 12 paise of model cost.
 

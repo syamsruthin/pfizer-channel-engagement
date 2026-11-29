@@ -34,7 +34,7 @@ classifies and explains (few calls, a cheap model).
 
 ## 2. Deadline, deliverables, scoring, panel
 
-**Dates.** Submissions open Fri 20 Nov 2026. The deadline is Sun 22 Nov 2026, end of day, and late work is not
+**Dates.** Submissions open Fri 20 Nov 2026. The deadline is Sun 22 Nov 2026 *(Revised submission date: 29 Nov 2026.)* End of day, and late work is not
 evaluated. As of Sat 14 Nov that leaves 8 days (see §21 for the plan).
 
 **Five deliverables.**

@@ -42,7 +42,7 @@ on 15 Nov after outside feedback (`artifacts/01_discovery_note.md`; decisions D2
   upload data (DMS failed [D4 §3]).
 - Charter: read-only, recommend only; credit notes, write-offs, returns to CDC and scheme approvals stay with owners
   [D1 §6].
-- Deadline: 22 Nov 2026 [PB p.1].
+- Deadline: 22 Nov 2026 [PB p.1]; revised submission date 29 Nov 2026.
 
 **Expected outcomes (INTERP, to be stated with method in the deck):** lower claims % of primary (the CFO's one number);
 free goods within cap; fewer cancelled lines in the North; no avoidable write-offs at Kolkata; claims leakage stopped

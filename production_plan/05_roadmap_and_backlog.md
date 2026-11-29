@@ -61,7 +61,7 @@ Small changes to the existing code. Each is one commit.
 | P0-18 | Remove the stale run output from the repository. | File gone; produced as an artefact instead. | O-12 |
 
 Phase 0 touches only the pilot and keeps its "plain HTML, no database" rule, so it is
-compatible with the case submission if you choose to do part of it before 22 Nov. P0-01 to
+compatible with the case submission if you choose to do part of it before 22 Nov (revised submission date: 29 Nov 2026). P0-01 to
 P0-07 are the ones a reviewer of the live URL is most likely to notice.
 
 ## 3. Phase 1: foundation
