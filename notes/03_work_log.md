@@ -3360,3 +3360,4 @@ Scratch outputs: `scratchpad/offline_checks.py`, `demo_claims.py`, `deckcmp.py`,
 
 ## 29 Nov 2026 — preview.html out of the bundle (D515)
 - Bundle script leaves out `artifacts/deck/preview.html` from the repo snapshot (the deck's `source_html/` never included it). `artifacts/README.md` row marked; `SUBMISSION.md` template updated.
+- Committed `8f1f064` and pushed; health ok. Bundle rebuilt from `8f1f064` (zip 15.0 MB): no `preview.html` and no panel-deck file in the repo snapshot or the outer zip; `SUBMISSION.md` names the left-out preview.
