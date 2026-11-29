@@ -28,6 +28,12 @@ export const capNote = (cap: number) =>
 export const windowText = (from: string, to: string) => `${dateText(from)} – ${dateText(to)}`;
 // The drawer label for each evidence item the API sends with a C&F, in the same order.
 export const FREE_GOODS_EVIDENCE = ['Rows with free goods', 'All rows in the window'];
+// The scheme part of the expected-back figure is an association, not a cause, and on the low side (D483–D502).
+export const EXTRA_TEXT = 'of it above the off-scheme rate (an association; on the low side, see "Return rates used")';
+// Under the source line of the "Return rates used" card: why those rates understate the scheme gap.
+export const RATE_CAVEAT = 'These rates are by invoice line, which blurs the scheme gap: counted per stockist and batch, where returns are recorded, '
+  + 'stock bought on a scheme comes back about ₹10 extra per ₹100 (discovery note). The pilot uses these rates only for the expected-back figures, '
+  + 'which are therefore on the low side; no leave-out depends on them.';
 // The caption under the bars: '3' -> 'Line = 3% cap · bar runs to 4.5%'.
 export const meterCaption = (cap: number) => `Line = ${cap}% cap · bar runs to ${cap * 1.5}%`;
 // The bar's full width is 1.5 times the cap, so the cap mark sits two thirds along and a C&F above it still fits.
@@ -75,7 +81,7 @@ export default function Schemes() {
         <div className="kpi">
           <span className="kpi-num"><Money value={sm.expected_return_inr} /></span>
           <span>expected back across every pair with stock, including those to leave out for short shelf life;
-            <Money value={sm.extra_from_scheme_inr} /> of it because of the scheme</span>
+            <Money value={sm.extra_from_scheme_inr} /> {EXTRA_TEXT}</span>
         </div>
         <div className="kpi">
           <span className="kpi-num num">{sm.free_goods_pct}%</span>
@@ -166,6 +172,7 @@ export default function Schemes() {
       <div className="card">
         <h2>Return rates used</h2>
         <p className="muted small">From {d.rate_source}.</p>
+        <p className="muted small">{RATE_CAVEAT}</p>
         <table className="tight">
           <caption className="sr-only">Share of stock that came back, by shelf life left at invoice and scheme</caption>
           <thead>

@@ -27,7 +27,7 @@ Three tab buttons: **Claim check · Scheme outlook · Stock at risk**. Switching
 - **C&F** drop-down: "All six" or one C&F. (The new screen always shows all six.) **Show scheme outlook**.
 - Result: headline "55 of 90 product and C&F pairs: LEAVE OUT" (for All six), three figures in full rupees ("INR 24,30,719
   expected back across every pair with stock, including those to leave out for short shelf life", "INR 18,80,655 of that,
-  because of the scheme", "2.82% free goods last quarter (cap 3%)"), "Not checked by this tool", then a **long table**
+  above the off-scheme rate (an association; on the low side)" (said "because of the scheme" until 29 Nov 2026, D503); under the return-rate table: "The pilot uses these rates only for the expected-back figures, which are therefore on the low side; no leave-out depends on them." (D506), "2.82% free goods last quarter (cap 3%)"), "Not checked by this tool", then a **long table**
   C&F | Product (Tier) | Recommendation | Why (+ evidence) | Rule, one row per pair, then the return-rate table.
 
 ### Stock at risk tab

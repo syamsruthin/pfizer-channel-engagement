@@ -86,7 +86,7 @@ Known limits, stated in the README: a pack size written like a quantity ("10 str
 
 ## Accuracy: what has been measured
 
-- **Automated tests:** 228 on the rules, the graph and the API, with the model replaced by a fake, so they need no key; 60 on the interface (run 29 Nov 2026).
+- **Automated tests:** 229 on the rules, the graph and the API, with the model replaced by a fake, so they need no key; 63 on the interface (run 29 Nov 2026).
 - **Check set:** 20 case records, 18 emails from the case's claims mailbox and 2 claims from the register. The expected answers are 6 REJECT, 9 NEEDS A PERSON, 1 NOT FOUND, 3 NOT A CLAIM and 1 APPROVE. Each answer was agreed by hand from the source rows and is in `pilot/checks/check_set.csv` with its reason; 10 of the 20 have been agreed independently (the latest, EML-007, on 26 Nov 2026).
 - **Result:** 20 of 20 with the model on 15 and 16 Nov 2026, with no wrong approval. "Matched" means the final recommendation equals the hand answer; it does not score each field the model read. The model was `openai/gpt-4o-mini` at temperature 0; that name is not a dated version, so the provider can change what it serves. Those runs came before the stored-reading change; on the code as deployed, the check set gives 20 of 20 with no model call: the 18 emails from their stored readings, the 2 register claims from the register (17 Nov 2026, commit `de16de5`).
 - **File and row evidence** on every figure, so a person can check any result.

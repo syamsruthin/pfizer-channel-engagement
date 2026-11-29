@@ -28,7 +28,7 @@ phase ahead.
 - Claims come first although they are the smallest in rupees. They force the foundations
   (identity, audit, workflow, live data) that the other two reuse, they have daily users who
   give fast feedback, and they carry the control risk a finance function will ask about first.
-- The scheme planner carries the most money (₹3.8 cr a year per the discovery notes) and has a
+- The scheme planner carries the most money (₹3.6 cr a year of extra expiry per the discovery notes, D483; was ₹3.8 cr) and has a
   hard calendar: it is only useful before a quarter-end circular. Phase 4 should be timed to
   land at least three weeks before one. If the next circular falls earlier, bring the planner's
   read-only matrix forward into phase 2; it needs no new data.

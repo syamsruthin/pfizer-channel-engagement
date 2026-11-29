@@ -58,14 +58,23 @@ uvicorn app:app --reload           # / redirects to the React app at /app/; old 
 cd web && npm ci && npm run typecheck && npm test -- --run && npm run build   # Node 20 or 22; rebuild after any change in web/src
 
 ## Current task
+Wording only: the "Return rates used" caveat said the rates "rank pairs"; nothing is ranked. It now says the rates feed only
+the expected-back figures (on the low side) and no leave-out depends on them; same sentence under the /classic rate table.
+Done: Vitest pins "no leave-out depends on them" and no "rank"; pytest checks both shipped pages; bundle rebuilt, stale one gone.
+
+## Previous task
+Wording only, scheme outlook: the scheme part of expected back is an association, not a cause, and on the low side
+(D483–D502). Schemes KPI and the fallback note say "above the off-scheme rate (an association)", never "because of the scheme";
+the "Return rates used" card adds that line-level rates blur the scheme gap (about ₹10 extra per ₹100 per stockist and batch).
+Done: no number changes (55 of 90, ₹24,30,719 / ₹18,80,655, 2.82%); pytest, Vitest and typecheck green; `public/app/` rebuilt.
+
+## Earlier tasks
 Invoice refs written half dash, half slash, plus tests for the scheme window and tiers. `rules.normalise_invoice` accepts a dash
 or a slash at each of its three separators (`INV-S01/2502/029606` -> `INV/S01/2502/029606`; 217 register refs); separators and case
 only, digits never changed (D68). Tests: the mixed form per region, a missing digit stays not found, CLM-2608-02250 finds
 primary_sales line 30072 and is APPROVE; `SCHEME_WINDOW_START_DAY` (21st outside, 22nd inside, read from config); `TIER_A`/`TIER_B`
 pinned to Annexure B. Done: pytest green; Vitest 60; typecheck clean; register claims 2,379 / 521 / 1,603 (was 2,230 / 508 / 1,765);
 inbox 22 claims, 5/10/7, INR 4,83,134; check set 20/20 offline; scheme 55 of 90 / 2.82%; Kolkata 37 lots, unchanged.
-
-## Previous task
 Tests only: five rules that had no test at their boundary. No recommendation, figure or screen changes.
 §5.2 transit (7 days: 7 passes, 8 fails, no invoice needs a person, limit read from config); §5.5 quantity before the sales
 extract (batch made the day before `SALES_EXTRACT_START` needs a person, on or after it fails); §7.1 60% shelf life (a pair at
@@ -73,7 +82,6 @@ the threshold is not left out, just below it is); AGR Sch 2 §2.2/§2.5 zero sto
 none: needs a person); not-moving lots: the literal moves to `config.FROZEN_MIN_UNCHANGED_MONTH_ENDS` (3, a method choice).
 Done: pytest green; Vitest 60; typecheck clean; scheme 55 of 90 / 2.82%; Kolkata 37 lots; inbox 22 claims, 5/10/7; check set 20/20 offline.
 
-## Earlier tasks
 Free goods % by C&F on the scheme page, information only (POL 4.4). `views.scheme_outlook` adds `summary.free_goods_by_cnf`:
 every C&F in the quarter's sales (all six even when one C&F is asked for), same window and formula as the national figure
 (free_qty x PTS / net value), each with `above_cap_rate` (> `SCHEME_CAP_PCT`) and its primary_sales rows with free goods, and all its rows in the window. The cap is on the

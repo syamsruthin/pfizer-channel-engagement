@@ -55,3 +55,16 @@ def test_missing_or_odd_demo_headers_become_none(seen):
     c.post("/api/run", json={"view": "stock", "cnf_code": "CF-E01"}, headers={"X-Demo-User": "a b", "X-Session-Id": "<x>"})
     c.post("/api/run", json={"view": "stock", "cnf_code": "CF-E01"}, headers={"X-Demo-User": "u" * 65, "X-Session-Id": "s" * 64})
     assert [(k["user_id"], k["session_id"]) for k in seen] == [(None, None), (None, None), (None, "s" * 64)]
+
+
+def test_no_shipped_screen_says_the_scheme_causes_returns():
+    """The scheme part of expected back is an association, not a cause (D483-D502): the React build and the old page
+    must not say 'because of the scheme', and the React build carries the new wording, so a stale build fails here."""
+    built = "".join(p.read_text() for p in (ROOT / "public" / "app" / "assets").glob("*.js"))
+    old_page = (ROOT / "public" / "app.js").read_text()
+    for text in (built, old_page):
+        assert "because of the scheme" not in text
+    assert "above the off-scheme rate (an association" in built and "above the off-scheme rate (an association" in old_page
+    # The rates feed only the expected-back figures; no leave-out rests on them (D506).
+    assert "no leave-out depends on them" in built and "no leave-out depends on them" in old_page
+    assert "only to rank pairs" not in built

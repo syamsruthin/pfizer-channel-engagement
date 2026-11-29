@@ -136,7 +136,7 @@ What the evidence says (details in files 08 and 10):
 |---|---|---|
 | "Our forecast is wrong" | The planner says forecast error has stayed around 14% "same band as always" while both KPIs got worse [VN5] | FACT (said by planner) + INTERP |
 | Being short in one place and long in another means the forecast is wrong | Head of Supply Chain: "national stock is sufficient" [D6 §2 p.2, §5 Item 3 p.4]. Our data: Lucknow's share of sales rose while its share of stock fell to 3.4%; Kolkata's share of stock rose to 30.2% [F01 Problem 2] | FACT + DATA |
-| Returns come from bad forecasting | 91% of the last year's expiry claims (₹4.94 cr of ₹5.41 cr) are on batches the stockist bought at least partly on a quarter-end scheme; about half (₹2.78 cr) is on the scheme-line packs themselves [F01 §3, D4]; scheme-bought stock comes back about four times as often [F01 Problem 1] | DATA |
+| Returns come from bad forecasting | about two-thirds of the last year's expiry claims (₹3.6 cr of ₹5.41 cr) are the extra that goes with scheme buying: about ₹10 back for every ₹100 supplied on a scheme [F01, 29 Nov; `discovery/13_scheme_dose_response.py`; decisions D483–D484, which replace the earlier 91% lead] | DATA |
 
 **INTERP (our view on the CFO's ask, decision D1):** a better national forecast would not fix how stock is
 *split* between warehouses, how quarter-end schemes push stock into the trade, how one warehouse picks the wrong
@@ -177,6 +177,6 @@ screen is in [`notes/05_app_guide/`](../05_app_guide/README.md).
 | Charter and constraints | FACT | D1 §6 p.4 |
 | Accuracy bar, deliverables, scoring | FACT | PB p.4–7 |
 | Forecast error flat at ~14% | FACT (spoken) | VN5 |
-| 91% of last-year claims on batches bought at least partly on a scheme (₹2.78 cr, about half, on the scheme packs themselves) | DATA | F01 §3; `discovery/06_schemes.py`, `09_final_sizing.py` |
+| About two-thirds of last year's expiry claims (₹3.6 cr of ₹5.41 cr) are the extra on scheme buying, about ₹10 per ₹100 supplied on scheme (replaces the earlier "91% on batches bought at least partly on a scheme", decision D484) | DATA | F01, 29 Nov; `discovery/13_scheme_dose_response.py` |
 | Forecasting tool would recover little | INTERP | decision log D1; F01 §3 |
 | Three-view solution | REQ (decided) | decisions D35–D37; `pilot/AGENTS.md` |

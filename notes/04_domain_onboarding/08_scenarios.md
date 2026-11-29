@@ -14,7 +14,7 @@ The grouping is **INTERP**; every fact inside it is sourced. Money figures are f
 
 | # | Scenario | Money size (DATA, F01) | Owner |
 |---|---|---|---|
-| S1 | Quarter-end scheme push that returns as expiry | ₹2.1–3.8 cr/yr returns above the non-scheme rate (estimate, an association; decision D207, replaces ₹3.8 cr) + ₹6.6 cr/yr free goods at PTS value (decision D230) | NSM |
+| S1 | Quarter-end scheme push that returns as expiry | ₹3.6 cr/yr of expiry claims above the normal rate, about ₹10 per ₹100 supplied on scheme (estimate, an association; decision D483, replaces ₹2.1–3.8 cr) + ₹6.6 cr/yr free goods at PTS value (decision D230) | NSM |
 | S2 | Lucknow starved, Kolkata overfull (stale allocation) | ₹5.15 cr/yr unsupplied outside scheme windows (an opportunity, not a confirmed loss; decision D211) | Head SC, Demand Planning |
 | S3 | Kolkata picks the wrong batch; old lots stranded | ₹59.9 lakh frozen (exposure at full PTS, decision D212); first write-offs Jan 2027 | Head SC, RDM East |
 | S4 | Duplicate and resubmitted claims | part of ₹21–23 lakh/yr clear-cut leakage | Controller |
@@ -57,9 +57,9 @@ Guntur ₹11.28 lakh in nine days [VN3; F01].
 **5. Pain points.**
 - Gurugram C&F's own self-assessment note: "Claim volumes high after the March scheme" [D3 p.4].
 - Free goods above the 3% cap in 7 of the last 8 quarters; ₹6.63 cr in the last four quarters (DATA) [F01 Problem 1, §7.1].
-- Scheme-bought stock returns ~4×: Tier A 7.0% vs 1.8%; Tier B 4.9% vs 0.5% (DATA) [F01 Problem 1].
+- The more of a batch is bought on scheme, the more returns: Tier A 1.8% with no scheme packs to 10.1% mostly on scheme, about ₹10 per ₹100 supplied on scheme (DATA) [F01, 29 Nov]. *(Replaces "~4×: Tier A 7.0% vs 1.8%; Tier B 4.9% vs 0.5%", D483.)*
 - Sales did not grow: ₹205.0 cr FY25 → ₹204.1 cr FY26, while free goods rose ₹6.45 → ₹7.72 cr (DATA) [F01 Problem 1].
-- The shortest-life (18-month) SKUs are all Tier A, and return worst: 8.6% on scheme (DATA/FACT) [F01; D2 Ann. B].
+- The shortest-life (18-month) SKUs are all Tier A, and return worst: 8.6% on scheme (DATA/FACT) [F01; D2 Ann. B]. *(Measured on stockist-batches bought at least partly on scheme, the older any-scheme measure; a description of these products, not a size of the scheme effect, D483.)*
 - Demand signals distorted: "That is not demand, and my S&OP cannot follow it" [D4 §2].
 - No one can estimate how much will come back: "Nobody had an estimate." [D6 §5]
 
@@ -331,7 +331,7 @@ vendor offers "up to 30%" uplift and a 12-month pilot [IB-22].
 | Did forecast quality get worse? | No: MAPE ~14% "same band as always" | FACT (spoken) VN5 |
 | Is national stock short? | No: "national stock is sufficient" | FACT D6 §2, §5 |
 | Where is unsupplied demand? | ₹32.7 cr of ₹38.3 cr unsupplied is on ten Tier A SKUs inside the nine-day scheme windows | DATA F01 §3 |
-| What drives returns? | 91% of last-year claims on batches bought at least partly on a scheme | DATA F01 §3 |
+| What drives returns? | About two-thirds of last year's expiry claims (₹3.6 cr of ₹5.41 cr) are the extra on scheme buying (replaces 91%, D484) | DATA F01, 29 Nov |
 | What predicts a return? | Shelf life left at invoice + whether sold on scheme — both known at invoicing | DATA F01 §6 |
 | Can the vendor deliver by January? | 12-month pilot | FACT IB-22 |
 

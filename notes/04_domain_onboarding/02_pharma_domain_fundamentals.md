@@ -208,7 +208,7 @@ the supplier's quarterly sales look good. The shop's shelves fill up; whether sh
 - Because the company takes back expired stock, the stockist's risk is low: a rep told a stockist "don't worry
   about expiry. The company takes it back. Just put a claim." **FACT (spoken)** [VN3].
 - So scheme stock that patients do not need sits in the trade, ages, and returns as expiry claims later.
-  **DATA:** stock bought on a scheme line came back at 7.0% vs 1.8% off-scheme for Tier A [F01 Problem 1].
+  **DATA:** about ₹10 of every ₹100 supplied on a scheme comes back as extra expiry; Tier A batches with no scheme packs return 1.8%, mostly-scheme batches 10.1% [F01, 29 Nov; D483 replaces the earlier "7.0% vs 1.8%"].
 
 ---
 

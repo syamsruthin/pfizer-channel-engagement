@@ -45,10 +45,10 @@ table D); the pack-based rows did not need changing.
 | B1 | Expiry claims rose from 0.64% (Q2 FY25) to 2.75% (Q1 FY27); 3.34% in Q2 FY27 | FACT + DATA | D6 §1–2; F01 §2 | Reinforce (CFO's "about 3%") | 01 §3 |
 | B2 | Fill rate fell 99.5% → ~91% | FACT + DATA | D6 §1; F01 §1 (90.85%) | Reinforce | 01 §3 |
 | B3 | Data reconciles to QBR on 7 measures, all 5 quarters | DATA | F01 §1; decision D18 | — | 04 |
-| B4 | Scheme-bought stock returns ~4× (Tier A 7.0% vs 1.8%) | DATA | F01 Problem 1 | Reinforced by D6 §2, IB-25, VN2, VN3 | 08 S1 |
-| B5 | 91% of last-year claims on batches bought at least partly on a scheme | DATA | F01 §3 | — | 08 S10 |
+| B4 | The more of a batch is bought on scheme, the more returns: about ₹10 per ₹100 supplied on scheme (Tier A 1.8% → 10.1%); replaces "~4× (Tier A 7.0% vs 1.8%)", D483 | DATA | F01 Problem 1 and 29 Nov; `discovery/13_scheme_dose_response.py` | Reinforced by D6 §2, IB-25, VN2, VN3 | 08 S1 |
+| B5 | About two-thirds of last year's expiry claims (₹3.6 cr of ₹5.41 cr) are the extra on scheme buying (replaces 91%, D484) | DATA | F01, 29 Nov; `discovery/13_scheme_dose_response.py` | — | 08 S10 |
 | B6 | Free goods above cap 7 of last 8 quarters; FY27 Q2 2.817% | DATA | F01 §7.1 | Reinforces D6 §2, IB-12; corrects IB-11 reading (4.1% was a forecast) | 06 IB-11 |
-| B7 | ~₹8.5 cr still to come back on scheme stock (extrapolation): a possible exposure, not a booked liability | DATA | F01 Problem 1; decisions D25, D210 | Adds to D6 §5 Item 1 ("Nobody had an estimate") | 05 §1 |
+| B7 | ~₹9.8 cr still to come back on stock bought partly on scheme (extrapolation): a possible exposure, not a booked liability (was ₹8.5 cr; re-based by D487) | DATA | F01 Problem 1; decisions D25, D210, D487 | Adds to D6 §5 Item 1 ("Nobody had an estimate") | 05 §1 |
 | B8 | Lucknow 20 of 36 SKUs at zero, 31 Jul 2026 | FACT + DATA | IB-16; F01 Problem 2 | Exact match | 06 IB-16 |
 | B9 | Lucknow share of stock 15.5% → 3.4%; Kolkata 18.7% → 30.2% | DATA | F01 Problem 2 | Reinforces D4 §2, VN5, IB-03 | 08 S2 |
 | B10 | ₹5.15 cr/yr unsupplied outside scheme windows: an opportunity, not a confirmed loss | DATA | F01 Problem 2; decisions D26, D211 | — | 08 S2 |
@@ -65,7 +65,7 @@ table D); the pack-based rows did not need changing.
 | B21 | Primary ahead of prescriptions on Tier A | FACT | D6 §2 p.2 | Contradicts D4 §3 ("Rx support… is there") | 05 §3 |
 | B22 | "Company takes it back" used to sell schemes | FACT (spoken / written) | VN3; IB-25 | Reinforce each other | 07 VN3 |
 | B23 | Root-cause chain: incentive → push billing → take-back → expiry | INTERP | D6 §4, §1.1; VN3; IB-25; F01 Problem 1 | — | 09 §3 |
-| B24 | Scheme stock returns ₹2.1–3.8 cr/yr above the non-scheme rate: an estimate by two methods, an association, not proof of cause. Quarter-end timing is a confounder that cannot be removed. Replaces the single ₹3.8 cr | DATA + INTERP | F01 Problem 1 and its 15 Nov addition; `discovery/12_scheme_excess_matched.py`; decisions D207–D209 | Adds a caveat to B4 | 10 §2 |
+| B24 | Scheme stock returns ₹3.6 cr/yr (₹3.4–3.9 cr) above the normal rate: about ₹10 per ₹100 supplied on scheme, one method (rate against share bought on scheme, per stockist-batch), an association, not proof of cause. Quarter-end buying without a scheme adds about a quarter as much. Replaces ₹2.1–3.8 cr (D207–D209), which replaced the single ₹3.8 cr | DATA + INTERP | F01 Problem 1 and its 29 Nov sections; `discovery/13_scheme_dose_response.py`; decisions D483–D487 | Adds a caveat to B4 | 10 §2 |
 | B25 | Free goods ₹6.63 cr in the last four quarters is their value at PTS, not their cost to the company | DATA | F01 Problem 1 ("Free goods"); decision D230 | — | 10 §2 |
 
 ## C. Stakeholder statements (who said what, where)
@@ -128,7 +128,7 @@ table D); the pack-based rows did not need changing.
 | E4 | Kiran and Naveen are field sales in AP/Telangana | Content (Deccan C&F, Guntur) | Client |
 | E5 | A blank batch on a sales line means "no stock", not "credit block" | Pack says "line not supplied" only | OPEN Q17 |
 | E6 | PTS in the extract is the PTS "in force" for valuation | PTS constant for 30 months | OPEN Q6 |
-| E7 | Return rates measured on matured batches apply to stock still in trade | Needed for the ₹8.5 cr extrapolation | Time (decision D25 calls it an extrapolation) |
+| E7 | Return rates measured on matured batches apply to stock still in trade | Needed for the ₹9.8 cr extrapolation (was ₹8.5 cr; D487) | Time (decision D25 calls it an extrapolation) |
 | E8 | Share of unsupplied orders permanently lost | Not knowable from data | OPEN; stated openly (decision D27) |
 
 ## F. Open questions — see [file 12](12_conflicts_gaps_and_open_questions.md) §3 (Q1–Q24).

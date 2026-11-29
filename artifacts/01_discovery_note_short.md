@@ -2,7 +2,7 @@
 
 15 Nov 2026; short version 19 Nov 2026. The full note, with the evidence for every figure, is `artifacts/01_discovery_note.md`.
 
-The money is lost in how stock is sold and where it is sent, not in the forecast. Stock bought on quarter-end schemes comes back at ₹2.1 to 3.8 cr a year above the normal rate. ₹5.15 cr a year of orders go unsupplied outside scheme windows while Kolkata holds 3.3 months of cover. Both figures are estimates from the extracts.
+The money is lost in how stock is sold and where it is sent, not in the forecast. About ₹10 of every ₹100 of stock supplied on quarter-end schemes comes back as extra expiry: ₹3.6 cr of last year's claims. ₹5.15 cr a year of orders go unsupplied outside scheme windows while Kolkata holds 3.3 months of cover. Both figures are estimates from the extracts.
 
 ## Ranked problems
 
@@ -10,7 +10,7 @@ The extracts reconcile to the QBR scorecard in all five quarters. Values are at 
 
 | # | Problem | Size, and what kind of money it is | Owner |
 | --- | --- | --- | --- |
-| 1 | Quarter-end schemes load stock that comes back as expiry | **Estimate:** ₹2.1 to 3.8 cr a year of returns above the non-scheme rate. It shows an association, not proof of cause. Free goods were ₹6.63 cr a year at PTS value, not their cost to the company. | Arjun Sethi (NSM); CFO for the cap |
+| 1 | Quarter-end schemes load stock that comes back as expiry | **Estimate:** ₹3.6 cr a year (₹3.4 to 3.9 cr) of expiry claims above the normal rate, about two-thirds of the year's ₹5.41 cr. An association, not proof of cause. Free goods were ₹6.63 cr a year at PTS value, not their cost to the company. | Arjun Sethi (NSM); CFO for the cap |
 | 2 | Stock sits in the wrong C&F | **Opportunity:** ₹5.15 cr a year of order lines not supplied outside scheme windows, ₹2.39 cr of it at Lucknow. Lucknow holds 0.3 months of cover and Kolkata 3.3. | Kavita Rao, Head of Supply Chain |
 | 3 | Short-dated stock is dispatched | **Estimate:** about ₹0.6 cr a year of extra returns. It overlaps with 1. | Kavita Rao; C&F agents |
 | 4 | Kolkata does not pick oldest-first | **Exposure:** ₹59.9 lakh in 41 lots not moving at 31 Aug 2026. ₹6.0 lakh of it reaches the 60-day block by March 2027. Picked oldest-first, none of it need be lost. | Kavita Rao; Kolkata C&F |
@@ -18,9 +18,9 @@ The extracts reconcile to the QBR scorecard in all five quarters. Values are at 
 | 6 | Credit notes take 45 days against 30 | **Timing:** 360 claims pending at 30 Sep 2026, worth ₹95.95 lakh. Valid claims are still paid. | Neha Bansal |
 | 7 | Breakage in transit | **Realised:** ₹8 lakh in 30 months. Not pursued. | None |
 
-These are different kinds of money and must not be added up; 1 and 3 overlap. At past return rates, about ₹8.5 cr of claims are still to arrive on stock bought at least partly on scheme, against a ₹2.45 cr returns provision: a possible exposure, not a booked liability.
+These are different kinds of money and must not be added up; 1 and 3 overlap. On the same method, about ₹9.8 cr of claims are still to arrive on stock bought at least partly on scheme, against a ₹2.45 cr returns provision: a possible exposure, not a booked liability.
 
-**How the scheme range is worked out.** ₹3.8 cr applies the excess of the scheme return rate over the non-scheme rate, by tier (Tier A 7.0% against 1.8%), to the ₹4.94 cr of claims on batches bought at least partly on scheme; within each product and shelf-life band it is ₹3.7 to 3.9 cr. Invoice lines give ₹2.1 to 2.4 cr. The scheme cannot be separated from quarter-end selling pressure, and overstocked stockists may be the ones who take it.
+**How the scheme figure is worked out.** A return is recorded per stockist and batch, so each stockist's purchase of a batch is the unit. On batches whose claim window has closed, the share that came back rises with the share bought on scheme (Tier A: 1.8% with none, 10.1% when mostly on scheme): about ₹10 extra per ₹100 supplied on scheme, and 9 to 11 when each product, shelf life or stockist is compared only with itself. Each of the year's claims is split into normal and extra by that rate; the extra adds to ₹3.6 cr. Quarter-end buying without a scheme adds about a quarter as much. It replaces the earlier ₹2.1 to 3.8 cr, whose two methods counted scheme stock too loosely or by invoice line (`discovery/13_scheme_dose_response.py`).
 
 ## Why it happens
 
@@ -39,7 +39,7 @@ Two things known on the invoice date predict a return: the shelf life left, and 
 
 ## Our view on the CFO's ask
 
-A demand-forecasting tool would recover little of this money. ₹32.7 cr of the ₹38.3 cr unsupplied since April 2024 is on Tier A products inside the scheme windows. The rest is largely allocation, which a national forecast does not change. 91% of the year's expiry claims (₹4.94 cr of ₹5.41 cr) are on batches bought at least partly on scheme, while forecast error stayed at about 14% (demand planner).
+A demand-forecasting tool would recover little of this money. ₹32.7 cr of the ₹38.3 cr unsupplied since April 2024 is on Tier A products inside the scheme windows. The rest is largely allocation, which a national forecast does not change. About two-thirds of the year's expiry claims (₹3.6 cr of ₹5.41 cr) are the extra that goes with scheme buying, while forecast error stayed at about 14% (demand planner).
 
 ## Problems and users chosen
 

@@ -110,7 +110,7 @@ says where it came from and keeps the old text or names what it replaces.
 | 06 Part C | The 14 Nov note on resubmissions kept as history under a new note | — |
 | 07, 08 | "Block date" now reads "last day it can be picked" | decision D239 |
 | 08 | S12 workflow gains the resubmission step and the 16 Nov 20/20 run | decision D113; work log |
-| 08, 09, 10 | Money wording: scheme figure as the ₹2.1–3.8 cr range; ₹5.15 cr as an opportunity; ₹59.9 lakh as an exposure; ₹43.0 lakh (was ₹42.9); free goods at PTS value; the figures are not to be added | decisions D207–D212, D230 |
+| 08, 09, 10 | Money wording: scheme figure as the ₹2.1–3.8 cr range (replaced 29 Nov by ₹3.6 cr, one method, D483); ₹5.15 cr as an opportunity; ₹59.9 lakh as an exposure; ₹43.0 lakh (was ₹42.9); free goods at PTS value; the figures are not to be added | decisions D207–D212, D230 |
 | 10 | Requirement status updated: R-G3 (check set), R-G4, new R-G10 (live URL), R-CFO-2 (notes and deck written), R-SC-1/3, R-FIN-3, R-FIN-4 (resubmissions built, no longer a gap) | as cited in each row |
 | 10 | Claim steps add the resubmission match and the decision-wording guard | decisions D113, D204 |
 | 10 | "How it is presented" paragraph added | decisions D124, D125, D127, D158, D187, D196, D240, D244 |
@@ -133,5 +133,5 @@ matched the pilot. EML-019 to EML-021 were re-agreed by hand. Fixes made after i
 | 07, 08, 09, 11 | "First block 30 Jan 2027" now reads as the last pick day (D239) |
 | 06 | EML-020 cites D115, not D122 |
 | 12 | §K item 6 scope corrected |
-| 05 | ₹8.5 cr labelled a possible exposure (D210) |
+| 05 | ₹8.5 cr labelled a possible exposure (D210; re-based to ₹9.8 cr on 29 Nov, D487) |
 | 08, 10 | The 16 Nov real-model 20/20 is placed before D258, beside the 20/20 on stored readings with current code |

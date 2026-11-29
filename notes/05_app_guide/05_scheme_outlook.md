@@ -10,7 +10,7 @@ Decision owner (on screen): **"National Sales Manager approves the circular; the
 Before the next quarter-end scheme circular, it answers three questions for the 15 scheme products at each of the six
 C&Fs (90 product–C&F pairs):
 1. **Which pairs should be left out of the scheme?** No stock to fill it, or the stock that would ship is too short-dated.
-2. **How much is expected to come back as expiry claims**, and how much of that is because of the scheme?
+2. **How much is expected to come back as expiry claims**, and how much of that is above the off-scheme rate?
 3. **Are free goods inside the 3% cap?** The cap is national; a card further down shows how the free goods split by C&F.
 
 Green ✓ = no objection on stock or shelf life. Red ✕ = leave out. Click a cell for the reason and its rows.
@@ -29,12 +29,14 @@ Values below are the pilot's output on the extracts to 30 Sep 2026, checked by t
 - 55 leave out = **49 with no stock** at the C&F on 30 Sep 2026 + **6 where the batch that would ship first has under 60% of its shelf life left**.
 - Say: "More than half the pairs cannot carry a scheme this quarter-end, mostly because the C&F has nothing to ship."
 
-### 2. "₹24.3 L expected back across every pair with stock, including those to leave out for short shelf life; ₹18.8 L of it because of the scheme"
+### 2. "₹24.3 L expected back across every pair with stock, including those to leave out for short shelf life; ₹18.8 L of it above the off-scheme rate (an association; on the low side, see "Return rates used")"
+
+*(Wording changed 29 Nov 2026, D503: it said "₹18.8 L of it because of the scheme". Same figures.)*
 
 (Hover for exact: ₹24,30,719 and ₹18,80,655.)
 - **What it is:** if each pair with stock shipped the same volume as in the last scheme window, how much of that (at PTS) history says will come back later as expiry claims.
 - **Covers every pair with stock** — the no-objection pairs (₹19,52,005) **and** the 6 short-shelf-life leave-outs (₹4,78,714). It is not "the rest after leaving out". Pairs with no stock ship nothing and add nothing.
-- **"Because of the scheme"** = the same shipment priced at the on-scheme return rate minus the no-scheme rate. It is the extra return the scheme itself causes.
+- **"Above the off-scheme rate"** = the same shipment priced at the on-scheme return rate minus the no-scheme rate. It is an association, not a proven cause (earlier wording "the extra return the scheme itself causes" replaced 29 Nov, D503). It is **on the low side**: the rates are by invoice line, which blurs the scheme gap (2 to 5 points), while counted per stockist and batch scheme stock returns about ₹10 extra per ₹100 (discovery note, D483). The pilot uses these rates only for the expected-back figures; no leave-out depends on them.
 - Assumption to state if asked: each pair ships last window's volume (minimum 1 pack), oldest expiry first.
 
 ### 3. "2.82% free goods as a share of primary, 01 Jul 2026 – 30 Sep 2026, cap 3% (CO-POL-014 §4.4)", with a bar
@@ -126,7 +128,9 @@ That is why the green badge says "No objection **on stock or shelf life**", not 
 ## "Return rates used"
 
 The lookup table behind "expected back", from `primary_sales.csv` + `expiry_claims.csv`, batches with expiry up to
-30 Jun 2026 (their whole claim window is inside the data). Rate = share of supplied value later claimed back as near-expiry or expired (rejected claims excluded).
+30 Jun 2026 (their whole claim window is inside the data).
+
+Under the source line the card now says (added 29 Nov 2026, D503): *"These rates are by invoice line, which blurs the scheme gap: counted per stockist and batch, where returns are recorded, stock bought on a scheme comes back about ₹10 extra per ₹100 (discovery note). The pilot uses these rates only for the expected-back figures, which are therefore on the low side; no leave-out depends on them."* (The first version, "only to rank pairs", was not true — the pilot ranks nothing — and was replaced the same day, D506.) Rate = share of supplied value later claimed back as near-expiry or expired (rejected claims excluded).
 
 | Months left at invoice | On scheme | Came back | Invoice lines |
 |---|---|---|---|
@@ -158,6 +162,6 @@ Limits to know (verifier, 16 Nov 2026):
 
 > "Before you sign the circular: 55 of the 90 product–C&F pairs should not be on it, 49 because the C&F has no stock and
 > 6 because what would ship is too short-dated. If the remaining stock ships like last quarter, about ₹24 lakh is expected
-> back as expiry claims, ₹19 lakh of it because of the scheme. Free goods are at 2.82% against a 3% cap. The cap is
+> back as expiry claims, ₹19 lakh of it above the off-scheme rate — on the low side, because the table works by invoice line. Free goods are at 2.82% against a 3% cap. The cap is
 > national, but three C&Fs — Kolkata, Bhiwandi and Gurugram — are above 3% on their own. Two scheme rules
 > we cannot check from these extracts are listed on the screen."

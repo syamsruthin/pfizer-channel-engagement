@@ -101,7 +101,7 @@ A: Two jobs: read an email into a form, and write the closing explanation. Every
 
 | Person | Open with | Avoid | Have ready |
 |---|---|---|---|
-| **CFO Rohan** | His KPI (claims % of primary) and rupees; "your QBR reconciles to the extract" | A long root-cause story; dismissing the vendor without evidence | VN5 (MAPE flat); F01 §3; scheme outlook for December; ₹8.5 cr extrapolation and its caveat |
+| **CFO Rohan** | His KPI (claims % of primary) and rupees; "your QBR reconciles to the extract" | A long root-cause story; dismissing the vendor without evidence | VN5 (MAPE flat); F01 §3; scheme outlook for December; ₹9.8 cr extrapolation and its caveat (was ₹8.5 cr; D487) |
 | **Head SC Kavita** | "You asked where stock will expire before it does — here it is" | Blaming her for allocation without acknowledging the Cipla load | Kolkata frozen lots and dates; contract clauses §4.3, §6.3, §7.2; Lucknow vs Kolkata shares |
 | **NSM Arjun** | Lucknow's supply problem is real and visible | "Channel stuffing", naming reps from VN3 | Return rates by scheme/no scheme; D6 §2 Finance quote; why no stockist list (back-test) |
 

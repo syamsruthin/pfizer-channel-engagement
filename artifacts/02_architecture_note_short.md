@@ -36,7 +36,7 @@ START -(route)-+-> read_email (MODEL) -------+-(after_read)-+-> reader_failed --
 
 ## Accuracy and cost
 
-- **Tests:** 228 on the rules, the graph and the API, plus 60 on the interface. None needs a model key.
+- **Tests:** 229 on the rules, the graph and the API, plus 63 on the interface. None needs a model key.
 - **Check set:** 20 records agreed by hand (6 REJECT, 9 NEEDS A PERSON, 1 NOT FOUND, 3 NOT A CLAIM, 1 APPROVE). With the model the result was 20 of 20, on 15 and 16 Nov, before the stored-reading change. The deployed code gives 20 of 20 with no model call. There was no wrong approval either time. "Matched" scores the final recommendation only. 10 of the 20 answers were agreed only in the same work that built the rules, and 10 independently, so this is a pilot check, not a reliability figure.
 - **Cost:** an email is 2 model calls and about 2,100 tokens on average; a claim email costs about 12 paise. Scheme and stock make no model call. At 150 to 193 claims a month, the model bill is about ₹18 to ₹23 a month.
 

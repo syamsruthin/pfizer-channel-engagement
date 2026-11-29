@@ -44,7 +44,7 @@ from claim value are all *under*-credits (partial credits), not overpayments.
 
 | Rank | Problem | Size | Owner |
 |---|---|---|---|
-| 1 | Quarter-end schemes load stock that comes back as expiry | ₹3.8 cr a year of excess returns, on top of ₹6.6 cr a year of free goods | Arjun Sethi (NSM) |
+| 1 | Quarter-end schemes load stock that comes back as expiry | ₹3.8 cr a year of excess returns, on top of ₹6.6 cr a year of free goods *(Replaced 29 Nov 2026 by D483: ₹3.6 cr a year, about ₹10 per ₹100 supplied on scheme; see the 29 Nov sections below.)* | Arjun Sethi (NSM) |
 | 2 | Stock is in the wrong C&F: Lucknow empty, Kolkata full | ₹5.2 cr a year of orders unsupplied outside scheme windows | Kavita Rao, Vaishali Kapoor |
 | 3 | Short-dated stock dispatched to stockists | About ₹0.6 cr a year of extra returns (approximate) | Kavita Rao, C&F agents |
 | 4 | Kolkata picks the wrong batch; old lots are stranded | ₹60 lakh frozen now, first write-offs from Jan 2027 | Kavita Rao, Subhajit Banerjee |
@@ -56,6 +56,8 @@ The CFO's own measure, expiry claims as a share of sales, was 3.34% in Q2 FY27 (
 
 ### Problem 1. Schemes: stock bought on a quarter-end scheme comes back four times as often
 
+> **29 Nov 2026:** the "four times" and the size in this section are replaced by D483 (one method: about ₹10 extra per ₹100 supplied on scheme, ₹3.6 cr of last year's claims, ≈ ₹9.8 cr still to come). See "One method instead" and the 29 Nov sections near the end of this file.
+
 **Evidence** (`06_schemes.py`, `09_final_sizing.py`):
 
 - **Return rate on batches whose claim window has closed** (expiry up to 30 Jun 2026):
@@ -66,7 +68,7 @@ The CFO's own measure, expiry claims as a share of sales, was 3.34% in Q2 FY27 (
   | Tier B (10+1) | 4.9% of ₹7.3 cr | 0.5% of ₹19.8 cr |
   | SKUs never on a scheme | n/a | 0.6% of ₹31.9 cr |
 
-- **₹4.94 cr of the last 12 months' ₹5.41 cr expiry claims** sit on stock that the stockist bought on a scheme line.
+- **₹4.94 cr of the last 12 months' ₹5.41 cr expiry claims** sit on stock that the stockist bought on a scheme line. *(29 Nov 2026: of that, ₹3.62 cr is the extra and ₹1.32 cr normal; D484.)*
 - **Excess over the non-scheme rate: ₹3.79 cr a year.** Method: claims on scheme-bought stock × (scheme rate −
   non-scheme rate) ÷ scheme rate, by tier.
 - **The 18-month SKUs are worst:** 8.6% returned when bought on scheme, 3.0% otherwise.
@@ -225,7 +227,7 @@ A demand-forecasting tool would recover very little of this money.
 - **The rest is allocation.** Lucknow's share of sales rose while its share of stock fell to 3.4%. A national
   forecast does not change the split.
 - **National stock is adequate.** With correct picking, nothing at any C&F is projected to expire unsold.
-- **Returns follow scheme purchases, not forecast error.** 91% of the last year's expiry claims are on
+- **Returns follow scheme purchases, not forecast error.** *(29 Nov 2026: now stated as about two-thirds of the year's expiry claims, ₹3.6 cr of ₹5.41 cr, are the extra on scheme buying; D484.)* 91% of the last year's expiry claims are on
   scheme-bought stock *(replaced 26 Nov 2026: on batches the stockist bought at least partly on a scheme line, ₹4.94 cr of ₹5.41 cr; spread pro rata, about ₹2.78 cr is on the scheme-line packs themselves; see D4 below and D388)*.
 - **Forecast accuracy did not change** (about 14%, per the planner) while both measures got worse.
 
@@ -404,7 +406,7 @@ Script: `discovery/12_scheme_excess_matched.py`. Re-derived independently by the
 - **Why the upper reading can overstate:** 52% of Tier A value (57% Tier B) in scheme-bought stockist-batches was on non-scheme lines, and the whole stockist-batch's excess is given to the scheme.
 - **Dose-response (Tier A, return rate by scheme share of the stockist-batch):** 0% 1.76; up to 25% 4.28; 25–50% 6.77; 50–75% 7.11; 75–99.9% 10.14; 100% 9.75.
 - **Cannot be tested:** stockist stock and secondary sales; whether an overstocked stockist is the one who takes the scheme.
-- **Wording agreed:** ₹2.1 to 3.8 cr a year, an association, not proof of cause.
+- **Wording agreed:** ₹2.1 to 3.8 cr a year, an association, not proof of cause. *(Replaced 29 Nov 2026 by D483: ₹3.6 cr, one method.)*
 
 Also confirmed by the verifier on 15 Nov 2026: free goods ₹6.633 cr = 829,258 free packs × PTS, invoice dates 1 Oct 2025 to 30 Sep 2026 (3.29% of ₹201.42 cr primary); Kolkata 41 lots in 37 batches, ₹59.937 lakh, shelf life left 7 to 28 months (median 15 by lot, 12 by value); block value by quarter in ₹ lakh: 2027 Q1 6.00, Q2 15.13, Q3 21.83, Q4 2.64; 2028 Q1 1.21, Q2 6.58, Q3 4.12, Q4 2.43.
 
@@ -449,7 +451,7 @@ The verifier re-derived every figure on the redrawn slides 2, 4, 5 and 10 with i
 - **D10. "Then" shares on slide 5** match to 0.03 points but pair Apr–Jun 2024 sales with 31 Mar 2025 stock. Same-quarter pairing (Jan–Mar 2025 against 31 Mar 2025): Lucknow 15.3 against 15.5, Kolkata 18.5 against 18.7. So "about the same share".
 - **D11. Fill by C&F, Jul–Sep 2026:** 76.4% Lucknow, 93.8% Kolkata are (invoiced + free) ÷ ordered by quantity; `02_fillrate.py`'s "Fill % by CFA" prints invoiced ÷ ordered (74.6, 90.9).
 - **D12. Windows:** "nine days" holds for June and September only; March and December run 22nd–31st (10 days). The FY26 29.6% covers 38 days across four windows.
-- **D13. Low end of ₹2.1 to 3.8 cr:** the ₹2.05 cr behind "2.1" is the 15 Nov verifier's product-level variant and is not printed by any saved script; `12_scheme_excess_matched.py` prints 2.21 to 2.39 on invoice lines. *(Replaced 24 Nov 2026: the script now prints it. Block 2, `['tier', 'sku_code']`: Tier A excess 36.8%, Tier B 76.5%, all cells matched, Rs 2.05 cr a year. Block 2 now gives 2.21 / 2.39 / 2.05 / 2.28, so ₹2.1 to 2.4 cr on invoice lines is sourced. D372.)*
+- **D13. Low end of ₹2.1 to 3.8 cr:** the ₹2.05 cr behind "2.1" is the 15 Nov verifier's product-level variant and is not printed by any saved script; `12_scheme_excess_matched.py` prints 2.21 to 2.39 on invoice lines. *(Replaced 24 Nov 2026: the script now prints it. Block 2, `['tier', 'sku_code']`: Tier A excess 36.8%, Tier B 76.5%, all cells matched, Rs 2.05 cr a year. Block 2 now gives 2.21 / 2.39 / 2.05 / 2.28, so ₹2.1 to 2.4 cr on invoice lines is sourced. D372.)* *(Replaced 29 Nov 2026 by D483.)*
 
 ## Added 25 Nov 2026: deck slides 1, 3, 6–9, 11, 12, re-derived by the verifier
 
@@ -523,3 +525,40 @@ The policy cap (CO-POL-014 §4.4, PDF p.2) is national: "3% of the quarter's pri
 - (h) **Invoice refs written half dash, half slash (found by verifier part C, 29 Nov 2026).** In `expiry_claims.csv`, 217 refs use the form `INV-X99/9999/nnnnnn` (N 70, S 67, E 52, W 28); other forms: 3,425 all slash, 884 blank, 0 all dash. `rules.normalise_invoice` handles only the all-dash form, so these 217 are not normalised. 181 of them exist in `primary_sales.csv` once dashes become slashes, but the pilot says not found: 162 via `check_invoice` ("not in the sales extract"), 19 transit claims via `check_transit` ("No invoice found"). Result: 204 NEEDS A PERSON, 13 REJECT. Example: CLM-2608-02250 (claims line 4212, ref INV-S01/2502/029606) vs primary_sales line 30072 (INV/S01/2502/029606, STK0102, G2420385, 533 packs); every other check passes, so it would otherwise be APPROVE. Method: verifier's own regex count and match against raw sales. It errs toward a person, never toward an approval, but it breaks "nothing invented" on 181 register claims. Not yet fixed.
 - (h) update: **fixed in the pilot by D476** (29 Nov 2026; verifier part D: 180 claims changed, all agree with an independent raw-row derivation).
 - (i) **Problem 5 late-transit row is understated (verifier part D, 29 Nov 2026).** `discovery/04_claims.py` (rule R9) does not normalise mixed refs either. Current row: 219 claims, ₹8,84,803 credited, 14 pending (reproduced). With mixed refs normalised: 232 claims, 215 credited for ₹9,25,232, 17 pending (+13 claims, +₹40,429 credited, +3 pending). The 13 extra trigger no earlier first-match rule, so the clear-cut total would be about 405 claims, about ₹30.5 lakh, 44 pending. Last-12-month effect about +₹0.23 lakh (Oct 2025–Sep 2026: CLM-2603-04151, CLM-2604-04281, CLM-2604-04364, CLM-2607-04314), so the "₹21–23 lakh a year" range very likely still holds. Could not be re-run exactly (04/05 write `discovery/out/claims_checked.pkl`; read-only review). R7c (invoice not found) also leaves mixed refs out by accident: its period test compares `split("/")[2]`, which is "029606" for a mixed ref. Not fixed before submission; open.
+
+## Added 29 Nov 2026: one method for the scheme return figure (dose-response at stockist-batch level)
+
+Throwaway scripts by the main session (read-only, not saved to `discovery/`): scratchpad `excess/a.py`–`d.py`. Inputs: `discovery/out/mature.pkl` (stockist-batches on batches expiring by 30 Jun 2026, so every claim window has closed), `claims_checked.pkl`, `stockist_batch.pkl`, `load.sales()`/`batches()`. **Not yet verified by the verifier.**
+
+**Why the two old methods disagree.** A return is recorded per stockist and batch, not per invoice line.
+- ₹3.8 cr (upper): calls a stockist-batch "scheme-bought" if any packs came on a scheme line and gives the scheme the whole gap to non-scheme stockist-batches. Tier A scheme-bought value is ₹65.38 cr, but only ₹31.61 cr (48%) of it was on scheme lines, and stockist-batches with a small scheme share already return far more (≤25% share: 4.28% against 1.76% at 0%). That jump is given to the scheme in full.
+- ₹2.1–2.4 cr (lower): spreads each stockist-batch's returns over its invoice lines pro rata and compares scheme with non-scheme lines. The non-scheme lines of scheme-bought batches carry the raised rate, so the control group is contaminated (biased low). It then applies a line-level share to a stockist-batch claim base (mixed units). Applied with consistent units it gives ₹1.1–1.3 cr, still contaminated. It is not a valid estimate, and not a floor.
+
+**One method instead: return rate against the share bought on scheme.** For each matured stockist-batch, scheme share s = scheme-line packs ÷ all packs (free packs counted). Return rate (value claimed ÷ value supplied, at PTS) fitted as a + b·s, weighted by value, per tier. Then b is the extra returned per rupee sold on a scheme line. The return is still measured where it is recorded (the stockist-batch), and each batch's excess is tied to how much of it came on scheme.
+- Tier A: base 2.12%, b = +9.86 per ₹100 of scheme-line sales. Tier B: base 0.53%, b = +9.60. Pooled: +9.82; 95% interval 8.70 to 10.89 (bootstrap over stockists, 1,000 draws).
+- Dose bins (Tier A, % returned): 0% share 1.76; ≤25% 4.28; 25–50% 6.77; 50–75% 7.11; 75–99.9% 10.14; 100% 9.75. Roughly linear above zero.
+- Same slope under every comparison: within SKU × shelf-life band +10.07 (A) / +9.53 (B); within stockist +9.74; within stockist × SKU +9.04; within SKU × expiry date +10.78. By expiry half-year: 2025H1 9.87, 2025H2 13.89, 2026H1 9.90.
+- **Quarter-end timing is not the driver.** All 10,931 scheme lines fall in the quarter-end windows, but stock bought in those windows without a scheme carries little extra: rate = 1.91% + 10.11·scheme share + 2.38·non-scheme quarter-end share (Tier A); Tier B −0.24 for the quarter-end term. This weakens the 15 Nov caveat that scheme and quarter-end pressure cannot be separated (that test matched on all quarter-end buying, scheme lines included).
+
+**What it gives in rupees.**
+- Claims paid 1 Oct 2025–30 Sep 2026 that are extra because of the scheme share: **₹3.62 cr (95%: ₹3.37 to ₹3.86 cr)**. Per-claim attribution: each claim × b·s ÷ (a + b·s) for its stockist-batch and tier. That is 73% of the ₹4.94 cr claimed on scheme-bought stockist-batches and 71% of all Tier A and B expiry claims (₹5.13 cr).
+- Forward (this year's scheme sales when they come back): scheme-line sales Oct 2025–Sep 2026 were ₹46.36 cr at PTS including free packs (5,415 lines; paid part ₹39.72 cr). At ₹9.82 per ₹100 that is about ₹4.55 cr (₹4.0 to ₹5.1 cr). It is higher than the claims-paid figure because claims paid in a year come from older, smaller sales and some of this year's have not arrived yet.
+- Still an association: stockists are not assigned to schemes at random. The within-stockist comparison (+9.74) answers the obvious "different stockists" objection, but a stockist's choice to take the scheme on a given batch may still reflect expected demand (cannot be tested without secondary sales).
+
+**The "91% of expiry claims" figure, checked (29 Nov 2026).** Throwaway script in the scratchpad (`excess/e.py`), read-only, using `claims_checked.pkl`, `stockist_batch.pkl` and `mature.pkl`.
+- The arithmetic holds. Expiry claims from 1 Oct 2025 to 30 Sep 2026 (near expiry and expired, not rejected, quantity × PTS) total ₹5.406 cr. Of that, ₹4.943 cr sits on stockist-batches with at least one scheme pack: **91.4%**. Every claim matches a sales row. Spread over packs in proportion, ₹2.78 cr is on the scheme-line packs themselves.
+- It lacks a baseline, and it uses the same "any scheme pack" definition that makes ₹3.8 cr run high. On matured batches, stockist-batches with any scheme pack took **48.8% of supply but 87.4% of claims** (Tier A+B: 62.1% of supply, 90.4% of claims). Only 23.3% of supply was actually on scheme lines (Tier A+B: 29.7%). So "91%" is not the share the scheme causes, and with no baseline it reads as more than it shows.
+- On the D483 method, the extra part is ₹3.62 cr of ₹5.41 cr: **about two-thirds (67%) of the year's expiry claims**. Products outside Tier A and B have no scheme and add nothing. Not yet verified.
+- Where "91%" or "₹4.94 cr of ₹5.41 cr" is used as evidence: discovery short note line 42 (CFO's ask); deck `ask` speaker notes; onboarding `05_stakeholders.md` and `12_conflicts_gaps_and_open_questions.md`; `demo_prep/06_demo_run_sheet.md`. The ₹4.94 cr also appears as the base of the old method (short note line 23, full note line 25), which goes when D483 is adopted.
+
+**Full re-check of the dose-response method (29 Nov 2026, user asked for a thorough re-analysis before the demo).** Scratchpad `excess/f.py`, read-only, rebuilt from the raw CSVs through `load.py`.
+- **Rebuild matches.** 6,981 matured Tier A+B stockist-batches, ₹116.90 cr supplied, ₹5.466 cr claimed: identical to `mature.pkl`. Slopes reproduce: Tier A base 2.12% + 9.86; Tier B base 0.53% + 9.60.
+- **A simpler "pure" comparison is not usable.** Stockist-batches bought 100% on scheme are only ₹1.3 cr of Tier A supply and ₹0.1 cr of Tier B. Most scheme stock is mixed (Tier A ₹64.1 cr). Hence the slope, shown as grouped bars.
+- **Grouped bars for a slide** (Tier A, share bought on scheme → return rate, supply, stockist-batches): 0% 1.8% (₹24.5 cr, 2,233); 1–25% 4.3% (₹5.3 cr, 218); 25–50% 6.8% (₹31.6 cr, 1,393); 50–75% 7.1% (₹21.6 cr, 1,023); 75–100% 10.1% (₹6.8 cr, 380). Tier B: 0.5, 1.9, 4.4, 7.2, and 0.0 on ₹0.1 cr (6 batches, too thin to show).
+- **Same slope at every shelf life** (average months left at invoice, A+B): 9–12 months 9.7; 12–15 10.6; 15–18 10.6 (₹65 cr, the bulk); 18+ 12.0 on ₹1 cr; under 9 months under ₹1 cr.
+- **A second way of splitting the claims gives the same answer.** Using each grouped bar's own rate minus the 0% rate, instead of the line: ₹3.85 cr (A 3.32, B 0.53), against ₹3.62 cr from the line, inside its range.
+- **Correction to the 29 Nov wording "claims paid":** the ₹3.62 cr is on claims *raised* 1 Oct 2025–30 Sep 2026 and not rejected. ₹0.65 cr of it is on claims still pending (248 of 1,748 Tier A+B claims). Say "claims", not "claims paid".
+- **Annual figures swing, so only last year's claims are a headline.** Scheme-line sales (PTS including free packs): Apr–Sep 2024 ₹12.73 cr (data starts 1 Apr 2024); Oct 2024–Sep 2025 ₹64.50 cr; Oct 2025–Sep 2026 ₹46.36 cr. By quarter they peaked at ₹16–18 cr from Dec 2024 to Jun 2025, then ran ₹10–13 cr. Claims arrive a median 14.1 months after a batch's first invoice. Extra claims by claim year: Oct 2024–Sep 2025 ₹0.88 cr (39% of ₹2.28 cr); Oct 2025–Sep 2026 ₹3.62 cr (67% of ₹5.41 cr). The forward ₹4.55 cr (₹46.36 cr × 9.82%) would be ₹6.3 cr on the year before, so it is kept for questions only.
+- **Correction (29 Nov, verifier):** Tier A+B claims from 1 Oct 2025 to 30 Sep 2026 are 1,753, with 252 pending, not 1,748 / 248 as written above. ₹0.65 cr on pending is unchanged. Forward ₹4.553 cr rounds to ₹4.6 cr. 1,462 of the 5,415 scheme lines that year are cancelled zero-quantity rows (3,953 carry stock). Robustness: on batches made from 1 Apr 2024 (all their sales in the data) the slope is A 9.71, B 9.21. Per-SKU slopes run 4.76–13.78, all positive; 6 of 150 stockists are negative. ₹8.5 cr (D3) is still-to-come on batches bought partly on scheme at the old any-scheme rates; the new line on the same stock gives ≈ ₹9.8 cr net (₹2.47 cr normal + ₹8.70 cr extra − ₹1.34 cr already claimed). Full verifier record in `notes/03` (29 Nov).
+- **D3 ₹8.5 cr "still to arrive": replaced by D487 (29 Nov 2026)** in the deliverables, re-based on the new line (≈ ₹9.8 cr). The ₹8.479 cr figure above stays as history.
+- **Plain check of the rate from the bars (29 Nov, main session, read-only query on `mature.pkl`):** Tier A average scheme share by bar (value-weighted): 20.5%, 37.8%, 59.7%, 83.2%. Extra over the 0% rate per ₹100 of scheme stock: 12.27, 13.27, 8.96, 9.98. The line gives 9.86. Decomposition of last year's claims: ₹4.94 cr on batches with any scheme stock = ₹3.62 cr extra + ₹1.32 cr normal; ₹0.46 cr on batches with none.

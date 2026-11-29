@@ -2917,3 +2917,263 @@ Minor: AGENTS.md and the docstring say "217 register refs" (true of the raw file
 - Live check of https://pfizer-channel-engagement.vercel.app: `/` 307 → `/app/` 200; `/api/health` ok. Scheme, CF-E01 stock and inbox responses equal the local output (cost and trace removed): 55 of 90, 2.82%; 37 lots, ₹48,29,770; 22 claims, 5/10/7, ₹4,83,134. One live claim call (one model note, 777 tokens) for CLM-2608-02250: APPROVE, invoice check pass, `primary_sales.csv` row 30072 — the D476 fix is live.
 - Bundle rebuilt: repo snapshot `pfizer-channel-engagement_cbf35f0.zip` (git archive, without `Project_Sankalp_share.zip`; no `.env`, `demo_prep/` or share zip inside); the four note PDFs and the slide HTML byte-identical to the committed copies; page counts 3, 9, 3, 15, deck 12. `SUBMISSION.md` names `cbf35f0`, the live check, pytest 228 and Vitest 60. Zip 14 MB at `submission/Project_Sankalp_submission.zip`.
 - Open after submission (user to decide): D472 (₹2.1 cr not a floor), D482 (discovery late-transit row understated by mixed refs, about +₹0.23 lakh a year), D466e (transit claim before invoice passes; "7-day" in text; `dates[-3]`), verifier B minors (uncited summary figures, model-only email kind), 11 of 20 check-set answers now independently agreed (deliverables still say 10).
+
+## 29 Nov 2026 — Scheme return figure: method review (user asked for a clearer way than "₹2.1–3.8 cr")
+- Read `discovery/12_scheme_excess_matched.py`, `notes/01` (15 Nov section) and D13.
+- Throwaway scripts (scratchpad `excess/`), read-only: the old any-scheme method reproduced (Tier A 75.0% excess share → ₹3.27 cr; B 90.4% → ₹0.53 cr; total ₹3.80 cr). Dose-response per tier, within-cell slopes, quarter-end term, stockist bootstrap, per-claim attribution and forward run-rate: results in `notes/01` (29 Nov). Proposed D483.
+- Check: `mature.supplied` equals invoiced + free packs for every stockist-batch (1.0 match).
+- Not done: verifier re-derivation; saving a script to `discovery/` (coder); any change to the deck or notes.
+
+## 29 Nov 2026 — Scheme figure: exact change list scoped (user asked "what will be the exact changes, and how will the numbers be computed?")
+- Searched deliverables for the old range. It appears in: deck `cover`, `problems`, `money`, `risks` (slide text and notes); `why` notes ("cannot be separated from quarter-end"); discovery short note lines 5, 13, 23; full note lines 5, 13, 25–29; onboarding guide files 04/README, 05, 08, 09, 10, 11; `demo_prep/` 01, 03, 05, 08. Not in the architecture notes, `pilot/` or `notes/05_app_guide`.
+- Found: the pilot's scheme outlook (`pilot/agent/views.py` `return_rates`, lines 22–37) and the "why" slide chart both use invoice-line rates, with each stockist-batch's claims spread evenly over its lines. That is the same approach as the dropped ₹2.1 cr method, so the scheme vs no-scheme gap they show is understated. The pilot's "₹18.8 lakh above the off-scheme rate" is affected the same way. Proposed: leave the pilot and chart unchanged, because no leave-out decision depends on the gap, and add a caveat in the notes and the money slide's speaker notes. The user decides.
+- The ₹8.5 cr bar on the money slide (all claims still to come, not the excess) is not affected.
+- Nothing changed in the deliverables yet. D483 is still proposed.
+
+## 29 Nov 2026 — "Is the 91% correct?" (user question)
+- Re-ran from the pickles (scratchpad `excess/e.py`, read-only): ₹4.943 cr of ₹5.406 cr = 91.4%, all claims matched to sales. Baseline: on matured batches, any-scheme stockist-batches took 48.8% of supply and 87.4% of claims (Tier A+B 62.1% and 90.4%); scheme lines themselves were 23.3% of supply.
+- Conclusion: accurate as worded, but misleading without a baseline. Proposed D484 (lead with two-thirds = ₹3.6 cr of ₹5.41 cr extra, and keep 91% only with its baseline). Places listed in `notes/01`. Nothing changed in the deliverables.
+
+## 29 Nov 2026 — Thorough re-check and draft plan (user: "do a thorough analysis again and create a crystal clear draft plan … as simple as possible")
+- Rebuilt the matured stockist-batch table from raw CSVs (scratchpad `excess/f.py`): identical to `mature.pkl`; slopes reproduce.
+- New checks: pure-scheme comparison not usable (₹1.3 cr); five grouped bars for a slide; slope by shelf life 9.7–12.0; a second split by grouped-bar rates gives ₹3.85 cr (line method ₹3.62 cr); ₹0.65 cr of the extra is on pending claims, so "claims paid" was wrong wording (corrected in `notes/01` by a new entry); scheme-line sales by year and quarter (₹64.5 cr → ₹46.4 cr), claim lag median 14.1 months.
+- Read the why, problems and ask slides to place the edits. Found the why chart's "two to five points" would conflict with "₹10 per ₹100".
+- Wrote `notes/06_scheme_figure_plan.md` (new numbered notes file, added to the CLAUDE.md list). Proposed D485. Nothing in the deliverables changed.
+
+## 29 Nov 2026 — Verifier started on the new scheme figure (user approved step 1 of `notes/06`)
+- Brief: independently re-derive every number in `notes/06` sections 2 and 5 from the raw CSVs, without the main session's scripts. Claims 1–7: rebuild totals, slopes and bootstrap, ₹3.62 cr and range, two-thirds, pending ₹0.65 cr, Tier A bars, robustness, scheme-line sales by year, 91% baseline, old ₹3.80 cr. Also judge the soundness of the attribution formula, the plan wording, the claim that the pilot's figures run low, and the ₹8.5 cr explanation. Result to follow.
+
+## 29 Nov 2026 — Verifier result on the scheme figure plan (copied in full from its "For the notes")
+**Verifier, 29 Nov 2026: independent re-derivation of the scheme figure plan (notes/06, D483–D485).**
+- **Method:** own pandas pipeline from `data-pack/data/*.csv` in the verifier scratchpad (`.../scratchpad/v/base.py, sb.py, fit.py, c3.py–c11.py`), `.venv/bin/python`, read-only.
+  - Relied on `discovery/load.py` for the cleaning rules only (re-implemented, not imported) and on `discovery/06_schemes.py` for the Tier A and Tier B lists.
+  - Cross-checked against `discovery/out/mature.pkl` (identical on 6,981 rows: supplied, scheme packs, claimed) and `claims_checked.pkl` (same 2,147 last-year claims, ₹5.406 cr).
+- **Data checks:**
+  - 746 duplicate sales rows and 23 duplicate claim rows removed.
+  - Line PTS equals master PTS on every sales row.
+  - No stockist-batch has more than one SKU or price; the batch SKU always matches the sales SKU.
+  - All 2,147 last-year expiry claims match a sales stockist-batch.
+  - All-time, 971 expiry claims do not match one; they fall out of the fit.
+- **PASS:**
+  - Matured A+B: 6,981 / ₹116.900 cr / ₹5.4662 cr.
+  - Slopes: A 2.1196% + 9.8632; B 0.5302% + 9.6005; pooled 9.8234; bootstrap 8.68–10.95 (per tier: A 8.56–11.22, B 6.48–12.99).
+  - Last-year claims: ₹5.4060 cr all SKUs; ₹5.1313 cr A+B.
+  - Extra ₹3.6241 cr (A 3.107, B 0.517); bootstrap ₹3.37–3.84 cr (fit only); 67.0% of all; ₹0.6492 cr on pending claims.
+  - Tier A bars 1.76 / 4.28 / 6.77 / 7.11 / 10.07% on ₹24.47 / 5.31 / 31.63 / 21.61 / 6.84 cr.
+  - Within-cell slopes 9.74 / 9.04 / 10.78; SKU × shelf-life band A 10.07 / B 9.53; expiry half-years 9.87 / 13.89 / 9.90.
+  - Quarter-end test: A 1.91 + 10.11·s + 2.38·q; B 0.55 + 9.57·s − 0.24·q; all 12,610 scheme lines fall in quarter-end windows.
+  - Bin-based split ₹3.8455 cr (A 3.315, B 0.530).
+  - Scheme-line sales ₹64.500 cr and ₹46.358 cr (5,415 lines); forward ₹4.553 cr.
+  - 91%: ₹4.943 of ₹5.406 cr = 91.44%; baseline 48.81% supply / 87.44% claims / 23.35% on scheme lines (A+B: 62.13 / 90.45 / 29.72).
+  - Old method ₹3.796 cr (A 74.97% × ₹4.3585 cr; B 90.44% × ₹0.5845 cr).
+  - Worked example 8.04% and 73.6%.
+  - D3 re-derived: ₹8.479 cr net (₹9.823 cr gross − ₹1.344 cr already claimed) on ₹156.27 cr; ₹10.192 cr on all stock; ₹88.84 cr on scheme lines.
+  - Pilot run locally (no model tokens): 90 pairs (49 no stock, 6 shelf life, 35 kept); ₹24,30,719 expected back, ₹18,80,655 extra. Line gaps 2.15 / 3.91 / 3.41 / 4.27 / 4.89 points.
+- **DIFFERS:**
+  - Tier A+B last-year claims are 1,753 with 252 pending, not 1,748 and 248; `claims_checked.pkl` agrees with 1,753 / 252. The source of 1,748 / 248 is not found: excluding the 5 claims dated 1 Oct 2025 gives 1,748 but still 252 pending; excluding the 6 dated 30 Sep 2026 gives 1,747 / 246. The ₹0.65 cr is unaffected.
+  - The forward ₹4.553 cr rounds to ₹4.6 cr, not ₹4.5 cr.
+  - 1,462 of the 5,415 Oct 2025–Sep 2026 scheme lines are cancelled zero-quantity rows with no batch; 3,953 carry stock. The ₹ value is unaffected.
+- **Wording to fix in notes/06** (details in the report):
+  - (1) ₹8.5 cr is not "everything / all claims". It is still-to-come on batches bought partly on scheme, at the old any-scheme rates (₹10.2 cr on all stock). The new line on the same stock implies about ₹9.8 cr net (₹2.47 cr normal + ₹8.70 cr extra gross − ₹1.34 cr already claimed). Expiries run Jul 2026 to Jun 2029, half the value by May 2027.
+  - (2) "Holds for every product, shelf life and stockist" is overstated:
+    - per-SKU slopes 4.76–13.78, all positive (14 SKUs; PFL1201 has no matured batch);
+    - 6 of 150 stockists negative, middle half 4.7–12.8;
+    - 6–9 months shelf life −6.09 on ₹0.4 cr.
+    - The risks bullet's "₹3.6 cr holds within…" is not what was tested; the slope was.
+  - (3) "Sold" includes free packs; per ₹100 invoiced it is about ₹11.5.
+  - (4) The quarter-end coefficient 2.38 is significantly above zero (0.64–4.33); off-scheme quarter-end share averages 5.1% (A). Say "about a quarter of the scheme effect".
+  - (5) "Tier B the same" is true for the slope only; Tier B's bins are thin.
+  - (6) The pilot is low in direction only; the size could not be verified. "49 of 55" is better as "of 90 pairs, 55 left out: 49 no stock, 6 shelf life".
+  - (7) "₹9.7" OK (9.74 with stockist × tier cells; 10.54 without the tier split).
+  - (8) "1–25%" should be ">0–25%"; the range omits model choice.
+- **Formula judgement:** sound and explainable.
+  - The clip never binds, and the line is never used outside the 0–1 share.
+  - Caveats to record:
+    - a straight line through a step (Tier A 0%: 1.76 observed against 2.12 fitted), so it errs low; bins give ₹3.85 cr;
+    - expected share, not each batch's own result;
+    - pending ₹0.65 cr included;
+    - ₹1.02 cr of the extra is on unfinished batches;
+    - the bootstrap holds the claim base fixed (₹3.10–4.14 cr if it is resampled too);
+    - still an association.
+- **New robustness check to add to the coder's script:** batches made from 1 Apr 2024 (sales fully in the data): A 1.87% + 9.71, B 0.72% + 9.21. Batches made before then are 51.6% of matured A+B supply; they give A 11.91.
+- **Other checks:**
+  - Unweighted slopes A 9.86, B 10.76.
+  - Over-quantity part of last-year A+B claims ₹0.0069 cr (₹0.0048 cr of the extra).
+  - 30 matured stockist-batches have claims above packs (₹0.018 cr capped).
+- **Not run:** `pytest` (no code change in this task), `checks/run_checks.py`, and the live URL (not asked; they spend model tokens).
+- **Could not verify:** where 1,748 / 248 comes from; how far below the true figure the pilot's ₹24.3 lakh and ₹18.8 lakh are.
+
+**Main session, after the verifier:** every rupee figure passed. Corrections: the counts 1,748 / 248 were my error (I took them from my own script's status counts; the source is not recorded, and 1,753 / 252 is right). The forward figure is ₹4.6 cr. `notes/06` wording revised as listed in its section 6. The ₹8.5 cr choice (keep and re-word, or re-base on the new line, ≈ ₹9.8 cr) goes to the user.
+
+## 29 Nov 2026 — User chose to re-base the ₹8.5 cr bar (D487); coder slice started
+- Plan wording revised (`notes/06` section 6, D486). User chose option A for the bar (≈ ₹9.8 cr on the new line). Next: the coder saves `discovery/13_scheme_dose_response.py`.
+
+## 29 Nov 2026 — Coder saved `discovery/13_scheme_dose_response.py` (copied in full from its "For the notes")
+- The main session re-ran it (about 6 s): output as below; every figure matches the verifier.
+- **Coder's work-log findings:**
+  - Every bracketed number in notes/06 reproduces from the repo except the two bootstrap upper ends: pooled b 8.67–10.98 against about 8.7–10.9, and extra claims ₹3.37–3.86 cr against ₹3.37–3.84 cr. Both come from Monte Carlo variation between the verifier's draws and this script's (seed 13, 1,000 draws). Suggestion: quote ₹3.4–3.9 cr and ₹8.7–11.0 per ₹100. The deck currently says 8.7–10.9; the main session decides.
+  - Tier B bars are thin (75–100% has 6 stockist-batches and ₹0.1 cr, shown as 0.0%). This supports keeping Tier B bars off the slide.
+  - Still to come, under option A: ₹9.82 cr = 2.47 + 8.70 − 1.34, on 7,058 stockist-batches.
+  - Dead end: inferring Tier B from mature.pkl (see D491). Corrected to the explicit list.
+  - A unit slip on the first run: the forward figure printed as ₹0.05 cr because of dividing by 100 twice. Fixed to ₹4.55 cr before the final run.
+  - Cosmetic: the quarter-end coefficients now print with their sign (+2.38 / −0.24) instead of "+ -0.24".
+  - Not done: `pilot/AGENTS.md` "Current task" was not touched (the instruction was no `pilot/` change). pytest not run (no pilot or test change).
+- **Coder's decision-log lines:** recorded as D488–D492.
+- **Main session:** the source of the "1,748 / 248" error is now known. The main session's own scratch script took Tier B from `mature.pkl`, which drops PFL1201. That changes the extra by about ₹0.002 cr, so ₹3.62 cr stands. Ranges quoted per D493.
+- Output (key lines): base 6,981 / ₹116.90 cr / ₹5.466 cr; A 2.12% + 9.86, B 0.53% + 9.60; pooled 9.82 (8.67–10.98); Tier A bars 1.8 / 4.3 / 6.8 / 7.1 / 10.1% (₹24.5 / 5.3 / 31.6 / 21.6 / 6.8 cr); last-year claims ₹5.406 cr (2,147), A+B ₹5.131 cr (1,753, 252 pending); extra ₹3.62 cr (A 3.107, B 0.517), 67%, pending ₹0.65 cr, range ₹3.37–3.86 cr; within-cell 9.74 / 9.04 / 10.78; quarter-end A 1.91 + 10.11·s + 2.38·q, B 0.55 + 9.57·s − 0.24·q, 0 of 10,931 scheme lines outside the windows; bars split ₹3.85 cr; batches made from Apr 2024 A 9.71, B 9.21; per-SKU 4.76–13.78, all 14 positive; still to arrive: 7,058 stockist-batches, ₹156.27 cr, scheme-line ₹88.84 cr, ₹2.47 + ₹8.70 − ₹1.34 = ₹9.82 cr, expiry Jul 2026–Jun 2029, half by May 2027; scheme-line sales ₹64.50 / ₹46.36 cr, forward ₹4.55 cr; 91% ₹4.943 of ₹5.406 cr; baseline 48.8 / 87.4 / 23.3%.
+
+## 29 Nov 2026 — Deck, notes, guide and demo prep moved to the one scheme figure (step 3 of `notes/06`)
+- **Deck** (local `artifacts/deck/slides/` and online, v36 then v37): cover notes; ask chart and notes (D496); problems row 1 and notes (₹3.6 cr; ₹9.8 cr forward); why slide rebuilt (D494); money table row, bar ≈ ₹9.8 cr, label, notes (method, why the old range was dropped, the pilot's lakh figures on the low side, of 90 pairs 55 left out); risks bullet. Rendered all 12 slides from a fresh print page (`scratchpad/steering_print2.html` → `steering2.pdf`). The money label and problems row 1 wrapped; shortened (D495). Sources lines now cite `13_scheme_dose_response.py`.
+- **Discovery notes** (local `.md`; online Docs short rev 77, full rev 53): headline, problem 1 cell, evidence cell, forward paragraph (₹9.8 cr with its parts), method paragraph and bullets, shelf-life sentence (D497), CFO bullet (two-thirds), CFO paragraph (₹9.8 cr), Limits bullet. Exported PDFs: short 3 pages, full 10 pages; no old figure left in either except the "earlier figures replaced" history line. Copied to `artifacts/01_discovery_note*.pdf`.
+  - Docs notices: "dropped … bold/code" on re-created blocks; the PDFs show bold labels and code spans intact.
+- **Onboarding guide and demo prep** (D498): 19 replacements in the guide, 30 in `demo_prep/` md files; notebook section 3b added and re-executed (no FAIL, no error).
+- Remaining: verifier pass on every changed line (step 4), bundle rebuild, commit.
+
+## 29 Nov 2026 — Verifier step 4 (copied in full from its "For the notes")
+**Work log entry (verifier, 29 Nov 2026): step 4 of `notes/06`, check of script 13 and every changed deliverable line.**
+- **Independent rebuild from the raw CSVs** (scratchpad `v13/indep.py`, `chk2.py`, `chk3.py`). My own parsing: strip, upper-case, 3 date formats, exact duplicates dropped (745 sales rows, 23 claim rows). It did not use `discovery/out` or `load.py`.
+  - Base: 6,981 stockist-batches / ₹116.8999 cr / ₹5.4662 cr.
+  - Slopes: A 2.1196 + 9.8632, B 0.5302 + 9.6005, pooled 9.8234.
+  - Tier A bars 1.758 / 4.277 / 6.769 / 7.107 / 10.068 (₹24.5 / 5.3 / 31.6 / 21.6 / 6.8 cr). Tier B bars 0.465 / 1.913 / 4.362 / 7.180 / 0.000.
+  - Claims: 2,147, ₹5.4060 cr; A+B 1,753, ₹5.1313 cr, 252 pending, 0 unmatched.
+  - Extra ₹3.6241 cr (A 3.1070, B 0.5171), 67.04%; pending ₹0.6492 cr; on batches still in their claim window ₹1.0237 cr.
+  - Within-cell 9.7417 / 9.0355 / 10.7791; SKU × shelf-life band A 10.07, B 9.53; SKU only A 9.18, B 9.58.
+  - Quarter-end: A 1.91 + 10.11 + 2.38, B 0.55 + 9.57 − 0.24; mean q A 5.1%, B 7.9%; 0 of 10,931 scheme lines outside the windows.
+  - Made from Apr 2024: 3,268; A 1.868 + 9.712, B 0.717 + 9.210. Per-SKU 4.755–13.779, 14/14 positive.
+  - Still to arrive: 7,058, ₹156.272 / ₹88.843 cr, 2.4654 + 8.6964 − 1.3438 = ₹9.8180 cr; 31-07-2026 to 30-06-2029; half by May 2027.
+  - Scheme sales ₹64.500 / ₹46.358 cr; 91% base ₹4.9430 cr.
+  - My bootstrap (seed 2026, 400 draws) 8.81–10.97 against the script's 8.67–10.98: Monte Carlo difference only.
+  - Negative stockists: 6/150 with a tier dummy (3/150 without; 40/294 per stockist × tier).
+  - Per ₹100 invoiced ≈ 11.39; free share of scheme-line packs 13.8%.
+  - All scheme SKUs are in Tier A or B. Claimed > supplied in raw data: 36 stockist-batches.
+  - Shelf life, off scheme: 6–9 months 13.42%, over 18 months 0.73%. Slope by months-left band: 9.66 / 10.60 / 10.57 / 11.97; under 9 months −6.09 on ₹0.4 cr.
+  - Result: every figure printed by `13_scheme_dose_response.py` MATCHES.
+- **Script 13 code review: PASS.** Small points: line 48's check is always 0 because 06 already capped claimed; line 108 divides by a bar rate that is 0 for Tier B 75–100% (not hit today); line 118 assumes non-A means B with no assert (true today); needs 04, 05 and 06 run first (docstring names only 06).
+- **Pilot, local, no model:** `views.scheme_outlook()` gives 90 pairs, 55 LEAVE OUT (49 no stock, 6 shelf life), 35 kept, expected ₹24,30,719, extra ₹18,80,655, kept ₹19,52,005. Matches money.html:13 and :19.
+- **QBR provision:** 06_qbr_finance_and_mis_pack.pdf p.2 §3.2, "Closing provision, 30 Jun 2026: 2.45". MATCH.
+- **primary_sales.csv line 92742:** INV/N01/2609/083597, 27-09-2026, STK0007, PFL1301, G2630157, 739 + 148, QS-FY27Q2-A. MATCH.
+- **Deck slides PASS:** cover, ask, problems, why, money, risks, visible text and asides.
+  - Why bars at 40 px per point: 72 / 172 / 272 / 284 / 404. Money bars 1,100 / 274 px (2.45 / 9.818 × 1,100 = 274.5).
+  - All 12 local slides are byte-identical to the online copy in scratchpad `online_deck`.
+  - steering2.pdf slides 2, 3, 4, 10 and 11 render with the new figures and no overflow; its text has no old figure.
+- **Deck FAIL:** sources.html:23–28 (slide 12) still cites 09 and 12 and never 13.
+- **Discovery notes:** md text PASS. PDF text matches the md; short 3 pages, full 10 pages.
+  - FAIL: the chart in both PDFs is still titled "Stock sold on a scheme comes back 2 to 5 points more often at every shelf life". The full note's chart adds "7.7 times".
+  - Small: full note:29 credits ₹3.8 cr to 12 (it came from 09:39–40); full note:27 "each expiry date" is really SKU × expiry date; "nearly 90%" (note:61, ask aside) is 87.4%.
+- **Old figures still current (FAIL):**
+  - Panel deck: `artifacts/panel_deck/slides/` context, problems and impact, plus `preview.html` and the .pptx (₹2.1–3.8 hero, 91% / ₹4.94 cr, ₹8.5 cr, "cannot be separated", 09 and 12). README:18 still says "Same figures as the steering deck".
+  - `artifacts/deck/preview.html` (known stale, D401 / D455).
+  - `notes/04`: 05_stakeholders:27 (₹3.8 cr/yr, ~4×), 05:116, 02_pharma:211, 08_scenarios:60–61, 11_traceability:48 (B4).
+  - `demo_prep/01_cheat_sheet.md:34` ("Nine in ten claims…").
+  - Notebook cell 16/17 and summary rows 32–34, 43–47 not marked replaced; §3b has no stated-vs-computed checks.
+- **Other inconsistencies:**
+  - `demo_prep/05:213` "₹9.8 crore of scheme orders went unsupplied" (that is ₹9.78 cr) collides with the ₹9.8 cr still to arrive.
+  - `05:69, 222`: pilot lakh figures without "on the low side".
+  - `03:196`: "at every shelf life" (the under-9-months band is negative on ₹0.4 cr).
+- **notes/06 §5:** answers 1–4, 6 and 7 true; answer 5 still says ₹8.5 cr. The status line, §2 "Stays as it is" and the §2 "sold" wording are stale.
+- **Decision-log hygiene:** D483–D486 still "Proposed (not yet adopted)" with no adoption entry. D485(c) not marked replaced by D487. D207–D209 not marked replaced by D483. `notes/01:407, 452` not marked.
+- **Could not verify:** the grouped-bar split ₹3.85 cr (not re-run); the claims-resampled range ₹3.10–4.14 cr (notes/06 only); the live online notes and decks (checked through the PDFs and the scratchpad copy only). pytest not run (no pilot change).
+
+## 29 Nov 2026 — Coder: four verifier fixes to script 13 (copied in full from its "For the notes")
+- Applied the four verifier fixes to 13 and reran it. The diff of old and new output shows only line 1 changed.
+- Finding: stockist-batches whose raw expiry claims (not rejected) exceed packs supplied number 30 in the matured Tier A+B base, 32 in matured batches of all tiers and 36 across all stockist-batches. The 36 matches the verifier.
+- Method: `claims_checked.pkl` with 06's filter, `qty_claimed` summed per stockist_code and batch_no, then compared with `supplied` from `mature.pkl` and `stockist_batch.pkl`.
+- Nothing was tried and dropped.
+
+## 29 Nov 2026 — Main session: fixes after verifier step 4
+- Steering slide 12 (`sources.html`): scheme rows cite 13, not 12; money footer restores 09 (the Kolkata lots and free goods by FY come from it); ask aside and full note "nearly 90%" → "about 87% … on batches whose claim window has closed". Online deck v38.
+- Online note charts (short widget d5aca5d4, full widget 256587cb): titled "By invoice line, scheme stock comes back 2 to 5 points more often at every shelf life", with a note "Lines blur the gap: per stockist and batch, where returns are recorded, it is about ₹10 per ₹100 on scheme"; the full note's "7.7 times" line removed. Screenshots checked: no clipping.
+- Online full note: "each product and expiry date"; ₹3.8 cr credited to `09_final_sizing.py`, both re-tested in 12.
+- Guide: 05_stakeholders 27 and 116, 02_pharma 211, 08_scenarios 60, 11_traceability B4 now carry ₹10 per ₹100 with "replaces … D483". Line 61 of 08 ("8.6% on scheme") left as it is: it describes one past case and is not a size.
+- demo_prep: cheat-sheet "say it" line; ₹9.78 crore (no clash with ₹9.8 cr); pilot lakh figures "on the low side" (two answers); "within each product and shelf life". Notebook: old scheme checks labelled "[old, replaced by 3b]" (9 checks), a section-3 note, and six new stated-vs-computed checks in 3b (₹3.62 cr, 67%, 9.86 / 9.60, 9.74 / 9.04 / 10.78, the bars, ₹9.82 cr), all ✓; re-executed with no error.
+- README: `deck/preview.html` marked stale; the panel deck marked superseded (D499). Decision log: D483–D486 marked adopted; D485(c) replaced by D487; D207–D209 replaced by D483. `notes/01` 407 and 452 marked. `notes/06`: status, §2 table "supplied", "Stays as it is" note, §5 answer now ₹9.8 cr.
+- Correction to the entry above: 08_scenarios line 61 ("8.6% on scheme") does not describe one past case. It is the 18-month-shelf-life SKUs' return rate on stockist-batches bought at least partly on scheme (the older measure). It is now marked as such and as not a size.
+- Sources slide row 11 (risks) also cites 13 (the risks bullet's 9 to 11 and "about a quarter" come from it). Online deck v39. Deck re-rendered (`scratchpad/steering2.pdf`, 12 pages; no old figure in its text). Note PDFs re-exported after the chart and wording fixes: short 3 pages, full 10; copied to `artifacts/`. Local and online slides identical.
+- Next: the user reviews and commits; then the submission bundle is rebuilt from that commit (`SUBMISSION.md`: new commit, full note 10 pages, script 13).
+
+## 29 Nov 2026 — User asked: are the new numbers completely correct and straightforward to explain?
+- Read-only query: per-bar average scheme share and extra per ₹100 (12.3 / 13.3 / 9.0 / 10.0); top-bar check 8.3 ÷ 0.83 ≈ 10; ₹4.94 cr = ₹3.62 cr extra + ₹1.32 cr normal. Added `notes/06` §7 (plainest explanations) and the finding to `notes/01`. Nothing in the deliverables changed.
+
+## 29 Nov 2026 — Final sweep, pilot wording slice, then commit (user: add the 8.3 ÷ 0.83 line, update all docs, check the pilot, commit, push, rebuild the bundle)
+- Sweep for old scheme figures across the repo (excluding history files and the old `.claude/worktrees` copy, which git ignores): remaining current hits fixed or marked (D505). The panel deck and `deck/preview.html` stay superseded or stale (D499, README).
+- **Coder, pilot slice (copied in full from its "For the notes" work-log part):**
+  - Searched `pilot/` for causal and old-figure scheme wording. Three real hits were fixed. One false hit was React Router's own text in the old bundle, gone after the rebuild. There were no hits for "caused by", "four times", "₹2.1", "3.8 cr", "8.5 cr" or "91%".
+  - Rebuilt the bundle: `index-CnyJt8JH.js` became `index-Bx-t-v-Y.js`, and the CSS is unchanged.
+  - Test counts: pytest went from 228 to 229 and Vitest from 60 to 62. tsc is clean. The check set was not run.
+  - `AGENTS.md`: the new Current task was added and each older entry moved down one section.
+  - Nothing was tried and dropped.
+- **Coder decisions** (its list, recorded as D503–D504): scheme KPI wording; rate caveat on the Return rates card; text as exported constants; fallback note wording; old page fixed too; prompt alignment not needed (`agent/prompts.py` has no scheme wording; the scheme view never calls the model); bundle guard test; graph test extended, not a new one; no number or method change (55 of 90 / ₹24,30,719 / ₹18,80,655 / 2.82%).
+- Main session: test counts → 229 / 62 in the deck (online v41) and both architecture notes (local and online); the 8.3 ÷ 0.83 line in the why notes (v40), the full note and demo_prep; app guide and demo_prep to the new pilot wording (D505).
+
+## 29 Nov 2026 — Verifier: final pre-commit check (copied in full from its "For the notes")
+**29 Nov 2026 — Verifier: final pre-commit check of the pilot wording slice (D503–D505) and doc updates.**
+
+Checks run, with results:
+- **Tests:**
+  - `pytest -q` in `pilot/`: 229 passed (42 s).
+  - Vitest: 62 passed, 6 files.
+  - `npm run typecheck`: clean.
+- **Bundle:** rebuilt with `npx vite build --outDir <scratchpad>/vbuild`. `diff -r` against `pilot/public/app/` is identical (`index-Bx-t-v-Y.js`, `index-DmzXKiTN.css`, `index.html`). The committed bundle is the build of the current source.
+- **Scheme view:** `views.scheme_outlook()` gives 55 of 90, ₹24,30,719, ₹18,80,655, 2.82%. Unchanged.
+- **Fallback note:** `graph.template_note` prints "…INR 1,880,655 of it above the off-scheme rate (an association)…".
+- **Pilot sweep:** no "because of the scheme", "caused by", "four times", "₹2.1", "3.8 cr", "8.5 cr" or "91%" in tracked pilot source or the new bundle (tests and AGENTS.md quote the old phrase only to forbid it).
+- **Wording against code:**
+  - "by invoice line" is true (views.py:22–37: claims spread pro rata over a stockist-batch's lines, grouped by line band and scheme flag).
+  - "on the low side" is supported: the pilot's extra is ≈ ₹4.6 per ₹100 shipped (₹18,80,655 on ≈ ₹4.07 cr across 41 pairs with stock), against ≈ ₹10 per stockist-batch. Rate-table gaps are 2.2 / 3.9 / 3.5 / 4.3 / 4.9 points.
+  - "about ₹10 extra per ₹100" is true (9.86 / 9.60 / 9.82).
+  - **"only to rank pairs" is FALSE.** The pilot ranks nothing (rows in C&F × SKU order, views.py:62–63). The rates produce the expected-back rupees and the shelf-life reason text (views.py:87–95). Recommendations come from stock (views.py:73) and `MIN_RSL_SHARE` (views.py:93).
+  - The same sentence is in `notes/05_app_guide/05_scheme_outlook.md:39` and `:133` and in D503.
+- **Independent raw re-derivation of the top bar:**
+  - Source: raw `primary_sales.csv`, `batch_master.csv`, `expiry_claims.csv`.
+  - My own cleaning: codes trimmed and upper-cased; '', 'NA', '-' read as no scheme; exact duplicates dropped; claims Near expiry / Expired, not Rejected, capped at supplied.
+  - Result for Tier A on matured batches (expiry ≤ 30 Jun 2026): 5,247 stockist-batches; top bar 380, ₹6.84 cr, 10.068% back vs 1.758% with no scheme packs; value-weighted scheme share 0.8323. So 8.31 ÷ 0.832 = 9.98 ≈ 10. MATCH.
+- **Dead end, recorded:** my first raw attempt skipped the cleaning and got 5,663 and 1,183 stockist-batches and 6.56%. The cause was uncleaned codes, "-" read as a scheme code, and duplicates; the attempt was rejected.
+- **Per-bar extra per ₹100 (Tier A, from `mature.pkl`):** 12.3 / 13.3 / 9.0 / 10.0. Matches "₹9 to ₹13" for the other bars.
+- **₹1.32 cr normal part:** 4.943 − 3.62 = 1.32 cr. Valid because every stockist-batch with scheme packs is a Tier A or B SKU (set difference is empty).
+- **Script 13 re-run, output only:** every figure in the changed doc lines matches. That is ₹3.62 cr (3.37–3.86), 67%, 9.86 / 9.60, 2.12% / 0.53%, the bars 1.8 / 4.3 / 6.8 / 7.1 / 10.1, the within-cell slopes 9.74 / 9.04 / 10.78, 4.76–13.78, 9.71 / 9.21, ₹3.85 cr, +2.38 / −0.24, ₹9.82 cr = 2.47 + 8.70 − 1.34, ₹88.84 cr, Jul 2026–Jun 2029, half by May 2027, 48.8% / 87.4%, and ₹4.943 of ₹5.406 cr.
+- **Deck:**
+  - All 12 local slides are byte-identical to the online scratchpad copy.
+  - Why bars at 40 px per point are 72 / 172 / 272 / 284 / 404; the money bar is 274 px; the problems bar is 3.62 : 1.78.
+  - `steering2.pdf`: 12 pages, rendered 16:59, after the last slide edit at 16:57. No old figure in its text; 229 / 62 present; montage shows no overflow.
+- **PDFs:**
+  - Page counts: discovery 10 and 3; architecture 15 and 3.
+  - The md and PDF text match by sentence, apart from layout-split table cells and local-only notes.
+  - Both note chart images are titled "By invoice line, scheme stock comes back 2 to 5 points more often at every shelf life", with the "Lines blur the gap … about ₹10 per ₹100" note; no "7.7 times". Values 13.4 / 15.6, 6.6 / 10.5, 3.3 / 6.8, 1.5 / 5.8, 0.7 / 5.6 match the pilot rate table.
+- **Repo sweep:** `git ls-files` plus untracked `demo_prep/`, for ₹2.1–3.8, ₹3.8 cr, ₹8.5 cr, 91%, ₹4.94 cr, four times / 4×, 7.0% vs, "cannot be separated", "because of the scheme", "two to five points", 228, Vitest 60. All remaining hits are history-marked or false hits:
+  - fill-rate 91%;
+  - eda 34.94;
+  - notebook timestamps;
+  - `last_run_emails.json` 228;
+  - AGENTS.md task history "Vitest 60";
+  - ask aside "If asked about the older 91%";
+  - money aside "replaces the earlier ₹2.1 to 3.8 cr";
+  - cheat-sheet ₹4.94 cr used as the base of the ₹1.3 + ₹3.6 split, not as a lead.
+
+Differences and explanations:
+- `RATE_CAVEAT` "only to rank pairs" is not true of the code (see above). Must fix, rebuild the bundle, and update the guide at 05:39 and 05:133 and D503 with a "replaced by" entry.
+
+Commit hygiene:
+- `pilot/public/app/assets/index-Bx-t-v-Y.js` is untracked. If it is left out of the commit, the Vercel deploy loads an `index.html` pointing at a missing JS file. The `test_web.py` guard cannot catch this because it reads the disk.
+- `discovery/13_scheme_dose_response.py` and `notes/06_scheme_figure_plan.md` are untracked and cited by tracked files.
+- `Project_Sankalp_share.zip` (tracked) still holds old figures until it is rebuilt after the commit.
+
+Small items:
+- `01_discovery_note.md:36` "and ratio" is stale.
+- why.html aside says "each expiry date"; it should be product × expiry date.
+- The "each product and shelf life" label is used for stockist × SKU and stockist × tier checks; defensible but loose.
+- ask aside "products without schemes" should be "batches with no scheme packs".
+- `/classic` has "on the low side" but no caveat line; `template_note` omits "on the low side".
+- `demo_prep/05:70` "both on the low side" for the ₹24.3 L total is inferred, not shown.
+- AGENTS.md's own rule to run `checks/run_checks.py` before a commit was not followed for this slice; low risk.
+
+Could not verify:
+- Live Vercel URL (not called).
+- Online notes beyond the exported PDFs.
+- Bootstrap ranges (printed by script 13, not re-derived independently).
+
+**Main session after it:** coder sent the `RATE_CAVEAT` fix (D506). Small items fixed (D507). `Project_Sankalp_share.zip` checked: a 15 Nov snapshot committed 16 Nov (eae3595), not something rebuilt after a commit; left as history (the verifier's "rebuilt after the commit" refers to the submission zip, which is gitignored). `demo_prep/05:70` "both on the low side" softened next. Commit will stage the new bundle, the deleted old bundle, script 13 and `notes/06` explicitly. `checks/run_checks.py` will be run offline before commit (stored readings, no model).
+
+## 29 Nov 2026 — Coder: rate caveat fix (copied from its "For the notes"), gates, commit
+- Coder decisions recorded as D508: `RATE_CAVEAT` second sentence; Vitest test (contains "no leave-out depends on them", not `/rank/i`), 62 → 63; /classic gets the second sentence under its rate table; `test_web.py` guard extended (pytest stays 229); bundle `index-34yrOmvE.js`, `index-Bx-t-v-Y.js` deleted; AGENTS.md task sections rotated. Finding: its test comment cited "D505" as a placeholder; the main session changed it to D506.
+- Vitest 63 carried into the accuracy slide (online v43), both architecture notes (local and online; PDFs re-exported, 3 and 15 pages, both show "63 on the interface") and the SUBMISSION template. Deck re-rendered (12 pages).
+- Gates before commit: pytest 229 passed; Vitest 63 passed (6 files); typecheck clean; check set 20 of 20 on stored readings, no wrong approvals, no model call (throwaway runner as on 29 Nov earlier: `stored_form` from `email_readings.json`, `template_only=True`); local and online slides identical.

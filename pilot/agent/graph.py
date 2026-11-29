@@ -265,7 +265,7 @@ def template_note(result: dict) -> str:
         short = any(r["recommendation"] == "LEAVE OUT" and r.get("first_batch") for r in result["rows"])   # left out for shelf life, with stock
         across = "Across every pair with stock, including those to leave out for short shelf life," if short else "Across every pair with stock,"
         return (f"{s['leave_out']} of {s['pairs']} product and C&F pairs should be left out of the scheme. {across} "
-                f"stock worth INR {s['expected_return_inr']:,} is expected back, INR {s['extra_from_scheme_inr']:,} of it because of the scheme. Free goods were {s['free_goods_pct']}% of primary last quarter against a cap of {s['cap_pct']}%.")
+                f"stock worth INR {s['expected_return_inr']:,} is expected back, INR {s['extra_from_scheme_inr']:,} of it above the off-scheme rate (an association). Free goods were {s['free_goods_pct']}% of primary last quarter against a cap of {s['cap_pct']}%.")
     if result.get("view") == "stock":
         if not result.get("found"):
             return result.get("message", "Not found.")

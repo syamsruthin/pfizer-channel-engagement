@@ -2,7 +2,7 @@
 
 15 Nov 2026
 
-The money is lost in how stock is sold and where it is sent, not in the forecast: stock bought on quarter-end schemes comes back at ₹2.1 to 3.8 cr a year above the normal rate, and ₹5.15 cr a year of orders go unsupplied outside scheme windows while Kolkata holds 3.3 months of cover. Both are estimates from the extracts; what kind of money each one is, and how far it can be trusted, is stated beside it.
+The money is lost in how stock is sold and where it is sent, not in the forecast: about ₹10 of every ₹100 of stock supplied on quarter-end schemes comes back as extra expiry, ₹3.6 cr of last year's claims, and ₹5.15 cr a year of orders go unsupplied outside scheme windows while Kolkata holds 3.3 months of cover. Both are estimates from the extracts; what kind of money each one is, and how far it can be trusted, is stated beside it.
 
 ## Ranked problems
 
@@ -10,7 +10,7 @@ The extracts' totals reconcile to the QBR scorecard in all five quarters (Q1 FY2
 
 | # | Problem | Size, and what kind of money it is | Evidence | Owner |
 | --- | --- | --- | --- | --- |
-| 1 | Quarter-end schemes load stock that comes back as expiry | **Estimate:** ₹2.1 to 3.8 cr a year of returns above the non-scheme rate, by two methods (below). An association, not proof of cause. **Free goods at PTS value:** ₹6.63 cr a year, free packs multiplied by PTS. It is the price-to-stockist value of the packs given free, not what they cost the company; the extracts hold no cost. | `primary_sales.csv` joined to `expiry_claims.csv`, scripts `discovery/09_final_sizing.py` and `discovery/12_scheme_excess_matched.py`. Example: row 92742, 739 + 148 free packs on 27 Sep 2026 against a normal 226 to 686 a month. Policy §4.4. | Arjun Sethi, National Sales Manager; CFO for cap exceptions |
+| 1 | Quarter-end schemes load stock that comes back as expiry | **Estimate:** ₹3.6 cr a year (₹3.4 to 3.9 cr) of expiry claims above the normal rate, about two-thirds of the year's ₹5.41 cr; method below. An association, not proof of cause. **Free goods at PTS value:** ₹6.63 cr a year, free packs multiplied by PTS. It is the price-to-stockist value of the packs given free, not what they cost the company; the extracts hold no cost. | `primary_sales.csv` joined to `expiry_claims.csv`, script `discovery/13_scheme_dose_response.py`. Example: row 92742, 739 + 148 free packs on 27 Sep 2026 against a normal 226 to 686 a month. Policy §4.4. | Arjun Sethi, National Sales Manager; CFO for cap exceptions |
 | 2 | Stock sits in the wrong C&F | **Opportunity, not a confirmed loss:** ₹5.15 cr a year of order lines not supplied outside scheme windows. It is sales value at PTS, not profit; part is re-ordered, and the extract does not say why a line was not supplied (open question 1). Lucknow ₹2.39 cr of it. | `discovery/03_supply.py`; `cnf_stock_snapshot.csv` at 30 Sep 2026: Lucknow 0.3 months of cover and 23 of 36 SKUs at zero, Kolkata 3.3 months. | Kavita Rao, Head of Supply Chain |
 | 3 | Short-dated stock is dispatched | **Estimate:** about ₹0.6 cr a year of extra returns. Approximate, and overlaps with 1. | 4,866 of 90,435 dispatch lines left with under 60% of shelf life (policy §7.1). `primary_sales.csv` rows 81944 and 81945. | Kavita Rao; C&F agents |
 | 4 | Kolkata does not pick oldest-first | **Exposure, not a loss:** ₹59.9 lakh in 41 lots that had not moved for two or more month-ends at 31 Aug 2026. It is the full value of those lots at PTS, not weighted by the chance of loss. ₹6.0 lakh reaches the 60-day block by March 2027 (the first lot's last pick day is 30 Jan 2027) and ₹43.0 lakh by September 2027; picked oldest-first, none need be lost. At 30 Sep 2026 the list is 37 lots, ₹48.3 lakh, as the pilot shows. | `discovery/out/kolkata_frozen_lots.csv`; a quarter to two-thirds of Kolkata lines shipped a newer batch (28% to 67%, depending on how a lot counts as not moving), 0% at every other C&F under every definition. Agreement §6.3. | Kavita Rao; Kolkata C&F |
@@ -20,19 +20,20 @@ The extracts' totals reconcile to the QBR scorecard in all five quarters (Q1 FY2
 
 The figures must not be added into one benefit. They are different kinds of money: free goods at PTS value (1), money already credited on claims (5), estimates against a comparison rate (1, 3), an opportunity in sales value (2), an exposure that can still be avoided (4) and a timing matter (6). 1 and 3 also overlap.
 
-One number looks forward: at past return rates about ₹8.5 cr of claims are still to arrive on batches stockists bought at least partly on scheme, against a returns provision of ₹2.45 cr (QBR §3.2). It is a possible exposure from applying past rates to stock already in the trade, not a booked liability and not a forecast.
+One number looks forward: about ₹9.8 cr of claims are still to arrive on batches stockists bought at least partly on scheme, against a returns provision of ₹2.45 cr (QBR §3.2). It is the normal rate on that stock (₹2.47 cr) plus about ₹10 per ₹100 of its ₹88.8 cr supplied on scheme lines (₹8.70 cr), less ₹1.34 cr already claimed; the batches expire from July 2026 to June 2029, half by value by May 2027. It is a possible exposure from applying past rates to stock already in the trade, not a booked liability and not a forecast.
 
-**How the scheme estimate is worked out.** Take the year's expiry claims on batches the stockist bought at least partly on a scheme line (₹4.94 cr, of which ₹0.84 cr is still pending). Multiply by the share of the scheme return rate that lies above the non-scheme rate, tier by tier. The rates are measured on batches that expired by 30 Jun 2026, so their claim window has closed: 7.0% on ₹65.4 cr of Tier A stock bought on scheme against 1.8% on ₹24.5 cr not on scheme; 4.9% against 0.5% for Tier B. That gives ₹3.8 cr.
+**How the scheme figure is worked out** (`discovery/13_scheme_dose_response.py`). A return is recorded against a stockist and a batch, not an invoice line, so the unit is one stockist's purchase of one batch. On batches that expired by 30 Jun 2026, whose claim window has closed, the share of each purchase that came back is set against the share bought on a scheme line (free packs counted, values at PTS). In Tier A it rises step by step: 1.8% with no scheme packs, 4.3% up to a quarter, 6.8% to half, 7.1% to three-quarters, 10.1% above. A straight line through them gives a normal rate (Tier A 2.1%, Tier B 0.5%) plus about ₹10 extra for every ₹100 supplied on scheme (Tier A 9.86, Tier B 9.60). The top step shows it directly: those purchases were on average 83% on scheme and return 8.3 points more than purchases with none, and 8.3 ÷ 0.83 ≈ 10. Each of the year's expiry claims is split into its normal and extra part by that line, using its batch's scheme share: the extra parts add to ₹3.6 cr, with a range of ₹3.4 to 3.9 cr when stockists are drawn again at random. ₹0.65 cr of it is on claims still pending.
 
-- **Like compared with like.** Scheme and non-scheme stock differ in product and shelf life, so the comparison was repeated inside each product and shelf-life band: ₹3.7 to 3.9 cr. Repeating it inside each stockist, each C&F and each stockist size gives ₹3.6 to 3.9 cr. None of these explains the gap.
-- **Upper and lower reading.** ₹3.8 cr counts a stockist's whole purchase of a batch as scheme stock if any of it came on a scheme line, though about half its value did not. Comparing invoice lines gives ₹2.1 to 2.4 cr, and that understates, because a return cannot be traced to a line. The data cannot say which is nearer.
-- **What it does not prove.** Every scheme line is invoiced from the 22nd of a quarter's last month, so the scheme cannot be separated from quarter-end selling pressure; holding quarter-end timing equal gives about ₹3.0 cr, on a thin base. An overstocked stockist may also be the one who takes the scheme, and there is no stockist stock or secondary sales data to test that. The figure is the size of an association, not a saving that a change to schemes is proven to deliver.
+- **Like compared with like.** The extra per ₹100 stays between 9 and 11 when each stockist, each product and shelf life, or each product and expiry date is compared only with itself. It is positive for every product (about 5 to 14), and 9.7 (Tier A) and 9.2 (Tier B) on batches made since April 2024, whose sales are all in the extracts. Splitting the claims by the grouped rates instead of the line gives ₹3.85 cr.
+- **Quarter-end timing.** Every scheme line is invoiced from the 22nd of a quarter's last month. Stock bought in the same days without a scheme adds about a quarter as much as scheme stock in Tier A (2.4 points against 10.1) and nothing in Tier B, though little stock is bought that way.
+- **Earlier figures replaced.** The note first gave ₹2.1 to 3.8 cr. ₹3.8 cr gave a batch's whole excess to the scheme even when only a few packs came on scheme; ₹2.1 cr compared invoice lines, though a return cannot be traced to a line. ₹3.8 cr is printed by `discovery/09_final_sizing.py` and both are re-tested in `discovery/12_scheme_excess_matched.py`; kept as history.
+- **What it does not prove.** An overstocked stockist may be the one who takes the scheme, or may take it on stock they already expect to sell slowly; there is no stockist stock or secondary sales data to test that. The figure is the size of an association, not a saving that a change to schemes is proven to deliver.
 
 ## Why it happens
 
-Two things known on the invoice date predict a return: the shelf life left on the batch, and whether it was sold on a scheme. Stock sold on a scheme comes back two to five points more often at every level of shelf life. That is an association, not proof of cause.
+Two things known on the invoice date predict a return: the shelf life left on the batch, and whether it was sold on a scheme. Compared invoice line by invoice line, stock sold on a scheme comes back two to five points more often at every level of shelf life. Lines blur the gap, because a return is recorded per stockist and batch; counted that way it is about ₹10 per ₹100 supplied on scheme (above). That is an association, not proof of cause.
 
-*In the online copy and the PDF this table has a chart above it: return rate by shelf life, off and on scheme, with the gap in points (source `discovery/11_return_drivers.py`; gaps and ratio from unrounded rates).*
+*In the online copy and the PDF this table has a chart above it: return rate by shelf life, off and on scheme, with the gap in points (source `discovery/11_return_drivers.py`; gaps from unrounded rates; titled "By invoice line", with a note that per stockist and batch the gap is about ₹10 per ₹100).*
 
 | Shelf life left at invoice | Returned, not on scheme | Returned, on scheme |
 | --- | --- | --- |
@@ -57,10 +58,10 @@ A demand-forecasting tool would recover little of this money. "Short and long at
 - **The fill-rate fall sits in the scheme windows.** ₹32.7 cr of the ₹38.3 cr unsupplied since April 2024 is on the ten Tier A products inside the quarter-end scheme windows. Tier A fill was 97% in August 2026 and 54% in September (by quantity, free packs counted as supplied).
 - **The rest is largely allocation.** A better national forecast does not change the split between Lucknow and Kolkata.
 - **National stock is adequate.** With oldest-first picking, no stock at any C&F is projected to expire unsold at current sales.
-- **Returns sit on scheme purchases.** 91% of the year's expiry claims (₹4.94 cr of ₹5.41 cr) are on batches the stockist bought at least partly on a scheme line.
+- **Returns follow scheme purchases.** About two-thirds of the year's expiry claims (₹3.6 cr of ₹5.41 cr) are the extra that goes with scheme buying. Batches bought at least partly on scheme took about half of supply but about 87% of claims (on batches whose claim window has closed).
 - **Forecast accuracy did not move** (about 14% error, per the demand planner) while both measures worsened.
 
-The CFO asked to see the expiry impact of schemes before December. The answer is the table above and the ₹8.5 cr still to come. One caution for the room: free goods were 2.82% of primary in Q2 FY27, under the 3% cap for the first time in eight quarters, but in that same window ₹9.78 cr of Tier A and B orders went unsupplied.
+The CFO asked to see the expiry impact of schemes before December. The answer is the table above and the ₹9.8 cr still to come. One caution for the room: free goods were 2.82% of primary in Q2 FY27, under the 3% cap for the first time in eight quarters, but in that same window ₹9.78 cr of Tier A and B orders went unsupplied.
 
 ## Problems and users chosen
 
@@ -95,7 +96,7 @@ For the client:
 Limits of these figures:
 
 - Sizes are first-pass. Two checks have been made: the totals reconcile to the QBR, and each figure was re-derived from the raw files on 15 Nov 2026, and again on 24 and 29 Nov. Neither checks single rows; the rows behind the headline numbers have not been hand-checked one by one.
-- The scheme estimate is an association with a range. Product, shelf life, stockist and C&F do not explain it; quarter-end timing and stockist stock could not be separated from it.
+- The scheme figure is an association. The rate stays 9 to 11 within each product, shelf life and stockist, and quarter-end buying without a scheme adds about a quarter as much; stockist stock could not be tested.
 - 971 expiry claims (₹85.4 lakh credited) are on batches made before October 2023, which are missing from the batch master and cannot be checked.
 
 ## Sources

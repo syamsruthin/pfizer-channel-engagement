@@ -27,6 +27,7 @@ The user must be able to explain every aspect and decision of this project. Noth
 - `notes/03_work_log.md` — every piece of work in order: what was done, what it found, what it changed, dead ends included.
 - `notes/04_domain_onboarding/` — pharma domain and project onboarding guide for a newcomer: channel, terms, stakeholders, every email and voice note, scenarios, workflow, requirements, and a central traceability matrix (README explains the labels and source keys).
 - `notes/05_app_guide/` — the pilot screen by screen: how to use each tab, what every label, badge, check and figure means, how it is worked out, and a demo script with likely questions (README is the index).
+- `notes/06_scheme_figure_plan.md` — plan for the one scheme figure (₹10 per ₹100, ₹3.6 cr): numbers, exact edits, order of work, panel questions.
 - `notes/research/` — sourced fact tables from the researcher, one dated file per question (item, finding, source URL, date read, confidence).
 
 Rules:

@@ -202,6 +202,8 @@ def test_scheme_note_says_the_expected_return_covers_every_pair_with_stock(monke
     assert short == has_clause and (SHORT_CLAUSE in out["note"]) == has_clause
     assert "the rest" not in out["note"] and "Across every pair with stock" in out["note"]
     assert f"INR {out['summary']['expected_return_inr']:,} is expected back" in out["note"]
+    assert f"INR {out['summary']['extra_from_scheme_inr']:,} of it above the off-scheme rate (an association)" in out["note"]
+    assert "because of the scheme" not in out["note"]   # an association, not a cause (D483-D502)
 
 
 def test_model_failure_still_returns_a_decision(monkeypatch):

@@ -1,7 +1,7 @@
 // The pure helpers inside the screens. No rendering, no DOM.
 import { describe, expect, it } from 'vitest';
 import { splitChecks } from './ClaimReview';
-import { aboveCapText, barWidth, capNote, meterCaption, FREE_GOODS_EVIDENCE, freeGoodsLines, toGrid, windowText } from './Schemes';
+import { aboveCapText, barWidth, capNote, EXTRA_TEXT, meterCaption, FREE_GOODS_EVIDENCE, freeGoodsLines, RATE_CAVEAT, toGrid, windowText } from './Schemes';
 import { lotsByLastPickDay } from './Stock';
 import type { Check, SchemeResult, SchemeRow, StockResult } from './types';
 import { checkName, recTone, recWord } from './words';
@@ -31,6 +31,23 @@ describe('scheme grid', () => {
     const g = toGrid([row('CF-E01', '1'), row('CF-E01', '2'), row('CF-N01', '1')]);
     expect(g.map((p) => p.sku)).toEqual(['1', '2']);
     expect(Object.keys(g[0].cells)).toEqual(['CF-E01', 'CF-N01']);
+  });
+});
+
+describe('scheme wording', () => {
+  it('words the scheme part of expected back as an association above the off-scheme rate, never as a cause', () => {
+    expect(EXTRA_TEXT).toBe('of it above the off-scheme rate (an association; on the low side, see "Return rates used")');
+    expect(EXTRA_TEXT).not.toMatch(/because of the scheme|caused by/i);
+  });
+  it('says on the rates card that line-level rates blur the gap and the rupee figures are on the low side', () => {
+    expect(RATE_CAVEAT).toContain('by invoice line');
+    expect(RATE_CAVEAT).toContain('about ₹10 extra per ₹100');
+    expect(RATE_CAVEAT).toContain('on the low side');
+    expect(RATE_CAVEAT).not.toMatch(/because of the scheme|caused by/i);
+  });
+  it('says the rates feed only the expected-back figures: no leave-out depends on them and nothing is ranked', () => {
+    expect(RATE_CAVEAT).toContain('no leave-out depends on them');
+    expect(RATE_CAVEAT).not.toMatch(/rank/i);
   });
 });
 

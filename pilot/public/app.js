@@ -44,13 +44,14 @@ function renderScheme(d) {
   const s = d.summary;
   const short = d.rows.some((r) => r.recommendation === "LEAVE OUT" && r.first_batch); // left out for shelf life, with stock
   let h = head(d, `${s.leave_out} of ${s.pairs} product and C&F pairs: LEAVE OUT`) +
-    `<div class="kpis"><div><b>${inr(s.expected_return_inr)}</b>expected back across every pair with stock${short ? ", including those to leave out for short shelf life" : ""}</div><div><b>${inr(s.extra_from_scheme_inr)}</b>of that, because of the scheme</div>
+    `<div class="kpis"><div><b>${inr(s.expected_return_inr)}</b>expected back across every pair with stock${short ? ", including those to leave out for short shelf life" : ""}</div><div><b>${inr(s.extra_from_scheme_inr)}</b>of that, above the off-scheme rate (an association; on the low side)</div>
      <div><b>${s.free_goods_pct}%</b>free goods last quarter (cap ${s.cap_pct}%, CO-POL-014 §4.4)</div></div>
      <h2>Not checked by this tool</h2>` + (d.not_checked || []).map((n) => `<p class="hint">${esc(n.test)} ${esc(n.why)} (${esc(n.clause)})</p>`).join("") +
     `<h2>By product and C&amp;F, as of ${esc(d.as_of)}</h2><div class="wrap"><table><tr><th>C&amp;F</th><th>Product</th><th>Recommendation</th><th>Why</th><th>Rule</th></tr>` +
     d.rows.map((r) => `<tr><td>${esc(r.cnf_code)}</td><td>${esc(r.sku_code)} ${esc(r.product)} (Tier ${r.tier})</td><td>${tag(r.recommendation)}</td><td>${esc(r.reason)}${evidence(r.evidence)}</td><td>${esc(r.clause)}</td></tr>`).join("") + "</table></div>" +
     `<h2>Return rates used</h2><p class="ev">${esc(d.rate_source)}</p><div class="wrap"><table><tr><th>Months of shelf life left at invoice</th><th>On scheme</th><th>Came back</th><th>Invoice lines</th></tr>` +
-    d.rate_table.map((r) => `<tr><td>${esc(r.months_left)}</td><td>${r.on_scheme ? "yes" : "no"}</td><td>${r.return_pct}%</td><td>${r.invoice_lines.toLocaleString("en-IN")}</td></tr>`).join("") + "</table></div>";
+    d.rate_table.map((r) => `<tr><td>${esc(r.months_left)}</td><td>${r.on_scheme ? "yes" : "no"}</td><td>${r.return_pct}%</td><td>${r.invoice_lines.toLocaleString("en-IN")}</td></tr>`).join("") + "</table></div>" +
+    `<p class="ev">The pilot uses these rates only for the expected-back figures, which are therefore on the low side; no leave-out depends on them.</p>`;
   return h;
 }
 

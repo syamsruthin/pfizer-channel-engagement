@@ -5,7 +5,7 @@ Written 15 Nov 2026. Local copies of the three documents created as Claude artif
 | File | What it is | Online copy |
 |---|---|---|
 | `01_discovery_note.md` | Discovery note, editable source | [Discovery note](https://claude.ai/artifact/JyFYw3hPvcgGZZiaDRyKcZ) |
-| `01_discovery_note.pdf` | The same, exported from the online copy (A4, 9 pages) | |
+| `01_discovery_note.pdf` | The same, exported from the online copy (A4, 10 pages as re-exported 29 Nov 2026 with the one scheme figure, D483–D497) | |
 | `02_architecture_note.md` | Architecture note, editable source. ~~The graph is in text form.~~ Since 25 Nov 2026 the graph and the AWS diagram are Excalidraw drawings from `diagrams/`, with the text version kept in a fold under each (D384) | [Architecture note](https://claude.ai/artifact/JxZuq7p4UHdpZAs6u9BLi5) |
 | `02_architecture_note.pdf` | The same, exported with the drawn graph (A4, 15 pages as re-exported 29 Nov 2026, D460, D466) | |
 | `01_discovery_note_short.md`, `.pdf` | Short version of the discovery note (3 pages as exported), added 19 Nov 2026. Same figures, no new ones | [Discovery note (short)](https://claude.ai/artifact/3WwiDvzrUzg69LSmtnBFct) |
@@ -14,8 +14,8 @@ Written 15 Nov 2026. Local copies of the three documents created as Claude artif
 | `03_controls_validation_and_readiness.md` | Supports the architecture note: proposed validation plan and production requirements. Proposed work only; local file, no online copy | |
 | `deck/slides/*.html` | The 12 slides, one file each, with speaker notes in `<aside>`. Slides 8, 10 and 11 corrected 29 Nov 2026 (online version 32, D456–D458) | [Steering group deck](https://claude.ai/artifact/2dqvZ28YFYfFAWq3B1PKZG) |
 | `deck/deck.json`, `deck/deck.css` | Slide order and shared styles | |
-| `deck/preview.html` | All 12 slides on one page for a quick local look |
-| `panel_deck/slides/*.html`, `panel_deck/deck.json`, `panel_deck/deck.css` | Added 26 Nov 2026: a separate 10-slide panel deck built to the FDE Academy Project 1 template (cover, context, three discovery slides, solution, demo, cost and guardrails, impact, close), with speaker notes. Same figures as the steering deck; the steering deck is unchanged (D389–D396) | [Panel deck](https://claude.ai/artifact/QjksMvbt6tfqMWTXw8vUY9) |
+| `deck/preview.html` | All 12 slides on one page for a quick local look. **Stale, do not use** (D401, D455; it still shows the old ₹2.1–3.8 cr). The submission PDF is built from `deck/slides/` in `deck.json` order |
+| `panel_deck/slides/*.html`, `panel_deck/deck.json`, `panel_deck/deck.css` | Added 26 Nov 2026: a separate 10-slide panel deck built to the FDE Academy Project 1 template (cover, context, three discovery slides, solution, demo, cost and guardrails, impact, close), with speaker notes. **Superseded 29 Nov 2026:** it still carries the old scheme figures (₹2.1–3.8 cr, 91%, ₹8.5 cr), was left out of the submission (D454) and was not updated for D483–D487; use the steering deck (D499) | [Panel deck](https://claude.ai/artifact/QjksMvbt6tfqMWTXw8vUY9) |
 | `panel_deck/preview.html` | The ten slides on one page; arrows on the solution slide do not show in a plain browser | | |
 | `Project Sankalp Panel deck.pptx` | Added 26 Nov 2026: the panel deck exported from the online copy (version 5) as PowerPoint, "Current fonts" option: 10 editable slides with speaker notes, Arial throughout; the solution slide's arrows and icon come through as pictures (D402). Re-export after any change to the online deck | |
 
