@@ -3386,3 +3386,4 @@ User brief: fix D482; validate ₹21–23 lakh; review ₹0.6 cr (directional if
 - Committed `6e8ccff` (49 files; the bundle staged as a rename `index-34yrOmvE.js` → `index-BTAdCNrT.js`; no secret files) and pushed `c9a0bd3..6e8ccff`. Live served `index-BTAdCNrT.js` after about 60 s. Live checks after deploy: all pass (figures in `notes/07` §2.3).
 - `SUBMISSION.md` now names `6e8ccff` and the post-deploy check; `.DS_Store` files removed; `Project_Sankalp_submission.zip` rebuilt (5 PDFs + SUBMISSION.md, 1.98 MB uncompressed).
 - This notes entry is committed separately (notes only; no app change).
+- **User, 29 Nov 2026: "add repository too in the submission zip" (D527).** Repository snapshot `3_repository/pfizer-channel-engagement_<commit>.zip` taken with `git archive` from the commit that carries this entry (leaves out `Project_Sankalp_share.zip`); `SUBMISSION.md` row 3 names it; zip rebuilt.
