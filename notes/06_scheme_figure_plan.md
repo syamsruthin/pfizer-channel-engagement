@@ -6,7 +6,7 @@ Status: **adopted and carried out 29 Nov 2026** (D483–D499); the ₹8.5 cr bar
 
 1. **About ₹10 of every ₹100 of stock supplied on a scheme comes back as extra expiry** (free packs counted).
 2. **That was ₹3.6 cr of last year's ₹5.41 cr expiry claims, about two-thirds.**
-3. The more of a batch a stockist bought on scheme, the more came back. The rate stays at 9 to 11 when each product, shelf life or stockist is compared only with itself. Quarter-end buying without a scheme adds only about a quarter as much. It is still an association, not proof.
+3. The more of a batch a stockist bought on scheme, the more came back. The rate stays at 9 to 11 within each stockist, each stockist and product, and each product and expiry date (see §8). Quarter-end buying without a scheme adds only about a quarter as much. It is still an association, not proof.
 
 That is the only scheme size in the deck and notes. No ranges built from two methods, and no "upper and lower readings".
 
@@ -14,7 +14,7 @@ That is the only scheme size in the deck and notes. No ranges built from two met
 
 | Number | What it means | How it is worked out | Where it is shown |
 |---|---|---|---|
-| **₹10 per ₹100** (95%: about ₹9–11) | Extra expiry returns for each ₹100 supplied on a scheme line (free packs counted) | Batches whose claim window has closed (expiry by 30 Jun 2026). For each stockist and batch: return rate = claimed ÷ supplied (PTS, free packs counted), and scheme share = packs on scheme lines ÷ all packs. A straight line through rate against share, bigger purchases counting more, per tier. The slope is Tier A 9.86 and Tier B 9.60 | Deck: why, money notes; both discovery notes |
+| **₹10 per ₹100** (95%: about ₹8.7–11.0, see §8) | Extra expiry returns for each ₹100 supplied on a scheme line (free packs counted) | Batches whose claim window has closed (expiry by 30 Jun 2026). For each stockist and batch: return rate = claimed ÷ supplied (PTS, free packs counted), and scheme share = packs on scheme lines ÷ all packs. A straight line through rate against share, bigger purchases counting more, per tier. The slope is Tier A 9.86 and Tier B 9.60 | Deck: why, money notes; both discovery notes |
 | **₹3.6 cr a year** (₹3.4–3.9 cr) | Extra part of the expiry claims raised from 1 Oct 2025 to 30 Sep 2026 | Each claim × (slope × its batch's scheme share) ÷ (normal rate + slope × share). Added up: ₹3.62 cr. Range: resample stockists and repeat | Deck: problems, money, risks, cover notes; both notes (headline, table) |
 | **Two-thirds** | Share of the year's ₹5.41 cr expiry claims that is extra | ₹3.62 ÷ ₹5.41 = 67% | Short note (CFO paragraph), deck ask notes |
 | **Chart: 1.8% → 4.3% → 6.8% → 7.1% → 10.1%** | Tier A return rate by share bought on scheme: none, up to 25%, 25–50%, 50–75%, 75–100% | Same batches as above, grouped | Deck: why slide (replaces the shelf-life chart) |
@@ -95,5 +95,14 @@ Every rupee figure passed an independent re-derivation from the raw CSVs. Full r
 
 - **₹10 per ₹100, from the chart alone.** Tier A batches in the top bar were on average 83% bought on scheme and returned 10.1%, against 1.8% with none: 8.3 points more ÷ 0.83 = about ₹10 per ₹100 of scheme stock. The other bars give ₹12.3 (up to 25%), ₹13.3 (25–50%) and ₹9.0 (50–75%) per ₹100; the line through them all gives 9.9.
 - **₹3.6 cr.** Last year ₹4.94 cr was claimed on batches with any scheme stock. At the normal rate those batches would have returned about ₹1.3 cr. The other ₹3.6 cr is the extra. (The remaining ₹0.46 cr of the ₹5.41 cr was on batches with no scheme stock: all normal.)
-- **₹9.8 cr.** Stock already out on batches bought partly on scheme: ₹156 cr, of which ₹88.8 cr came on scheme lines. Normal returns ₹2.5 cr + ₹10 per ₹100 × ₹88.8 cr = ₹8.7 cr extra, less ₹1.3 cr already back.
+- **₹9.8 cr.** Stock already out on batches bought partly on scheme: ₹156 cr, of which ₹88.8 cr came on scheme lines. Normal returns ₹2.47 cr + ₹8.70 cr extra (₹88.8 cr × about ₹9.8 per ₹100, using the tier slopes 9.86 / 9.60) − ₹1.34 cr already back = ₹9.83 cr (see §8).
 - **If asked "why not ₹8 per ₹100, since the top bar is only 8.3 points higher?":** because that bar is 83% scheme, not 100%; 8.3 ÷ 0.83 ≈ 10.
+
+## 8. Corrections after the pre-demo audit (29 Nov 2026, D511)
+
+Two verifiers checked every number against the raw files, the live app and each other (work log, 29 Nov, "Verifier A" and "Verifier B"). Every figure stands. What changed is wording:
+- **Which comparisons give 9 to 11.** The checks are within each stockist (9.74), each stockist and product (9.04), and each product and expiry date (10.78). "Each product, shelf life or stockist" was loose: per product alone the rate runs about 5 to 14, and shelf life is not one of the cells. Replaced in §1 item 3, the deck (why notes, risks bullet), both discovery notes, the plan and demo_prep. The old text stays in §3's edit table and §6 as history.
+- **Range on ₹10 per ₹100.** The stockist bootstrap is 8.67 to 10.98, so "about ₹9–11" becomes "about ₹8.7–11.0" (§2 table, why notes). The "9 to 11" within-cell figures above are a different check and stay.
+- **₹9.8 cr sum.** Rounded parts (₹2.5 + ₹8.7 − ₹1.3) add to ₹9.9 cr, so the parts are now given unrounded: ₹2.47 + ₹8.70 − ₹1.34 = ₹9.83 cr. The ₹8.70 cr uses the tier slopes, not a flat ₹10 (which would give ₹8.88 cr). Replaces the "₹9.8 cr" line in §7.
+- **₹18.8 lakh and ₹19.5 lakh.** These are different figures: ₹18.8 lakh is above the off-scheme rate on all 41 pairs with stock, and ₹19.5 lakh is expected back on the 35 pairs kept. Slide 10's notes and the guides now say so.
+- **"₹3.6 cr a year" is last year's.** The year before was ₹0.88 cr (notes/01). The panel answer: it was ₹3.6 cr in the 12 months to 30 Sep 2026; this year's ₹46 cr of scheme sales points to about ₹4.6 cr over the next two years (rough).

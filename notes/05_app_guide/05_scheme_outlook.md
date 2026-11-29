@@ -162,6 +162,8 @@ Limits to know (verifier, 16 Nov 2026):
 
 > "Before you sign the circular: 55 of the 90 product–C&F pairs should not be on it, 49 because the C&F has no stock and
 > 6 because what would ship is too short-dated. If the remaining stock ships like last quarter, about ₹24 lakh is expected
-> back as expiry claims, ₹19 lakh of it above the off-scheme rate — on the low side, because the table works by invoice line. Free goods are at 2.82% against a 3% cap. The cap is
+> back as expiry claims, ₹18.8 lakh of it above the off-scheme rate — on the low side, because the table works by invoice line. Free goods are at 2.82% against a 3% cap. The cap is
 > national, but three C&Fs — Kolkata, Bhiwandi and Gurugram — are above 3% on their own. Two scheme rules
 > we cannot check from these extracts are listed on the screen."
+
+**Do not mix ₹18.8 lakh and ₹19.5 lakh** (added 29 Nov 2026, D511; replaces "₹19 lakh" in the "Say" line above). ₹18.8 lakh is the part of the ₹24.3 lakh that is above the off-scheme rate, on all 41 pairs with stock. ₹19.5 lakh (deck slide 10) is the expected-back figure on the 35 pairs kept; the other ₹4.8 lakh is on the 6 short-dated pairs.

@@ -52,7 +52,7 @@ table D); the pack-based rows did not need changing.
 | B8 | Lucknow 20 of 36 SKUs at zero, 31 Jul 2026 | FACT + DATA | IB-16; F01 Problem 2 | Exact match | 06 IB-16 |
 | B9 | Lucknow share of stock 15.5% → 3.4%; Kolkata 18.7% → 30.2% | DATA | F01 Problem 2 | Reinforces D4 §2, VN5, IB-03 | 08 S2 |
 | B10 | ₹5.15 cr/yr unsupplied outside scheme windows: an opportunity, not a confirmed loss | DATA | F01 Problem 2; decisions D26, D211 | — | 08 S2 |
-| B11 | Kolkata 51–67% wrong-batch lines; 41 frozen lots ₹59.9 lakh (an exposure at full PTS value; ₹6.0 lakh blocked by Mar 2027, ₹43.0 lakh by Sep 2027); the first lots' last pick day is 30 Jan 2027 (expiry − 60; blocked from the next day, decision D239) | DATA | F01 Problem 4; decision D212 | Reinforces VN6; contradicts D3 p.4 (FEFO Yes), D4 §2, D4 §5 | 08 S3 |
+| B11 | Kolkata wrong-batch lines a quarter to two-thirds (28–67%, depending on how it is counted; replaces "51–67%", D368, D511); 41 frozen lots ₹59.9 lakh (an exposure at full PTS value; ₹6.0 lakh blocked by Mar 2027, ₹43.0 lakh by Sep 2027); the first lots' last pick day is 30 Jan 2027 (expiry − 60; blocked from the next day, decision D239) | DATA | F01 Problem 4; decision D212 | Reinforces VN6; contradicts D3 p.4 (FEFO Yes), D4 §2, D4 §5 | 08 S3 |
 | B12 | Short-dated dispatch: 4,866 lines (₹23.9 cr) under 60% RSL | DATA | F01 Problem 3 | Reinforces IB-01; context to D4 §3 | 08 S6 |
 | B13 | Stockist-level overstock estimate does not predict returns | DATA | F01 §6; decision D38 | Contradicts the premise of Arjun's ask [D4 §3] | 05 §3 |
 | B14 | FEFO and 60% RSL rules can conflict | INTERP | D3 §6.3 vs D2 §7.1; N00 §13 item 11 | — | 02 §8 |
@@ -107,7 +107,7 @@ table D); the pack-based rows did not need changing.
 
 | Req | Evidence | Solution element | Decision |
 |---|---|---|---|
-| R-G1–R-G3 | PB p.6 | Evidence rows on every result; `config.py` clauses; check set (20 case records, 20/20 on 16 Nov; 3 of 20 re-agreed independently) | D10, D51, D75, D216, D233 |
+| R-G1–R-G3 | PB p.6 | Evidence rows on every result; `config.py` clauses; check set (20 case records, 20/20 on 16 Nov; 3 of 20 re-agreed independently at that date, replaced by 10 of 20 in the deliverables and 11 of 20 recorded in notes/01 (g) on 29 Nov, D511) | D10, D51, D75, D216, D233 |
 | R-G4 | D1 §6 | Recommend only; decision owner named on each result; closing note may not say "decided" | D36, D41, D204, D217 |
 | R-G10 | BG p.8 ("no log-in"); PB p.4, p.6 (corrected from "PB per D127", decision D319) | Live URL, demo sign-in with no password | D127, D187, D191 |
 | R-G5, R-G6 | PB p.3–5 | One graph; model reads/explains only | D35, D43, D44 |

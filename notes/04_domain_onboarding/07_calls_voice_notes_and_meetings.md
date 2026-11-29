@@ -227,7 +227,7 @@ days' notice and company confirmation of batch picking rules before go-live [D3 
 in its custody [D3 §7.2]; a FEFO breach is grounds for termination if unremedied [D3 §2.2]. Whether §4.3 was followed
 is **OPEN Q4**.
 
-**Data check (DATA):** April–September 2026, 51–67% of Kolkata's invoice lines shipped a later-expiry batch while an
+**Data check (DATA):** April–September 2026, a quarter to two-thirds (28–67%, depending on how it is counted; replaces "51–67%", D368, D511) of Kolkata's invoice lines shipped a later-expiry batch while an
 older unblocked batch did not move; every other C&F 0%. At 31 Aug 2026, 41 frozen lots worth ₹59.9 lakh (gastro
 ₹18.0 lakh, cardio ₹17.4 lakh, pain ₹16.9 lakh); the first lots' last pick day is **30 Jan 2027** (blocked from the next day, decision D239), consistent with her
 "by January, February" [F01 Problem 4]. **Strongly reinforced** — her "cardio and pain" matches, with gastro too.
