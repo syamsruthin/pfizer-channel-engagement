@@ -3293,3 +3293,7 @@ Scratch outputs: `scratchpad/live_scheme.json`, `live_stock.json`, `live_inbox.j
 - Online deck published as v45 (why, risks, money; local and online slide files identical). Deck PDF re-rendered by swapping the three sections into `scratchpad/steering_print2.html` and printing with headless Chrome: 12 pages; slide 11's longer risks bullet still fits (checked as an image).
 - Discovery PDFs re-exported: full 10 pages, short 3; both show the new label, the full note shows both new citations.
 - Not changed: the 10 vs 11 independently agreed count (left to the user, see D511 note).
+
+## 29 Nov 2026 — Committed 2d40bee, pushed, live check, bundle rebuilt
+- Commit `2d40bee` (D510–D511, 15 files) pushed to `main`. Live: health ok, model key set; `/app/` still serves `index-34yrOmvE.js` (no app change in this commit).
+- Bundle rebuilt from `2d40bee` with the throwaway `scratchpad/build_bundle.py`; zip `submission/Project_Sankalp_submission.zip`, 15.1 MB. The bundled full discovery PDF is byte-identical to `artifacts/`; bundled money slide cites `07_stock_fefo_rsl.py`; the bundled deck PDF carries the new within-cell wording.
