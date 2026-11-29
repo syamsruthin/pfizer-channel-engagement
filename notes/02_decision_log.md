@@ -1024,3 +1024,21 @@ D417–D424 above were proposals; the user said "Yes, send to coder", so they ar
 | ID | Decision | Why | Where | Reason |
 | --- | --- | --- | --- | --- |
 | D447 | A short visible caption explains the bar: the dark line is the cap, and the bar runs to 1.5 × cap. Both numbers come from `cap_pct` (for example "Line = 3% cap · bar runs to 4.5%"). It appears once under the KPI meter and once under the card's table, not on every row. | The verifier found the cap mark had no visible legend, so a reader used to the old bar could read "two-thirds full" as "two-thirds of the cap used". Once per place keeps the table uncluttered. | `pilot/web/src/Schemes.tsx` | Recorded (user asked; placement is the main session's choice) |
+
+### 29 Nov 2026: submission bundle (user: "package and create a submission bundle")
+
+| ID | Decision | Why | Where | Reason |
+| --- | --- | --- | --- | --- |
+| D448 | One zip, `submission/Project_Sankalp_submission.zip`, with a folder per deliverable (1, 2, 3, 5) and an index `SUBMISSION.md` with the repo URL, live URL, commit and results. Deliverable 4 is a URL, so it is in the index only. | The brief lists five deliverables but no upload format (brief p.3; `Deliverables.png`). One folder per deliverable mirrors that list. | `submission/` | Inferred (format not given by the brief; main session's choice, tell the user) |
+| D449 | The short notes (3 pages) are the main notes, and the full notes go in as `_full_appendix.pdf`. | Closest to the 2-page limit (D337). The full notes carry the evidence a reader may want. The index says the short notes run to 3 pages. | `submission/.../1_*`, `2_*` | Inferred |
+| D450 | The deck is the 10-slide panel deck `.pptx` (FDE template, 26 Nov), not the 12-slide steering deck. | It is the latest deck, built to the academy template, and is within 12 slides (D389–D396). | `submission/.../5_deck` | Inferred (user to confirm) |
+| D451 | The repo snapshot is `git archive` of HEAD `07ede6d`, leaving out `Project_Sankalp_share.zip`. | Tracked files only, so `.env*` and `demo_prep/` cannot get in. The share zip is a 9 MB copy of the pack that is already in the repo. The private GitHub repo stays the real deliverable; the index links it. | `submission/.../3_repository` | Recorded |
+| D452 | `submission/` added to `.gitignore`. | It is a generated copy of tracked files. Committing it would duplicate the repo inside itself. | `.gitignore` | Recorded |
+| D453 | The index states the check set as 20 of 20 on stored readings with no model call (run 29 Nov), and says `run_checks.py` needs a key and was not re-run with the model. | A first run with the key blanked gave "10 of 20". Those misses were all emails that could not be read without a key, so that run was invalid, not a regression. Calling the model was not needed to confirm the deployed path. | `SUBMISSION.md` | Recorded |
+
+### 29 Nov 2026: steering deck in the bundle (user: "Include our steering deck.. remove panel deck")
+
+| ID | Decision | Why | Where | Reason |
+| --- | --- | --- | --- | --- |
+| D454 | The bundle's deck is the 12-slide steering deck, not the panel deck. **Replaces D450.** | User's choice. | `submission/.../5_deck` | Recorded (user) |
+| D455 | The steering deck goes in as a PDF rendered with headless Chrome from the current slide files and `deck.css`, plus `Speaker_notes.md` from the slides' `<aside>`, the HTML source and the online link. `preview.html` is left out. | No `.pptx` or PDF of the steering deck exists. `preview.html` is stale (old wording on slides 7–8, no chart CSS). Graders need a file they can open without the slide viewer, and a PDF hides the speaker notes, so they go alongside. | `submission/.../5_deck` | Recorded (main session) |

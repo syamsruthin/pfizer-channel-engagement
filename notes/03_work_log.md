@@ -2648,3 +2648,21 @@ Fixes made by the main session the same day: (1)–(15), (17), (18) on the slide
   - the card "Free goods by C&F, 01 Jul 2026 – 30 Sep 2026" is in grid order, with three neutral "above 3% on its own" badges, both evidence links per row, and All India at ₹50.3 cr / ₹1.4 cr / 2.82%, "All six C&Fs together".
 - Not checked live: the 375 px layout (the coder checked it locally); the other screens (no change to them in these commits).
 - This push is not committed separately: this entry goes in with the next commit.
+
+## 29 Nov 2026 — User: "package and create a submission bundle"
+- Read the brief (p.3, "What you hand in") and `Deliverables.png`: five deliverables, no upload format given. The brief's deadline (Sun 22 Nov) has passed; bundle built anyway as asked.
+- Pre-checks: `main` level with `origin/main` at `07ede6d`; GitHub repo PRIVATE; live `/app/` 200 and `/api/health` `{"ok":true,"model_key_set":true}`; no API key strings in tracked files; PDF page counts: discovery short 3 / full 9, architecture short 3 / full 15; panel deck 10 slides.
+- pytest in `pilot/` with key blank: 198 passed.
+- **Dead end:** `checks/run_checks.py` with the key blanked printed "10 of 20". All 10 misses were emails returning NEEDS A PERSON with "OPENROUTER_API_KEY is not set". The runner reads emails live and says it needs a key, so that run was invalid.
+- Throwaway read-only script (not saved): the same 20 records with `stored_form` from `pilot/data/email_readings.json` and `template_only=True` (the inbox path) gave **20 of 20**, matching the architecture note. Not re-run with the model.
+- Built `submission/Project_Sankalp_submission/` and `submission/Project_Sankalp_submission.zip` (14 MB): short notes plus full appendices, both `.svg` diagrams, `git archive` of `07ede6d` without `Project_Sankalp_share.zip`, the panel deck `.pptx`, and `SUBMISSION.md`. Checked: the repo snapshot holds no `demo_prep/`, `.env*` or share zip, and has `pilot/README.md`, `pilot/AGENTS.md` and `pilot/agent/graph.py`.
+- `submission/` added to `.gitignore` (D452). Decisions D448–D453.
+- Not done: verifier pass on the bundle; the deck `.pptx` not rendered (no PowerPoint here); the index names the GitHub owner in the repo URL.
+
+## 29 Nov 2026 — User: "Include our steering deck.. remove panel deck"
+- Removed the panel deck `.pptx` from `submission/.../5_deck`.
+- The steering deck exists only as HTML slides (`artifacts/deck/slides/`, equal to online version 30 per the 26 Nov entry) and the online copy; there is no `.pptx` or PDF of it.
+- **Dead end:** `artifacts/deck/preview.html` is stale and was not used. It still says "12 paise at the listed price" (line 197) and "re-agreed independently" (line 224), the old wording D400 replaced on slides 7 and 8, and it lacks the chart CSS added to `deck.css` on 24 Nov.
+- Built a print page in the scratchpad: the preview's page-size rules (lines 1–7), the current `deck.css`, the 12 slide files in `deck.json` order, and the `.rise` animations turned off. Printed it to PDF with headless Chrome: 12 pages, 1920×1080. All 12 pages were viewed as a contact sheet: they render, with no overflow seen and the charts drawn. The arrows on slide 7 are the preview's clip-path approximation, not the online viewer's.
+- Bundle `5_deck/` now holds `Project_Sankalp_Steering_deck.pdf`, `Speaker_notes.md` (taken from each slide's `<aside>`, 12 of 12 with notes) and `source_html/` (slides, `deck.json`, `deck.css`). `SUBMISSION.md` row 5 updated; zip rebuilt. D454 replaces D450.
+- Not done: the steering deck's figures were verified in part only (slides 2, 4, 5, 10 on 24 Nov; the D400 fixes on 26 Nov); no full verifier pass on all 12. The PDF is a local render, not an export from the online viewer.

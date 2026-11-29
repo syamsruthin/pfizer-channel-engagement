@@ -21,3 +21,6 @@ node_modules/
 
 # personal demo preparation (not a deliverable)
 demo_prep/
+
+# submission bundle (built from tracked files; regenerable)
+submission/
